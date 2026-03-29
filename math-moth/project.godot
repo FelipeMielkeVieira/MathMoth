@@ -11,8 +11,22 @@ config_version=5
 [application]
 
 config/name="MathMoth"
+run/main_scene="uid://w3prtrbpomh7"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameManager="*uid://dsyow7v6wryw0"
+SaveGameService="*uid://dow5xqoksxcwn"
+Constants="*uid://c1b5tuj5e6x7d"
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="viewport"
+window/stretch/aspect="expand"
 
 [physics]
 

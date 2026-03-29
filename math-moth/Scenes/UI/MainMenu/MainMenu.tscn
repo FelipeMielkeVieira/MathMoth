@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://w3prtrbpomh7"]
+
+[ext_resource type="Script" uid="uid://cns0hbai2buc5" path="res://Scenes/UI/MainMenu/main_menu.gd" id="1_les83"]
+
+[node name="MainMenu" type="Control" unique_id=1633637977]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_les83")
+
+[node name="Panel" type="Panel" parent="." unique_id=1473282251]
+layout_mode = 0
+offset_right = 1150.0
+offset_bottom = 645.0
+
+[node name="ConfigButton" type="Button" parent="Panel" unique_id=19061225]
+layout_mode = 0
+offset_left = 748.0
+offset_top = 356.0
+offset_right = 979.0
+offset_bottom = 429.0
+text = "Config"
+
+[connection signal="pressed" from="Panel/ConfigButton" to="." method="_on_config_button_pressed"]

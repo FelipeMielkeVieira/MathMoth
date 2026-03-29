@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://cjm1cw3y8xox0"]
+
+[ext_resource type="Script" uid="uid://d1aebtuciapx5" path="res://Scenes/UI/ConfigurationMenu/configuration_menu.gd" id="1_p38h8"]
+
+[node name="ConfigurationMenu" type="Control" unique_id=528024759]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p38h8")
+
+[node name="MainPanel" type="Panel" parent="." unique_id=23650786]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="WindowPanel" type="Panel" parent="MainPanel" unique_id=1364257861]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030000001
+anchor_top = 0.056
+anchor_right = 0.381
+anchor_bottom = 0.38900003
+offset_left = -0.40000153
+offset_top = -0.3199997
+offset_right = 0.3199768
+offset_bottom = -0.08001709
+
+[node name="ResolutionGroup" type="Control" parent="MainPanel/WindowPanel" unique_id=1018696965]
+layout_mode = 1
+anchor_left = 0.082
+anchor_top = 0.44200003
+anchor_right = 0.66400003
+anchor_bottom = 0.592
+offset_left = 0.099998474
+offset_top = -0.08000946
+offset_right = 0.19998169
+offset_bottom = -0.08000183
+
+[node name="ResolutionComboBox" type="OptionButton" parent="MainPanel/WindowPanel/ResolutionGroup" unique_id=505437825]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_top = 0.22200002
+anchor_right = 0.93500006
+anchor_bottom = 0.86100006
+offset_left = -1.0
+offset_top = 0.00799942
+offset_right = 0.02998352
+offset_bottom = 0.0039978027
+
+[node name="ResolutionLabel" type="Label" parent="MainPanel/WindowPanel/ResolutionGroup" unique_id=1714115393]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.22200002
+anchor_right = 0.344
+anchor_bottom = 0.88900006
+offset_top = 0.00799942
+offset_right = -0.12800598
+offset_bottom = -0.0040016174
+theme_override_font_sizes/font_size = 14
+text = "Resolução:"
+
+[node name="FullscreenGroup" type="Control" parent="MainPanel/WindowPanel" unique_id=1786056802]
+layout_mode = 1
+anchor_left = 0.1
+anchor_top = 0.21700001
+anchor_right = 0.66
+anchor_bottom = 0.367
+offset_left = -10.0
+offset_top = -0.08000183
+offset_bottom = -0.08000183
+
+[node name="FullscreenLabel" type="Label" parent="MainPanel/WindowPanel/FullscreenGroup" unique_id=816550061]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 0.22200002
+anchor_right = 0.344
+anchor_bottom = 0.88900006
+offset_top = 0.00799942
+offset_right = -0.12800598
+offset_bottom = -0.0040016174
+theme_override_font_sizes/font_size = 14
+text = "Modo:"
+
+[node name="ScreenModeComboBox" type="OptionButton" parent="MainPanel/WindowPanel/FullscreenGroup" unique_id=677998778]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.504
+anchor_top = 0.194
+anchor_right = 0.943
+anchor_bottom = 0.83300006
+offset_left = -0.04800415
+offset_top = 0.015999794
+offset_right = -0.06600952
+offset_bottom = 0.011997223
+
+[connection signal="item_selected" from="MainPanel/WindowPanel/ResolutionGroup/ResolutionComboBox" to="." method="_on_resolution_combo_box_item_selected"]

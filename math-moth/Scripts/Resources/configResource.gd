@@ -1,5 +1,7 @@
 extends Resource
-class_name Config
+class_name Configuration
 
-@export var fullscreen: bool = false
+## Enum value indicating the windowMode (FULLSCREEN, WINDOWED, BORDERLESS)
+@export var windowMode: Constants.WindowMode = Constants.WindowMode.FULLSCREEN
+## Vector2i value indicating the window resolution, by default being the monitor's window size
 @export var resolution: Vector2i = Vector2i.ZERO
