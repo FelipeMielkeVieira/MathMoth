@@ -101,3 +101,4 @@ offset_right = -0.06600952
 offset_bottom = 0.011997223
 
 [connection signal="item_selected" from="MainPanel/WindowPanel/ResolutionGroup/ResolutionComboBox" to="." method="_on_resolution_combo_box_item_selected"]
+[connection signal="item_selected" from="MainPanel/WindowPanel/FullscreenGroup/ScreenModeComboBox" to="." method="_on_screen_mode_combo_box_item_selected"]

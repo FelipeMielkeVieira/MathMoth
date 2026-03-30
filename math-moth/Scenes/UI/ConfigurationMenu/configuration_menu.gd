@@ -5,11 +5,14 @@ extends Control
 
 ## ComboBox to select the current window resolution
 @onready var _resolutionComboBox: OptionButton = $MainPanel/WindowPanel/ResolutionGroup/ResolutionComboBox
-## CheckBox used to determine whether the game is fullscreen
-@onready var _fullscreenCheck: CheckBox = $MainPanel/WindowPanel/FullscreenGroup/FullscreenCheck
 
-## List of all resolutions in the ComboBox
-var _resolutionList = {
+var _screenModeList: Dictionary[String, String] = {
+	"FULLSCREEN": "Tela-Cheia",
+	"WINDOWED": "Janela"
+}
+
+## Dictionary of all resolutions in the ComboBox
+var _resolutionList: Dictionary[String, Vector2i] = {
 	"3840x2160": Vector2i(3840,2160),
 	"2560x1440": Vector2i(2560,1440),
 	"1920x1080": Vector2i(1920,1080),
@@ -23,29 +26,58 @@ var _resolutionList = {
 
 ## Configures the dynamic items and buttons, and gets the current player's Configuration
 func _ready() -> void:
-	_configureResolutionComboBox()
+	_configureScreenModeComboBox()
 	_getPlayerConfiguration()
 
+func _configureScreenModeComboBox() -> void:
+	for screenMode in _screenModeList:
+		_screenModeComboBox.add_item(_screenModeList[screenMode])
+
 ## Sets the items in the resolutionComboBox based on the _resolutionList
-func _configureResolutionComboBox() -> void:
-	for resolution in _resolutionList:
-		_resolutionComboBox.add_item(resolution)
+func _configureResolutionComboBox(windowMode: Constants.WindowMode) -> void:
+	_resolutionComboBox.clear()
+		
+	if windowMode == Constants.WindowMode.FULLSCREEN:
+		_resolutionComboBox.disabled = true
+
+		var resolutionKey = "";
+		for resolution in _resolutionList: if _resolutionList[resolution] == DisplayServer.window_get_size(): resolutionKey = resolution
+		_resolutionComboBox.add_item(resolutionKey)
+	
+	if windowMode == Constants.WindowMode.WINDOWED:
+		_resolutionComboBox.disabled = false
+		
+		for resolution in _resolutionList:
+			_resolutionComboBox.add_item(resolution)
 
 ## Gets the player's current configuration object in GameManager and loads its data on all inputs
 func _getPlayerConfiguration() -> void:
 	## Configuration object got from GameManager
 	var playerConfig: Configuration = GameManager.getConfiguration()
 	
-	# Fullscreen
-	_fullscreenCheck.button_pressed = playerConfig.fullscreen
+	# WindowMode
+	## Index of the current screenMode in the list
+	var screenModeIndex: int = 0
+	## Used to store the current screenMode's index in the _screenModeList when found
+	var selectedScreenModeIndex: int = -1
+	for screenMode in _screenModeList:
+		if screenMode == str(playerConfig.windowMode): selectedScreenModeIndex = screenModeIndex
+		screenModeIndex += 1
+	
+	if selectedScreenModeIndex > -1:
+		_screenModeComboBox.select(selectedScreenModeIndex)
 	
 	# Resolution
+	_configureResolutionComboBox(playerConfig.windowMode)
+	_selectResolutionComboBox(playerConfig.resolution)
+
+func _selectResolutionComboBox(resolution: Vector2i):
 	## Index of the current resolution in the list
 	var resolutionIndex: int = 0
 	## Used to store the current resolution's index in the _resolutionList when found
 	var selectedResolutionIndex: int = -1
-	for resolution in _resolutionList:
-		if _resolutionList[resolution] == playerConfig.resolution: selectedResolutionIndex = resolutionIndex
+	for currentResolution in _resolutionList:
+		if _resolutionList[currentResolution] == resolution: selectedResolutionIndex = resolutionIndex
 		resolutionIndex += 1
 	
 	if selectedResolutionIndex > -1:
@@ -63,15 +95,19 @@ func _on_resolution_combo_box_item_selected(index: int) -> void:
 	playerConfig.resolution = _resolutionList[key]
 	GameManager.setConfiguration(playerConfig)
 
-## Toggles the fullscreen when the CheckBox is toggled
-func _on_fullscreen_check_toggled(toggled_on: bool) -> void:
-	if toggled_on:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
-	else:
-		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
+func _on_screen_mode_combo_box_item_selected(index: int) -> void:
+	var screenModeLabel: String = _screenModeComboBox.get_item_text(index)
+	var key: String = ""
+	for screenMode in _screenModeList: if _screenModeList[screenMode] == screenModeLabel: key = screenMode
+	
+	if not Constants.WindowMode.has(key): return
+	var windowMode = Constants.WindowMode.get(key)
+	ConfigurationService.setWindowMode(windowMode)
+	
+	_configureResolutionComboBox(windowMode)
 	
 	# Saving to GameManager
 	## Configuration object got from GameManager
 	var playerConfig: Configuration = GameManager.getConfiguration()
-	playerConfig.fullscreen = toggled_on
+	playerConfig.windowMode = windowMode
 	GameManager.setConfiguration(playerConfig)
