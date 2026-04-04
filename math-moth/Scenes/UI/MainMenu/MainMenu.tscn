@@ -4,20 +4,46 @@
 
 [node name="MainMenu" type="Control" unique_id=1633637977]
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 script = ExtResource("1_les83")
 
 [node name="Panel" type="Panel" parent="." unique_id=1473282251]
-layout_mode = 0
-offset_right = 1150.0
-offset_bottom = 645.0
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ConfigButton" type="Button" parent="Panel" unique_id=19061225]
-layout_mode = 0
-offset_left = 748.0
-offset_top = 356.0
-offset_right = 979.0
-offset_bottom = 429.0
-text = "Config"
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.39600003
+anchor_top = 0.62200004
+anchor_right = 0.637
+anchor_bottom = 0.75600004
+offset_left = 0.44396973
+offset_top = -0.12402344
+offset_right = -0.15704346
+offset_bottom = 0.24798584
+text = "Configurações"
+
+[node name="NewGameButton" type="Button" parent="Panel" unique_id=1315481428]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.39600003
+anchor_top = 0.324
+anchor_right = 0.637
+anchor_bottom = 0.45000002
+offset_left = -0.16003418
+offset_top = 0.039993286
+offset_right = 2.4799805
+offset_bottom = -1.5258789e-05
+text = "Novo Jogo"
 
 [connection signal="pressed" from="Panel/ConfigButton" to="." method="_on_config_button_pressed"]
+[connection signal="pressed" from="Panel/NewGameButton" to="." method="_on_new_game_button_pressed"]
