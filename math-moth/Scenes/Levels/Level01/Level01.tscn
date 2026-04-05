@@ -4,3 +4,8 @@
 
 [node name="Level01" type="Node2D" unique_id=615367097]
 script = ExtResource("1_atisc")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=513907120]
+
+[node name="PainterImage" type="Sprite2D" parent="CanvasLayer" unique_id=1661207926]
+position = Vector2(482, 265)
