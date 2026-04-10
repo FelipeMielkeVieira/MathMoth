@@ -9,6 +9,9 @@ extends Node2D
 var img: Image
 
 func _ready() -> void:
+	_createImage()
+
+func _createImage() -> void:
 	img = Image.create_empty(imgSize.x, imgSize.y, false, Image.FORMAT_RGBA8)
 	img.fill(Color.WHITE)
 	
@@ -40,3 +43,6 @@ func _input(event: InputEvent) -> void:
 					_paint(imgPosition)
 					
 			painterImage.texture.update(img)
+	
+	if event.is_action_pressed("Submit"):
+		_createImage()
