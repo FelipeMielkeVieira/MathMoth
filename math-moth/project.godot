@@ -12,7 +12,7 @@ config_version=5
 
 config/name="MathMoth"
 run/main_scene="uid://w3prtrbpomh7"
-config/features=PackedStringArray("4.6", "Forward Plus")
+config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
@@ -23,8 +23,8 @@ Constants="*uid://c1b5tuj5e6x7d"
 
 [display]
 
-window/size/viewport_width=960
-window/size/viewport_height=540
+window/size/viewport_width=640
+window/size/viewport_height=360
 window/stretch/mode="canvas_items"
 
 [input]

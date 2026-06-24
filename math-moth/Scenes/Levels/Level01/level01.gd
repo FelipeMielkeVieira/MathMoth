@@ -3,8 +3,8 @@ extends Node2D
 @onready var painterImage: Sprite2D = $CanvasLayer/PainterImage
 
 @export var paintColor: Color = Color.RED
-@export var imgSize: Vector2i = Vector2i(860, 440)
-@export var brushSize: int = 3
+@export var imgSize: Vector2i = Vector2i(600, 360)
+@export var brushSize: int = 2
 
 var img: Image
 
@@ -13,7 +13,6 @@ func _ready() -> void:
 
 func _createImage() -> void:
 	img = Image.create_empty(imgSize.x, imgSize.y, false, Image.FORMAT_RGBA8)
-	img.fill(Color.WHITE)
 	
 	painterImage.texture = ImageTexture.create_from_image(img)
 

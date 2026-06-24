@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://cqfymycsxqgty"]
 
 [ext_resource type="Script" uid="uid://bigw6cjl64hnt" path="res://Scenes/Levels/Level01/level01.gd" id="1_atisc"]
+[ext_resource type="Texture2D" uid="uid://dmt8r03ui2n4f" path="res://Assets/Sprites/Background/Background.png" id="2_s3yvb"]
+[ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Personagens/Moth/Moth.tscn" id="3_v7dp4"]
 
 [node name="Level01" type="Node2D" unique_id=615367097]
 script = ExtResource("1_atisc")
@@ -8,4 +10,12 @@ script = ExtResource("1_atisc")
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=513907120]
 
 [node name="PainterImage" type="Sprite2D" parent="CanvasLayer" unique_id=1661207926]
-position = Vector2(482, 265)
+position = Vector2(321, 180)
+
+[node name="Background" type="Sprite2D" parent="." unique_id=779695843]
+position = Vector2(320.5, 179.50002)
+scale = Vector2(2.009375, 2.016667)
+texture = ExtResource("2_s3yvb")
+
+[node name="Moth" parent="." unique_id=221353022 instance=ExtResource("3_v7dp4")]
+position = Vector2(320, 264)
