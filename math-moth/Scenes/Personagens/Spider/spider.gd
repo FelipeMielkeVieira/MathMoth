@@ -4,7 +4,12 @@ var speed: float = 0.2
 @onready var questionLabel: Label = $QuestionLabel
 
 func _ready() -> void:
-	var question: String = MathService.returnRandomQuestion(1)
+	var contents: Array[int] = []
+	if GameManager.questions01: contents.append(1)
+	if GameManager.questions02: contents.append(2)
+	var content: int = randi_range(0, len(contents) - 1)
+	
+	var question: String = MathService.returnRandomQuestion(contents[content])
 	questionLabel.text = question
 
 

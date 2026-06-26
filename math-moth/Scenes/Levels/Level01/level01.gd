@@ -15,6 +15,10 @@ extends Node2D
 
 @onready var enemies: Node = $Enemies
 const SPIDER_PATH = preload("uid://b1cqwg2a30wjo")
+const LIZARD_PATH = preload("uid://5ijhneudwqny")
+const BAT_PATH = preload("uid://cc3e70r5805ir")
+const FROG_PATH = preload("uid://bamijsuxp4uut")
+const BEETLE_PATH = preload("uid://hgproo4cyj3r")
 
 var img: Image
 
@@ -22,7 +26,7 @@ var enemiesToSpawn: Array = []
 
 func _ready() -> void:
 	_createImage()
-	_configurePathSpawner()
+	spawnTimer.wait_time = GameManager.spawnTime
 
 func _createImage() -> void:
 	img = Image.create_empty(imgSize.x, imgSize.y, false, Image.FORMAT_RGBA8)
@@ -59,31 +63,33 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Submit"):
 		_createImage()
 		_destroyEnemy()
-
-func _configurePathSpawner() -> void:
-	
-	enemiesToSpawn.append("Spider")
-	enemiesToSpawn.append("Spider")
-	enemiesToSpawn.append("Spider")
-	enemiesToSpawn.append("Spider")
-	enemiesToSpawn.append("Spider")
-	enemiesToSpawn.append("Spider")
-	enemiesToSpawn.append("Spider")
-	enemiesToSpawn.append("Spider")
-	enemiesToSpawn.append("Spider")
-	enemiesToSpawn.append("Spider")
-	enemiesToSpawn.append("Spider")
-	enemiesToSpawn.append("Spider")
 	
 
 func _on_spawn_timer_timeout() -> void:
-	if len(enemiesToSpawn) == 0: return
 	
-	var enemyName: String = enemiesToSpawn[0]
+	var enemiesOn: Array[String] = []
+	if GameManager.spiderOn: enemiesOn.append("Spider")
+	if GameManager.lizardOn: enemiesOn.append("Lizard")
+	if GameManager.batOn: enemiesOn.append("Bat")
+	if GameManager.frogOn: enemiesOn.append("Frog")
+	if GameManager.beetleOn: enemiesOn.append("Beetle")
+	
+	var enemyToSpawn: int = randi_range(0, len(enemiesOn) - 1)
+	
+	var enemyName: String = enemiesOn[enemyToSpawn]
 	var enemy
 	if enemyName == "Spider":
 		enemy = SPIDER_PATH.instantiate()
-		
+	if enemyName == "Lizard":
+		enemy = LIZARD_PATH.instantiate()
+	if enemyName == "Bat":
+		enemy = BAT_PATH.instantiate()
+	if enemyName == "Frog":
+		enemy = FROG_PATH.instantiate()
+	if enemyName == "Beetle":
+		enemy = BEETLE_PATH.instantiate()
+	
+	if enemy == null: return
 	
 	var line: int = randi_range(1, 5)
 	if line == 1:
@@ -98,7 +104,6 @@ func _on_spawn_timer_timeout() -> void:
 		enemy.global_position = spawn05.global_position
 	
 	enemies.add_child(enemy)
-	enemiesToSpawn.remove_at(0)
 	
 func _destroyEnemy() -> void:
 	if enemies.get_child_count() == 0: return

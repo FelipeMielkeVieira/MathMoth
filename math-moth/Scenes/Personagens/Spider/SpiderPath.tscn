@@ -1,20 +1,19 @@
 [gd_scene format=3 uid="uid://b1cqwg2a30wjo"]
 
 [ext_resource type="PackedScene" uid="uid://dybghwbsw01pj" path="res://Scenes/Personagens/Spider/Spider.tscn" id="1_fu6l7"]
-[ext_resource type="Script" uid="uid://cu6navgyg48n8" path="res://Scenes/Personagens/Spider/spider_path.gd" id="1_mohuc"]
 
 [sub_resource type="Curve2D" id="Curve2D_mohuc"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 288)
+"points": PackedVector2Array(0, 0, 0, 0, 1, -29, 0, 0, 0, 0, 1, 288)
 }
 point_count = 2
 
 [node name="SpiderPath" type="Path2D" unique_id=2076679017]
 curve = SubResource("Curve2D_mohuc")
-script = ExtResource("1_mohuc")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=492542449]
-rotation = 1.5673242
+position = Vector2(1, -29)
+rotation = 1.5707964
 loop = false
 
 [node name="Spider" parent="PathFollow2D" unique_id=701369721 instance=ExtResource("1_fu6l7")]

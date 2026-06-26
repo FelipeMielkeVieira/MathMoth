@@ -45,5 +45,178 @@ offset_right = 2.4799805
 offset_bottom = -1.5258789e-05
 text = "Novo Jogo"
 
+[node name="Panel" type="Panel" parent="Panel" unique_id=950153132]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.69200003
+anchor_top = 0.025
+anchor_right = 0.9620001
+anchor_bottom = 0.38300002
+offset_left = 0.11999512
+offset_right = 0.3199463
+offset_bottom = 134.12
+
+[node name="Label" type="Label" parent="Panel/Panel" unique_id=1985114229]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.047000002
+anchor_right = 0.91300005
+anchor_bottom = 0.256
+offset_left = 0.00399971
+offset_top = -0.0630002
+offset_right = 0.050994873
+offset_bottom = -8.024002
+theme_override_font_sizes/font_size = 12
+text = "Inimigos"
+
+[node name="SpiderCheck" type="CheckBox" parent="Panel/Panel" unique_id=1788525071]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.14400001
+anchor_right = 0.896
+anchor_bottom = 0.23600002
+offset_left = 0.00399971
+offset_top = 0.12799835
+offset_right = -0.008010864
+offset_bottom = -0.06800461
+theme_override_font_sizes/font_size = 10
+button_pressed = true
+text = "Aranha"
+
+[node name="LizardCheck" type="CheckBox" parent="Panel/Panel" unique_id=1270305239]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05202312
+anchor_top = 0.22053231
+anchor_right = 0.89595383
+anchor_bottom = 0.31178707
+theme_override_font_sizes/font_size = 10
+text = "Lagartixa"
+metadata/_edit_use_anchors_ = true
+
+[node name="BatCheck" type="CheckBox" parent="Panel/Panel" unique_id=509426865]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.058000002
+anchor_top = 0.323
+anchor_right = 0.82100004
+anchor_bottom = 0.41400003
+offset_left = -0.034000397
+offset_top = -5.949005
+offset_right = -0.03300476
+offset_bottom = -5.8820114
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "Morcego"
+
+[node name="FrogCheck" type="CheckBox" parent="Panel/Panel" unique_id=211490609]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.058000002
+anchor_top = 0.395
+anchor_right = 0.82100004
+anchor_bottom = 0.48700002
+offset_left = -0.034000397
+offset_top = -2.8850021
+offset_right = -0.03300476
+offset_bottom = -3.081009
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "Sapo"
+
+[node name="BeetleCheck" type="CheckBox" parent="Panel/Panel" unique_id=1699093057]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.058000002
+anchor_top = 0.46800002
+anchor_right = 0.82100004
+anchor_bottom = 0.559
+offset_left = -0.034000397
+offset_top = 0.91599274
+offset_right = -0.03300476
+offset_bottom = 0.9830017
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "Besouro"
+
+[node name="SpawnTime" type="LineEdit" parent="Panel/Panel" unique_id=2077651188]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.682081
+anchor_top = 0.634981
+anchor_right = 0.94689304
+anchor_bottom = 0.72623575
+theme_override_font_sizes/font_size = 10
+text = "5"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Panel/Panel" unique_id=1685524028]
+layout_mode = 0
+anchor_left = 0.06358381
+anchor_top = 0.6539924
+anchor_right = 0.6416185
+anchor_bottom = 0.7148289
+theme_override_font_sizes/font_size = 10
+text = "Tempo de Spawn (s):"
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel2" type="Panel" parent="Panel" unique_id=843566236]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0375
+anchor_top = 0.03888889
+anchor_right = 0.3078125
+anchor_bottom = 0.76944447
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Panel/Panel2" unique_id=1494402531]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05202312
+anchor_top = 0.04676046
+anchor_right = 0.9132948
+anchor_bottom = 0.117870726
+theme_override_font_sizes/font_size = 12
+text = "Conteúdos"
+metadata/_edit_use_anchors_ = true
+
+[node name="RomanCheck" type="CheckBox" parent="Panel/Panel2" unique_id=1646125688]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.052
+anchor_top = 0.14400001
+anchor_right = 0.896
+anchor_bottom = 0.23600002
+offset_left = 0.00399971
+offset_top = 0.12799835
+offset_right = -0.008010864
+offset_bottom = -0.06800461
+theme_override_font_sizes/font_size = 10
+button_pressed = true
+text = "Números Romanos"
+
+[node name="SquareCheck" type="CheckBox" parent="Panel/Panel2" unique_id=915128706]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05202312
+anchor_top = 0.22053231
+anchor_right = 0.89595383
+anchor_bottom = 0.31178707
+theme_override_font_sizes/font_size = 10
+text = "Raízes"
+metadata/_edit_use_anchors_ = true
+
 [connection signal="pressed" from="Panel/ConfigButton" to="." method="_on_config_button_pressed"]
 [connection signal="pressed" from="Panel/NewGameButton" to="." method="_on_new_game_button_pressed"]
+[connection signal="toggled" from="Panel/Panel/SpiderCheck" to="." method="_on_spider_check_toggled"]
+[connection signal="toggled" from="Panel/Panel/LizardCheck" to="." method="_on_lizard_check_toggled"]
+[connection signal="toggled" from="Panel/Panel/BatCheck" to="." method="_on_bat_check_toggled"]
+[connection signal="toggled" from="Panel/Panel/FrogCheck" to="." method="_on_frog_check_toggled"]
+[connection signal="toggled" from="Panel/Panel/BeetleCheck" to="." method="_on_beetle_check_toggled"]
+[connection signal="toggled" from="Panel/Panel2/RomanCheck" to="." method="_on_roman_check_toggled"]
+[connection signal="toggled" from="Panel/Panel2/SquareCheck" to="." method="_on_square_check_toggled"]

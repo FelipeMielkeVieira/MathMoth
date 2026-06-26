@@ -9,6 +9,17 @@ var _config: Configuration
 ## Indicates whether the game initialization has been completed (function _loadSave)
 var _initializationFinished: bool = false
 
+## RETIRAR
+var spiderOn: bool = true
+var lizardOn: bool = false
+var batOn: bool = false
+var frogOn: bool = false
+var beetleOn: bool = false
+var spawnTime: float = 5
+
+var questions01: bool = true
+var questions02: bool = false
+
 func _ready() -> void:
 	_loadSave()
 
