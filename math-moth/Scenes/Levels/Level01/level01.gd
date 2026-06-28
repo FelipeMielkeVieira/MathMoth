@@ -25,6 +25,7 @@ const CHAMELEON_PATH = preload("uid://5jm7su4avyh1")
 const projetil = preload("uid://ctciq4gdgb328")
 
 var img: Image
+var lastLine: int = 0
 
 var enemiesToSpawn: Array = []
 
@@ -99,6 +100,8 @@ func _on_spawn_timer_timeout() -> void:
 	if enemy == null: return
 	
 	var line: int = randi_range(1, 5)
+	while line == lastLine: line = randi_range(1, 5)
+	lastLine = line
 	if line == 1:
 		enemy.global_position = spawn01.global_position
 	if line == 2:
@@ -117,5 +120,5 @@ func _destroyEnemy() -> void:
 	
 	var newProjectile = projetil.instantiate()
 	newProjectile.global_position = moth.global_position
-	newProjectile.target = enemies.get_child(0)
+	newProjectile.target = enemies.get_child(0).get_child(0).get_child(0)
 	projectiles.add_child(newProjectile)
