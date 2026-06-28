@@ -12,6 +12,8 @@ extends Node2D
 @onready var spawn04: Marker2D = $Spawn04
 @onready var spawn05: Marker2D = $Spawn05
 @onready var spawnTimer: Timer = $SpawnTimer
+@onready var moth: CharacterBody2D = $Moth
+@onready var projectiles: Node = $Moth/Projectiles
 
 @onready var enemies: Node = $Enemies
 const SPIDER_PATH = preload("uid://b1cqwg2a30wjo")
@@ -19,6 +21,8 @@ const LIZARD_PATH = preload("uid://5ijhneudwqny")
 const BAT_PATH = preload("uid://cc3e70r5805ir")
 const FROG_PATH = preload("uid://bamijsuxp4uut")
 const BEETLE_PATH = preload("uid://hgproo4cyj3r")
+const CHAMELEON_PATH = preload("uid://5jm7su4avyh1")
+const projetil = preload("uid://ctciq4gdgb328")
 
 var img: Image
 
@@ -73,6 +77,7 @@ func _on_spawn_timer_timeout() -> void:
 	if GameManager.batOn: enemiesOn.append("Bat")
 	if GameManager.frogOn: enemiesOn.append("Frog")
 	if GameManager.beetleOn: enemiesOn.append("Beetle")
+	if GameManager.chameleonOn: enemiesOn.append("Chameleon")
 	
 	var enemyToSpawn: int = randi_range(0, len(enemiesOn) - 1)
 	
@@ -88,6 +93,8 @@ func _on_spawn_timer_timeout() -> void:
 		enemy = FROG_PATH.instantiate()
 	if enemyName == "Beetle":
 		enemy = BEETLE_PATH.instantiate()
+	if enemyName == "Chameleon":
+		enemy = CHAMELEON_PATH.instantiate()
 	
 	if enemy == null: return
 	
@@ -104,9 +111,11 @@ func _on_spawn_timer_timeout() -> void:
 		enemy.global_position = spawn05.global_position
 	
 	enemies.add_child(enemy)
-	
+
 func _destroyEnemy() -> void:
 	if enemies.get_child_count() == 0: return
 	
-	var enemyToDestroy = enemies.get_child(0)
-	enemyToDestroy.queue_free()
+	var newProjectile = projetil.instantiate()
+	newProjectile.global_position = moth.global_position
+	newProjectile.target = enemies.get_child(0)
+	projectiles.add_child(newProjectile)

@@ -15,6 +15,7 @@ var lizardOn: bool = false
 var batOn: bool = false
 var frogOn: bool = false
 var beetleOn: bool = false
+var chameleonOn: bool = false
 var spawnTime: float = 5
 
 var questions01: bool = true

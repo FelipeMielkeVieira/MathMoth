@@ -20,6 +20,8 @@ texture = ExtResource("2_s3yvb")
 [node name="Moth" parent="." unique_id=221353022 instance=ExtResource("3_v7dp4")]
 position = Vector2(320, 264)
 
+[node name="Projectiles" type="Node" parent="Moth" unique_id=890205154]
+
 [node name="Spawn01" type="Marker2D" parent="." unique_id=444438727]
 position = Vector2(319, -21)
 

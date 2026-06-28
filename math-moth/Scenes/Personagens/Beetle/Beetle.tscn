@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
 radius = 26.019224
 
-[node name="Beetle" type="CharacterBody2D" unique_id=701369721]
+[node name="Beetle" type="CharacterBody2D" unique_id=701369721 groups=["Enemy"]]
 script = ExtResource("1_qj517")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=397849562]

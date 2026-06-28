@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://5jm7su4avyh1"]
+
+[ext_resource type="PackedScene" uid="uid://46y255035upk" path="res://Scenes/Personagens/Chameleon/Chameleon.tscn" id="1_ewpey"]
+
+[sub_resource type="Curve2D" id="Curve2D_mohuc"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 1, 71, 0, 0, 0, 0, 1, 288)
+}
+point_count = 2
+
+[node name="ChameleonPath" type="Path2D" unique_id=2076679017]
+curve = SubResource("Curve2D_mohuc")
+
+[node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=492542449]
+position = Vector2(1, 71)
+rotation = 1.5707964
+loop = false
+
+[node name="Chameleon" parent="PathFollow2D" unique_id=701369721 instance=ExtResource("1_ewpey")]
+rotation = -1.5707964

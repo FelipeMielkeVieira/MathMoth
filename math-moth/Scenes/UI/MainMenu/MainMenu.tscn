@@ -144,23 +144,37 @@ grow_vertical = 2
 theme_override_font_sizes/font_size = 10
 text = "Besouro"
 
+[node name="ChameleonCheck" type="CheckBox" parent="Panel/Panel" unique_id=1655223278]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.057803467
+anchor_top = 0.55893534
+anchor_right = 0.82080925
+anchor_bottom = 0.6501901
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 10
+text = "Camaleão"
+metadata/_edit_use_anchors_ = true
+
 [node name="SpawnTime" type="LineEdit" parent="Panel/Panel" unique_id=2077651188]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.682081
-anchor_top = 0.634981
-anchor_right = 0.94689304
-anchor_bottom = 0.72623575
+anchor_left = 0.67630064
+anchor_top = 0.7186312
+anchor_right = 0.9411127
+anchor_bottom = 0.8098859
 theme_override_font_sizes/font_size = 10
 text = "5"
 metadata/_edit_use_anchors_ = true
 
 [node name="Label2" type="Label" parent="Panel/Panel" unique_id=1685524028]
-layout_mode = 0
+layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.06358381
-anchor_top = 0.6539924
+anchor_top = 0.7376426
 anchor_right = 0.6416185
-anchor_bottom = 0.7148289
+anchor_bottom = 0.7984791
 theme_override_font_sizes/font_size = 10
 text = "Tempo de Spawn (s):"
 metadata/_edit_use_anchors_ = true
@@ -218,5 +232,6 @@ metadata/_edit_use_anchors_ = true
 [connection signal="toggled" from="Panel/Panel/BatCheck" to="." method="_on_bat_check_toggled"]
 [connection signal="toggled" from="Panel/Panel/FrogCheck" to="." method="_on_frog_check_toggled"]
 [connection signal="toggled" from="Panel/Panel/BeetleCheck" to="." method="_on_beetle_check_toggled"]
+[connection signal="toggled" from="Panel/Panel/ChameleonCheck" to="." method="_on_chameleon_check_toggled"]
 [connection signal="toggled" from="Panel/Panel2/RomanCheck" to="." method="_on_roman_check_toggled"]
 [connection signal="toggled" from="Panel/Panel2/SquareCheck" to="." method="_on_square_check_toggled"]
