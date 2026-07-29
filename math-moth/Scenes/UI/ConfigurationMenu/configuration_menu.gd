@@ -1,10 +1,10 @@
 extends Control
 
 ## ComboBox used to select the current window mode (Fullscreen, Borderless, Windowed)
-@onready var _screenModeComboBox: OptionButton = $MainPanel/WindowPanel/FullscreenGroup/ScreenModeComboBox
+@onready var _screenModeComboBox: OptionButton = $MainPanel/WindowBlock/ScreenModeComboBox
 
 ## ComboBox to select the current window resolution
-@onready var _resolutionComboBox: OptionButton = $MainPanel/WindowPanel/ResolutionGroup/ResolutionComboBox
+@onready var _resolutionComboBox: OptionButton = $MainPanel/WindowBlock/ResolutionComboBox
 
 var _currentWindowMode: Constants.WindowMode = Constants.WindowMode.FULLSCREEN
 
