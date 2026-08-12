@@ -41,7 +41,8 @@ func _getPlayerConfiguration() -> void:
 	
 	# Resolution
 	_configureResolutionComboBox(playerConfig.windowMode)
-	_selectResolutionComboBox(playerConfig.resolution)
+	if playerConfig.windowMode != Constants.WindowMode.FULLSCREEN:
+		_selectResolutionComboBox(playerConfig.resolution)
 
 func _configureScreenModeComboBox(windowMode: Constants.WindowMode) -> void:
 	for screenMode in _screenModeList:
@@ -79,7 +80,7 @@ func _configureResolutionComboBox(windowMode: Constants.WindowMode) -> void:
 			if _resolutionList[resolution].x < screenSize.x and _resolutionList[resolution].y < screenSize.y:
 				_resolutionComboBox.add_item(resolution)
 
-func _selectResolutionComboBox(resolution: Vector2i):
+func _selectResolutionComboBox(resolution: Vector2i = Vector2i.ZERO):
 	## Index of the current resolution in the list
 	var resolutionIndex: int = 0
 	## Used to store the current resolution's index in the _resolutionList when found
@@ -97,9 +98,14 @@ func _selectResolutionComboBox(resolution: Vector2i):
 	
 	if selectedResolutionIndex > -1:
 		_resolutionComboBox.select(selectedResolutionIndex)
+	if resolution == Vector2i.ZERO:
+		_resolutionComboBox.select(0)
 
 ## Changes the game resolution when the ComboBox changes its selection
 func _on_resolution_combo_box_item_selected(index: int) -> void:
+	_changeResolution(index)
+
+func _changeResolution(index: int) -> void:
 	## Resolution key as String
 	var key = _resolutionComboBox.get_item_text(index)
 	ConfigurationService.setResolution(_resolutionList[key])
@@ -121,6 +127,7 @@ func _on_screen_mode_combo_box_item_selected(index: int) -> void:
 	ConfigurationService.setWindowMode(windowMode)
 	
 	_configureResolutionComboBox(windowMode)
+	if windowMode != Constants.WindowMode.FULLSCREEN: _changeResolution(index)
 	
 	# Saving to GameManager
 	## Configuration object got from GameManager
