@@ -134,3 +134,6 @@ func _on_screen_mode_combo_box_item_selected(index: int) -> void:
 	var playerConfig: Configuration = GameManager.getConfiguration()
 	playerConfig.windowMode = windowMode
 	GameManager.setConfiguration(playerConfig)
+
+func _on_button_pressed() -> void:
+	get_tree().change_scene_to_file("res://Scenes/UI/MainMenu/MainMenu.tscn")

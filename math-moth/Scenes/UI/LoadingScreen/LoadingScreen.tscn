@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://b4e7u722kngep"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpnal"]
+bg_color = Color(0.00133512, 0.014849561, 0.09695249, 1)
+
+[node name="LoadingScreen" type="Control" unique_id=1211141891]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="Panel" type="Panel" parent="." unique_id=389244836]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bpnal")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Panel" unique_id=30097462]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = -8.5
+offset_right = 34.0
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 12
+text = "Carregando"
+horizontal_alignment = 1
+vertical_alignment = 1

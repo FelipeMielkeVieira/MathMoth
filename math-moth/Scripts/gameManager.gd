@@ -21,7 +21,7 @@ var spawnTime: float = 5
 var questions01: bool = true
 var questions02: bool = false
 
-func _ready() -> void:
+func init() -> void:
 	_loadSave()
 
 ## This function is used to load a saved Game File when entering the game.

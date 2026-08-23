@@ -90,5 +90,17 @@ grow_horizontal = 0
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
+[node name="Button" type="Button" parent="MainPanel" unique_id=242817351]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0453125
+anchor_top = 0.047222223
+anchor_right = 0.2390625
+anchor_bottom = 0.125
+theme_override_font_sizes/font_size = 14
+text = "Voltar"
+metadata/_edit_use_anchors_ = true
+
 [connection signal="item_selected" from="MainPanel/WindowBlock/ResolutionComboBox" to="." method="_on_resolution_combo_box_item_selected"]
 [connection signal="item_selected" from="MainPanel/WindowBlock/ScreenModeComboBox" to="." method="_on_screen_mode_combo_box_item_selected"]
+[connection signal="pressed" from="MainPanel/Button" to="." method="_on_button_pressed"]
