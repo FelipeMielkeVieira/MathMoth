@@ -6,7 +6,6 @@ var batOn: bool = false
 var frogOn: bool = false
 var beetleOn: bool = false
 var chameleonOn: bool = false
-@onready var spawnTime: LineEdit = $Panel/Panel/SpawnTime
 
 var questions01: bool = true
 var questions02: bool = false
@@ -21,8 +20,6 @@ func _on_new_game_button_pressed() -> void:
 	GameManager.frogOn = frogOn
 	GameManager.beetleOn = beetleOn
 	GameManager.chameleonOn = chameleonOn
-	if spawnTime.text.is_valid_float():
-		GameManager.spawnTime = spawnTime.text.to_float()
 	
 	GameManager.questions01 = questions01
 	GameManager.questions02 = questions02
