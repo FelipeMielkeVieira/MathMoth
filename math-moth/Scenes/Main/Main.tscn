@@ -7,3 +7,5 @@
 script = ExtResource("1_qtv3y")
 
 [node name="LoadingScreen" parent="." unique_id=1211141891 instance=ExtResource("2_cmk6n")]
+
+[node name="SceneContainer" type="Node" parent="." unique_id=1673818002]

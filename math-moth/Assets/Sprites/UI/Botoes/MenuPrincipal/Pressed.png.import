@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dxeb0rh0qs3py"
-path="res://.godot/imported/Pressed.png-338b7a130e3e9a3b1f62be12e759c60f.ctex"
+uid="uid://dxllgj6j8ju8l"
+path="res://.godot/imported/Pressed.png-1d1bd1de6ee97e0d26b879b09b27cb72.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/UI/Botoes/BotaoJogar/Pressed.png"
-dest_files=["res://.godot/imported/Pressed.png-338b7a130e3e9a3b1f62be12e759c60f.ctex"]
+source_file="res://Assets/Sprites/UI/Botoes/MenuPrincipal/Pressed.png"
+dest_files=["res://.godot/imported/Pressed.png-1d1bd1de6ee97e0d26b879b09b27cb72.ctex"]
 
 [params]
 

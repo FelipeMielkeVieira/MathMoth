@@ -6,6 +6,8 @@ extends Control
 ## ComboBox to select the current window resolution
 @onready var _resolutionComboBox: OptionButton = $MainPanel/WindowBlock/ResolutionComboBox
 
+signal changeToMainMenu
+
 var _currentWindowMode: Constants.WindowMode = Constants.WindowMode.FULLSCREEN
 
 var _screenModeList: Dictionary[String, String] = {
@@ -136,4 +138,4 @@ func _on_screen_mode_combo_box_item_selected(index: int) -> void:
 	GameManager.setConfiguration(playerConfig)
 
 func _on_button_pressed() -> void:
-	get_tree().change_scene_to_file("res://Scenes/UI/MainMenu/MainMenu.tscn")
+	changeToMainMenu.emit()

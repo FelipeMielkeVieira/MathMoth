@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxhp8wxb7rx7b"
-path="res://.godot/imported/Normal.png-34fd8b5b84a8e51a64a40374c5a732ec.ctex"
+uid="uid://dcigu6f1sbjfv"
+path="res://.godot/imported/Hover.png-68a71bdee1d7a0c60579bb4bf60a5d78.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/UI/Botoes/BotaoJogar/Normal.png"
-dest_files=["res://.godot/imported/Normal.png-34fd8b5b84a8e51a64a40374c5a732ec.ctex"]
+source_file="res://Assets/Sprites/UI/Botoes/MenuPrincipal/Hover.png"
+dest_files=["res://.godot/imported/Hover.png-68a71bdee1d7a0c60579bb4bf60a5d78.ctex"]
 
 [params]
 
