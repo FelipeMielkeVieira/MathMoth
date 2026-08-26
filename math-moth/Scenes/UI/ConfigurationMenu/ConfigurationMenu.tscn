@@ -96,17 +96,18 @@ grow_horizontal = 0
 grow_vertical = 2
 metadata/_edit_use_anchors_ = true
 
-[node name="Button" type="Button" parent="MainPanel" unique_id=242817351]
+[node name="MainMenuButton" type="Button" parent="MainPanel" unique_id=242817351]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0453125
 anchor_top = 0.047222223
 anchor_right = 0.2390625
 anchor_bottom = 0.125
+mouse_default_cursor_shape = 2
 theme = ExtResource("3_7c3pd")
 text = "Voltar"
 metadata/_edit_use_anchors_ = true
 
 [connection signal="item_selected" from="MainPanel/WindowBlock/ResolutionComboBox" to="." method="_on_resolution_combo_box_item_selected"]
 [connection signal="item_selected" from="MainPanel/WindowBlock/ScreenModeComboBox" to="." method="_on_screen_mode_combo_box_item_selected"]
-[connection signal="pressed" from="MainPanel/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="MainPanel/MainMenuButton" to="." method="_on_button_pressed"]

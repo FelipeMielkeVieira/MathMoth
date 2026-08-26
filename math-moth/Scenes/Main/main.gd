@@ -83,6 +83,8 @@ func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 	if newScenePath == _levelSelectionMenuPath:
 		newScene.changeToMainMenu.connect(_mainMenuScene)
 		newScene.selectLevel.connect(_selectLevel)
+	if newScenePath == _levelPath:
+		newScene.goToMainMenu.connect(_mainMenuScene)
 
 func _optionsMenuScene() -> void:
 	changeMainScene(_optionsMenuPath)

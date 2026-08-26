@@ -23,6 +23,7 @@ anchor_left = 0.0390625
 anchor_top = 0.055555556
 anchor_right = 0.1953125
 anchor_bottom = 0.13888897
+mouse_default_cursor_shape = 2
 theme = ExtResource("2_t880l")
 text = "Voltar"
 metadata/_edit_use_anchors_ = true

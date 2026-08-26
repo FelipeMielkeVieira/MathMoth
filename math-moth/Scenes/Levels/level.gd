@@ -1,6 +1,7 @@
 extends Node2D
 
 @onready var painterImage: Sprite2D = $CanvasLayer/PainterImage
+@onready var pauseMenu: Node2D = $PauseMenu
 
 @export var paintColor: Color = Color.RED
 @export var imgSize: Vector2i = Vector2i(600, 360)
@@ -9,12 +10,35 @@ extends Node2D
 var img: Image
 var levelNumber: int = 0
 
+signal goToMainMenu
+
 func setup(parameters: Dictionary) -> void:
 	if parameters.has("levelNumber"): levelNumber = parameters["levelNumber"]
 
 func _ready() -> void:
-	print(levelNumber)
+	_configurePauseMenu()
 	_createImage()
+
+func _configurePauseMenu() -> void:
+	pauseMenu.hide()
+	pauseMenu.continueGame.connect(_pauseMenuContinueGame)
+	pauseMenu.goToMainMenu.connect(_goToMainMenuMethod)
+
+func _pauseMenuContinueGame() -> void:
+	get_tree().paused = false
+	pauseMenu.hide()
+
+func _togglePause() -> void:
+	if get_tree().paused:
+		get_tree().paused = false
+		pauseMenu.hide()
+	else:
+		pauseMenu.show()
+		get_tree().paused = true
+
+func _goToMainMenuMethod() -> void:
+	get_tree().paused = false
+	goToMainMenu.emit()
 
 func _createImage() -> void:
 	img = Image.create_empty(imgSize.x, imgSize.y, false, Image.FORMAT_RGBA8)
@@ -25,6 +49,10 @@ func _paint(pos: Vector2i) -> void:
 	img.fill_rect(Rect2i(pos, Vector2i(1, 1)).grow(brushSize), paintColor)
 
 func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		_togglePause()
+		get_viewport().set_input_as_handled()
+	
 	if event is InputEventMouseButton:
 		if event.is_pressed() and event.is_echo() == false and event.button_index == MOUSE_BUTTON_LEFT:
 			var localPosition = to_local(event.position)
