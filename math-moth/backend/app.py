@@ -2,14 +2,23 @@ from __future__ import annotations
 
 import base64
 import io
+import logging
 import os
-import re
-from typing import Literal
+import threading
+from functools import lru_cache
+from time import perf_counter
+from typing import Any
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import PlainTextResponse
 from pydantic import BaseModel, Field
-from PIL import Image, ImageFilter, ImageOps
+from PIL import Image
+
+try:
+	import tesserocr  # type: ignore[import-not-found]
+except ImportError:  # pragma: no cover - optional faster backend
+	tesserocr = None
 
 try:
 	import pytesseract
@@ -18,6 +27,22 @@ except ImportError:  # pragma: no cover - handled at runtime with a clear error
 
 
 _WINDOWS_TESSERACT_PATH = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+_TESSERACT_CONFIGS = (
+	"--oem 1 --psm 8 -c tessedit_char_whitelist=0123456789 -c classify_bln_numeric_mode=1 -c preserve_interword_spaces=0",
+	"--oem 1 --psm 7 -c tessedit_char_whitelist=0123456789 -c classify_bln_numeric_mode=1 -c preserve_interword_spaces=0",
+	"--oem 1 --psm 10 -c tessedit_char_whitelist=0123456789 -c classify_bln_numeric_mode=1 -c preserve_interword_spaces=0",
+)
+_MIN_UPSCALE_WIDTH = 160
+_MIN_UPSCALE_HEIGHT = 64
+
+try:
+	_RESAMPLE_BILINEAR = Image.Resampling.BILINEAR
+except AttributeError:  # pragma: no cover - Pillow compatibility
+	_RESAMPLE_BILINEAR = Image.BILINEAR
+
+
+logger = logging.getLogger(__name__)
+_thread_local = threading.local()
 
 if pytesseract is not None and os.name == "nt" and os.path.exists(_WINDOWS_TESSERACT_PATH):
 	pytesseract.pytesseract.tesseract_cmd = _WINDOWS_TESSERACT_PATH
@@ -36,111 +61,57 @@ app.add_middleware(
 
 class RecognizeRequest(BaseModel):
 	image_base64: str = Field(..., description="Image encoded as base64, with or without data URI prefix")
-	expected: Literal["auto", "numbers", "letters"] = "auto"
 
 
-class RecognizeResponse(BaseModel):
-	text: str
-	cleaned_text: str
-	confidence: float | None = None
-	mode: str
-	strategy: str | None = None
+def _extract_base64_payload(value: str) -> str:
+	prefix, separator, encoded = value.partition(",")
+	if separator and prefix.lower().startswith("data:image/") and ";base64" in prefix.lower():
+		return encoded
+	return value
 
 
-def _decode_base64_image(value: str) -> Image.Image:
-	match = re.match(r"^data:image/[^;]+;base64,(.+)$", value, re.IGNORECASE)
-	encoded = match.group(1) if match else value
+def _decode_base64_payload(value: str) -> bytes:
+	encoded = _extract_base64_payload(value)
 
 	try:
-		raw_bytes = base64.b64decode(encoded, validate=True)
+		return base64.b64decode(encoded, validate=True)
 	except Exception as exc:
 		raise HTTPException(status_code=400, detail="Invalid base64 image payload") from exc
 
+
+def _decode_base64_image(value: str) -> Image.Image:
+	return _decode_image_bytes(_decode_base64_payload(value))
+
+
+def _decode_image_bytes(raw_bytes: bytes) -> Image.Image:
 	try:
-		return Image.open(io.BytesIO(raw_bytes))
+		image = Image.open(io.BytesIO(raw_bytes))
+		return image.convert("L")
 	except Exception as exc:
 		raise HTTPException(status_code=400, detail="Unable to open decoded image") from exc
 
 
-def _preprocess_image(image: Image.Image) -> Image.Image:
-	grayscale = ImageOps.grayscale(image)
-	autocontrast = ImageOps.autocontrast(grayscale)
-	resized = autocontrast.resize((autocontrast.width * 3, autocontrast.height * 3))
-	denoised = resized.filter(ImageFilter.MedianFilter(size=3))
-	sharpened = denoised.filter(ImageFilter.SHARPEN)
-	threshold = sharpened.point(lambda pixel: 255 if pixel > 180 else 0)
-	return threshold
+def _prepare_digit_image(image: Image.Image) -> Image.Image:
+	if image.width < _MIN_UPSCALE_WIDTH or image.height < _MIN_UPSCALE_HEIGHT:
+		return image.resize((image.width * 2, image.height * 2), _RESAMPLE_BILINEAR)
+	return image
 
 
-def _preprocess_variants(image: Image.Image) -> list[tuple[str, Image.Image]]:
-	base = ImageOps.grayscale(image)
-	variants: list[tuple[str, Image.Image]] = []
-
-	variants.append(("raw", base))
-
-	autocontrast = ImageOps.autocontrast(base)
-	variants.append(("autocontrast", autocontrast))
-
-	resized = autocontrast.resize((autocontrast.width * 3, autocontrast.height * 3))
-	variants.append(("resized", resized))
-
-	denoised = resized.filter(ImageFilter.MedianFilter(size=3))
-	variants.append(("denoised", denoised))
-
-	sharpened = denoised.filter(ImageFilter.SHARPEN)
-	variants.append(("sharpened", sharpened))
-
-	threshold_175 = sharpened.point(lambda pixel: 255 if pixel > 175 else 0)
-	variants.append(("threshold_175", threshold_175))
-
-	threshold_190 = sharpened.point(lambda pixel: 255 if pixel > 190 else 0)
-	variants.append(("threshold_190", threshold_190))
-
-	return variants
-
-
-def _normalize_text(text: str) -> str:
-	return re.sub(r"\s+", " ", text).strip()
+def _prepare_fallback_digit_image(image: Image.Image) -> Image.Image:
+	return image.point(lambda pixel: 255 if pixel > 175 else 0)
 
 
 def _digits_only(text: str) -> str:
-	return re.sub(r"\D+", "", text)
+	return "".join(character for character in text if character.isdigit())
 
 
-def _ocr_with_config(image: Image.Image, config: str) -> tuple[str, float | None]:
-	data = pytesseract.image_to_data(image, config=config, output_type=pytesseract.Output.DICT)
-	words = [word for word in data.get("text", []) if word and word.strip()]
-	text = _normalize_text(" ".join(words))
-
-	confidence_values = []
-	for confidence in data.get("conf", []):
-		try:
-			numeric_confidence = float(confidence)
-		except (TypeError, ValueError):
-			continue
-		if numeric_confidence >= 0:
-			confidence_values.append(numeric_confidence)
-
-	confidence = sum(confidence_values) / len(confidence_values) if confidence_values else None
-	return text, confidence
-
-
-def _score_digit_result(text: str, confidence: float | None) -> tuple[int, float, int]:
-	digits = _digits_only(text)
-	confidence_value = confidence if confidence is not None else -1.0
-	return len(digits), confidence_value, len(text)
-
-
-def _recognize_text(image: Image.Image, expected: str) -> tuple[str, float | None]:
+@lru_cache(maxsize=1)
+def _ensure_tesseract_available() -> None:
 	if pytesseract is None:
 		raise HTTPException(
 			status_code=500,
 			detail="pytesseract is not installed. Install backend dependencies and Tesseract OCR.",
 		)
-
-	if not getattr(pytesseract, "tesseract_cmd", None):
-		# Let pytesseract discover the binary if possible, but fail with a clear message if not.
-		pass
 
 	try:
 		pytesseract.get_tesseract_version()
@@ -150,47 +121,113 @@ def _recognize_text(image: Image.Image, expected: str) -> tuple[str, float | Non
 			detail="Tesseract OCR binary was not found. Install Tesseract and add it to PATH.",
 		) from exc
 
-	if expected == "numbers":
-		configs = [
-			"--psm 10 -c tessedit_char_whitelist=0123456789",
-			"--psm 7 -c tessedit_char_whitelist=0123456789",
-			"--psm 6 -c tessedit_char_whitelist=0123456789",
-			"--psm 11 -c tessedit_char_whitelist=0123456789",
-		]
-		best_text = ""
-		best_confidence = None
-		best_strategy = ""
-		best_score = (-1, -1.0, 9999)
 
-		for variant_name, variant_image in _preprocess_variants(image):
-			for config in configs:
-				try:
-					text, confidence = _ocr_with_config(variant_image, config)
-				except Exception:
-					continue
+def _get_tesserocr_api() -> Any:
+	api = getattr(_thread_local, "tesserocr_api", None)
+	if api is None:
+		api = tesserocr.PyTessBaseAPI(psm=tesserocr.PSM.SINGLE_WORD, oem=tesserocr.OEM.LSTM_ONLY)
+		api.SetVariable("tessedit_char_whitelist", "0123456789")
+		api.SetVariable("classify_bln_numeric_mode", "1")
+		api.SetVariable("preserve_interword_spaces", "0")
+		_thread_local.tesserocr_api = api
+	return api
 
-				digits_text = _digits_only(text)
-				score = _score_digit_result(digits_text, confidence)
-				if score > best_score:
-					best_score = score
-					best_text = digits_text
-					best_confidence = confidence
-					best_strategy = f"{variant_name}:{config}"
 
-				if best_text and len(best_text) >= 2 and (best_confidence or 0) >= 30:
-					return best_text, best_confidence, best_strategy
+def _recognize_digits(image: Image.Image) -> tuple[str, str, str]:
+	if tesserocr is not None:
+		try:
+			api = _get_tesserocr_api()
+			api.SetImage(image)
+			return api.GetUTF8Text() or "", "tesserocr", "--psm single_word"
+		except Exception as exc:
+			logger.warning("tesserocr backend failed, falling back to pytesseract: %s", exc)
 
-		return best_text, best_confidence, best_strategy
+	_ensure_tesseract_available()
+	last_error: Exception | None = None
+	for config in _TESSERACT_CONFIGS:
+		try:
+			text = pytesseract.image_to_string(image, config=config, timeout=0.45)
+			return text or "", "pytesseract", config
+		except RuntimeError as exc:
+			last_error = exc
+			break
+		except Exception as exc:
+			last_error = exc
 
-	config = "--psm 7"
-	if expected == "letters":
-		config += " -c tessedit_char_whitelist=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
+	raise HTTPException(
+		status_code=503,
+		detail="OCR timed out before the 500 ms budget. Deploy the tesserocr backend for lower latency.",
+	) from last_error
 
-	try:
-		text, confidence = _ocr_with_config(image, config)
-	except Exception as exc:
-		raise HTTPException(status_code=500, detail=f"OCR processing failed: {exc}") from exc
-	return text, confidence, f"single:{config}"
+
+def _recognize_number_payload(raw_bytes: bytes) -> tuple[str, dict[str, float], str]:
+	pipeline_started = perf_counter()
+	image = _decode_image_bytes(raw_bytes)
+	decoded_ms = (perf_counter() - pipeline_started) * 1000
+
+	preprocess_started = perf_counter()
+	prepared_image = _prepare_digit_image(image)
+	preprocess_ms = (perf_counter() - preprocess_started) * 1000
+
+	ocr_started = perf_counter()
+	text, backend, strategy = _recognize_digits(prepared_image)
+	digits = _digits_only(text)
+
+	if not digits:
+		fallback_started = perf_counter()
+		fallback_image = _prepare_fallback_digit_image(prepared_image)
+		fallback_text, fallback_backend, fallback_strategy = _recognize_digits(fallback_image)
+		fallback_digits = _digits_only(fallback_text)
+		fallback_ms = (perf_counter() - fallback_started) * 1000
+		ocr_ms = (perf_counter() - ocr_started) * 1000
+		if fallback_digits:
+			digits = fallback_digits
+			backend = fallback_backend
+			strategy = f"{fallback_strategy}+threshold"
+			logger.info(
+				"ocr fallback used backend=%s strategy=%s fallback=%.1fms digits=%s",
+				backend,
+				strategy,
+				fallback_ms,
+				digits,
+			)
+	else:
+		ocr_ms = (perf_counter() - ocr_started) * 1000
+
+	total_ms = (perf_counter() - pipeline_started) * 1000
+	timings = {
+		"decode_ms": decoded_ms,
+		"preprocess_ms": preprocess_ms,
+		"ocr_ms": ocr_ms,
+		"total_ms": total_ms,
+	}
+	logger.info(
+		"ocr backend=%s strategy=%s total=%.1fms decode=%.1fms preprocess=%.1fms ocr=%.1fms digits=%s",
+		backend,
+		strategy,
+		total_ms,
+		decoded_ms,
+		preprocess_ms,
+		ocr_ms,
+		digits,
+	)
+	if not digits:
+		raise HTTPException(status_code=422, detail="Nenhum dígito reconhecido na imagem")
+	return digits, timings, backend
+
+
+def _timing_headers(timings: dict[str, float], backend: str) -> dict[str, str]:
+	return {
+		"X-OCR-Backend": backend,
+		"X-OCR-Decode-Ms": f"{timings['decode_ms']:.1f}",
+		"X-OCR-Preprocess-Ms": f"{timings['preprocess_ms']:.1f}",
+		"X-OCR-Ocr-Ms": f"{timings['ocr_ms']:.1f}",
+		"X-OCR-Total-Ms": f"{timings['total_ms']:.1f}",
+	}
+
+
+def _digits_response(digits: str, timings: dict[str, float], backend: str) -> PlainTextResponse:
+	return PlainTextResponse(content=digits, headers=_timing_headers(timings, backend))
 
 
 @app.get("/health")
@@ -198,25 +235,15 @@ def health() -> dict[str, str]:
 	return {"status": "ok"}
 
 
-@app.post("/recognize", response_model=RecognizeResponse)
-def recognize_from_json(payload: RecognizeRequest) -> RecognizeResponse:
-	image = _decode_base64_image(payload.image_base64)
-	processed = _preprocess_image(image)
-	text, confidence, strategy = _recognize_text(processed, payload.expected)
-	cleaned_text = _normalize_text(text)
-	return RecognizeResponse(text=text, cleaned_text=cleaned_text, confidence=confidence, mode="json", strategy=strategy)
+@app.post("/recognize", response_class=PlainTextResponse)
+def recognize_from_json(payload: RecognizeRequest) -> PlainTextResponse:
+	raw_bytes = _decode_base64_payload(payload.image_base64)
+	digits, timings, backend = _recognize_number_payload(raw_bytes)
+	return _digits_response(digits, timings, backend)
 
 
-@app.post("/recognize-file", response_model=RecognizeResponse)
-async def recognize_from_file(image_file: UploadFile = File(...), expected: Literal["auto", "numbers", "letters"] = "auto") -> RecognizeResponse:
+@app.post("/recognize-file", response_class=PlainTextResponse)
+async def recognize_from_file(image_file: UploadFile = File(...)) -> PlainTextResponse:
 	raw_bytes = await image_file.read()
-
-	try:
-		image = Image.open(io.BytesIO(raw_bytes))
-	except Exception as exc:
-		raise HTTPException(status_code=400, detail="Uploaded file is not a valid image") from exc
-
-	processed = _preprocess_image(image)
-	text, confidence, strategy = _recognize_text(processed, expected)
-	cleaned_text = _normalize_text(text)
-	return RecognizeResponse(text=text, cleaned_text=cleaned_text, confidence=confidence, mode="file", strategy=strategy)
+	digits, timings, backend = _recognize_number_payload(raw_bytes)
+	return _digits_response(digits, timings, backend)
