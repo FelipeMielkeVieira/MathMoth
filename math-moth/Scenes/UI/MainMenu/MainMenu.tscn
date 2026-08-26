@@ -52,6 +52,22 @@ offset_bottom = -1.5258789e-05
 mouse_default_cursor_shape = 2
 theme = ExtResource("3_ehq06")
 text = "Opções"
-metadata/_edit_use_anchors_ = true
 
+[node name="ExitGameButton" type="Button" parent="Panel" unique_id=1594142253]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.03000002
+anchor_top = 1.7472222
+anchor_right = 0.41561133
+anchor_bottom = 2.5747962
+offset_left = 292.2
+offset_top = -403.0
+offset_right = 107.00876
+offset_bottom = -670.92664
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_ehq06")
+text = "Sair"
+
+[connection signal="pressed" from="Panel/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="Panel/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="pressed" from="Panel/ExitGameButton" to="." method="_on_exit_game_button_pressed"]

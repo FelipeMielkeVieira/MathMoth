@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dkhnik6ni2w3e"]
+
+[ext_resource type="Script" uid="uid://df5j3tvfgxp8" path="res://Scenes/Levels/level.gd" id="1_echjq"]
+[ext_resource type="PackedScene" uid="uid://es7sjyaxdnf" path="res://Scenes/UI/PauseMenu/PauseMenu.tscn" id="2_02k47"]
+
+[node name="Level" type="Node2D" unique_id=866843533]
+script = ExtResource("1_echjq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1252899728]
+
+[node name="PainterImage" type="Sprite2D" parent="CanvasLayer" unique_id=533534878]
+position = Vector2(321, 180)
+
+[node name="PauseMenu" parent="." unique_id=157655475 instance=ExtResource("2_02k47")]
+process_mode = 0

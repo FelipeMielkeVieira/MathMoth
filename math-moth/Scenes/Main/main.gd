@@ -6,10 +6,13 @@ extends Node
 var _loadingScreenPath: String = "Scenes/UI/LoadingScreen/LoadingScreen.tscn"
 var _mainMenuPath: String = "Scenes/UI/MainMenu/MainMenu.tscn"
 var _optionsMenuPath: String = "res://Scenes/UI/ConfigurationMenu/ConfigurationMenu.tscn"
+var _levelSelectionMenuPath: String = "res://Scenes/UI/LevelSelectionMenu/LevelSelectionMenu.tscn"
+var _levelPath: String = "res://Scenes/Levels/Level.tscn"
 
 @onready var _sceneContainer: Node = $SceneContainer
 ## Path of the current scene to be loaded
 var _currentLoadingScene: String = ""
+var _currentLoadingSceneParameters = {}
 ## Current loaded scene node
 var _currentScene: Node
 
@@ -32,36 +35,65 @@ func _process(_delta: float) -> void:
 		## Progress is determined between 0 and 1
 		if currentSceneProgress[0] >= 1:
 			_currentScene = ResourceLoader.load_threaded_get(_currentLoadingScene).instantiate()
-			_configureSceneSignals(_currentLoadingScene)
+			_configureSceneSignals(_currentScene, _currentLoadingScene)
+			
+			if len(_currentLoadingSceneParameters) > 0: _currentScene.setup(_currentLoadingSceneParameters)
 			_sceneContainer.add_child(_currentScene)
 			
 			if _loadingScreen: _loadingScreen.queue_free()
 			_currentLoadingScene = ""
+			_currentLoadingSceneParameters.clear()
 
 ## Function used to change the main scene of the game, inside the SceneContainer
 ## Loads the scene asynchronously through the ResourceLoader, using the _process method after loading
-func changeMainScene(newScenePath: String) -> void:
-	## Creates a loading screen during the switch between scenes
-	if !_loadingScreen:
-		_loadingScreen = ResourceLoader.load(_loadingScreenPath).instantiate()
-		add_child(_loadingScreen)
+func changeMainScene(newScenePath: String, loadingScreenEnabled: bool = false, parameters: Dictionary = {}) -> void:
 	
-	## Removes the previous scene
-	if _currentScene:
-		_currentScene.queue_free()
-	
-	ResourceLoader.load_threaded_request(newScenePath)
-	_currentLoadingScene = newScenePath
+	if loadingScreenEnabled:
+		## Creates a loading screen during the switch between scenes
+		if !_loadingScreen:
+			_loadingScreen = ResourceLoader.load(_loadingScreenPath).instantiate()
+			add_child(_loadingScreen)
+		
+		## Removes the previous scene
+		if _currentScene:
+			_currentScene.queue_free()
+		
+		ResourceLoader.load_threaded_request(newScenePath)
+		_currentLoadingScene = newScenePath
+		_currentLoadingSceneParameters = parameters
+	else:
+		var newScene: Node = ResourceLoader.load(newScenePath).instantiate()
+		_configureSceneSignals(newScene, newScenePath)
+		
+		if len(parameters) > 0: newScene.setup(parameters)
+		_sceneContainer.add_child(newScene)
+		
+		## Removes the previous scene
+		if _currentScene:
+			_currentScene.queue_free()
+		_currentScene = newScene
 
 ## Configures the signals used to change between scenes when a new scene is created
-func _configureSceneSignals(newScenePath: String):
+func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 	if newScenePath == _mainMenuPath:
-		_currentScene.changeToConfiguration.connect(_optionsMenuScene)
+		newScene.changeToConfiguration.connect(_optionsMenuScene)
+		newScene.changeToLevelSelectionMenu.connect(_levelSelectionMenuScene)
 	if newScenePath == _optionsMenuPath:
-		_currentScene.changeToMainMenu.connect(_mainMenuScene)
+		newScene.changeToMainMenu.connect(_mainMenuScene)
+	if newScenePath == _levelSelectionMenuPath:
+		newScene.changeToMainMenu.connect(_mainMenuScene)
+		newScene.selectLevel.connect(_selectLevel)
+	if newScenePath == _levelPath:
+		newScene.goToMainMenu.connect(_mainMenuScene)
 
 func _optionsMenuScene() -> void:
 	changeMainScene(_optionsMenuPath)
 
+func _levelSelectionMenuScene() -> void:
+	changeMainScene(_levelSelectionMenuPath)
+
 func _mainMenuScene() -> void:
 	changeMainScene(_mainMenuPath)
+
+func _selectLevel(parameters: Dictionary) -> void:
+	changeMainScene(_levelPath, true, parameters)

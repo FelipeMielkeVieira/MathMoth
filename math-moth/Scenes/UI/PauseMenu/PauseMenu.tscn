@@ -1,0 +1,79 @@
+[gd_scene format=3 uid="uid://es7sjyaxdnf"]
+
+[ext_resource type="Theme" uid="uid://cwuix6k8mu3c2" path="res://Assets/Themes/MainMenuButtons.tres" id="1_e4e6r"]
+[ext_resource type="Script" uid="uid://b03ijp6gnbup0" path="res://Scenes/UI/PauseMenu/pause_menu.gd" id="1_psikb"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52ti6"]
+bg_color = Color(0.47843137, 0.47843137, 0.47843137, 0.14509805)
+
+[node name="PauseMenu" type="Node2D" unique_id=157655475]
+script = ExtResource("1_psikb")
+
+[node name="BackgroundPanel" type="Panel" parent="." unique_id=598307725]
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_52ti6")
+metadata/_edit_use_anchors_ = true
+
+[node name="MainPanel" type="Panel" parent="BackgroundPanel" unique_id=132601414]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.334375
+anchor_top = 0.24444444
+anchor_right = 0.675
+anchor_bottom = 0.675
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="BackgroundPanel/MainPanel" unique_id=759513604]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.28440368
+anchor_top = 0.06451613
+anchor_right = 0.70642203
+anchor_bottom = 0.21290323
+theme_override_font_sizes/font_size = 14
+text = "Pausado"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ContinueButton" type="Button" parent="BackgroundPanel/MainPanel" unique_id=868377150]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18348624
+anchor_top = 0.28387097
+anchor_right = 0.83027524
+anchor_bottom = 0.44404647
+offset_right = -1.0
+offset_bottom = 1.1727982
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_e4e6r")
+text = "Continuar"
+metadata/_edit_use_anchors_ = true
+
+[node name="OptionsButton" type="Button" parent="BackgroundPanel/MainPanel" unique_id=1222064108]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18348624
+anchor_top = 0.4967742
+anchor_right = 0.82568806
+anchor_bottom = 0.66451615
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_e4e6r")
+text = "Opções"
+metadata/_edit_use_anchors_ = true
+
+[node name="MainMenuButton" type="Button" parent="BackgroundPanel/MainPanel" unique_id=617274852]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18348624
+anchor_top = 0.70967746
+anchor_right = 0.82568806
+anchor_bottom = 0.87741935
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_e4e6r")
+text = "Menu Principal"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="BackgroundPanel/MainPanel/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="BackgroundPanel/MainPanel/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
