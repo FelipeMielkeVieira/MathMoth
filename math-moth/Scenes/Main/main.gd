@@ -31,6 +31,7 @@ func _process(_delta: float) -> void:
 	if _currentLoadingScene != "":
 		var currentSceneProgress: Array = [0]
 		ResourceLoader.load_threaded_get_status(_currentLoadingScene, currentSceneProgress)
+		if _loadingScreen: _loadingScreen.updateProgress(currentSceneProgress[0])
 		
 		## Progress is determined between 0 and 1
 		if currentSceneProgress[0] >= 1:

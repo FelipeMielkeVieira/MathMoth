@@ -1,7 +1,7 @@
 extends Node2D
 
 @onready var painterImage: Sprite2D = $CanvasLayer/PainterImage
-@onready var pauseMenu: Node2D = $PauseMenu
+@onready var pauseMenu: Node2D = $PauseMenuCanvas/PauseMenu
 
 @export var paintColor: Color = Color.RED
 @export var imgSize: Vector2i = Vector2i(600, 360)

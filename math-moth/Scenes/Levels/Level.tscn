@@ -11,5 +11,7 @@ script = ExtResource("1_echjq")
 [node name="PainterImage" type="Sprite2D" parent="CanvasLayer" unique_id=533534878]
 position = Vector2(321, 180)
 
-[node name="PauseMenu" parent="." unique_id=157655475 instance=ExtResource("2_02k47")]
-process_mode = 0
+[node name="PauseMenuCanvas" type="CanvasLayer" parent="." unique_id=1125836940]
+layer = 2
+
+[node name="PauseMenu" parent="PauseMenuCanvas" unique_id=157655475 instance=ExtResource("2_02k47")]
