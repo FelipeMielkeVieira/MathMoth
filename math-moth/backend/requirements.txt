@@ -1,5 +1,10 @@
 fastapi
-uvicorn[standard]
+uvicorn
 pillow
+numpy
+opencv-python
+onnxruntime
+torch
+torchvision
+onnx
 pytesseract
-python-multipart
