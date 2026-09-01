@@ -20,6 +20,12 @@ func _ready() -> void:
 	# Initializes the GameManager loading
 	GameManager.init()
 	
+	#var apiPath = ProjectSettings.globalize_path("res://API/main.py")
+	#OS.create_process(
+		#"python",
+		#[apiPath]
+	#)
+	
 	# Loads the MainMenu scene
 	changeMainScene(_mainMenuPath)
 
