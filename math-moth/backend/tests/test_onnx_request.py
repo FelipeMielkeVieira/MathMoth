@@ -1,4 +1,5 @@
 import io
+
 import requests
 from PIL import Image, ImageDraw, ImageFont
 
@@ -8,10 +9,10 @@ d = ImageDraw.Draw(img)
 # Try to use a truetype font if available, otherwise draw manual lines
 try:
     font = ImageFont.truetype('arial.ttf', 72)
-    d.text((10,0), '7', fill=0, font=font)
+    d.text((10, 0), '7', fill=0, font=font)
 except Exception:
-    d.line((20,10,180,10), fill=0, width=12)
-    d.line((100,10,60,70), fill=0, width=12)
+    d.line((20, 10, 180, 10), fill=0, width=12)
+    d.line((100, 10, 60, 70), fill=0, width=12)
 
 buf = io.BytesIO()
 img.save(buf, format='PNG')

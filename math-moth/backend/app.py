@@ -190,7 +190,7 @@ def _recognize_digits(image: Image.Image) -> tuple[str, str, str]:
 
 
 # ---- ONNX + OpenCV helpers ----
-MODEL_FILENAME = os.path.join(os.path.dirname(__file__), "digit_mnist.onnx")
+MODEL_FILENAME = os.path.join(os.path.dirname(__file__), "model", "digit_mnist.onnx")
 
 
 @lru_cache(maxsize=1)

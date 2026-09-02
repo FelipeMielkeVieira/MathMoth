@@ -21,6 +21,13 @@ Thumbs.db
 build/
 dist/
 
+# Backend runtime and training artifacts
+backend/**/__pycache__/
+backend/**/*.py[cod]
+backend/.pytest_cache/
+backend/train/MNIST/
+backend/*.log
+
 # Data / models (keep models tracked with LFS instead of raw in git)
 # If you want to track model binaries, enable Git LFS and track the patterns:
 #   git lfs track "backend/*.pt" "backend/*.onnx"
