@@ -72,7 +72,7 @@ app.add_middleware(
 
 
 class RecognizeRequest(BaseModel):
-	image_base64: str = Field(..., description="Image encoded as base64, with or without data URI prefix")
+	image: str = Field(..., description="Image encoded as base64, with or without data URI prefix")
 
 
 def _extract_base64_payload(value: str) -> str:
@@ -399,7 +399,7 @@ def health() -> dict[str, str]:
 
 @app.post("/recognize", response_class=PlainTextResponse)
 def recognize_from_json(payload: RecognizeRequest) -> PlainTextResponse:
-	raw_bytes = _decode_base64_payload(payload.image_base64)
+	raw_bytes = _decode_base64_payload(payload.image)
 	digits, timings, backend = _recognize_number_payload(raw_bytes)
 	return _digits_response(digits, timings, backend)
 

@@ -33,7 +33,7 @@ Se você for usar OCR local com Tesseract, instale também o binário do Tessera
 ## Rodar a API
 
 ```powershell
-uvicorn app:app --host 127.0.0.1 --port 8009 --reload
+uvicorn app:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 A API passa a carregar o modelo de `model/digit_mnist.onnx`.
