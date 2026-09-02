@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dkhnik6ni2w3e"]
+
+[ext_resource type="Script" uid="uid://df5j3tvfgxp8" path="res://Scenes/Levels/level.gd" id="1_echjq"]
+[ext_resource type="PackedScene" uid="uid://es7sjyaxdnf" path="res://Scenes/UI/PauseMenu/PauseMenu.tscn" id="2_02k47"]
+[ext_resource type="Texture2D" uid="uid://b33jy3tj0g1so" path="res://Assets/Sprites/Background/background01.png" id="2_bk2yi"]
+
+[node name="Level" type="Node2D" unique_id=866843533]
+script = ExtResource("1_echjq")
+
+[node name="Background" type="Parallax2D" parent="." unique_id=1358870742]
+repeat_size = Vector2(0, 1080)
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1963345037]
+texture = ExtResource("2_bk2yi")
+centered = false
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1252899728]
+layer = 2
+
+[node name="PainterImage" type="Sprite2D" parent="CanvasLayer" unique_id=533534878]
+position = Vector2(321, 180)
+
+[node name="PauseMenuCanvas" type="CanvasLayer" parent="." unique_id=1125836940]
+layer = 3
+
+[node name="PauseMenu" parent="PauseMenuCanvas" unique_id=157655475 instance=ExtResource("2_02k47")]
+visible = false

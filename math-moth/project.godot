@@ -21,6 +21,7 @@ GameManager="*uid://dsyow7v6wryw0"
 SaveGameService="*uid://dow5xqoksxcwn"
 Constants="*uid://c1b5tuj5e6x7d"
 MathService="*uid://cjmxb5mpc617k"
+ImageRecognitionService="*uid://djso6cvwwle3j"
 
 [display]
 

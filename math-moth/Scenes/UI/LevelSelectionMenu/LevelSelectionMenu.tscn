@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://bd33aiqt4lcf0"]
+
+[ext_resource type="Texture2D" uid="uid://d0lpxva4pw1ax" path="res://Assets/Sprites/UI/MainMenu.png" id="1_i6n8f"]
+[ext_resource type="Script" uid="uid://d1jnulnaa7xgj" path="res://Scenes/UI/LevelSelectionMenu/level_selection_menu.gd" id="1_ueftk"]
+[ext_resource type="Theme" uid="uid://cwuix6k8mu3c2" path="res://Assets/Themes/MainMenuButtons.tres" id="2_t880l"]
+
+[node name="LevelSelectionMenu" type="Node2D" unique_id=62654309]
+script = ExtResource("1_ueftk")
+
+[node name="Panel" type="Panel" parent="." unique_id=206882876]
+offset_right = 640.0
+offset_bottom = 360.0
+metadata/_edit_use_anchors_ = true
+
+[node name="Background" type="Sprite2D" parent="Panel" unique_id=905994383]
+position = Vector2(320, 180)
+texture = ExtResource("1_i6n8f")
+
+[node name="MainMenuButton" type="Button" parent="Panel" unique_id=1036039280]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0390625
+anchor_top = 0.055555556
+anchor_right = 0.1953125
+anchor_bottom = 0.13888897
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+text = "Voltar"
+metadata/_edit_use_anchors_ = true
+
+[node name="Level03Button" type="Button" parent="Panel" unique_id=2062480583]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.5060635
+anchor_top = -0.027462896
+anchor_right = 2.5060635
+anchor_bottom = 0.97253716
+offset_left = -615.8806
+offset_top = 84.88664
+offset_right = -1175.8806
+offset_bottom = -249.11337
+theme = ExtResource("2_t880l")
+text = "Nível 3"
+metadata/_edit_use_anchors_ = true
+
+[node name="Level02Button" type="Button" parent="Panel" unique_id=492093279]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.46875
+anchor_top = 0.14273514
+anchor_right = 1.9882641
+anchor_bottom = 1.0976276
+offset_left = -688.0
+offset_top = 23.615349
+offset_right = -940.489
+offset_bottom = -294.14587
+theme = ExtResource("2_t880l")
+text = "Nível 2"
+metadata/_edit_use_anchors_ = true
+
+[node name="Level01Button" type="Button" parent="Panel" unique_id=1317735425]
+layout_mode = 0
+anchor_left = 0.2375
+anchor_top = 0.20833333
+anchor_right = 0.3625
+anchor_bottom = 0.28055555
+theme = ExtResource("2_t880l")
+text = "Nível 1"
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="Panel/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="Panel/Level03Button" to="." method="_on_level_03_button_pressed"]
+[connection signal="pressed" from="Panel/Level02Button" to="." method="_on_level_02_button_pressed"]
+[connection signal="pressed" from="Panel/Level01Button" to="." method="_on_level_01_button_pressed"]
