@@ -15,19 +15,36 @@ var _currentLoadingScene: String = ""
 var _currentLoadingSceneParameters = {}
 ## Current loaded scene node
 var _currentScene: Node
+var _apiProcessId: int = -1
 
 func _ready() -> void:
 	# Initializes the GameManager loading
 	GameManager.init()
-	
-	#var apiPath = ProjectSettings.globalize_path("res://API/main.py")
-	#OS.create_process(
-		#"python",
-		#[apiPath]
-	#)
+	_start_api()
 	
 	# Loads the MainMenu scene
 	changeMainScene(_mainMenuPath)
+
+func _start_api() -> void:
+	var backendPath: String = ProjectSettings.globalize_path("res://backend")
+	var pythonPath: String = backendPath.path_join(".venv/Scripts/python.exe")
+	if !FileAccess.file_exists(pythonPath):
+		pythonPath = "python"
+
+	_apiProcessId = OS.create_process(
+		pythonPath,
+		PackedStringArray([
+			"-m", "uvicorn", "app:app",
+			"--host", "127.0.0.1",
+			"--port", "8000",
+			"--app-dir", backendPath
+		]),
+		false
+	)
+
+func _exit_tree() -> void:
+	if _apiProcessId > 0:
+		OS.kill(_apiProcessId)
 
 func _process(_delta: float) -> void:
 	

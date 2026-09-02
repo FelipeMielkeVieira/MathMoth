@@ -19,6 +19,7 @@ func recognize(image: Image) -> void:
 	var data := {"image": base64Image}
 	var json := JSON.stringify(data)
 	var headers := ["Content-Type: application/json"]
+	# recognitionFailed.emit("Enviando requisição para a API... " + json)
 	var error := httpRequest.request(API_URL, headers, HTTPClient.METHOD_POST, json)
 
 	if error != OK:
@@ -32,17 +33,13 @@ func _onRequestCompleted(result: int, response_code: int, _headers: PackedString
 	
 	if response_code != 200:
 		recognitionFailed.emit("API retornou HTTP " + str(response_code))
+		# recognitionFailed.emit("Resposta da API: " + body.get_string_from_utf8())
 		return
 	
-	var responseText := body.get_string_from_utf8()
-	var response = JSON.parse_string(responseText)
+	var digits := body.get_string_from_utf8().strip_edges()
 	
-	if response == null:
-		recognitionFailed.emit("API retornou um JSON inválido.")
+	if digits.is_empty():
+		recognitionFailed.emit("API retornou uma resposta vazia")
 		return
 	
-	if not response.has("number"):
-		recognitionFailed.emit("Resposta da API não contém o número.")
-		return
-	
-	recognitionCompleted.emit(str(response["number"]))
+	recognitionCompleted.emit("Resposta da API: " + digits)
