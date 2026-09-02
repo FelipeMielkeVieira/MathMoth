@@ -17,6 +17,7 @@ Este diretório contém apenas o que é necessário para rodar a API e os recurs
 2. Crie e ative um ambiente virtual:
 
 ```powershell
+(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& d:\github\MathMoth\math-moth\.venv\Scripts\Activate.ps1)
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
