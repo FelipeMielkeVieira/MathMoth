@@ -12,6 +12,7 @@ static func createDefaultConfig() -> Configuration:
 	
 	newConfig.windowMode = Constants.WindowMode.FULLSCREEN
 	newConfig.resolution = DisplayServer.screen_get_size()
+	newConfig.vsyncOn = true
 	
 	return newConfig
 
@@ -22,6 +23,9 @@ static func loadConfig(config: Configuration) -> void:
 	
 	# Resolution
 	setResolution(config.resolution)
+	
+	# VSync
+	setVSync(config.vsyncOn)
 
 static func setWindowMode(windowMode: Constants.WindowMode, resolution: Vector2i = Vector2i.ZERO) -> void:
 	if windowMode == Constants.WindowMode.FULLSCREEN:
@@ -47,3 +51,8 @@ static func setResolution(resolution: Vector2i) -> void:
 	centralPosition.y = max(centralPosition.y, 0)
 	
 	DisplayServer.window_set_position(centralPosition)
+
+## Enables or disables the VSync
+static func setVSync(vsyncOn: bool) -> void:
+	if vsyncOn: DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_ENABLED)
+	else: DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
