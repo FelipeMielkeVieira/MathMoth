@@ -1,6 +1,6 @@
-[gd_scene format=3 uid="uid://bamijsuxp4uut"]
+[gd_scene format=3 uid="uid://cc3e70r5805ir"]
 
-[ext_resource type="PackedScene" uid="uid://ch30mld2mhahw" path="res://Scenes/Personagens/Frog/Frog.tscn" id="1_v4p0n"]
+[ext_resource type="PackedScene" uid="uid://unoi1q6elgnb" path="res://Scenes/Characters/Bat/Bat.tscn" id="1_5txgg"]
 
 [sub_resource type="Curve2D" id="Curve2D_mohuc"]
 _data = {
@@ -8,7 +8,7 @@ _data = {
 }
 point_count = 2
 
-[node name="FrogPath" type="Path2D" unique_id=2076679017]
+[node name="BatPath" type="Path2D" unique_id=2076679017]
 curve = SubResource("Curve2D_mohuc")
 
 [node name="PathFollow2D" type="PathFollow2D" parent="." unique_id=492542449]
@@ -16,5 +16,5 @@ position = Vector2(1, -41)
 rotation = 1.5707964
 loop = false
 
-[node name="Frog" parent="PathFollow2D" unique_id=701369721 instance=ExtResource("1_v4p0n")]
+[node name="Bat" parent="PathFollow2D" unique_id=701369721 instance=ExtResource("1_5txgg")]
 rotation = -1.5707964

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://c80aor4tc63uu"]
+
+[ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_f8cox"]
+[ext_resource type="Script" uid="uid://p4cpcil2he34" path="res://Scenes/Characters/Spider/spider.gd" id="2_ryu0p"]
+
+[node name="Spider" unique_id=930838569 instance=ExtResource("1_f8cox")]
+script = ExtResource("2_ryu0p")

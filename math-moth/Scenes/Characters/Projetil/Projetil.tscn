@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ctciq4gdgb328"]
 
-[ext_resource type="Script" uid="uid://ik1cm80xbir8" path="res://Scenes/Personagens/Projetil/projetil.gd" id="1_2jhj5"]
+[ext_resource type="Script" uid="uid://ik1cm80xbir8" path="res://Scenes/Characters/Projetil/projetil.gd" id="1_2jhj5"]
 [ext_resource type="Texture2D" uid="uid://ck6hpcsvyn4w8" path="res://Assets/Sprites/Projeteis/Projetil.png" id="1_s2411"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]

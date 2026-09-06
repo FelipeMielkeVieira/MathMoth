@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b7gxqhi1fisgd"]
 
-[ext_resource type="Script" uid="uid://bpne77md6xxaf" path="res://Scenes/Personagens/Lizard/lizard.gd" id="1_35ikn"]
+[ext_resource type="Script" uid="uid://bpne77md6xxaf" path="res://Scenes/Characters/Lizard/lizard.gd" id="1_35ikn"]
 [ext_resource type="Texture2D" uid="uid://d4fg5w24ataee" path="res://Assets/Sprites/Personagens/largatixa.png" id="2_35ikn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dk5bs"]

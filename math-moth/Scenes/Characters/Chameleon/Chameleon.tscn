@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://46y255035upk"]
 
-[ext_resource type="Script" uid="uid://mrj4w4ensw77" path="res://Scenes/Personagens/Chameleon/chameleon.gd" id="1_2l3x5"]
+[ext_resource type="Script" uid="uid://mrj4w4ensw77" path="res://Scenes/Characters/Chameleon/chameleon.gd" id="1_2l3x5"]
 [ext_resource type="Texture2D" uid="uid://b1mv7ilnbh4ry" path="res://Assets/Sprites/Personagens/camaleao.png" id="2_2l3x5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dk5bs"]

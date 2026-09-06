@@ -8,11 +8,13 @@ extends Node2D
 @export var imgSize: Vector2i = Vector2i(600, 360)
 @export var brushSize: int = 2
 
+@onready var enemySpawnManager: Node2D = $EnemySpawnManager
+
 var backgroundSpeed = 10
 
 var img: Image
 var levelNumber: int = 0
-var levelService: LevelService
+var levelInfo: Level
 
 signal goToMainMenu
 
@@ -20,7 +22,9 @@ func setup(parameters: Dictionary) -> void:
 	if parameters.has("levelNumber"): levelNumber = parameters["levelNumber"]
 
 func _ready() -> void:
-	levelService = LevelService.new()
+	levelInfo = LevelService.returnLevel(levelNumber)
+	enemySpawnManager.levelInfo = levelInfo
+	
 	_configureImageRecongition()
 	_configurePauseMenu()
 	_createImage()
@@ -102,3 +106,4 @@ func onRecognitionCompleted(number: String) -> void:
 
 func onRecognitionFailed(number: String) -> void:
 	print(number)
+	_clearImage()

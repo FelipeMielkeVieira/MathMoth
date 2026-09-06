@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ch30mld2mhahw"]
 
-[ext_resource type="Script" uid="uid://d3mcaotx0p0i6" path="res://Scenes/Personagens/Frog/frog.gd" id="1_y2t1p"]
+[ext_resource type="Script" uid="uid://d3mcaotx0p0i6" path="res://Scenes/Characters/Frog/frog.gd" id="1_y2t1p"]
 [ext_resource type="Texture2D" uid="uid://civsgynelrnks" path="res://Assets/Sprites/Personagens/RA.png" id="2_y2t1p"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dk5bs"]

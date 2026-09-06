@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://unoi1q6elgnb"]
 
-[ext_resource type="Script" uid="uid://c8p5pmu5523wh" path="res://Scenes/Personagens/Bat/bat.gd" id="1_k60l5"]
+[ext_resource type="Script" uid="uid://c8p5pmu5523wh" path="res://Scenes/Characters/Bat/bat.gd" id="1_k60l5"]
 [ext_resource type="Texture2D" uid="uid://8atqopygnp05" path="res://Assets/Sprites/Personagens/morcego.png" id="2_k60l5"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dk5bs"]

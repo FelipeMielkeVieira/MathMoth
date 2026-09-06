@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://5jm7su4avyh1"]
 
-[ext_resource type="PackedScene" uid="uid://46y255035upk" path="res://Scenes/Personagens/Chameleon/Chameleon.tscn" id="1_ewpey"]
+[ext_resource type="PackedScene" uid="uid://46y255035upk" path="res://Scenes/Characters/Chameleon/Chameleon.tscn" id="1_ewpey"]
 
 [sub_resource type="Curve2D" id="Curve2D_mohuc"]
 _data = {

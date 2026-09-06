@@ -4,7 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://es7sjyaxdnf" path="res://Scenes/UI/PauseMenu/PauseMenu.tscn" id="2_02k47"]
 [ext_resource type="Texture2D" uid="uid://b33jy3tj0g1so" path="res://Assets/Sprites/Background/background01.png" id="2_bk2yi"]
 [ext_resource type="PackedScene" uid="uid://byvngpy4y2lch" path="res://Scenes/Levels/EnemySpawnManager/EnemySpawnManager.tscn" id="4_5lnup"]
-[ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Personagens/Moth/Moth.tscn" id="4_65pnq"]
+[ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Characters/Moth/Moth.tscn" id="4_65pnq"]
 
 [node name="Level" type="Node2D" unique_id=866843533]
 script = ExtResource("1_echjq")

@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://hgproo4cyj3r"]
 
-[ext_resource type="PackedScene" uid="uid://dl2c144j8tlic" path="res://Scenes/Personagens/Beetle/Beetle.tscn" id="1_2srw1"]
+[ext_resource type="PackedScene" uid="uid://dl2c144j8tlic" path="res://Scenes/Characters/Beetle/Beetle.tscn" id="1_2srw1"]
 
 [sub_resource type="Curve2D" id="Curve2D_mohuc"]
 _data = {
