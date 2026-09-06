@@ -12,6 +12,7 @@ var backgroundSpeed = 10
 
 var img: Image
 var levelNumber: int = 0
+var levelService: LevelService
 
 signal goToMainMenu
 
@@ -19,6 +20,7 @@ func setup(parameters: Dictionary) -> void:
 	if parameters.has("levelNumber"): levelNumber = parameters["levelNumber"]
 
 func _ready() -> void:
+	levelService = LevelService.new()
 	_configureImageRecongition()
 	_configurePauseMenu()
 	_createImage()

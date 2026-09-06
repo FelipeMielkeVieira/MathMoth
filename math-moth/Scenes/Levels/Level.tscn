@@ -3,6 +3,8 @@
 [ext_resource type="Script" uid="uid://df5j3tvfgxp8" path="res://Scenes/Levels/level.gd" id="1_echjq"]
 [ext_resource type="PackedScene" uid="uid://es7sjyaxdnf" path="res://Scenes/UI/PauseMenu/PauseMenu.tscn" id="2_02k47"]
 [ext_resource type="Texture2D" uid="uid://b33jy3tj0g1so" path="res://Assets/Sprites/Background/background01.png" id="2_bk2yi"]
+[ext_resource type="PackedScene" uid="uid://byvngpy4y2lch" path="res://Scenes/Levels/EnemySpawnManager/EnemySpawnManager.tscn" id="4_5lnup"]
+[ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Personagens/Moth/Moth.tscn" id="4_65pnq"]
 
 [node name="Level" type="Node2D" unique_id=866843533]
 script = ExtResource("1_echjq")
@@ -25,3 +27,10 @@ layer = 3
 
 [node name="PauseMenu" parent="PauseMenuCanvas" unique_id=157655475 instance=ExtResource("2_02k47")]
 visible = false
+
+[node name="EnemySpawnManager" parent="." unique_id=984700691 instance=ExtResource("4_5lnup")]
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1620796045]
+
+[node name="Moth" parent="." unique_id=221353022 instance=ExtResource("4_65pnq")]
+position = Vector2(323, 295)
