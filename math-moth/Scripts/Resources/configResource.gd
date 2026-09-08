@@ -5,3 +5,5 @@ class_name Configuration
 @export var windowMode: Constants.WindowMode = Constants.WindowMode.FULLSCREEN
 ## Vector2i value indicating the window resolution, by default being the monitor's window size
 @export var resolution: Vector2i = Vector2i.ZERO
+## Boolean value defining if the VSync config is checked
+@export var vsyncOn: bool = true

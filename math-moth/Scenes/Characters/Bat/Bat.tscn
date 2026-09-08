@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://unoi1q6elgnb"]
+
+[ext_resource type="Script" uid="uid://c8p5pmu5523wh" path="res://Scenes/Characters/Bat/bat.gd" id="1_k60l5"]
+[ext_resource type="Texture2D" uid="uid://8atqopygnp05" path="res://Assets/Sprites/Personagens/morcego.png" id="2_k60l5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dk5bs"]
+size = Vector2(76, 42)
+
+[node name="Bat" type="CharacterBody2D" unique_id=701369721 groups=["Enemy"]]
+script = ExtResource("1_k60l5")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=397849562]
+texture = ExtResource("2_k60l5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=181124586]
+position = Vector2(0, 1)
+shape = SubResource("RectangleShape2D_dk5bs")
+
+[node name="QuestionLabel" type="Label" parent="." unique_id=1507399614]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -35.0
+offset_top = -25.0
+offset_right = 36.0
+offset_bottom = 1.5
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Timer" type="Timer" parent="." unique_id=487451079]
+process_callback = 0
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

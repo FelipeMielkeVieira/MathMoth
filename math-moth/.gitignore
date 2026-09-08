@@ -1,3 +1,37 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Python envs / caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+pip-wheel-metadata/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Python test / build
+.pytest_cache/
+build/
+dist/
+
+# Backend runtime and training artifacts
+backend/**/__pycache__/
+backend/**/*.py[cod]
+backend/.pytest_cache/
+backend/train/MNIST/
+backend/*.log
+
+# Data / models (keep models tracked with LFS instead of raw in git)
+# If you want to track model binaries, enable Git LFS and track the patterns:
+#   git lfs track "backend/*.pt" "backend/*.onnx"
+# Do NOT keep raw model files ignored here if you plan to add them via LFS.
+
+# Logs
+*.log

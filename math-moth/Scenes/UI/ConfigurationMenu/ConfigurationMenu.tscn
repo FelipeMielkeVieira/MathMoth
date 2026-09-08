@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://d1aebtuciapx5" path="res://Scenes/UI/ConfigurationMenu/configuration_menu.gd" id="1_p38h8"]
 [ext_resource type="Texture2D" uid="uid://d0lpxva4pw1ax" path="res://Assets/Sprites/UI/MainMenu.png" id="2_mg3fs"]
 [ext_resource type="Theme" uid="uid://cwuix6k8mu3c2" path="res://Assets/Themes/MainMenuButtons.tres" id="3_7c3pd"]
+[ext_resource type="Theme" uid="uid://duadbochgxhqk" path="res://Assets/Themes/ComboBoxTheme.tres" id="4_6loya"]
 
 [node name="ConfigurationMenu" type="Control" unique_id=528024759]
 layout_mode = 3
@@ -29,9 +30,10 @@ texture = ExtResource("2_mg3fs")
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0484375
-anchor_top = 0.22777778
-anchor_right = 0.40056247
-anchor_bottom = 0.5638889
+anchor_top = 0.15
+anchor_right = 0.3578125
+anchor_bottom = 0.42777777
+offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -50,24 +52,26 @@ metadata/_edit_use_anchors_ = true
 [node name="ResolutionComboBox" type="OptionButton" parent="MainPanel/WindowBlock" unique_id=505437825]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.6
-anchor_top = 0.6528926
-anchor_right = 0.95
-anchor_bottom = 0.8181818
+anchor_left = 0.59090906
+anchor_top = 0.4796748
+anchor_right = 0.9449496
+anchor_bottom = 0.6422764
 grow_horizontal = 0
+theme = ExtResource("4_6loya")
+fit_to_longest_item = false
 metadata/_edit_use_anchors_ = true
 
 [node name="ResolutionLabel" type="Label" parent="MainPanel/WindowBlock" unique_id=1714115393]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.085316226
-anchor_top = 0.65300006
-anchor_right = 0.54118425
-anchor_bottom = 0.8181818
+anchor_left = 0.08585858
+anchor_top = 0.5123009
+anchor_right = 0.54172665
+anchor_bottom = 0.6097561
 offset_top = -0.013008118
 offset_right = 0.038726807
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 10
+theme_override_font_sizes/font_size = 8
 text = "Resolução:"
 autowrap_trim_flags = 128
 metadata/_edit_use_anchors_ = true
@@ -75,25 +79,50 @@ metadata/_edit_use_anchors_ = true
 [node name="ScreenModeLabel" type="Label" parent="MainPanel/WindowBlock" unique_id=816550061]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.09318425
-anchor_top = 0.372
-anchor_right = 0.303
-anchor_bottom = 0.5371901
-offset_top = -0.012001038
-offset_right = 30.084656
-theme_override_font_sizes/font_size = 10
+anchor_left = 0.09372661
+anchor_top = 0.29017264
+anchor_right = 0.45548508
+anchor_bottom = 0.39837396
+theme_override_font_sizes/font_size = 8
 text = "Modo:"
 metadata/_edit_use_anchors_ = true
 
 [node name="ScreenModeComboBox" type="OptionButton" parent="MainPanel/WindowBlock" unique_id=677998778]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.6
-anchor_top = 0.357
-anchor_right = 0.95
-anchor_bottom = 0.51
+anchor_left = 0.5914514
+anchor_top = 0.26829267
+anchor_right = 0.9505423
+anchor_bottom = 0.4308943
 grow_horizontal = 0
 grow_vertical = 2
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_6loya")
+fit_to_longest_item = false
+metadata/_edit_use_anchors_ = true
+
+[node name="VSyncLabel" type="Label" parent="MainPanel/WindowBlock" unique_id=124541725]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08585858
+anchor_top = 0.7318131
+anchor_right = 0.54172665
+anchor_bottom = 0.8292683
+offset_top = -0.013008118
+offset_right = 0.038726807
+grow_horizontal = 0
+theme_override_font_sizes/font_size = 8
+text = "Habilitar VSync:"
+autowrap_trim_flags = 128
+metadata/_edit_use_anchors_ = true
+
+[node name="VSyncCheckbox" type="CheckBox" parent="MainPanel/WindowBlock" unique_id=1675231421]
+layout_mode = 0
+anchor_left = 0.82323235
+anchor_top = 0.6910569
+anchor_right = 0.9444444
+anchor_bottom = 0.88617885
+mouse_default_cursor_shape = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="MainMenuButton" type="Button" parent="MainPanel" unique_id=242817351]
@@ -110,4 +139,5 @@ metadata/_edit_use_anchors_ = true
 
 [connection signal="item_selected" from="MainPanel/WindowBlock/ResolutionComboBox" to="." method="_on_resolution_combo_box_item_selected"]
 [connection signal="item_selected" from="MainPanel/WindowBlock/ScreenModeComboBox" to="." method="_on_screen_mode_combo_box_item_selected"]
+[connection signal="toggled" from="MainPanel/WindowBlock/VSyncCheckbox" to="." method="_on_v_sync_checkbox_toggled"]
 [connection signal="pressed" from="MainPanel/MainMenuButton" to="." method="_on_button_pressed"]

@@ -6,6 +6,8 @@ extends Control
 ## ComboBox to select the current window resolution
 @onready var _resolutionComboBox: OptionButton = $MainPanel/WindowBlock/ResolutionComboBox
 
+@onready var vsyncCheckbox: CheckBox = $MainPanel/WindowBlock/VSyncCheckbox
+
 signal changeToMainMenu
 
 var _currentWindowMode: Constants.WindowMode = Constants.WindowMode.FULLSCREEN
@@ -45,6 +47,10 @@ func _getPlayerConfiguration() -> void:
 	_configureResolutionComboBox(playerConfig.windowMode)
 	if playerConfig.windowMode != Constants.WindowMode.FULLSCREEN:
 		_selectResolutionComboBox(playerConfig.resolution)
+	
+	# VSync
+	if playerConfig.vsyncOn: vsyncCheckbox.button_pressed = true
+	else: vsyncCheckbox.button_pressed = false
 
 func _configureScreenModeComboBox(windowMode: Constants.WindowMode) -> void:
 	for screenMode in _screenModeList:
@@ -135,6 +141,15 @@ func _on_screen_mode_combo_box_item_selected(index: int) -> void:
 	## Configuration object got from GameManager
 	var playerConfig: Configuration = GameManager.getConfiguration()
 	playerConfig.windowMode = windowMode
+	GameManager.setConfiguration(playerConfig)
+
+func _on_v_sync_checkbox_toggled(toggled_on: bool) -> void:
+	ConfigurationService.setVSync(toggled_on)
+	
+	# Saving to GameManager
+	## Configuration object got from GameManager
+	var playerConfig: Configuration = GameManager.getConfiguration()
+	playerConfig.vsyncOn = toggled_on
 	GameManager.setConfiguration(playerConfig)
 
 func _on_button_pressed() -> void:

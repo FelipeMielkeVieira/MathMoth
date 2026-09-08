@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://byvngpy4y2lch"]
+
+[ext_resource type="Script" uid="uid://r25lxppcey28" path="res://Scenes/Levels/EnemySpawnManager/enemy_spawn_manager.gd" id="1_yds8c"]
+
+[node name="EnemySpawnManager" type="Node2D" unique_id=984700691]
+position = Vector2(1, -1)
+script = ExtResource("1_yds8c")
+
+[node name="SpawnPoints" type="Node2D" parent="." unique_id=2066894165]
+
+[node name="Spawn01" type="Marker2D" parent="SpawnPoints" unique_id=1509864707]
+position = Vector2(127, -63)
+
+[node name="Spawn02" type="Marker2D" parent="SpawnPoints" unique_id=2024178527]
+position = Vector2(223, -63)
+
+[node name="Spawn03" type="Marker2D" parent="SpawnPoints" unique_id=1602731055]
+position = Vector2(319, -63)
+
+[node name="Spawn04" type="Marker2D" parent="SpawnPoints" unique_id=468321216]
+position = Vector2(415, -63)
+
+[node name="Spawn05" type="Marker2D" parent="SpawnPoints" unique_id=1238860395]
+position = Vector2(511, -63)
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1705745113]
+wait_time = 4.0
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

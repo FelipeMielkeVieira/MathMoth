@@ -1,33 +1,64 @@
 [gd_scene format=3 uid="uid://b4e7u722kngep"]
 
+[ext_resource type="Theme" uid="uid://puv5y7ekeqix" path="res://Assets/Themes/LoadingBar.tres" id="1_dyaus"]
+[ext_resource type="Script" uid="uid://c770r2o011ww0" path="res://Scenes/UI/LoadingScreen/loading_screen.gd" id="1_ofsi1"]
+[ext_resource type="Texture2D" uid="uid://va1fjydgyn6a" path="res://Assets/Sprites/UI/Carregamento/LoadingMold.png" id="2_qwqp0"]
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpnal"]
 bg_color = Color(0.00133512, 0.014849561, 0.09695249, 1)
 
 [node name="LoadingScreen" type="Control" unique_id=1211141891]
 layout_mode = 3
 anchors_preset = 0
+script = ExtResource("1_ofsi1")
 
-[node name="Panel" type="Panel" parent="." unique_id=389244836]
+[node name="MainPanel" type="Panel" parent="." unique_id=389244836]
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_bpnal")
 metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="Panel" unique_id=30097462]
+[node name="LoadingLabel" type="Label" parent="MainPanel" unique_id=30097462]
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -34.0
-offset_top = -8.5
-offset_right = 34.0
-offset_bottom = 8.5
+anchors_preset = -1
+anchor_left = 0.4265625
+anchor_top = 0.41666666
+anchor_right = 0.590625
+anchor_bottom = 0.46388888
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 12
+theme_override_font_sizes/font_size = 10
 text = "Carregando"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="ProgressBarGroup" type="Control" parent="MainPanel" unique_id=364788392]
+anchors_preset = 0
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 39.0
+offset_bottom = 39.0
+
+[node name="ProgressBar" type="ProgressBar" parent="MainPanel/ProgressBarGroup" unique_id=1356450937]
+layout_mode = 0
+anchor_left = 6.15
+anchor_top = 4.3
+anchor_right = 10.2
+anchor_bottom = 4.8
+theme = ExtResource("1_dyaus")
+max_value = 1.0
+step = 0.001
+show_percentage = false
+metadata/_edit_use_anchors_ = true
+
+[node name="ProgressBarMold" type="TextureRect" parent="MainPanel/ProgressBarGroup" unique_id=1400957297]
+layout_mode = 0
+anchor_left = 6.075
+anchor_top = 4.275
+anchor_right = 10.275
+anchor_bottom = 4.825
+texture = ExtResource("2_qwqp0")
+expand_mode = 1
+metadata/_edit_use_anchors_ = true

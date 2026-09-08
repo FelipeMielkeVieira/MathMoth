@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cqfymycsxqgty"]
 
 [ext_resource type="Script" uid="uid://bigw6cjl64hnt" path="res://Scenes/Levels/Level01/level01.gd" id="1_atisc"]
-[ext_resource type="Texture2D" uid="uid://dmt8r03ui2n4f" path="res://Assets/Sprites/Background/Background.png" id="2_s3yvb"]
-[ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Personagens/Moth/Moth.tscn" id="3_v7dp4"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Background/Background.png" id="2_s3yvb"]
+[ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Characters/Moth/Moth.tscn" id="3_v7dp4"]
 
 [node name="Level01" type="Node2D" unique_id=615367097]
 script = ExtResource("1_atisc")
