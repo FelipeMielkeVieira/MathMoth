@@ -6,13 +6,16 @@ extends Node2D
 var levelInfo: Level
 var _currentWave: int = 0
 
-var _enemyPaths: Array[String]
+var _enemyPaths: Dictionary[String, String]
+var _enemiesFinishedLoading: bool = false
+var _enemyObjectDict: Dictionary[String, Enemy]
 var _currentEnemies: Array[Enemy]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_loadEnemies()
-	spawnTimer.start()
+	if levelInfo:
+		_loadEnemies()
+		spawnTimer.start()
 
 func _loadEnemies() -> void:
 	_enemyPaths.clear()
@@ -24,10 +27,16 @@ func _loadEnemies() -> void:
 	
 	for enemyName in totalEnemies:
 		var enemyPath: String = LevelService.returnEnemyPath(enemyName)
-		_enemyPaths.append(enemyPath)
+		_enemyPaths[enemyName] = enemyPath
 		
 		var error := ResourceLoader.load_threaded_request(enemyPath)
 		if error != OK: print("Error during enemy loading: ", enemyName, ", ", enemyPath)
+
+func _finishEnemiesLoading() -> void:
+	var finished: bool = false
+	
+	for enemyName in _enemyPaths:
+		var path: String = _enemyPaths[enemyName]
 
 func _startWave(number: int) -> void:
 	_currentWave = 1
