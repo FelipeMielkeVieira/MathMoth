@@ -11,8 +11,7 @@ var _enemiesFinishedLoading: bool = false
 var _enemyObjectDict: Dictionary[String, Enemy]
 var _currentEnemies: Array[Enemy]
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
+func startup() -> void:
 	if levelInfo:
 		_loadEnemies()
 		spawnTimer.start()

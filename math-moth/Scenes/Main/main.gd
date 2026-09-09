@@ -27,9 +27,16 @@ func _ready() -> void:
 
 func _start_api() -> void:
 	var backendPath: String = ProjectSettings.globalize_path("res://backend")
-	var pythonPath: String = backendPath.path_join(".venv/Scripts/python.exe")
-	if !FileAccess.file_exists(pythonPath):
-		pythonPath = "python"
+	var pythonPath: String
+
+	if OS.get_name() == "Windows":
+		pythonPath = backendPath.path_join(".venv/Scripts/python.exe")
+	else:
+		pythonPath = backendPath.path_join(".venv/bin/python")
+
+	if not FileAccess.file_exists(pythonPath):
+		push_error("Python não encontrado: " + pythonPath)
+		return
 
 	_apiProcessId = OS.create_process(
 		pythonPath,

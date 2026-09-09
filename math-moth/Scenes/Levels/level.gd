@@ -24,6 +24,7 @@ func setup(parameters: Dictionary) -> void:
 func _ready() -> void:
 	levelInfo = LevelService.returnLevel(levelNumber)
 	enemySpawnManager.levelInfo = levelInfo
+	enemySpawnManager.startup()
 	
 	_configureImageRecongition()
 	_configurePauseMenu()
