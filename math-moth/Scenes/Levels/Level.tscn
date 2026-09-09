@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://b33jy3tj0g1so" path="res://Assets/Sprites/Background/background01.png" id="2_bk2yi"]
 [ext_resource type="PackedScene" uid="uid://byvngpy4y2lch" path="res://Scenes/Levels/EnemySpawnManager/EnemySpawnManager.tscn" id="4_5lnup"]
 [ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Characters/Moth/Moth.tscn" id="4_65pnq"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/FeedbackPanel/FeedbackPanel.tscn" id="5_fbpnl"]
 
 [node name="Level" type="Node2D" unique_id=866843533]
 script = ExtResource("1_echjq")
@@ -27,6 +28,11 @@ layer = 3
 
 [node name="PauseMenu" parent="PauseMenuCanvas" unique_id=157655475 instance=ExtResource("2_02k47")]
 visible = false
+
+[node name="FeedbackPanelCanvas" type="CanvasLayer" parent="." unique_id=1234567890]
+layer = 4
+
+[node name="FeedbackPanel" parent="FeedbackPanelCanvas" instance=ExtResource("5_fbpnl")]
 
 [node name="EnemySpawnManager" parent="." unique_id=984700691 instance=ExtResource("4_5lnup")]
 

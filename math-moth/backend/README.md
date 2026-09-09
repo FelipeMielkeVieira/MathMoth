@@ -46,7 +46,11 @@ O script principal de treino fica em `train/train_export_mnist.py`.
 Exemplo:
 
 ```powershell
-python train\train_export_mnist.py --epochs 50 --batch-size 128 --lr 5e-4
+# Com early stopping (recomendado)
+python train_export_mnist.py --epochs 100 --batch-size 64 --lr 5e-4 --patience 10
+
+# Mais paciente (espera 20 épocas sem melhora)
+python train_export_mnist.py --epochs 100 --batch-size 64 --lr 5e-4 --patience 20
 ```
 
 Esse script:
