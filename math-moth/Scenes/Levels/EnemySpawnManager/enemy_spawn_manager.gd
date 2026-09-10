@@ -7,16 +7,18 @@ var levelInfo: Level
 var _currentWave: int = 0
 
 var _enemyPaths: Dictionary[String, String]
-var _enemiesFinishedLoading: bool = false
-var _enemyObjectDict: Dictionary[String, Enemy]
+var _waitDelayedEnemiesLoading: bool = false
+
+var _enemyObjectDict: Dictionary[String, PackedScene]
+var _enemiesToSpawn: Array[PackedScene]
 var _currentEnemies: Array[Enemy]
 
 func startup() -> void:
 	if levelInfo:
-		_loadEnemies()
+		_startLoadEnemies()
 		spawnTimer.start()
 
-func _loadEnemies() -> void:
+func _startLoadEnemies() -> void:
 	_enemyPaths.clear()
 	var totalEnemies: Array[String] = []
 	
@@ -32,29 +34,57 @@ func _loadEnemies() -> void:
 		if error != OK: print("Error during enemy loading: ", enemyName, ", ", enemyPath)
 
 func _finishEnemiesLoading() -> void:
-	var finished: bool = false
+	var finished: bool = true
 	
 	for enemyName in _enemyPaths:
 		var path: String = _enemyPaths[enemyName]
+		var currentEnemyProgress: Array = [0]
+		ResourceLoader.load_threaded_get_status(path, currentEnemyProgress)
+		
+		if currentEnemyProgress[0] < 1: finished = false
+	
+	if finished: _loadEnemies()
+	else: _waitDelayedEnemiesLoading = true
+
+func _loadEnemies() -> void:
+	for enemyName in _enemyPaths:
+		var path: String = _enemyPaths[enemyName]
+		var currentEnemyScene: PackedScene = ResourceLoader.load_threaded_get(path)
+		
+		_enemyObjectDict[enemyName] = currentEnemyScene
+	_startWave(1)
 
 func _startWave(number: int) -> void:
-	_currentWave = 1
+	_currentWave = number
 	
+	for wave in levelInfo.waves:
+		if wave["order"] == number:
+			var waveEnemies: Array = wave["enemies"]
+			
+			for waveEnemyName in waveEnemies:
+				if _enemyObjectDict.has(waveEnemyName): _enemiesToSpawn.append(_enemyObjectDict[waveEnemyName])
+			
+			spawnTimer.wait_time = wave["interval"]
+			spawnTimer.start()
+			spawnTimer.one_shot = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
-
+func _process(_delta: float) -> void:
+	if _waitDelayedEnemiesLoading:
+		_finishEnemiesLoading()
 
 func _spawnEnemy() -> void:
-	var spawnPoint = spawnPoints.pick_random()
+	var spawnPoint = spawnPoints.children.pick_random()
 
-	#var enemy = enemyScene.instantiate()
+	var enemy = _enemiesToSpawn[0].instantiate()
+	$"../Enemies".add_child(enemy)
 
-	#$"../Enemies".add_child(enemy)
-
-	#enemy.global_position = spawnPoint.global_position
+	enemy.global_position = spawnPoint.global_position
+	_enemiesToSpawn.remove_at(0)
 
 func _on_spawn_timer_timeout() -> void:
 	if _currentWave == 0:
-		_startWave(1)
+		_finishEnemiesLoading()
+	else:
+		if len(_enemiesToSpawn) > 0:
+			_spawnEnemy()
