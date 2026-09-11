@@ -27,6 +27,9 @@ static func loadConfig(config: Configuration) -> void:
 	# VSync
 	setVSync(config.vsyncOn)
 
+## Sets the WindowMode of the current game, using the Enum WindowMode
+## 1. Fullscreen
+## 2. Windowed
 static func setWindowMode(windowMode: Constants.WindowMode, resolution: Vector2i = Vector2i.ZERO) -> void:
 	if windowMode == Constants.WindowMode.FULLSCREEN:
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)

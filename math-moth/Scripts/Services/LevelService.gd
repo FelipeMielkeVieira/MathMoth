@@ -1,7 +1,13 @@
+## Service Class used to organize all levels and return its informations to the Scenes
+##
+## Public method [method returnLevel] returns all the information of a level, based on its number
+## Public method [method returnEnemyPath] returns the complete path of an Enemy Scene based on the enemy's name
 extends Node
 
+# Array to store all levels' information
 static var levels: Array[Level] = []
 
+## Called on Game initialization, setting all the levels
 func _init() -> void:
 	
 	# Level 01
@@ -11,7 +17,7 @@ func _init() -> void:
 	level.waves = [
 		{
 			"order": 1,
-			"interval": 0,
+			"interval": 1,
 			"enemies": ["Spider"]
 		},
 		{
@@ -22,11 +28,14 @@ func _init() -> void:
 	]
 	levels.append(level)
 
+## This method returns all the information of a determined level, receiving its number as a parameter
+## Returns a Level object
 func returnLevel(number: int) -> Level:
 	for level in levels:
 		if level.number == number: return level
 	return null
 
+## This method return the complete String Path of a determined enemy Scene, with its name as a parameter
 func returnEnemyPath(enemyName: String) -> String:
 	if enemyName == "Spider": return "res://Scenes/Characters/Spider/Spider.tscn"
 	return ""

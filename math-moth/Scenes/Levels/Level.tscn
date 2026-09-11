@@ -2,18 +2,30 @@
 
 [ext_resource type="Script" uid="uid://df5j3tvfgxp8" path="res://Scenes/Levels/level.gd" id="1_echjq"]
 [ext_resource type="PackedScene" uid="uid://es7sjyaxdnf" path="res://Scenes/UI/PauseMenu/PauseMenu.tscn" id="2_02k47"]
-[ext_resource type="Texture2D" uid="uid://b33jy3tj0g1so" path="res://Assets/Sprites/Background/background01.png" id="2_bk2yi"]
+[ext_resource type="Texture2D" uid="uid://yi0b1p1k6tr7" path="res://Assets/Sprites/Background/Background01/Roll.png" id="2_5lnup"]
+[ext_resource type="Texture2D" uid="uid://cnp3qk08fno2c" path="res://Assets/Sprites/Background/Background01/Base.png" id="3_l0mwj"]
 [ext_resource type="PackedScene" uid="uid://byvngpy4y2lch" path="res://Scenes/Levels/EnemySpawnManager/EnemySpawnManager.tscn" id="4_5lnup"]
 [ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Characters/Moth/Moth.tscn" id="4_65pnq"]
 
 [node name="Level" type="Node2D" unique_id=866843533]
 script = ExtResource("1_echjq")
 
+[node name="StartLevelTimer" type="Timer" parent="." unique_id=1394365439]
+wait_time = 3.0
+autostart = true
+
 [node name="Background" type="Parallax2D" parent="." unique_id=1358870742]
-repeat_size = Vector2(0, 1080)
+repeat_size = Vector2(0, 163)
+repeat_times = 4
 
 [node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=1963345037]
-texture = ExtResource("2_bk2yi")
+position = Vector2(0, 33)
+texture = ExtResource("2_5lnup")
+centered = false
+
+[node name="Floor" type="Sprite2D" parent="." unique_id=820233323]
+position = Vector2(0, 197)
+texture = ExtResource("3_l0mwj")
 centered = false
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1252899728]
@@ -34,3 +46,5 @@ visible = false
 
 [node name="Moth" parent="." unique_id=221353022 instance=ExtResource("4_65pnq")]
 position = Vector2(323, 295)
+
+[connection signal="timeout" from="StartLevelTimer" to="." method="_on_start_level_timer_timeout"]
