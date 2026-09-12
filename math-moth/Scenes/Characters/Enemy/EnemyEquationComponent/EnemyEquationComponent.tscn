@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://boomjpgw8euw"]
+
+[ext_resource type="Script" uid="uid://bhlnsehwmmumw" path="res://Scenes/Characters/Enemy/EnemyEquationComponent/enemy_equation_component.gd" id="1_3mb2u"]
+
+[node name="EnemyEquationComponent" type="Control" unique_id=164562298]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_3mb2u")
+metadata/_edit_use_anchors_ = true
+
+[node name="EquationLabel" type="Label" parent="." unique_id=1335599653]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -0.5
+offset_top = -11.5
+offset_right = 0.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
