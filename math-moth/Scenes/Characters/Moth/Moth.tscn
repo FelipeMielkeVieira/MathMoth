@@ -1,11 +1,13 @@
 [gd_scene format=3 uid="uid://lvd8wyochyle"]
 
+[ext_resource type="Script" uid="uid://bt652sdb1pbwp" path="res://Scenes/Characters/Moth/moth.gd" id="1_0x7nx"]
 [ext_resource type="Texture2D" uid="uid://b7ceggqgc4nm1" path="res://Assets/Sprites/Personagens/ned.png" id="1_3rytf"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
 radius = 30.016663
 
-[node name="Moth" type="CharacterBody2D" unique_id=221353022]
+[node name="Moth" type="CharacterBody2D" unique_id=221353022 groups=["Moth"]]
+script = ExtResource("1_0x7nx")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1356406284]
 scale = Vector2(1.3, 1.3)

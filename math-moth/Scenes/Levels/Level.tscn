@@ -6,12 +6,14 @@
 [ext_resource type="Texture2D" uid="uid://cnp3qk08fno2c" path="res://Assets/Sprites/Background/Background01/Base.png" id="3_l0mwj"]
 [ext_resource type="PackedScene" uid="uid://byvngpy4y2lch" path="res://Scenes/Levels/EnemySpawnManager/EnemySpawnManager.tscn" id="4_5lnup"]
 [ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Characters/Moth/Moth.tscn" id="4_65pnq"]
+[ext_resource type="PackedScene" uid="uid://cylottglomqys" path="res://Scenes/Levels/Health/Health.tscn" id="7_4nh8f"]
 
 [node name="Level" type="Node2D" unique_id=866843533]
 script = ExtResource("1_echjq")
 
 [node name="StartLevelTimer" type="Timer" parent="." unique_id=1394365439]
 wait_time = 3.0
+one_shot = true
 autostart = true
 
 [node name="Background" type="Parallax2D" parent="." unique_id=1358870742]
@@ -46,5 +48,8 @@ visible = false
 
 [node name="Moth" parent="." unique_id=221353022 instance=ExtResource("4_65pnq")]
 position = Vector2(323, 295)
+
+[node name="Health" parent="." unique_id=637647616 instance=ExtResource("7_4nh8f")]
+position = Vector2(22, 24)
 
 [connection signal="timeout" from="StartLevelTimer" to="." method="_on_start_level_timer_timeout"]

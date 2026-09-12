@@ -17,8 +17,8 @@ func _init() -> void:
 	level.waves = [
 		{
 			"order": 1,
-			"interval": 1,
-			"enemies": ["Spider"]
+			"interval": 6,
+			"enemies": ["Spider", "Spider"]
 		},
 		{
 			"order": 2,

@@ -1,0 +1,174 @@
+[gd_scene format=4 uid="uid://cylottglomqys"]
+
+[ext_resource type="Script" uid="uid://b2wfwxl7ajvpy" path="res://Scenes/Levels/Health/health.gd" id="1_5qwgo"]
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_1iwl2"]
+_data = PackedByteArray("AAADAAUAAAABAAAAIAAAACAAAACyAAAAUklGRqoAAABXRUJQVlA4TJ4AAAAvH8AHECcgkE2+/J3TEAgk+QOsu4Akkf5/bv4D0GwVOIgkSYpmHDyBgel1gAT8q4LeHrgzENF/hW3bNupeaaszLNIs3URqeKAEAVTjctGeCwAOBSYgyHxYOwG4rgLXgPXBgQAOFE4b9UlulAZqhna/Uze65Tt/k9Ish8s8wDpooVGNeuJVl/LF8fxmbYhwP4I9Ct/KY1DLHiff4f/0bQ==")
+size_override = Vector2(32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6eu44"]
+atlas = SubResource("PortableCompressedTexture2D_1iwl2")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3sk5m"]
+atlas = SubResource("PortableCompressedTexture2D_1iwl2")
+region = Rect2(0, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bwns0"]
+atlas = SubResource("PortableCompressedTexture2D_1iwl2")
+region = Rect2(16, 16, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5qwgo"]
+atlas = SubResource("PortableCompressedTexture2D_1iwl2")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ap5ph"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6eu44")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3sk5m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bwns0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qwgo")
+}],
+"loop": 0,
+"name": &"creation",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qwgo")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qwgo")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qwgo")
+}, {
+"duration": 1.0,
+"texture": null
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qwgo")
+}, {
+"duration": 1.0,
+"texture": null
+}],
+"loop": 0,
+"name": &"damage",
+"speed": 3.5
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5qwgo")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Health" type="Node2D" unique_id=637647616]
+script = ExtResource("1_5qwgo")
+
+[node name="StartTimer" type="Timer" parent="." unique_id=997060041]
+wait_time = 0.5
+one_shot = true
+autostart = true
+
+[node name="NextHeartTimer" type="Timer" parent="." unique_id=662120498]
+wait_time = 0.2
+one_shot = true
+
+[node name="Heart01" type="AnimatedSprite2D" parent="." unique_id=928869393]
+texture_filter = 1
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_ap5ph")
+animation = &"creation"
+metadata/_aseprite_wizard_interface_config_ = {
+"layer_section": false,
+"output_section": false,
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "C:/Users/padrao/Documents/GitHub/MathMoth/Assets/Sprites/UI/Icons/Health.aseprite",
+"source_uid": -1
+}
+metadata/_aseprite_wizard_source_file_hash_ = "f09766ed13bcad5d90eec4c0c78a3499"
+
+[node name="Heart02" type="AnimatedSprite2D" parent="." unique_id=201159768]
+texture_filter = 1
+position = Vector2(30, 0)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_ap5ph")
+animation = &"creation"
+metadata/_aseprite_wizard_interface_config_ = {
+"layer_section": false,
+"output_section": false,
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "C:/Users/padrao/Documents/GitHub/MathMoth/Assets/Sprites/UI/Icons/Health.aseprite",
+"source_uid": -1
+}
+metadata/_aseprite_wizard_source_file_hash_ = "f09766ed13bcad5d90eec4c0c78a3499"
+
+[node name="Heart03" type="AnimatedSprite2D" parent="." unique_id=169654971]
+texture_filter = 1
+position = Vector2(60.000004, 0)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_ap5ph")
+animation = &"creation"
+metadata/_aseprite_wizard_interface_config_ = {
+"layer_section": false,
+"output_section": false,
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "C:/Users/padrao/Documents/GitHub/MathMoth/Assets/Sprites/UI/Icons/Health.aseprite",
+"source_uid": -1
+}
+metadata/_aseprite_wizard_source_file_hash_ = "f09766ed13bcad5d90eec4c0c78a3499"
+
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]
+[connection signal="animation_finished" from="Heart01" to="." method="_on_heart_01_animation_finished"]
+[connection signal="animation_finished" from="Heart02" to="." method="_on_heart_02_animation_finished"]
+[connection signal="animation_finished" from="Heart03" to="." method="_on_heart_03_animation_finished"]

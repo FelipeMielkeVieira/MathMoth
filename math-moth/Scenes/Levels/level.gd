@@ -15,8 +15,10 @@ extends Node2D
 
 ## Scene used to spawn the enemies of the current level
 @onready var enemySpawnManager: Node2D = $EnemySpawnManager
+@onready var moth: CharacterBody2D = $Moth
+@onready var health: Node2D = $Health
 
-var backgroundSpeed: float = 10
+var backgroundSpeed: float = 15
 
 var img: Image
 ## LevelNumber passed as a parameter in the setup method, when the Scene is created
@@ -42,6 +44,8 @@ func _ready() -> void:
 	levelInfo = LevelService.returnLevel(levelNumber)
 	## Passes the LevelInfo to the EnemySpawner
 	enemySpawnManager.levelInfo = levelInfo
+	
+	moth.takeDamage.connect(health.takeDamage)
 	
 	_configureImageRecongition()
 	_configurePauseMenu()
