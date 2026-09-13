@@ -1,15 +1,38 @@
 class_name Enemy
 extends CharacterBody2D
 
+const enemyEquationComponent = preload("res://Scenes/Characters/Enemy/EnemyEquationComponent/EnemyEquationComponent.tscn")
+
+enum State {
+	NORMAL,
+	ATTACK
+}
+
+var state: State = State.NORMAL
+var attackDirection: Vector2
 @export var speed: float = 100.0
+@export var attackSpeed: float = 250.0
 
 @export var horizontalSpeed: float = 40.0
 @export var horizontalAcceleration: float = 30.0
 
 @onready var sprite: Sprite2D = $Sprite2D
 
+func _ready() -> void:
+	_createEquation()
+
+func _createEquation() -> void:
+	var equationComponent = enemyEquationComponent.instantiate()
+	equationComponent.setup(1)
+	add_child(equationComponent)
+
 func _physics_process(delta: float) -> void:
-	_move(delta)
+	match state:
+		State.NORMAL:
+			_move(delta)
+		
+		State.ATTACK:
+			_attack_move()
 
 func _move(delta: float) -> void:
 	var moth := get_tree().get_first_node_in_group("Moth")
@@ -37,9 +60,29 @@ func _move(delta: float) -> void:
 	
 	move_and_slide()
 
+func _attack_move() -> void:
+	velocity = attackDirection * attackSpeed
+	move_and_slide()
+
 func destroy() -> void:
 	queue_free()
 
 func _on_hit_area_body_entered(body: Node2D) -> void:
-	if body.get_groups().has("Moth"):
-		body.takeDamageFunction()
+	if state == State.ATTACK:
+		return
+	
+	if body.is_in_group("Moth"):
+		_start_attack(body)
+
+func _start_attack(moth: Node2D) -> void:
+	state = State.ATTACK
+	
+	attackDirection = (
+		moth.global_position - global_position
+	).normalized()
+	sprite.rotation = attackDirection.angle() - PI / 2
+	
+	moth.takeDamageFunction()
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	destroy()

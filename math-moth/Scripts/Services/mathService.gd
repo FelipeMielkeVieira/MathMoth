@@ -46,7 +46,7 @@ func _init() -> void:
 func returnRandomQuestion(content: int, difficulty: Array[int] = []) -> Equation:
 	var randomItem = _questionBank.filter(
 		func(equation): 
-			if len(difficulty) == 0: return equation.content == content
+			if len(difficulty) == 0: return equation.contentLevel == content
 			else: return equation.contentLevel == content and equation.difficultyLevel in difficulty
 	).pick_random()
 	

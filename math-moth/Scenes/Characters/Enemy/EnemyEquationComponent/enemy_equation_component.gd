@@ -1,8 +1,14 @@
 extends Control
 
-@export var equationLevel: int = 1
+@export var _contentLevel: int = 1
 
 @onready var equationLabel: Label = $EquationLabel
 
+var _equation: Equation
+
+func setup(contentLevel: int) -> void:
+	_contentLevel = contentLevel
+
 func _ready() -> void:
-	equationLabel.text = MathService.returnRandomQuestion(equationLevel)
+	_equation = MathService.returnRandomQuestion(_contentLevel)
+	equationLabel.text = _equation.text
