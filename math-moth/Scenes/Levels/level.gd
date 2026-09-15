@@ -3,7 +3,8 @@ extends Node2D
 ## Image to be painted
 @onready var painterImage: Sprite2D = $CanvasLayer/PainterImage
 ## PauseMenu, defaults to hidden
-@onready var pauseMenu: Node2D = $PauseMenuCanvas/PauseMenu
+@onready var pauseMenu: Node2D = $UIPopupCanvas/PauseMenu
+@onready var completeLevelMenu: Node2D = $UIPopupCanvas/CompleteLevelMenu
 
 @onready var background: Parallax2D = $Background
 @onready var backgroundFloor: Sprite2D = $Floor
@@ -15,6 +16,7 @@ extends Node2D
 
 ## Scene used to spawn the enemies of the current level
 @onready var enemySpawnManager: Node2D = $EnemySpawnManager
+@onready var enemies: Node2D = $Enemies
 @onready var moth: CharacterBody2D = $Moth
 @onready var health: Node2D = $Health
 
@@ -44,11 +46,12 @@ func _ready() -> void:
 	levelInfo = LevelService.returnLevel(levelNumber)
 	## Passes the LevelInfo to the EnemySpawner
 	enemySpawnManager.levelInfo = levelInfo
+	enemySpawnManager.finishLevelSignal.connect(_levelCompleted)
 	
 	moth.takeDamage.connect(health.takeDamage)
 	
 	_configureImageRecongition()
-	_configurePauseMenu()
+	_configureMenus()
 	_createImage()
 
 func _physics_process(delta: float) -> void:
@@ -64,11 +67,16 @@ func _configureImageRecongition() -> void:
 	ImageRecognitionService.recognitionCompleted.connect(onRecognitionCompleted)
 	ImageRecognitionService.recognitionFailed.connect(onRecognitionFailed)
 
-## Configures the PauseMenu, hiding it and connecting both its signals to local functions
-func _configurePauseMenu() -> void:
+## Configures all the Popups, hiding them initially and connecting both its signals to local functions
+func _configureMenus() -> void:
+	## PauseMenu
 	pauseMenu.hide()
 	pauseMenu.continueGame.connect(_pauseMenuContinueGame)
 	pauseMenu.goToMainMenu.connect(_goToMainMenuMethod)
+	
+	## CompleteLevelMenu
+	completeLevelMenu.hide()
+	completeLevelMenu.goToMainMenu.connect(_goToMainMenuMethod)
 
 ## PauseMenu signal to continue the current level
 func _pauseMenuContinueGame() -> void:
@@ -143,8 +151,21 @@ func _input(event: InputEvent) -> void:
 func onRecognitionCompleted(number: String) -> void:
 	print(number)
 	_clearImage()
+	_resolveEquation(int(number))
+
+func _resolveEquation(number: int) -> void:
+	
+	for enemy in enemies.get_children():
+		var equation: Equation = enemy.returnEquationObject()
+		
+		if equation.answer == number:
+			enemy.destroy()
+			return
 
 ## Image recognition returned an error
 func onRecognitionFailed(number: String) -> void:
 	print(number)
 	_clearImage()
+
+func _levelCompleted() -> void:
+	completeLevelMenu.show()

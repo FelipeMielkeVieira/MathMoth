@@ -20,7 +20,7 @@ var _apiProcessId: int = -1
 func _ready() -> void:
 	# Initializes the GameManager loading
 	GameManager.init()
-	_start_api()
+	#_start_api()
 	
 	# Loads the MainMenu scene
 	changeMainScene(_mainMenuPath)

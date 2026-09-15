@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cnp3qk08fno2c" path="res://Assets/Sprites/Background/Background01/Base.png" id="3_l0mwj"]
 [ext_resource type="PackedScene" uid="uid://byvngpy4y2lch" path="res://Scenes/Levels/EnemySpawnManager/EnemySpawnManager.tscn" id="4_5lnup"]
 [ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Characters/Moth/Moth.tscn" id="4_65pnq"]
+[ext_resource type="PackedScene" uid="uid://dkjoxrgsjqyjh" path="res://Scenes/UI/CompleteLevelMenu/CompleteLevelMenu.tscn" id="4_etd3f"]
 [ext_resource type="PackedScene" uid="uid://cylottglomqys" path="res://Scenes/Levels/Health/Health.tscn" id="7_4nh8f"]
 
 [node name="Level" type="Node2D" unique_id=866843533]
@@ -36,10 +37,13 @@ layer = 2
 [node name="PainterImage" type="Sprite2D" parent="CanvasLayer" unique_id=533534878]
 position = Vector2(321, 180)
 
-[node name="PauseMenuCanvas" type="CanvasLayer" parent="." unique_id=1125836940]
+[node name="UIPopupCanvas" type="CanvasLayer" parent="." unique_id=1125836940]
 layer = 3
 
-[node name="PauseMenu" parent="PauseMenuCanvas" unique_id=157655475 instance=ExtResource("2_02k47")]
+[node name="CompleteLevelMenu" parent="UIPopupCanvas" unique_id=157655475 instance=ExtResource("4_etd3f")]
+visible = false
+
+[node name="PauseMenu" parent="UIPopupCanvas" unique_id=738975315 instance=ExtResource("2_02k47")]
 visible = false
 
 [node name="EnemySpawnManager" parent="." unique_id=984700691 instance=ExtResource("4_5lnup")]
