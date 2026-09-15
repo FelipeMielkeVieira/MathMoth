@@ -43,7 +43,7 @@ func _init() -> void:
 
 ## Returns a random Math equation inside a determined content
 ## The difficulty parameter can receive an array with the difficulty levels accepted
-func returnRandomQuestion(content: int, difficulty: Array[int] = []) -> Equation:
+func returnRandomQuestion(content: int, difficulty: Array = []) -> Equation:
 	var randomItem = _questionBank.filter(
 		func(equation): 
 			if len(difficulty) == 0: return equation.contentLevel == content

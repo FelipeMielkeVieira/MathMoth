@@ -14,6 +14,10 @@ func _init() -> void:
 	var level: Level = Level.new()
 	level.number = 1
 	level.order = 1
+	level.contentList = [1]
+	level.contentDifficultyList = [
+		[1, 2]
+	]
 	level.waves = [
 		{
 			"order": 1,

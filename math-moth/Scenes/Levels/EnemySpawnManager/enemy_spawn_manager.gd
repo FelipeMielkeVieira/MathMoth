@@ -100,6 +100,10 @@ func _spawnEnemy() -> void:
 	_lastSpawnUsed = spawnPointNumber
 
 	var enemy = _enemiesToSpawn[0].instantiate()
+	var contentIndex: int = randi_range(1, len(levelInfo.contentList))
+	var contentNumber: int = levelInfo.contentList[contentIndex - 1]
+	var contentDifficulties: Array = levelInfo.contentDifficultyList[contentIndex - 1]
+	enemy.setup(contentNumber, contentDifficulties)
 	$"../Enemies".add_child(enemy)
 
 	enemy.global_position = spawnPoint.global_position

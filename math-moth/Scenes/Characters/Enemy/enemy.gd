@@ -18,12 +18,19 @@ var attackDirection: Vector2
 
 @onready var sprite: Sprite2D = $Sprite2D
 
+@export var _equationContent: int = 1
+@export var _equationContentDifficulties: Array = []
+
+func setup(equationContent: int, equationContentDifficulties: Array) -> void:
+	_equationContent = equationContent
+	_equationContentDifficulties = equationContentDifficulties
+
 func _ready() -> void:
 	_createEquation()
 
 func _createEquation() -> void:
 	var equationComponent = enemyEquationComponent.instantiate()
-	equationComponent.setup(1)
+	equationComponent.setup(_equationContent, _equationContentDifficulties)
 	add_child(equationComponent)
 
 func _physics_process(delta: float) -> void:
