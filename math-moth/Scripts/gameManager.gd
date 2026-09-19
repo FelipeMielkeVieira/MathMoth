@@ -33,18 +33,6 @@ func _exit_tree() -> void:
 		print("Encerrando backend PID: ", backend_pid)
 		OS.kill(backend_pid)
 
-## RETIRAR
-var spiderOn: bool = true
-var lizardOn: bool = false
-var batOn: bool = false
-var frogOn: bool = false
-var beetleOn: bool = false
-var chameleonOn: bool = false
-var spawnTime: float = 5
-
-var questions01: bool = true
-var questions02: bool = false
-
 func init() -> void:
 	_loadSave()
 

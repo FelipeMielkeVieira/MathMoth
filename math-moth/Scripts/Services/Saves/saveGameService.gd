@@ -7,10 +7,15 @@ class_name SaveGame
 
 ## Object used to save the user configuration
 var _saveConfig: SaveConfig
+## Object used to save the current user's level information
+var _saveLevel: SaveLevel
 ## Boolean value defining whether a saved config was loaded and stored in the SaveConfig variable
 var _saveConfigLoaded: bool = false
 ## Signal used to allow the [method returnConfigAsync] method to return the SaveConfig data
 signal _saveConfigSignal
+
+var _saveLevelLoaded: bool = false
+signal _saveLevelSignal
 
 ## Only calls the _loadSave methods inside the class
 func _ready() -> void:
@@ -31,6 +36,17 @@ func _loadConfigSave() -> void:
 	_saveConfigLoaded = true
 	emit_signal("_saveConfigSignal")
 
+func _loadLevelSave() -> void:
+	# No save file exists
+	if not SaveLevel.saveExists():
+		_saveLevel = SaveLevel.new()
+		_saveLevel.save()
+	else:
+		# Loading the existing save
+		_saveLevel = SaveLevel.loadSave() as SaveLevel
+	
+	_saveLevelLoaded = true
+
 ## When finished loading, returns the Configuration object saved in the system
 func returnConfigAsync() -> Configuration:
 	if not _saveConfigLoaded:
@@ -41,3 +57,12 @@ func returnConfigAsync() -> Configuration:
 func saveConfig(config: Configuration) -> void:
 	_saveConfig.config = config
 	_saveConfig.save()
+
+func returnLevelInfoAsync() -> LevelSave:
+	if not _saveLevelLoaded:
+		await _saveLevelSignal
+	return _saveLevel.levelSave
+
+func saveLevel(levelSave: LevelSave) -> void:
+	_saveLevel.levelSave = levelSave
+	_saveLevel.save()
