@@ -15,40 +15,55 @@ func _init() -> void:
 	level.number = 1
 	level.order = 1
 	level.contentList = [1]
-	level.contentDifficultyList = [
-		[1]
-	]
 	level.waves = [
 		{
 			"order": 1,
-			"interval": 7,
-			"enemies": ["Spider", "Spider"]
-		},
-		{
-			"order": 2,
-			"interval": 6,
-			"enemies": ["Spider", "Spider", "Spider"]
-		},
-		{
-			"order": 3,
-			"interval": 4,
-			"enemies": ["Spider", "Spider"]
-		},
-		{
-			"order": 4,
-			"interval": 6,
-			"enemies": ["Spider", "Spider", "Spider", "Spider"]
-		},
-		{
-			"order": 5,
-			"interval": 4,
-			"enemies": ["Spider", "Spider", "Spider"]
-		},
-		{
-			"order": 6,
-			"interval": 3,
-			"enemies": ["Spider", "Spider"]
+			"interval": 2,
+			"enemies": ["Spider", "Spider"],
+			"contentDifficultyList": [
+				[1]
+			]
 		}
+		#{
+			#"order": 2,
+			#"interval": 6,
+			#"enemies": ["Spider", "Spider", "Spider"],
+			#"contentDifficultyList": [
+				#[1]
+			#]
+		#},
+		#{
+			#"order": 3,
+			#"interval": 4,
+			#"enemies": ["Spider", "Spider"],
+			#"contentDifficultyList": [
+				#[1]
+			#]
+		#},
+		#{
+			#"order": 4,
+			#"interval": 6,
+			#"enemies": ["Spider", "Spider", "Spider", "Spider"],
+			#"contentDifficultyList": [
+				#[1]
+			#]
+		#},
+		#{
+			#"order": 5,
+			#"interval": 4,
+			#"enemies": ["Spider", "Spider", "Spider"],
+			#"contentDifficultyList": [
+				#[1]
+			#]
+		#},
+		#{
+			#"order": 6,
+			#"interval": 3,
+			#"enemies": ["Spider", "Spider"],
+			#"contentDifficultyList": [
+				#[1]
+			#]
+		#}
 	]
 	levels.append(level)
 

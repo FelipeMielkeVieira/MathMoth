@@ -108,7 +108,10 @@ func _spawnEnemy() -> void:
 	var enemy = _enemiesToSpawn[0].instantiate()
 	var contentIndex: int = randi_range(1, len(levelInfo.contentList))
 	var contentNumber: int = levelInfo.contentList[contentIndex - 1]
-	var contentDifficulties: Array = levelInfo.contentDifficultyList[contentIndex - 1]
+	var contentDifficulties: Array = [1]
+	for wave in levelInfo.waves:
+		if wave["order"] == _currentWave:
+			contentDifficulties = wave.contentDifficultyList[contentIndex - 1]
 	enemy.setup(contentNumber, contentDifficulties)
 	$"../Enemies".add_child(enemy)
 
