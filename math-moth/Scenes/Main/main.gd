@@ -1,57 +1,44 @@
 extends Node
 
-@onready var _loadingScreen: Control = $LoadingScreen
+@onready var _loadingScreen: Control
+@onready var _initialLoadingScene: Control = $InitialLoadingScreen
+@onready var _sceneContainer: Node = $SceneContainer
 
-## Paths used to instantiate each scene
 var _loadingScreenPath: String = "Scenes/UI/LoadingScreen/LoadingScreen.tscn"
 var _mainMenuPath: String = "Scenes/UI/MainMenu/MainMenu.tscn"
 var _optionsMenuPath: String = "res://Scenes/UI/ConfigurationMenu/ConfigurationMenu.tscn"
 var _levelSelectionMenuPath: String = "res://Scenes/UI/LevelSelectionMenu/LevelSelectionMenu.tscn"
 var _levelPath: String = "res://Scenes/Levels/Level.tscn"
 
-@onready var _sceneContainer: Node = $SceneContainer
-## Path of the current scene to be loaded
 var _currentLoadingScene: String = ""
 var _currentLoadingSceneParameters = {}
-## Current loaded scene node
 var _currentScene: Node
-var _apiProcessId: int = -1
+
+var _gameInitialized: bool = false
+var _initialLoadingFinished: bool = false
 
 func _ready() -> void:
-	# Initializes the GameManager loading
+	_initialLoadingScene.finished.connect(_onInitialLoadingFinished)
+
+	GameManager.initializationFinished.connect(_onGameInitializationFinished)
 	GameManager.init()
-	#_start_api()
-	
-	# Loads the MainMenu scene
-	changeMainScene(_mainMenuPath)
 
-func _start_api() -> void:
-	var backendPath: String = ProjectSettings.globalize_path("res://backend")
-	var pythonPath: String
+func _onGameInitializationFinished() -> void:
+	_gameInitialized = true
+	_tryStartMainMenu()
 
-	if OS.get_name() == "Windows":
-		pythonPath = backendPath.path_join(".venv/Scripts/python.exe")
-	else:
-		pythonPath = backendPath.path_join(".venv/bin/python")
+func _onInitialLoadingFinished() -> void:
+	_initialLoadingFinished = true
+	_tryStartMainMenu()
 
-	if not FileAccess.file_exists(pythonPath):
-		push_error("Python não encontrado: " + pythonPath)
+func _tryStartMainMenu() -> void:
+	if not _gameInitialized:
 		return
-
-	_apiProcessId = OS.create_process(
-		pythonPath,
-		PackedStringArray([
-			"-m", "uvicorn", "app:app",
-			"--host", "127.0.0.1",
-			"--port", "8000",
-			"--app-dir", backendPath
-		]),
-		false
-	)
-
-func _exit_tree() -> void:
-	if _apiProcessId > 0:
-		OS.kill(_apiProcessId)
+	
+	if not _initialLoadingFinished:
+		return
+	
+	changeMainScene(_mainMenuPath)
 
 func _process(_delta: float) -> void:
 	
@@ -71,7 +58,9 @@ func _process(_delta: float) -> void:
 			if len(_currentLoadingSceneParameters) > 0: _currentScene.setup(_currentLoadingSceneParameters)
 			_sceneContainer.add_child(_currentScene)
 			
-			if _loadingScreen: _loadingScreen.queue_free()
+			if _loadingScreen: 
+				_loadingScreen.queue_free()
+				_loadingScreen = null
 			_currentLoadingScene = ""
 			_currentLoadingSceneParameters.clear()
 

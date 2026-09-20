@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b33jy3tj0g1so"
-path="res://.godot/imported/background01.png-713e27e47a543419186006076b41ca58.ctex"
+uid="uid://jqx1fowrqiys"
+path="res://.godot/imported/BugHunters.png-602a85384496f2c7a608b86dbd72e560.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Background/background01.png"
-dest_files=["res://.godot/imported/background01.png-713e27e47a543419186006076b41ca58.ctex"]
+source_file="res://Assets/Sprites/UI/Icons/BugHunters.png"
+dest_files=["res://.godot/imported/BugHunters.png-602a85384496f2c7a608b86dbd72e560.ctex"]
 
 [params]
 

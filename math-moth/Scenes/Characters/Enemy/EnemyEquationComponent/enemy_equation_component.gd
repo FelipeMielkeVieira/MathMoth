@@ -12,6 +12,5 @@ func setup(contentLevel: int, contentPossibleDifficulties) -> void:
 	_contentPossibleDifficulties = contentPossibleDifficulties
 
 func _ready() -> void:
-	print(_contentPossibleDifficulties)
 	equation = MathService.returnRandomQuestion(_contentLevel, _contentPossibleDifficulties)
 	equationLabel.text = equation.text

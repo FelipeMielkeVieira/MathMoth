@@ -3,11 +3,13 @@ extends Node2D
 ## Image to be painted
 @onready var painterImage: Sprite2D = $CanvasLayer/PainterImage
 
-## PauseMenu, defaults to hidden
-@onready var pauseMenu: Node2D = $UIPopupCanvas/PauseMenu
+@onready var popupCanvas: CanvasLayer = $UIPopupCanvas
 
-## Complete level menu, defaults to hidden
-@onready var completeLevelMenu: Node2D = $UIPopupCanvas/CompleteLevelMenu
+# No futuro, trocar preload para carregar async
+const pausePopup = preload("uid://es7sjyaxdnf")
+const completeLevelPopup = preload("uid://dkjoxrgsjqyjh")
+var _currentOpenedPopup: Node2D
+var _currentOpenedPopupName: String = ""
 
 @onready var background: Parallax2D = $Background
 @onready var backgroundFloor: Sprite2D = $Floor
@@ -19,12 +21,10 @@ extends Node2D
 ## Position where the moth should stop at the end of the level
 @onready var mothFinalPosition: Marker2D = $MothFinalPosition
 
-
 # Variables used for the numeral painting
 @export var paintColor: Color = Color.RED
 @export var imgSize: Vector2i = Vector2i(600, 360)
 @export var brushSize: int = 2
-
 
 ## Scene used to spawn the enemies of the current level
 @onready var enemySpawnManager: Node2D = $EnemySpawnManager
@@ -49,7 +49,6 @@ var levelStarted: bool = false
 ## True while the final level animation is running
 var finishingLevel: bool = false
 
-
 var img: Image
 
 ## LevelNumber passed as a parameter in the setup method,
@@ -59,7 +58,6 @@ var levelNumber: int = 0
 ## All the information of the current level,
 ## obtained in the _ready function
 var levelInfo: Level
-
 
 ## Signal used to return to the MainMenu,
 ## used on the PauseMenu
@@ -94,7 +92,6 @@ func _ready() -> void:
 	moth.takeDamage.connect(health.takeDamage)
 	
 	_configureImageRecongition()
-	_configureMenus()
 	_createImage()
 
 func _physics_process(delta: float) -> void:
@@ -125,47 +122,6 @@ func _configureImageRecongition() -> void:
 		onRecognitionFailed
 	)
 
-## Configures all the Popups, hiding them initially
-## and connecting their signals to local functions
-func _configureMenus() -> void:
-	## PauseMenu
-	pauseMenu.hide()
-	
-	pauseMenu.continueGame.connect(
-		_pauseMenuContinueGame
-	)
-	
-	pauseMenu.goToMainMenu.connect(
-		_goToMainMenuMethod
-	)
-	
-	
-	## CompleteLevelMenu
-	completeLevelMenu.hide()
-	
-	completeLevelMenu.goToMainMenu.connect(
-		_goToMainMenuMethod
-	)
-
-## PauseMenu signal to continue the current level
-func _pauseMenuContinueGame() -> void:
-	get_tree().paused = false
-	pauseMenu.hide()
-
-## PauseMenu signal to return to the main menu
-func _goToMainMenuMethod() -> void:
-	get_tree().paused = false
-	goToMainMenu.emit()
-
-## Toggles the pause menu when the pause Key (Esc) has been touched
-func _togglePause() -> void:
-	if get_tree().paused:
-		get_tree().paused = false
-		pauseMenu.hide()
-	else:
-		pauseMenu.show()
-		get_tree().paused = true
-
 ## Creates the painter Image Canvas
 func _createImage() -> void:
 	img = Image.create_empty(
@@ -192,7 +148,7 @@ func _paint(pos: Vector2i) -> void:
 func _input(event: InputEvent) -> void:
 	## Pressing Esc to toggle pause
 	if event.is_action_pressed("ui_cancel"):
-		_togglePause()
+		_togglePopup("Pause")
 		get_viewport().set_input_as_handled()
 	
 	## When clicking on MouseLeft, paints the position clicked
@@ -317,4 +273,46 @@ func _animateLevelCompletion() -> void:
 ## Called when the final animation has finished
 func _completeLevelAnimationFinished() -> void:
 	finishingLevel = false
-	completeLevelMenu.show()
+	_togglePopup("Complete")
+
+#region PopupHandling
+
+## Opens a Popup inside the UIPopupCanvas layer, and pauses the game
+## PopupNames: {Pause, Complete, Defeat}
+func _togglePopup(popupName: String):
+	
+	if _currentOpenedPopup:
+		if _currentOpenedPopupName != popupName: return
+		
+		get_tree().paused = false
+		_currentOpenedPopup.queue_free()
+		_currentOpenedPopup = null
+		return
+	
+	var popup: Node2D
+	if popupName == "Pause": 
+		popup = pausePopup.instantiate()
+		popup.continueGame.connect(_pauseMenuContinueGame)
+		popup.goToMainMenu.connect(_goToMainMenuMethod)
+		
+	if popupName == "Complete": 
+		popup = completeLevelPopup.instantiate()
+		popup.goToMainMenu.connect(_goToMainMenuMethod)
+	
+	popupCanvas.add_child(popup)
+	_currentOpenedPopup = popup
+	_currentOpenedPopupName = popupName
+	
+	get_tree().paused = true
+
+## PauseMenu signal to continue the current level
+func _pauseMenuContinueGame() -> void:
+	get_tree().paused = false
+	_togglePopup("Pause")
+
+## Popups' signal to return to the main menu
+func _goToMainMenuMethod() -> void:
+	get_tree().paused = false
+	goToMainMenu.emit()
+
+#endregion

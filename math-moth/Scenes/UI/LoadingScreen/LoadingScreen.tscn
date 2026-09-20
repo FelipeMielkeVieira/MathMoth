@@ -2,6 +2,7 @@
 
 [ext_resource type="Theme" uid="uid://puv5y7ekeqix" path="res://Assets/Themes/LoadingBar.tres" id="1_dyaus"]
 [ext_resource type="Script" uid="uid://c770r2o011ww0" path="res://Scenes/UI/LoadingScreen/loading_screen.gd" id="1_ofsi1"]
+[ext_resource type="FontFile" uid="uid://c6e6d1k88nsx2" path="res://Assets/Fonts/PixelPurl.ttf" id="2_m4ds7"]
 [ext_resource type="Texture2D" uid="uid://va1fjydgyn6a" path="res://Assets/Sprites/UI/Carregamento/LoadingMold.png" id="2_qwqp0"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpnal"]
@@ -28,7 +29,8 @@ anchor_right = 0.590625
 anchor_bottom = 0.46388888
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_font_sizes/font_size = 10
+theme_override_fonts/font = ExtResource("2_m4ds7")
+theme_override_font_sizes/font_size = 18
 text = "Carregando"
 horizontal_alignment = 1
 vertical_alignment = 1

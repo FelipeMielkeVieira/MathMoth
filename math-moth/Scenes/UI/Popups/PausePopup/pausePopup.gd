@@ -14,4 +14,4 @@ func _on_continue_button_pressed() -> void:
 	continueGame.emit()
 
 func _on_main_menu_button_pressed() -> void:
-	goToMainMenu.emit()
+	goToMainMenu.emit() 

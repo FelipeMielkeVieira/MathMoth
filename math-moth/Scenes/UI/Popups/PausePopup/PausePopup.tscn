@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://es7sjyaxdnf"]
 
 [ext_resource type="Theme" uid="uid://cwuix6k8mu3c2" path="res://Assets/Themes/MainMenuButtons.tres" id="1_e4e6r"]
-[ext_resource type="Script" uid="uid://b03ijp6gnbup0" path="res://Scenes/UI/PauseMenu/pause_menu.gd" id="1_psikb"]
+[ext_resource type="Script" uid="uid://b03ijp6gnbup0" path="res://Scenes/UI/Popups/PausePopup/pausePopup.gd" id="1_psikb"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52ti6"]
 bg_color = Color(0.47843137, 0.47843137, 0.47843137, 0.14509805)

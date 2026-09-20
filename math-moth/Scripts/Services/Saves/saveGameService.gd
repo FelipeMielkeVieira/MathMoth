@@ -20,6 +20,7 @@ signal _saveLevelSignal
 ## Only calls the _loadSave methods inside the class
 func _ready() -> void:
 	_loadConfigSave()
+	_loadLevelSave()
 
 ## Loads the SaveConfig object, creating a new instance of it or getting a saved file
 func _loadConfigSave() -> void:
@@ -40,12 +41,14 @@ func _loadLevelSave() -> void:
 	# No save file exists
 	if not SaveLevel.saveExists():
 		_saveLevel = SaveLevel.new()
+		_saveLevel.levelSave = LevelService.createDefaultLevelSave()
 		_saveLevel.save()
 	else:
 		# Loading the existing save
 		_saveLevel = SaveLevel.loadSave() as SaveLevel
 	
 	_saveLevelLoaded = true
+	emit_signal("_saveLevelSignal")
 
 ## When finished loading, returns the Configuration object saved in the system
 func returnConfigAsync() -> Configuration:

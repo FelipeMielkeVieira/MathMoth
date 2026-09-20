@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dkjoxrgsjqyjh"]
 
-[ext_resource type="Script" uid="uid://bjc8ewnm8gdb6" path="res://Scenes/UI/CompleteLevelMenu/complete_level_menu.gd" id="1_v5x7h"]
+[ext_resource type="Script" uid="uid://bjc8ewnm8gdb6" path="res://Scenes/UI/Popups/CompleteLevelPopup/completeLevelPopup.gd" id="1_v5x7h"]
 [ext_resource type="Theme" uid="uid://cwuix6k8mu3c2" path="res://Assets/Themes/MainMenuButtons.tres" id="2_u3chn"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52ti6"]

@@ -78,3 +78,9 @@ func returnLevel(number: int) -> Level:
 func returnEnemyPath(enemyName: String) -> String:
 	if enemyName == "Spider": return "res://Scenes/Characters/Spider/Spider.tscn"
 	return ""
+
+func createDefaultLevelSave() -> LevelSave:
+	var levelSave: LevelSave = LevelSave.new()
+	
+	levelSave.currentLevelNumber = 1
+	return levelSave
