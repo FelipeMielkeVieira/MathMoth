@@ -10,7 +10,7 @@ enum State {
 
 var state: State = State.NORMAL
 var attackDirection: Vector2
-@export var speed: float = 100.0
+@export var speed: float = 60.0
 @export var attackSpeed: float = 250.0
 
 @export var horizontalSpeed: float = 40.0
@@ -18,13 +18,26 @@ var attackDirection: Vector2
 
 @onready var sprite: Sprite2D = $Sprite2D
 
+@export var _equationContent: int = 1
+@export var _equationContentDifficulties: Array = []
+var _equationComponent = null
+
+func setup(equationContent: int, equationContentDifficulties: Array) -> void:
+	_equationContent = equationContent
+	_equationContentDifficulties = equationContentDifficulties
+
 func _ready() -> void:
 	_createEquation()
 
 func _createEquation() -> void:
-	var equationComponent = enemyEquationComponent.instantiate()
-	equationComponent.setup(1)
-	add_child(equationComponent)
+	_equationComponent = enemyEquationComponent.instantiate()
+	_equationComponent.setup(_equationContent, _equationContentDifficulties)
+	add_child(_equationComponent)
+
+func returnEquationObject() -> Equation:
+	if _equationComponent:
+		return _equationComponent.equation
+	return null
 
 func _physics_process(delta: float) -> void:
 	match state:

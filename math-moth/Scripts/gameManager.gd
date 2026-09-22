@@ -6,11 +6,65 @@ extends Node
 ## General Game configuration
 var _config: Configuration
 
+var _levelInfo: LevelSave
+
+var _currentPlayingLevelInfo: PlayingLevelInfo
+
 ## Indicates whether the game initialization has been completed (function _loadSave)
-var _initializationFinished: bool = false
+signal initializationFinished
+
+var backend_pid: int = -1
 
 func init() -> void:
+	_currentPlayingLevelInfo = PlayingLevelInfo.new()
+	
 	_loadSave()
+	_runAPI()
+
+func _runAPI() -> void:
+
+	if backend_pid > 0 and OS.is_process_running(backend_pid):
+		return
+
+	var exe_name = "mathmoth_backend.exe"
+	var base_dir = ""
+
+	if OS.has_feature("editor"):
+		base_dir = ProjectSettings.globalize_path("res://backend/dist/")
+	else:
+		base_dir = OS.get_executable_path().get_base_dir() + "/"
+
+	var exe_path = base_dir + exe_name
+
+	if not FileAccess.file_exists(exe_path):
+		return
+
+	backend_pid = OS.create_process(exe_path, [])
+	print("Backend iniciado. PID recebido: ", backend_pid)
+
+func stopAPI() -> void:
+	if backend_pid <= 0:
+		return
+
+	if not OS.is_process_running(backend_pid):
+		backend_pid = -1
+		return
+
+	OS.kill(backend_pid)
+	backend_pid = -1
+
+func _notification(what: int) -> void:
+
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		stopAPI()
+		get_tree().quit()
+
+func _exit_tree() -> void:
+	stopAPI()
+
+func quitGame() -> void:
+	stopAPI()
+	get_tree().quit()
 
 ## This function is used to load a saved Game File when entering the game.
 ## If there is no save file, creates a new save
@@ -18,16 +72,14 @@ func _loadSave() -> void:
 	
 	# Getting the save configuration
 	_config = await SaveGameService.returnConfigAsync()
-	
 	# Loading saved configuration
 	ConfigurationService.loadConfig(_config)
 	
-	_initializationFinished = true
+	_levelInfo = await SaveGameService.returnLevelInfoAsync()
+	
 	SaveGameService.saveConfig(_config)
-
-## This function returns whether the main game initialization has finished loading
-func hasInitializationFinished() -> bool:
-	return _initializationFinished
+	
+	initializationFinished.emit()
 
 ## Returns the current player Configuration
 func getConfiguration() -> Configuration:
@@ -37,3 +89,16 @@ func getConfiguration() -> Configuration:
 func setConfiguration(config: Configuration) -> void:
 	_config = config
 	SaveGameService.saveConfig(_config)
+
+func getLevelInfo() -> LevelSave:
+	return _levelInfo
+
+func setLevelInfo(levelSave: LevelSave) -> void:
+	_levelInfo = levelSave
+	SaveGameService.saveLevel(_levelInfo)
+
+func getCurrentPlayingLevel() -> PlayingLevelInfo:
+	return _currentPlayingLevelInfo
+
+func setCurrentPlayingLevel(playingLevel: PlayingLevelInfo) -> void:
+	_currentPlayingLevelInfo = playingLevel

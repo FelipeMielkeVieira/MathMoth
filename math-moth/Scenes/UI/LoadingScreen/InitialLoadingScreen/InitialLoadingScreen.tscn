@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://barobqis424ko"]
+
+[ext_resource type="Script" uid="uid://dvd3ip2fkp3cj" path="res://Scenes/UI/LoadingScreen/InitialLoadingScreen/initial_loading_screen.gd" id="1_l760s"]
+[ext_resource type="FontFile" uid="uid://c6e6d1k88nsx2" path="res://Assets/Fonts/PixelPurl.ttf" id="2_2euld"]
+[ext_resource type="Texture2D" uid="uid://jqx1fowrqiys" path="res://Assets/Sprites/UI/Icons/BugHunters.png" id="2_l760s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpnal"]
+bg_color = Color(0.00133512, 0.014849561, 0.09695249, 1)
+
+[node name="InitialLoadingScreen" type="Control" unique_id=1211141891]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_l760s")
+
+[node name="StartTimer" type="Timer" parent="." unique_id=1361574390]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[node name="MainPanel" type="Panel" parent="." unique_id=389244836]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_bpnal")
+metadata/_edit_use_anchors_ = true
+
+[node name="InitializationPanel" type="Control" parent="MainPanel" unique_id=502582681]
+anchors_preset = 0
+offset_left = 272.0
+offset_top = 144.0
+offset_right = 312.0
+offset_bottom = 184.0
+
+[node name="Sprite2D" type="Sprite2D" parent="MainPanel/InitializationPanel" unique_id=1748555369]
+position = Vector2(48, 13.000001)
+scale = Vector2(2.1, 1.8913044)
+texture = ExtResource("2_l760s")
+
+[node name="BugHunters" type="Label" parent="MainPanel/InitializationPanel" unique_id=1582479275]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.475
+anchor_top = 1.0
+anchor_right = 2.925
+anchor_bottom = 1.65
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.35686275, 0.17254902, 0.43137255, 1)
+theme_override_fonts/font = ExtResource("2_2euld")
+theme_override_font_sizes/font_size = 30
+text = "BugHunters"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

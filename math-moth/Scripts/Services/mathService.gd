@@ -8,11 +8,11 @@ func _init() -> void:
 	## Roman numerals
 	_questionBank.append(Equation.new("V", 5, 1, 1))
 	_questionBank.append(Equation.new("II", 2, 1, 1))
-	_questionBank.append(Equation.new("IV", 4, 1, 1))
-	_questionBank.append(Equation.new("X", 10, 1, 1))
-	_questionBank.append(Equation.new("VI", 6, 1, 1))
 	_questionBank.append(Equation.new("I", 1, 1, 1))
-	_questionBank.append(Equation.new("C", 100, 1, 2))
+	_questionBank.append(Equation.new("IV", 4, 1, 2))
+	_questionBank.append(Equation.new("X", 10, 1, 2))
+	_questionBank.append(Equation.new("VI", 6, 1, 2))
+	_questionBank.append(Equation.new("C", 100, 1, 3))
 	_questionBank.append(Equation.new("XX", 20, 1, 2))
 	_questionBank.append(Equation.new("I + II", 3, 1, 2))
 	_questionBank.append(Equation.new("V - I", 4, 1, 2))
@@ -43,7 +43,7 @@ func _init() -> void:
 
 ## Returns a random Math equation inside a determined content
 ## The difficulty parameter can receive an array with the difficulty levels accepted
-func returnRandomQuestion(content: int, difficulty: Array[int] = []) -> Equation:
+func returnRandomQuestion(content: int, difficulty: Array = []) -> Equation:
 	var randomItem = _questionBank.filter(
 		func(equation): 
 			if len(difficulty) == 0: return equation.contentLevel == content

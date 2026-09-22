@@ -23,6 +23,8 @@ var _currentEnemies: Array[Enemy]
 ## Last Spawn point number to be used. Used to not repeat the same spawn twice
 var _lastSpawnUsed: int = 0
 
+signal finishLevelSignal
+
 ## Starts the Spawner
 func startup() -> void:
 	if levelInfo:
@@ -75,9 +77,11 @@ func _loadEnemies() -> void:
 
 func _startWave(number: int) -> void:
 	_currentWave = number
+	var waveFound: bool = false
 	
 	for wave in levelInfo.waves:
 		if wave["order"] == number:
+			waveFound = true
 			var waveEnemies: Array = wave["enemies"]
 			
 			for waveEnemyName in waveEnemies:
@@ -86,6 +90,8 @@ func _startWave(number: int) -> void:
 			spawnTimer.wait_time = wave["interval"]
 			spawnTimer.start()
 			spawnTimer.one_shot = false
+	
+	if not waveFound: _finishLevel()
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -100,6 +106,13 @@ func _spawnEnemy() -> void:
 	_lastSpawnUsed = spawnPointNumber
 
 	var enemy = _enemiesToSpawn[0].instantiate()
+	var contentIndex: int = randi_range(1, len(levelInfo.contentList))
+	var contentNumber: int = levelInfo.contentList[contentIndex - 1]
+	var contentDifficulties: Array = [1]
+	for wave in levelInfo.waves:
+		if wave["order"] == _currentWave:
+			contentDifficulties = wave.contentDifficultyList[contentIndex - 1]
+	enemy.setup(contentNumber, contentDifficulties)
 	$"../Enemies".add_child(enemy)
 
 	enemy.global_position = spawnPoint.global_position
@@ -112,3 +125,9 @@ func _on_spawn_timer_timeout() -> void:
 	else:
 		if len(_enemiesToSpawn) > 0:
 			_spawnEnemy()
+		elif $"../Enemies".get_child_count() == 0:
+			_currentWave += 1
+			_startWave(_currentWave)
+
+func _finishLevel() -> void:
+	finishLevelSignal.emit()

@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://dkhnik6ni2w3e"]
 
 [ext_resource type="Script" uid="uid://df5j3tvfgxp8" path="res://Scenes/Levels/level.gd" id="1_echjq"]
-[ext_resource type="PackedScene" uid="uid://es7sjyaxdnf" path="res://Scenes/UI/PauseMenu/PauseMenu.tscn" id="2_02k47"]
 [ext_resource type="Texture2D" uid="uid://yi0b1p1k6tr7" path="res://Assets/Sprites/Background/Background01/Roll.png" id="2_5lnup"]
 [ext_resource type="Texture2D" uid="uid://cnp3qk08fno2c" path="res://Assets/Sprites/Background/Background01/Base.png" id="3_l0mwj"]
 [ext_resource type="PackedScene" uid="uid://byvngpy4y2lch" path="res://Scenes/Levels/EnemySpawnManager/EnemySpawnManager.tscn" id="4_5lnup"]
 [ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Characters/Moth/Moth.tscn" id="4_65pnq"]
+[ext_resource type="Texture2D" uid="uid://cdhyrk5g22uqm" path="res://Assets/Sprites/Background/Background01/Top.png" id="4_d3u4r"]
 [ext_resource type="PackedScene" uid="uid://cylottglomqys" path="res://Scenes/Levels/Health/Health.tscn" id="7_4nh8f"]
 
 [node name="Level" type="Node2D" unique_id=866843533]
@@ -30,24 +30,31 @@ position = Vector2(0, 197)
 texture = ExtResource("3_l0mwj")
 centered = false
 
+[node name="Ceiling" type="Sprite2D" parent="." unique_id=1512414582]
+position = Vector2(320, -81)
+texture = ExtResource("4_d3u4r")
+
+[node name="CeilingFinalPosition" type="Marker2D" parent="." unique_id=1068072693]
+position = Vector2(320, 120)
+
+[node name="Moth" parent="." unique_id=221353022 instance=ExtResource("4_65pnq")]
+position = Vector2(320, 288)
+
+[node name="MothFinalPosition" type="Marker2D" parent="." unique_id=1040200981]
+position = Vector2(320, 181)
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1252899728]
 layer = 2
 
 [node name="PainterImage" type="Sprite2D" parent="CanvasLayer" unique_id=533534878]
 position = Vector2(321, 180)
 
-[node name="PauseMenuCanvas" type="CanvasLayer" parent="." unique_id=1125836940]
+[node name="UIPopupCanvas" type="CanvasLayer" parent="." unique_id=1125836940]
 layer = 3
-
-[node name="PauseMenu" parent="PauseMenuCanvas" unique_id=157655475 instance=ExtResource("2_02k47")]
-visible = false
 
 [node name="EnemySpawnManager" parent="." unique_id=984700691 instance=ExtResource("4_5lnup")]
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1620796045]
-
-[node name="Moth" parent="." unique_id=221353022 instance=ExtResource("4_65pnq")]
-position = Vector2(323, 295)
 
 [node name="Health" parent="." unique_id=637647616 instance=ExtResource("7_4nh8f")]
 position = Vector2(22, 24)

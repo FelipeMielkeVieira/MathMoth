@@ -14,17 +14,56 @@ func _init() -> void:
 	var level: Level = Level.new()
 	level.number = 1
 	level.order = 1
+	level.contentList = [1]
 	level.waves = [
 		{
 			"order": 1,
-			"interval": 6,
-			"enemies": ["Spider", "Spider"]
-		},
-		{
-			"order": 2,
-			"interval": 6,
-			"enemies": ["Spider", "Spider"]
+			"interval": 2,
+			"enemies": ["Spider", "Spider"],
+			"contentDifficultyList": [
+				[1]
+			]
 		}
+		#{
+			#"order": 2,
+			#"interval": 6,
+			#"enemies": ["Spider", "Spider", "Spider"],
+			#"contentDifficultyList": [
+				#[1]
+			#]
+		#},
+		#{
+			#"order": 3,
+			#"interval": 4,
+			#"enemies": ["Spider", "Spider"],
+			#"contentDifficultyList": [
+				#[1]
+			#]
+		#},
+		#{
+			#"order": 4,
+			#"interval": 6,
+			#"enemies": ["Spider", "Spider", "Spider", "Spider"],
+			#"contentDifficultyList": [
+				#[1]
+			#]
+		#},
+		#{
+			#"order": 5,
+			#"interval": 4,
+			#"enemies": ["Spider", "Spider", "Spider"],
+			#"contentDifficultyList": [
+				#[1]
+			#]
+		#},
+		#{
+			#"order": 6,
+			#"interval": 3,
+			#"enemies": ["Spider", "Spider"],
+			#"contentDifficultyList": [
+				#[1]
+			#]
+		#}
 	]
 	levels.append(level)
 
@@ -39,3 +78,9 @@ func returnLevel(number: int) -> Level:
 func returnEnemyPath(enemyName: String) -> String:
 	if enemyName == "Spider": return "res://Scenes/Characters/Spider/Spider.tscn"
 	return ""
+
+func createDefaultLevelSave() -> LevelSave:
+	var levelSave: LevelSave = LevelSave.new()
+	
+	levelSave.currentLevelNumber = 1
+	return levelSave

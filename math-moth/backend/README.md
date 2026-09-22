@@ -62,3 +62,35 @@ Depois de treinar, o script grava o `.onnx` e o `.pt` diretamente em `model/`.
 
 - Os scripts em `tests/` podem ser usados para validar o endpoint localmente.
 - Os utilitários em `debug/` ajudam a investigar problemas de exportação e OCR.
+
+## Como gerar e distribuir o Executável (.EXE)
+
+Para que os jogadores não precisem ter o Python instalado, o backend foi adaptado para ser compilado em um único arquivo `.exe` (via PyInstaller). 
+
+### 1. Gerando o Executável
+
+Sempre que você fizer alterações na API (`app.py`), você precisa regerar o executável:
+
+1. Abra o terminal em `math-moth/backend` e ative sua virtualenv.
+2. Certifique-se de que a dependência obrigatória está instalada:
+   ```powershell
+   pip install python-multipart pyinstaller
+   ```
+3. Execute o comando de build:
+   ```powershell
+   pyinstaller --name mathmoth_backend --onefile --add-data "model;model" main.py
+   ```
+4. O arquivo gerado estará em `math-moth/backend/dist/mathmoth_backend.exe`.
+
+> **Nota:** Durante o desenvolvimento (no Godot Editor), o próprio jogo já procurará o arquivo neste caminho (`backend/dist/`) automaticamente.
+
+### 2. Exportando junto com o Jogo (Godot)
+
+Quando você for liberar a versão final (Build) do jogo para o cliente, o Godot não embute executáveis externos automaticamente dentro do seu `.pck`. Você deve fazer isso manualmente:
+
+1. Exporte o projeto pelo Godot (`Project -> Export...`) para uma pasta da sua escolha. Isso vai gerar os arquivos `MathMoth.exe` e `MathMoth.pck`.
+2. Vá até `math-moth/backend/dist/` e **copie** o `mathmoth_backend.exe`.
+3. **Cole** o arquivo `mathmoth_backend.exe` dentro da pasta onde você exportou o jogo (deixando-o na mesma pasta do `MathMoth.exe`).
+4. Compacte tudo em um `.zip` e envie para o jogador.
+
+Ao abrir o `MathMoth.exe`, o script `gameManager.gd` detectará o backend na mesma pasta, abrirá o servidor automaticamente, e encerrará a janela do servidor ao fechar o jogo.
