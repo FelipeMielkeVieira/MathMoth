@@ -8,6 +8,7 @@ extends Node2D
 # No futuro, trocar preload para carregar async
 const pausePopup = preload("uid://es7sjyaxdnf")
 const completeLevelPopup = preload("uid://dkjoxrgsjqyjh")
+const defeatLevelPopup = preload("uid://co15x2n0gd8md")
 var _currentOpenedPopup: Node2D
 var _currentOpenedPopupName: String = ""
 
@@ -297,6 +298,10 @@ func _togglePopup(popupName: String):
 		
 	if popupName == "Complete": 
 		popup = completeLevelPopup.instantiate()
+		popup.goToMainMenu.connect(_goToMainMenuMethod)
+	
+	if popupName == "Defeat":
+		popup = defeatLevelPopup.instantiate()
 		popup.goToMainMenu.connect(_goToMainMenuMethod)
 	
 	popupCanvas.add_child(popup)
