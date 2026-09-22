@@ -46,11 +46,11 @@ func stopAPI() -> void:
 	if backend_pid <= 0:
 		return
 
-	if not OS.is_process_running(backend_pid):
-		backend_pid = -1
-		return
+	if OS.get_name() == "Windows":
+		OS.execute("taskkill", ["/PID", str(backend_pid), "/T", "/F"])
+	elif OS.is_process_running(backend_pid):
+		OS.kill(backend_pid)
 
-	OS.kill(backend_pid)
 	backend_pid = -1
 
 func _notification(what: int) -> void:
