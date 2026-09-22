@@ -5,10 +5,9 @@ extends Node2D
 
 @onready var popupCanvas: CanvasLayer = $UIPopupCanvas
 
-# No futuro, trocar preload para carregar async
-const pausePopup = preload("uid://es7sjyaxdnf")
-const completeLevelPopup = preload("uid://dkjoxrgsjqyjh")
-const defeatLevelPopup = preload("uid://co15x2n0gd8md")
+const pausePopup: PackedScene = preload("res://Scenes/UI/Popups/PausePopup/PausePopup.tscn")
+const completeLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/CompleteLevelPopup/CompleteLevelPopup.tscn")
+const defeatLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/DefeatLevelPopup/DefeatLevelPopup.tscn")
 var _currentOpenedPopup: Node2D
 var _currentOpenedPopupName: String = ""
 
@@ -91,6 +90,7 @@ func _ready() -> void:
 	
 	## Connects the Moth's damage signal to the Health component
 	moth.takeDamage.connect(health.takeDamage)
+	health.death.connect(_levelDefeat)
 	
 	_configureImageRecongition()
 	_createImage()
@@ -276,7 +276,30 @@ func _completeLevelAnimationFinished() -> void:
 	finishingLevel = false
 	_togglePopup("Complete")
 
+func _levelDefeat() -> void:
+	var mothTween := create_tween()
+	
+	mothTween.set_trans(Tween.TRANS_QUAD)
+	mothTween.set_ease(Tween.EASE_IN_OUT)
+	
+	mothTween.tween_property(
+		moth,
+		"global_position",
+		mothFinalPosition.global_position,
+		levelEndAnimationDuration
+	)
+	
+	mothTween.finished.connect(
+		_levelDefeatAnimationFinished
+	)
+
+func _levelDefeatAnimationFinished() -> void:
+	_togglePopup("Defeat")
+
 #region PopupHandling
+
+func _loadPopups() -> void:
+	pass
 
 ## Opens a Popup inside the UIPopupCanvas layer, and pauses the game
 ## PopupNames: {Pause, Complete, Defeat}

@@ -10,7 +10,7 @@ enum State {
 
 var state: State = State.NORMAL
 var attackDirection: Vector2
-@export var speed: float = 60.0
+@export var speed: float = 30.0
 @export var attackSpeed: float = 250.0
 
 @export var horizontalSpeed: float = 40.0

@@ -23,15 +23,15 @@ func _init() -> void:
 			"contentDifficultyList": [
 				[1]
 			]
+		},
+		{
+			"order": 2,
+			"interval": 6,
+			"enemies": ["Spider", "Spider", "Spider"],
+			"contentDifficultyList": [
+				[1]
+			]
 		}
-		#{
-			#"order": 2,
-			#"interval": 6,
-			#"enemies": ["Spider", "Spider", "Spider"],
-			#"contentDifficultyList": [
-				#[1]
-			#]
-		#},
 		#{
 			#"order": 3,
 			#"interval": 4,

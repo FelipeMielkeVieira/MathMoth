@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://jqx1fowrqiys" path="res://Assets/Sprites/UI/Icons/BugHunters.png" id="2_l760s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpnal"]
-bg_color = Color(0.00133512, 0.014849561, 0.09695249, 1)
+bg_color = Color(0, 0.105882354, 0.14117648, 1)
 
 [node name="InitialLoadingScreen" type="Control" unique_id=1211141891]
 layout_mode = 3

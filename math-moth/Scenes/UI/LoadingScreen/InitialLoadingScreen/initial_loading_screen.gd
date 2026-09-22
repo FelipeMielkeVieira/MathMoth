@@ -4,7 +4,7 @@ signal finished
 
 @onready var initializationPanel: Control = $MainPanel/InitializationPanel
 
-@export var minimumDuration: float = 1.5
+@export var minimumDuration: float = 3.0
 @export var fadeDuration: float = 2.0
 
 var _minimumTimeFinished := false

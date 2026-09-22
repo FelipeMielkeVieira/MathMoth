@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://d1x1d2qf3akev"]
+
+[ext_resource type="Texture2D" uid="uid://3btopxyvccgx" path="res://Assets/Sprites/UI/BackModal.png" id="1_mitrg"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mitrg"]
+texture = ExtResource("1_mitrg")
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxTexture_mitrg")

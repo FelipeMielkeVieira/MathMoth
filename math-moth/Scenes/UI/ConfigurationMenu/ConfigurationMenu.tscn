@@ -2,8 +2,11 @@
 
 [ext_resource type="Script" uid="uid://d1aebtuciapx5" path="res://Scenes/UI/ConfigurationMenu/configuration_menu.gd" id="1_p38h8"]
 [ext_resource type="Texture2D" uid="uid://d0lpxva4pw1ax" path="res://Assets/Sprites/UI/MainMenu.png" id="2_mg3fs"]
+[ext_resource type="Theme" uid="uid://d1x1d2qf3akev" path="res://Assets/Themes/BackModalTheme.tres" id="3_6loya"]
 [ext_resource type="Theme" uid="uid://cwuix6k8mu3c2" path="res://Assets/Themes/MainMenuButtons.tres" id="3_7c3pd"]
+[ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="4_5oatj"]
 [ext_resource type="Theme" uid="uid://duadbochgxhqk" path="res://Assets/Themes/ComboBoxTheme.tres" id="4_6loya"]
+[ext_resource type="Theme" uid="uid://bga3e4glya8hg" path="res://Assets/Themes/CheckboxTheme.tres" id="6_3f8ke"]
 
 [node name="ConfigurationMenu" type="Control" unique_id=528024759]
 layout_mode = 3
@@ -36,6 +39,7 @@ anchor_bottom = 0.42777777
 offset_bottom = 23.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("3_6loya")
 
 [node name="WindowTitle" type="Label" parent="MainPanel/WindowBlock" unique_id=1636486057]
 layout_mode = 1
@@ -45,7 +49,8 @@ anchor_top = 0.08325008
 anchor_right = 0.9185304
 anchor_bottom = 0.29970044
 offset_bottom = -1.5258789e-05
-theme_override_font_sizes/font_size = 14
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 24
 text = "Tela"
 metadata/_edit_use_anchors_ = true
 
@@ -71,7 +76,8 @@ anchor_bottom = 0.6097561
 offset_top = -0.013008118
 offset_right = 0.038726807
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 8
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 14
 text = "Resolução:"
 autowrap_trim_flags = 128
 metadata/_edit_use_anchors_ = true
@@ -83,7 +89,8 @@ anchor_left = 0.09372661
 anchor_top = 0.29017264
 anchor_right = 0.45548508
 anchor_bottom = 0.39837396
-theme_override_font_sizes/font_size = 8
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 14
 text = "Modo:"
 metadata/_edit_use_anchors_ = true
 
@@ -111,7 +118,8 @@ anchor_bottom = 0.8292683
 offset_top = -0.013008118
 offset_right = 0.038726807
 grow_horizontal = 0
-theme_override_font_sizes/font_size = 8
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 14
 text = "Habilitar VSync:"
 autowrap_trim_flags = 128
 metadata/_edit_use_anchors_ = true
@@ -123,6 +131,7 @@ anchor_top = 0.6910569
 anchor_right = 0.9444444
 anchor_bottom = 0.88617885
 mouse_default_cursor_shape = 2
+theme = ExtResource("6_3f8ke")
 metadata/_edit_use_anchors_ = true
 
 [node name="MainMenuButton" type="Button" parent="MainPanel" unique_id=242817351]

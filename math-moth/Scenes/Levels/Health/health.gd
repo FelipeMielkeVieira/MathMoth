@@ -5,6 +5,7 @@ extends Node2D
 @onready var heart03: AnimatedSprite2D = $Heart03
 
 var life: int = 3
+signal death
 
 func _ready() -> void:
 	heart01.hide()
@@ -51,4 +52,6 @@ func takeDamage() -> void:
 	if life == 1:
 		life -= 1
 		heart01.play("damage")
+		
+		death.emit()
 		return
