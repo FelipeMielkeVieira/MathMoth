@@ -23,6 +23,8 @@ var _currentEnemies: Array[Enemy]
 ## Last Spawn point number to be used. Used to not repeat the same spawn twice
 var _lastSpawnUsed: int = 0
 
+@onready var enemies: Node2D = $Enemies
+
 signal finishLevelSignal
 
 ## Starts the Spawner
@@ -113,7 +115,7 @@ func _spawnEnemy() -> void:
 		if wave["order"] == _currentWave:
 			contentDifficulties = wave.contentDifficultyList[contentIndex - 1]
 	enemy.setup(contentNumber, contentDifficulties)
-	$"../Enemies".add_child(enemy)
+	enemies.add_child(enemy)
 
 	enemy.global_position = spawnPoint.global_position
 	_enemiesToSpawn.remove_at(0)
@@ -125,9 +127,12 @@ func _on_spawn_timer_timeout() -> void:
 	else:
 		if len(_enemiesToSpawn) > 0:
 			_spawnEnemy()
-		elif $"../Enemies".get_child_count() == 0:
+		elif enemies.get_child_count() == 0:
 			_currentWave += 1
 			_startWave(_currentWave)
+
+func returnEnemies() -> Array[Node]:
+	return enemies.get_children()
 
 func _finishLevel() -> void:
 	finishLevelSignal.emit()

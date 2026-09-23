@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://ctabc4famtc2m"]
+
+[ext_resource type="Script" uid="uid://cn8qd3hp0cs6j" path="res://Scenes/Levels/PainterCanvas/painter_canvas.gd" id="1_dbq7t"]
+
+[node name="PainterCanvas" type="Node2D" unique_id=224228401]
+script = ExtResource("1_dbq7t")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2032943905]
+layer = 2
+
+[node name="PainterImage" type="Sprite2D" parent="CanvasLayer" unique_id=1601903276]
+position = Vector2(321, 180)

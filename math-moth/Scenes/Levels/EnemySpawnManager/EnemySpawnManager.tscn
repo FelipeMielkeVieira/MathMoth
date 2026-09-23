@@ -26,4 +26,6 @@ position = Vector2(511, -63)
 [node name="SpawnTimer" type="Timer" parent="." unique_id=1705745113]
 wait_time = 4.0
 
+[node name="Enemies" type="Node2D" parent="." unique_id=472145913]
+
 [connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

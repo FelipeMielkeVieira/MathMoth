@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dvd3ip2fkp3cj" path="res://Scenes/UI/LoadingScreen/InitialLoadingScreen/initial_loading_screen.gd" id="1_l760s"]
 [ext_resource type="FontFile" uid="uid://c6e6d1k88nsx2" path="res://Assets/Fonts/PixelPurl.ttf" id="2_2euld"]
 [ext_resource type="Texture2D" uid="uid://jqx1fowrqiys" path="res://Assets/Sprites/UI/Icons/BugHunters.png" id="2_l760s"]
+[ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="4_h07dp"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bpnal"]
 bg_color = Color(0, 0.105882354, 0.14117648, 1)
@@ -52,5 +53,18 @@ text = "BugHunters"
 horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
+
+[node name="SkipLabel" type="Label" parent="MainPanel" unique_id=449257472]
+visible = false
+layout_mode = 0
+offset_left = 358.0
+offset_top = 326.0
+offset_right = 624.0
+offset_bottom = 349.0
+theme = ExtResource("4_h07dp")
+theme_override_font_sizes/font_size = 16
+text = "Pressione novamente para pular..."
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [connection signal="timeout" from="StartTimer" to="." method="_on_start_timer_timeout"]

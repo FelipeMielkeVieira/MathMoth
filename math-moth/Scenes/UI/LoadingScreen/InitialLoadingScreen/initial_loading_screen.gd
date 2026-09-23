@@ -3,6 +3,7 @@ extends Control
 signal finished
 
 @onready var initializationPanel: Control = $MainPanel/InitializationPanel
+@onready var skipLabel: Label = $MainPanel/SkipLabel
 
 @export var minimumDuration: float = 3.0
 @export var fadeDuration: float = 2.0
@@ -12,6 +13,7 @@ var _gameInitialized := false
 var _finished := false
 
 func _ready() -> void:
+	skipLabel.hide()
 	initializationPanel.modulate.a = 0
 	
 	if not GameManager.initializationFinished.is_connected(_onGameInitialized):
@@ -65,3 +67,19 @@ func _tryFinish() -> void:
 	
 	await fadeOutTween.finished
 	finished.emit()
+
+func _forceSkip() -> void:
+	if _finished:
+		return
+	
+	if not _gameInitialized:
+		return
+	
+	_finished = true
+	finished.emit()
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+			if !skipLabel.visible: skipLabel.visible = true
+			else: _forceSkip()

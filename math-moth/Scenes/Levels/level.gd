@@ -1,8 +1,5 @@
 extends Node2D
 
-## Image to be painted
-@onready var painterImage: Sprite2D = $CanvasLayer/PainterImage
-
 @onready var popupCanvas: CanvasLayer = $UIPopupCanvas
 
 const pausePopup: PackedScene = preload("res://Scenes/UI/Popups/PausePopup/PausePopup.tscn")
@@ -21,14 +18,8 @@ var _currentOpenedPopupName: String = ""
 ## Position where the moth should stop at the end of the level
 @onready var mothFinalPosition: Marker2D = $MothFinalPosition
 
-# Variables used for the numeral painting
-@export var paintColor: Color = Color.RED
-@export var imgSize: Vector2i = Vector2i(600, 360)
-@export var brushSize: int = 2
-
 ## Scene used to spawn the enemies of the current level
 @onready var enemySpawnManager: Node2D = $EnemySpawnManager
-@onready var enemies: Node2D = $Enemies
 @onready var moth: CharacterBody2D = $Moth
 @onready var health: Node2D = $Health
 
@@ -48,8 +39,6 @@ var levelStarted: bool = false
 
 ## True while the final level animation is running
 var finishingLevel: bool = false
-
-var img: Image
 
 ## LevelNumber passed as a parameter in the setup method,
 ## when the Scene is created
@@ -93,7 +82,6 @@ func _ready() -> void:
 	health.death.connect(_levelDefeat)
 	
 	_configureImageRecongition()
-	_createImage()
 
 func _physics_process(delta: float) -> void:
 	if levelStarted or finishingLevel:
@@ -123,96 +111,20 @@ func _configureImageRecongition() -> void:
 		onRecognitionFailed
 	)
 
-## Creates the painter Image Canvas
-func _createImage() -> void:
-	img = Image.create_empty(
-		imgSize.x,
-		imgSize.y,
-		false,
-		Image.FORMAT_RGBA8
-	)
-	
-	painterImage.texture = ImageTexture.create_from_image(img)
-
-## Clears the painter Image
-func _clearImage() -> void:
-	img.fill(Color.TRANSPARENT)
-	painterImage.texture.update(img)
-
-## Paints a position in the current painter Image
-func _paint(pos: Vector2i) -> void:
-	img.fill_rect(
-		Rect2i(pos, Vector2i(1, 1)).grow(brushSize),
-		paintColor
-	)
-
 func _input(event: InputEvent) -> void:
 	## Pressing Esc to toggle pause
 	if event.is_action_pressed("ui_cancel"):
 		_togglePopup("Pause")
 		get_viewport().set_input_as_handled()
-	
-	## When clicking on MouseLeft, paints the position clicked
-	if event is InputEventMouseButton:
-		if (
-			event.is_pressed()
-			and not event.is_echo()
-			and event.button_index == MOUSE_BUTTON_LEFT
-		):
-			var localPosition = to_local(event.position)
-			
-			var imgPosition = (
-				localPosition
-				- painterImage.position
-				+ painterImage.get_rect().size / 2.0
-			)
-			
-			_paint(imgPosition)
-			painterImage.texture.update(img)
-	
-	
-	## When dragging the MouseLeft, also paints
-	## the whole area dragged
-	if event is InputEventMouseMotion:
-		if event.button_mask == MOUSE_BUTTON_LEFT:
-			var localPosition = to_local(event.position)
-			
-			var imgPosition = (
-				localPosition
-				- painterImage.position
-				+ painterImage.get_rect().size / 2.0
-			)
-			
-			if event.relative.length_squared() > 0:
-				var num := ceili(event.relative.length())
-				var targetPos = imgPosition - event.relative
-				
-				for i in num:
-					imgPosition = imgPosition.move_toward(
-						targetPos,
-						1.0
-					)
-					
-					_paint(imgPosition)
-			
-			painterImage.texture.update(img)
-	
-	
-	## When pressing enter, submits the Image to recognition
-	if event.is_action_pressed("Submit"):
-		ImageRecognitionService.recognize(
-			img.duplicate()
-		)
 
 ## Image recognition has completed successfully
 func onRecognitionCompleted(number: String) -> void:
 	print(number)
-	
-	_clearImage()
 	_resolveEquation(int(number))
 
 func _resolveEquation(number: int) -> void:
-	for enemy in enemies.get_children():
+	var enemies = enemySpawnManager.returnEnemies()
+	for enemy in enemies:
 		var equation: Equation = enemy.returnEquationObject()
 		
 		if equation.answer == number:
@@ -222,7 +134,6 @@ func _resolveEquation(number: int) -> void:
 ## Image recognition returned an error
 func onRecognitionFailed(number: String) -> void:
 	print(number)
-	_clearImage()
 
 ## Called by EnemySpawnManager when the level is completed
 func _levelCompleted() -> void:

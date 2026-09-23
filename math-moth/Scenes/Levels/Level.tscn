@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://byvngpy4y2lch" path="res://Scenes/Levels/EnemySpawnManager/EnemySpawnManager.tscn" id="4_5lnup"]
 [ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Characters/Moth/Moth.tscn" id="4_65pnq"]
 [ext_resource type="Texture2D" uid="uid://cdhyrk5g22uqm" path="res://Assets/Sprites/Background/Background01/Top.png" id="4_d3u4r"]
+[ext_resource type="PackedScene" uid="uid://ctabc4famtc2m" path="res://Scenes/Levels/PainterCanvas/painterCanvas.tscn" id="6_etd3f"]
 [ext_resource type="PackedScene" uid="uid://cylottglomqys" path="res://Scenes/Levels/Health/Health.tscn" id="7_4nh8f"]
 
 [node name="Level" type="Node2D" unique_id=866843533]
@@ -43,18 +44,12 @@ position = Vector2(320, 288)
 [node name="MothFinalPosition" type="Marker2D" parent="." unique_id=1040200981]
 position = Vector2(320, 181)
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1252899728]
-layer = 2
-
-[node name="PainterImage" type="Sprite2D" parent="CanvasLayer" unique_id=533534878]
-position = Vector2(321, 180)
+[node name="PainterCanvas" parent="." unique_id=2032943905 instance=ExtResource("6_etd3f")]
 
 [node name="UIPopupCanvas" type="CanvasLayer" parent="." unique_id=1125836940]
 layer = 3
 
 [node name="EnemySpawnManager" parent="." unique_id=984700691 instance=ExtResource("4_5lnup")]
-
-[node name="Enemies" type="Node2D" parent="." unique_id=1620796045]
 
 [node name="Health" parent="." unique_id=637647616 instance=ExtResource("7_4nh8f")]
 position = Vector2(22, 24)
