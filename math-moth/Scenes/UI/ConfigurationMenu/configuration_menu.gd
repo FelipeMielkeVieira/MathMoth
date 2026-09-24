@@ -7,6 +7,7 @@ extends Control
 @onready var _resolutionComboBox: OptionButton = $MainPanel/WindowBlock/ResolutionComboBox
 
 @onready var vsyncCheckbox: CheckBox = $MainPanel/WindowBlock/VSyncCheckbox
+@onready var typingModeCheckbox: CheckBox = $MainPanel/GameplayBlock/TypingModeCheckbox
 
 signal changeToMainMenu
 
@@ -51,6 +52,10 @@ func _getPlayerConfiguration() -> void:
 	# VSync
 	if playerConfig.vsyncOn: vsyncCheckbox.button_pressed = true
 	else: vsyncCheckbox.button_pressed = false
+	
+	# Typing Mode
+	if playerConfig.enableEquationTyping: typingModeCheckbox.button_pressed = true
+	else: typingModeCheckbox.button_pressed = false
 
 func _configureScreenModeComboBox(windowMode: Constants.WindowMode) -> void:
 	for screenMode in _screenModeList:
@@ -109,6 +114,9 @@ func _selectResolutionComboBox(resolution: Vector2i = Vector2i.ZERO):
 	if resolution == Vector2i.ZERO:
 		_resolutionComboBox.select(0)
 
+func _on_button_pressed() -> void:
+	changeToMainMenu.emit()
+
 ## Changes the game resolution when the ComboBox changes its selection
 func _on_resolution_combo_box_item_selected(index: int) -> void:
 	_changeResolution(index)
@@ -152,5 +160,9 @@ func _on_v_sync_checkbox_toggled(toggled_on: bool) -> void:
 	playerConfig.vsyncOn = toggled_on
 	GameManager.setConfiguration(playerConfig)
 
-func _on_button_pressed() -> void:
-	changeToMainMenu.emit()
+func _on_typing_mode_checkbox_toggled(toggled_on: bool) -> void:
+	# Saving to GameManager
+	## Configuration object got from GameManager
+	var playerConfig: Configuration = GameManager.getConfiguration()
+	playerConfig.enableEquationTyping = toggled_on
+	GameManager.setConfiguration(playerConfig)

@@ -13,6 +13,7 @@ static func createDefaultConfig() -> Configuration:
 	newConfig.windowMode = Constants.WindowMode.FULLSCREEN
 	newConfig.resolution = DisplayServer.screen_get_size()
 	newConfig.vsyncOn = true
+	newConfig.enableEquationTyping = false
 	
 	return newConfig
 

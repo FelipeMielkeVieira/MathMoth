@@ -29,6 +29,18 @@ grow_vertical = 2
 position = Vector2(320, 180)
 texture = ExtResource("2_mg3fs")
 
+[node name="MainMenuButton" type="Button" parent="MainPanel" unique_id=242817351]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0453125
+anchor_top = 0.047222223
+anchor_right = 0.2390625
+anchor_bottom = 0.125
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_7c3pd")
+text = "Voltar"
+metadata/_edit_use_anchors_ = true
+
 [node name="WindowBlock" type="Panel" parent="MainPanel" unique_id=1364257861]
 layout_mode = 1
 anchors_preset = -1
@@ -36,7 +48,8 @@ anchor_left = 0.0484375
 anchor_top = 0.15
 anchor_right = 0.3578125
 anchor_bottom = 0.42777777
-offset_bottom = 23.0
+offset_right = 2.0
+offset_bottom = 30.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("3_6loya")
@@ -134,19 +147,58 @@ mouse_default_cursor_shape = 2
 theme = ExtResource("6_3f8ke")
 metadata/_edit_use_anchors_ = true
 
-[node name="MainMenuButton" type="Button" parent="MainPanel" unique_id=242817351]
+[node name="GameplayBlock" type="Panel" parent="MainPanel" unique_id=1675266494]
+layout_mode = 0
+offset_left = 244.0
+offset_top = 54.0
+offset_right = 544.0
+offset_bottom = 184.0
+theme = ExtResource("3_6loya")
+
+[node name="GameplayTitle" type="Label" parent="MainPanel/GameplayBlock" unique_id=102605399]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.0453125
-anchor_top = 0.047222223
-anchor_right = 0.2390625
-anchor_bottom = 0.125
-mouse_default_cursor_shape = 2
-theme = ExtResource("3_7c3pd")
-text = "Voltar"
+anchor_left = 0.07987221
+anchor_top = 0.08325008
+anchor_right = 0.9185304
+anchor_bottom = 0.29970044
+offset_bottom = -1.5258789e-05
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 24
+text = "Jogabilidade"
 metadata/_edit_use_anchors_ = true
 
+[node name="TypingModeLabel" type="Label" parent="MainPanel/GameplayBlock" unique_id=2058001593]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07999997
+anchor_top = 0.3176792
+anchor_right = 0.74987084
+anchor_bottom = 0.4175791
+offset_top = -0.013008118
+offset_right = 0.038726807
+grow_horizontal = 0
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 14
+text = "Habilitar Modo de Digitação:"
+autowrap_trim_flags = 128
+metadata/_edit_use_anchors_ = true
+
+[node name="TypingModeCheckbox" type="CheckBox" parent="MainPanel/GameplayBlock" unique_id=969913324]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.81737375
+anchor_top = 0.27692303
+anchor_right = 0.9385858
+anchor_bottom = 0.47204494
+offset_right = -11.363617
+offset_bottom = -0.36585236
+mouse_default_cursor_shape = 2
+theme = ExtResource("6_3f8ke")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="MainPanel/MainMenuButton" to="." method="_on_button_pressed"]
 [connection signal="item_selected" from="MainPanel/WindowBlock/ResolutionComboBox" to="." method="_on_resolution_combo_box_item_selected"]
 [connection signal="item_selected" from="MainPanel/WindowBlock/ScreenModeComboBox" to="." method="_on_screen_mode_combo_box_item_selected"]
 [connection signal="toggled" from="MainPanel/WindowBlock/VSyncCheckbox" to="." method="_on_v_sync_checkbox_toggled"]
-[connection signal="pressed" from="MainPanel/MainMenuButton" to="." method="_on_button_pressed"]
+[connection signal="toggled" from="MainPanel/GameplayBlock/TypingModeCheckbox" to="." method="_on_typing_mode_checkbox_toggled"]

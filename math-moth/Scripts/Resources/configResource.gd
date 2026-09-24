@@ -7,3 +7,6 @@ class_name Configuration
 @export var resolution: Vector2i = Vector2i.ZERO
 ## Boolean value defining if the VSync config is checked
 @export var vsyncOn: bool = true
+
+## Boolean value defining if the current player is using the Type function instead of painting (on Level)
+@export var enableEquationTyping: bool = false

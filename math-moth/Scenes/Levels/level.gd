@@ -8,6 +8,10 @@ const defeatLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/DefeatLeve
 var _currentOpenedPopup: Node2D
 var _currentOpenedPopupName: String = ""
 
+@onready var equationResolve: Node2D = $EquationResolve
+const painterCanvas = preload("res://Scenes/Levels/PainterCanvas/painterCanvas.tscn")
+const typingCanvas = preload("res://Scenes/Levels/TypingCanvas/TypingCanvas.tscn")
+
 @onready var background: Parallax2D = $Background
 @onready var backgroundFloor: Sprite2D = $Floor
 @onready var backgroundCeiling: Sprite2D = $Ceiling
@@ -68,6 +72,9 @@ func _on_start_level_timer_timeout() -> void:
 
 ## Called on Scene's instantiation
 func _ready() -> void:
+	
+	_createEquationCanvas()
+	
 	## Gets the current Level info through the LevelService
 	levelInfo = LevelService.returnLevel(levelNumber)
 	
@@ -82,6 +89,16 @@ func _ready() -> void:
 	health.death.connect(_levelDefeat)
 	
 	_configureImageRecongition()
+
+func _createEquationCanvas() -> void:
+	## Based on the configuration, enables painting or typing
+	var configuration: Configuration = GameManager.getConfiguration()
+	var canvas: Node2D = null
+	
+	if configuration.enableEquationTyping: canvas = typingCanvas.instantiate()
+	else: canvas = painterCanvas.instantiate()
+	
+	if canvas: equationResolve.add_child(canvas)
 
 func _physics_process(delta: float) -> void:
 	if levelStarted or finishingLevel:

@@ -5,7 +5,7 @@
 [node name="PainterCanvas" type="Node2D" unique_id=224228401]
 script = ExtResource("1_dbq7t")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2032943905]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=418889391]
 layer = 2
 
 [node name="PainterImage" type="Sprite2D" parent="CanvasLayer" unique_id=1601903276]

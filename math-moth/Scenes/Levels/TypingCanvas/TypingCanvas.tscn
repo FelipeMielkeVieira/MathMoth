@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cltmuvihlo1wu"]
+
+[ext_resource type="Script" uid="uid://csn8lje1bkjyi" path="res://Scenes/Levels/TypingCanvas/typing_canvas.gd" id="1_4yw67"]
+[ext_resource type="Texture2D" uid="uid://dtcp1p0qyvkf6" path="res://Assets/Sprites/Background/WriteBackground/Roll.png" id="1_eesax"]
+
+[node name="TypingCanvas" type="Node2D" unique_id=1136312708]
+script = ExtResource("1_4yw67")
+
+[node name="Background" type="Parallax2D" parent="." unique_id=2090287622]
+repeat_size = Vector2(0, 163)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=790120793]
+position = Vector2(320, 114)
+texture = ExtResource("1_eesax")
