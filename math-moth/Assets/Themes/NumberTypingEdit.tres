@@ -1,0 +1,35 @@
+[gd_resource type="Theme" format=3 uid="uid://cd4m6g34pobb"]
+
+[ext_resource type="FontFile" uid="uid://c6e6d1k88nsx2" path="res://Assets/Fonts/PixelPurl.ttf" id="1_ba66k"]
+
+[sub_resource type="DPITexture" id="DPITexture_2awor"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><path fill=\"#fff\" fill-opacity=\".75\" d=\"m1 3 2-2 5 5 5-5 2 2-5 5 5 5-2 2-5-5-5 5-2-2 5-5z\"/></svg>
+"
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4yw67"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pgyhw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_yx7vf"]
+
+[resource]
+default_font = ExtResource("1_ba66k")
+default_font_size = 64
+LineEdit/colors/caret_color = Color(0.95, 0.95, 0.95, 1)
+LineEdit/colors/clear_button_color = Color(0.875, 0.875, 0.875, 1)
+LineEdit/colors/clear_button_color_pressed = Color(1, 1, 1, 1)
+LineEdit/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+LineEdit/colors/font_outline_color = Color(0, 0, 0, 1)
+LineEdit/colors/font_placeholder_color = Color(0.875, 0.875, 0.875, 0.6)
+LineEdit/colors/font_selected_color = Color(1, 1, 1, 1)
+LineEdit/colors/font_uneditable_color = Color(0.875, 0.875, 0.875, 0.5)
+LineEdit/colors/selection_color = Color(0.5, 0.5, 0.5, 1)
+LineEdit/constants/caret_width = 1
+LineEdit/constants/minimum_character_width = 4
+LineEdit/constants/outline_size = 0
+LineEdit/font_sizes/font_size = 64
+LineEdit/fonts/font = ExtResource("1_ba66k")
+LineEdit/icons/clear = SubResource("DPITexture_2awor")
+LineEdit/styles/focus = SubResource("StyleBoxEmpty_4yw67")
+LineEdit/styles/normal = SubResource("StyleBoxEmpty_pgyhw")
+LineEdit/styles/read_only = SubResource("StyleBoxEmpty_yx7vf")

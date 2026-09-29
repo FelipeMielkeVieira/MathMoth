@@ -19,7 +19,7 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.334375
-anchor_top = 0.24444444
+anchor_top = 0.22222222
 anchor_right = 0.675
 anchor_bottom = 0.675
 metadata/_edit_use_anchors_ = true
@@ -28,9 +28,9 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.15596332
-anchor_top = 0.051612902
+anchor_top = 0.049079753
 anchor_right = 0.8165138
-anchor_bottom = 0.2
+anchor_bottom = 0.19746687
 theme_override_font_sizes/font_size = 14
 text = "Derrota!"
 horizontal_alignment = 1
@@ -50,16 +50,50 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="RestartLevelButton" type="Button" parent="BackgroundPanel/MainPanel" unique_id=192567064]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.014285673
+anchor_top = -1.2444556
+anchor_right = 0.6381389
+anchor_bottom = -1.0842799
+offset_left = 38.885723
+offset_top = 258.84625
+offset_right = 38.885727
+offset_bottom = 258.84625
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_0h0ds")
+text = "Reiniciar"
+metadata/_edit_use_anchors_ = true
+
+[node name="LevelSelectionButton" type="Button" parent="BackgroundPanel/MainPanel" unique_id=826007122]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.17300142
+anchor_top = -2.4368188
+anchor_right = 0.4508518
+anchor_bottom = -2.276643
+offset_left = 79.71431
+offset_top = 485.20148
+offset_right = 79.71431
+offset_bottom = 485.20148
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_0h0ds")
+text = "Seleção de Níveis"
+metadata/_edit_use_anchors_ = true
+
 [node name="MainMenuButton" type="Button" parent="BackgroundPanel/MainPanel" unique_id=617274852]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.18348624
-anchor_top = 0.70967746
-anchor_right = 0.82568806
-anchor_bottom = 0.87741935
+anchor_left = 0.19266056
+anchor_top = 0.73619634
+anchor_right = 0.8348624
+anchor_bottom = 0.9039382
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_0h0ds")
 text = "Menu Principal"
 metadata/_edit_use_anchors_ = true
 
+[connection signal="pressed" from="BackgroundPanel/MainPanel/RestartLevelButton" to="." method="_on_restart_level_button_pressed"]
+[connection signal="pressed" from="BackgroundPanel/MainPanel/LevelSelectionButton" to="." method="_on_level_selection_button_pressed"]
 [connection signal="pressed" from="BackgroundPanel/MainPanel/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

@@ -42,6 +42,9 @@ position = Vector2(320, 181)
 
 [node name="EquationResolve" type="Node2D" parent="." unique_id=1853736665]
 
+[node name="ResolvedNumberPosition" type="Marker2D" parent="." unique_id=1773996591]
+position = Vector2(320, 120)
+
 [node name="Moth" parent="." unique_id=221353022 instance=ExtResource("4_65pnq")]
 position = Vector2(320, 288)
 

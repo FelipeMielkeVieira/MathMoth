@@ -11,6 +11,8 @@ var _currentOpenedPopupName: String = ""
 @onready var equationResolve: Node2D = $EquationResolve
 const painterCanvas = preload("res://Scenes/Levels/PainterCanvas/painterCanvas.tscn")
 const typingCanvas = preload("res://Scenes/Levels/TypingCanvas/TypingCanvas.tscn")
+const numberAnimation = preload("res://Scenes/Levels/RecognizedNumberAnimation/RecognizedNumberAnimation.tscn")
+@onready var resolvedNumberPosition: Marker2D = $ResolvedNumberPosition
 
 @onready var background: Parallax2D = $Background
 @onready var backgroundFloor: Sprite2D = $Floor
@@ -95,7 +97,9 @@ func _createEquationCanvas() -> void:
 	var configuration: Configuration = GameManager.getConfiguration()
 	var canvas: Node2D = null
 	
-	if configuration.enableEquationTyping: canvas = typingCanvas.instantiate()
+	if configuration.enableEquationTyping: 
+		canvas = typingCanvas.instantiate()
+		canvas.answerSubmitted.connect(onTypingSubmit)
 	else: canvas = painterCanvas.instantiate()
 	
 	if canvas: equationResolve.add_child(canvas)
@@ -134,10 +138,22 @@ func _input(event: InputEvent) -> void:
 		_togglePopup("Pause")
 		get_viewport().set_input_as_handled()
 
+## Typing scene has returned/submitted a number
+func onTypingSubmit(number: int) -> void:
+	_numberAnimation(str(number))
+	_resolveEquation(int(number))
+
 ## Image recognition has completed successfully
 func onRecognitionCompleted(number: String) -> void:
 	print(number)
+	_numberAnimation(number)
 	_resolveEquation(int(number))
+
+func _numberAnimation(number: String) -> void:
+	var animation = numberAnimation.instantiate()
+	animation.setup(number)
+	animation.global_position = resolvedNumberPosition.global_position
+	add_child(animation)
 
 func _resolveEquation(number: int) -> void:
 	var enemies = enemySpawnManager.returnEnemies()
@@ -265,6 +281,9 @@ func _togglePopup(popupName: String):
 func _pauseMenuContinueGame() -> void:
 	get_tree().paused = false
 	_togglePopup("Pause")
+
+func _restartLevel() -> void:
+	pass
 
 ## Popups' signal to return to the main menu
 func _goToMainMenuMethod() -> void:

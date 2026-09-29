@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 signal takeDamage
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $Sprite2D
 
 func takeDamageFunction() -> void:
 	_play_hit_shake()

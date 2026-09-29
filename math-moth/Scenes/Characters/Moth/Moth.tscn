@@ -1,7 +1,72 @@
-[gd_scene format=3 uid="uid://lvd8wyochyle"]
+[gd_scene format=4 uid="uid://lvd8wyochyle"]
 
 [ext_resource type="Script" uid="uid://bt652sdb1pbwp" path="res://Scenes/Characters/Moth/moth.gd" id="1_0x7nx"]
-[ext_resource type="Texture2D" uid="uid://b7ceggqgc4nm1" path="res://Assets/Sprites/Personagens/ned.png" id="1_3rytf"]
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_4vaog"]
+_data = PackedByteArray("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")
+size_override = Vector2(192, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0x7nx"]
+atlas = SubResource("PortableCompressedTexture2D_4vaog")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l012q"]
+atlas = SubResource("PortableCompressedTexture2D_4vaog")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0rsh"]
+atlas = SubResource("PortableCompressedTexture2D_4vaog")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jxt3g"]
+atlas = SubResource("PortableCompressedTexture2D_4vaog")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_styyn"]
+atlas = SubResource("PortableCompressedTexture2D_4vaog")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xifpj"]
+atlas = SubResource("PortableCompressedTexture2D_4vaog")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hi73y"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0x7nx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l012q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0rsh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxt3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_styyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xifpj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_styyn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jxt3g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0rsh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l012q")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
 radius = 30.016663
@@ -9,9 +74,30 @@ radius = 30.016663
 [node name="Moth" type="CharacterBody2D" unique_id=221353022 groups=["Moth"]]
 script = ExtResource("1_0x7nx")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1356406284]
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1366717450]
+texture_filter = 1
 scale = Vector2(1.3, 1.3)
-texture = ExtResource("1_3rytf")
+sprite_frames = SubResource("SpriteFrames_hi73y")
+autoplay = "default"
+frame_progress = 0.9131098
+metadata/_aseprite_wizard_interface_config_ = {
+"animation_section": true,
+"pending_changes": {}
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": [],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "C:/Users/padrao/Documents/GitHub/MathMoth/Assets/Sprites/Personagens/Ned/ned-animation.ase",
+"source_uid": -1
+}
+metadata/_aseprite_wizard_source_file_hash_ = "2b4577226ca3d0775ac8604d317e0133"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1501558735]
 shape = SubResource("CircleShape2D_bhunq")

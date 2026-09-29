@@ -60,4 +60,4 @@ func _onRequestCompleted(result: int, response_code: int, _headers: PackedString
 		recognitionFailed.emit("API retornou uma resposta vazia")
 		return
 	
-	recognitionCompleted.emit("Resposta da API: " + digits)
+	recognitionCompleted.emit(digits)

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bo1xvr7ror307"]
+
+[ext_resource type="Script" uid="uid://xd6ellqg3o12" path="res://Scenes/Levels/RecognizedNumberAnimation/recognized_number_animation.gd" id="1_e1kqm"]
+[ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="1_flmf6"]
+
+[sub_resource type="Curve" id="Curve_bhunq"]
+_data = [Vector2(0.15425533, 1), 0.0, 0.0, 0, 0, Vector2(1, 0.04494381), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[node name="RecognizedNumberAnimation" type="Node2D" unique_id=884219069]
+script = ExtResource("1_e1kqm")
+
+[node name="NumberLabel" type="Label" parent="." unique_id=449483436]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_flmf6")
+theme_override_font_sizes/font_size = 120
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1984548643]
+emitting = false
+amount = 60
+lifetime = 6.0
+one_shot = true
+explosiveness = 1.0
+lifetime_randomness = 0.5
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 50.0
+initial_velocity_max = 100.0
+scale_amount_min = 2.0
+scale_amount_max = 2.0
+scale_amount_curve = SubResource("Curve_bhunq")
