@@ -18,6 +18,7 @@ var _gameInitialized: bool = false
 var _initialLoadingFinished: bool = false
 
 func _ready() -> void:
+	set_process(false)
 	_initialLoadingScene.finished.connect(_onInitialLoadingFinished)
 
 	GameManager.initializationFinished.connect(_onGameInitializationFinished)
@@ -63,6 +64,7 @@ func _process(_delta: float) -> void:
 				_loadingScreen = null
 			_currentLoadingScene = ""
 			_currentLoadingSceneParameters.clear()
+			set_process(false)
 
 ## Function used to change the main scene of the game, inside the SceneContainer
 ## Loads the scene asynchronously through the ResourceLoader, using the _process method after loading
@@ -81,6 +83,7 @@ func changeMainScene(newScenePath: String, loadingScreenEnabled: bool = false, p
 		ResourceLoader.load_threaded_request(newScenePath)
 		_currentLoadingScene = newScenePath
 		_currentLoadingSceneParameters = parameters
+		set_process(true)
 	else:
 		var newScene: Node = ResourceLoader.load(newScenePath).instantiate()
 		_configureSceneSignals(newScene, newScenePath)
@@ -105,6 +108,18 @@ func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 		newScene.selectLevel.connect(_selectLevel)
 	if newScenePath == _levelPath:
 		newScene.goToMainMenu.connect(_mainMenuScene)
+		newScene.goToLevelSelection.connect(_levelSelectionMenuScene)
+		newScene.restartLevelRequested.connect(_restartLevel)
+		newScene.goToOptions.connect(_optionsMenuScene)
+
+func _verifyBackingScene() -> bool:
+	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
+	
+	if currentPlayingLevel != null:
+		changeMainScene(_levelPath, true, {"levelNumber": currentPlayingLevel.levelInfo.number})
+		return true
+	
+	return false
 
 func _optionsMenuScene() -> void:
 	changeMainScene(_optionsMenuPath)
@@ -113,7 +128,11 @@ func _levelSelectionMenuScene() -> void:
 	changeMainScene(_levelSelectionMenuPath)
 
 func _mainMenuScene() -> void:
+	if _verifyBackingScene(): return
 	changeMainScene(_mainMenuPath)
 
 func _selectLevel(parameters: Dictionary) -> void:
 	changeMainScene(_levelPath, true, parameters)
+
+func _restartLevel(levelNumber: int) -> void:
+	changeMainScene(_levelPath, true, {"levelNumber": levelNumber})

@@ -16,8 +16,6 @@ signal initializationFinished
 var backend_pid: int = -1
 
 func init() -> void:
-	_currentPlayingLevelInfo = PlayingLevelInfo.new()
-	
 	_loadSave()
 	_runAPI()
 

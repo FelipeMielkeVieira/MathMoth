@@ -14,13 +14,6 @@ const typingCanvas = preload("res://Scenes/Levels/TypingCanvas/TypingCanvas.tscn
 const numberAnimation = preload("res://Scenes/Levels/RecognizedNumberAnimation/RecognizedNumberAnimation.tscn")
 @onready var resolvedNumberPosition: Marker2D = $ResolvedNumberPosition
 
-@onready var background: Parallax2D = $Background
-@onready var backgroundFloor: Sprite2D = $Floor
-@onready var backgroundCeiling: Sprite2D = $Ceiling
-
-## Position where the ceiling should stop at the end of the level
-@onready var ceilingFinalPosition: Marker2D = $CeilingFinalPosition
-
 ## Position where the moth should stop at the end of the level
 @onready var mothFinalPosition: Marker2D = $MothFinalPosition
 
@@ -29,22 +22,12 @@ const numberAnimation = preload("res://Scenes/Levels/RecognizedNumberAnimation/R
 @onready var moth: CharacterBody2D = $Moth
 @onready var health: Node2D = $Health
 
-## Initial speed of the background
-@export var initialBackgroundSpeed: float = 15.0
-
-## How quickly the background slows down when the level ends
-@export var levelEndDeceleration: float = 4.0
-
+@onready var backgroundCanvas: Node2D = $BackgroundCanvas
 ## Time used for the final ceiling/moth animation
 @export var levelEndAnimationDuration: float = 8.0
 
-var backgroundSpeed: float = initialBackgroundSpeed
-
 ## True while the normal gameplay is running
 var levelStarted: bool = false
-
-## True while the final level animation is running
-var finishingLevel: bool = false
 
 ## LevelNumber passed as a parameter in the setup method,
 ## when the Scene is created
@@ -54,26 +37,23 @@ var levelNumber: int = 0
 ## obtained in the _ready function
 var levelInfo: Level
 
-## Signal used to return to the MainMenu,
-## used on the PauseMenu
+## Signals used on popups to return to menus/restart level
 signal goToMainMenu
+signal goToLevelSelection
+signal goToOptions
+signal restartLevelRequested(levelNumber: int)
 
 ## Sets parameters before starting the Level
 func setup(parameters: Dictionary) -> void:
 	if parameters.has("levelNumber"):
 		levelNumber = parameters["levelNumber"]
 
-func _on_start_level_timer_timeout() -> void:
-	## Reset the background speed in case the level is restarted
-	backgroundSpeed = initialBackgroundSpeed
-	
-	finishingLevel = false
-	levelStarted = true
-	
-	enemySpawnManager.startup()
-
 ## Called on Scene's instantiation
 func _ready() -> void:
+	
+	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
+	if currentPlayingLevel != null:
+		GameManager.setCurrentPlayingLevel(null)
 	
 	_createEquationCanvas()
 	
@@ -91,9 +71,16 @@ func _ready() -> void:
 	health.death.connect(_levelDefeat)
 	
 	_configureImageRecongition()
+	## Timer to start the level after 3 seconds
+	get_tree().create_timer(3).timeout.connect(_startLevelTimeout)
 
+func _startLevelTimeout() -> void:
+	levelStarted = true
+	backgroundCanvas.startLevel()
+	enemySpawnManager.startup()
+
+## Based on the configuration, enables painting or typing
 func _createEquationCanvas() -> void:
-	## Based on the configuration, enables painting or typing
 	var configuration: Configuration = GameManager.getConfiguration()
 	var canvas: Node2D = null
 	
@@ -103,23 +90,6 @@ func _createEquationCanvas() -> void:
 	else: canvas = painterCanvas.instantiate()
 	
 	if canvas: equationResolve.add_child(canvas)
-
-func _physics_process(delta: float) -> void:
-	if levelStarted or finishingLevel:
-		
-		## During the final sequence, gradually reduce the
-		## background speed instead of stopping it instantly.
-		if finishingLevel:
-			backgroundSpeed = move_toward(
-				backgroundSpeed,
-				0.0,
-				levelEndDeceleration * delta
-			)
-		
-		var movement := delta * backgroundSpeed
-		
-		background.scroll_offset.y += movement
-		backgroundFloor.position.y += movement
 
 ## Connects both signals of the ImageRecognitionService
 ## to local functions
@@ -149,12 +119,18 @@ func onRecognitionCompleted(number: String) -> void:
 	_numberAnimation(number)
 	_resolveEquation(int(number))
 
+## Image recognition returned an error
+func onRecognitionFailed(number: String) -> void:
+	print(number)
+
+## Creates the number animation in the middle screen when a number is submitted
 func _numberAnimation(number: String) -> void:
 	var animation = numberAnimation.instantiate()
 	animation.setup(number)
 	animation.global_position = resolvedNumberPosition.global_position
 	add_child(animation)
 
+## Searches an existing enemy with the answer for the current sumited number, and destroy them
 func _resolveEquation(number: int) -> void:
 	var enemies = enemySpawnManager.returnEnemies()
 	for enemy in enemies:
@@ -164,41 +140,18 @@ func _resolveEquation(number: int) -> void:
 			enemy.destroy()
 			return
 
-## Image recognition returned an error
-func onRecognitionFailed(number: String) -> void:
-	print(number)
-
 ## Called by EnemySpawnManager when the level is completed
 func _levelCompleted() -> void:
-	## Prevent this function from starting the animation twice
-	if finishingLevel:
-		return
-	
 	## Stop normal gameplay
 	levelStarted = false
-	
-	## Start the final sequence
-	finishingLevel = true
 	
 	## Start the ceiling and moth animation
 	_animateLevelCompletion()
 
-
 ## Animates everything involved in the level completion
 func _animateLevelCompletion() -> void:
 	
-	var ceilingTween := create_tween()
-	
-	ceilingTween.set_trans(Tween.TRANS_QUAD)
-	ceilingTween.set_ease(Tween.EASE_IN_OUT)
-	
-	ceilingTween.tween_property(
-		backgroundCeiling,
-		"global_position",
-		ceilingFinalPosition.global_position,
-		levelEndAnimationDuration
-	)
-	
+	var ceilingTween: Tween = backgroundCanvas.animateLevelCompletion()
 	var mothTween := create_tween()
 	
 	mothTween.set_trans(Tween.TRANS_QUAD)
@@ -217,7 +170,6 @@ func _animateLevelCompletion() -> void:
 
 ## Called when the final animation has finished
 func _completeLevelAnimationFinished() -> void:
-	finishingLevel = false
 	_togglePopup("Complete")
 
 func _levelDefeat() -> void:
@@ -240,10 +192,18 @@ func _levelDefeat() -> void:
 func _levelDefeatAnimationFinished() -> void:
 	_togglePopup("Defeat")
 
-#region PopupHandling
+func _saveCurrentLevel() -> void:
+	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
+	if currentPlayingLevel == null: currentPlayingLevel = PlayingLevelInfo.new()
+	
+	currentPlayingLevel.levelInfo = levelInfo
+	currentPlayingLevel.currentWave = enemySpawnManager.currentWave
+	currentPlayingLevel.enemiesToSpawn = enemySpawnManager.returnEnemiesToSpawn()
+	currentPlayingLevel.currentSpawnedEnemies = enemySpawnManager.returnEnemies()
+	
+	GameManager.setCurrentPlayingLevel(currentPlayingLevel)
 
-func _loadPopups() -> void:
-	pass
+#region PopupHandling
 
 ## Opens a Popup inside the UIPopupCanvas layer, and pauses the game
 ## PopupNames: {Pause, Complete, Defeat}
@@ -261,6 +221,7 @@ func _togglePopup(popupName: String):
 	if popupName == "Pause": 
 		popup = pausePopup.instantiate()
 		popup.continueGame.connect(_pauseMenuContinueGame)
+		popup.goToOptions.connect(_goToOptions)
 		popup.goToMainMenu.connect(_goToMainMenuMethod)
 		
 	if popupName == "Complete": 
@@ -269,6 +230,8 @@ func _togglePopup(popupName: String):
 	
 	if popupName == "Defeat":
 		popup = defeatLevelPopup.instantiate()
+		popup.restartLevel.connect(_restartLevel)
+		popup.levelSelection.connect(_goToLevelSelection)
 		popup.goToMainMenu.connect(_goToMainMenuMethod)
 	
 	popupCanvas.add_child(popup)
@@ -283,11 +246,21 @@ func _pauseMenuContinueGame() -> void:
 	_togglePopup("Pause")
 
 func _restartLevel() -> void:
-	pass
+	get_tree().paused = false
+	restartLevelRequested.emit(levelNumber)
+
+func _goToLevelSelection() -> void:
+	get_tree().paused = false
+	goToLevelSelection.emit()
 
 ## Popups' signal to return to the main menu
 func _goToMainMenuMethod() -> void:
 	get_tree().paused = false
 	goToMainMenu.emit()
+
+func _goToOptions() -> void:
+	get_tree().paused = false
+	goToOptions.emit()
+	_saveCurrentLevel()
 
 #endregion

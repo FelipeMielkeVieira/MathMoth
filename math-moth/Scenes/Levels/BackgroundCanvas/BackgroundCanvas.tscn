@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://bhjrf4cf4rax"]
+
+[ext_resource type="Script" uid="uid://bxj12om4th6ca" path="res://Scenes/Levels/BackgroundCanvas/background_canvas.gd" id="1_alhgc"]
+[ext_resource type="Texture2D" uid="uid://yi0b1p1k6tr7" path="res://Assets/Sprites/Background/Background01/Roll.png" id="1_i34nu"]
+[ext_resource type="Texture2D" uid="uid://cnp3qk08fno2c" path="res://Assets/Sprites/Background/Background01/Base.png" id="2_alhgc"]
+[ext_resource type="Texture2D" uid="uid://cdhyrk5g22uqm" path="res://Assets/Sprites/Background/Background01/Top.png" id="3_2vmnj"]
+
+[node name="BackgroundCanvas" type="Node2D" unique_id=1272486169]
+script = ExtResource("1_alhgc")
+
+[node name="Background" type="Parallax2D" parent="." unique_id=554375537]
+repeat_size = Vector2(0, 163)
+repeat_times = 4
+
+[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=946972731]
+position = Vector2(0, 33)
+texture = ExtResource("1_i34nu")
+centered = false
+
+[node name="Floor" type="Sprite2D" parent="." unique_id=1957139855]
+position = Vector2(0, 197)
+texture = ExtResource("2_alhgc")
+centered = false
+
+[node name="Ceiling" type="Sprite2D" parent="." unique_id=981142599]
+position = Vector2(320, -81)
+texture = ExtResource("3_2vmnj")
+
+[node name="CeilingFinalPosition" type="Marker2D" parent="." unique_id=443308532]
+position = Vector2(320, 120)

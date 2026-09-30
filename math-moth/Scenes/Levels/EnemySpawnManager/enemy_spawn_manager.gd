@@ -6,14 +6,11 @@ extends Node2D
 ## Full current level information
 var levelInfo: Level
 ## Number of the current wave
-var _currentWave: int = 0
+var currentWave: int = 0
 
 ## Dictionary containing all the enemyPaths of the current enemies to be used in the level. 
 ## Key: enemyName, Value: enemyPath
 var _enemyPaths: Dictionary[String, String]
-## Boolean value set to true when the enemies' loading delays for more than 4 seconds (initial timer timeout)
-var _waitDelayedEnemiesLoading: bool = false
-
 ## Stores in a Dictionary the loaded Enemies Scenes, with its key being the enemyName
 var _enemyObjectDict: Dictionary[String, PackedScene]
 ## Enemies to spawn in the current wave
@@ -52,9 +49,10 @@ func _startLoadEnemies() -> void:
 		if error != OK: print("Error during enemy loading: ", enemyName, ", ", enemyPath)
 
 ## Verifies if all enemies in the current level were fully loaded
-## If not loaded, sets the _waitDelayedEnemiesLoading variable to constantly re-verify the loading
+## If not loaded, retries the status check periodically
 ## If loaded, calls the _loadEnemies method to store all Enemy Scenes into the variable Dictionary
 func _finishEnemiesLoading() -> void:
+	spawnTimer.stop()
 	var finished: bool = true
 	
 	for enemyName in _enemyPaths:
@@ -65,7 +63,7 @@ func _finishEnemiesLoading() -> void:
 		if currentEnemyProgress[0] < 1: finished = false
 	
 	if finished: _loadEnemies()
-	else: _waitDelayedEnemiesLoading = true
+	else: get_tree().create_timer(0.1).timeout.connect(_finishEnemiesLoading)
 
 ## Gets all the loaded enemies in the current level and stores its Scenes in the _enemyObjectDict.
 ## Then, starts the first wave of the level
@@ -78,7 +76,7 @@ func _loadEnemies() -> void:
 	_startWave(1)
 
 func _startWave(number: int) -> void:
-	_currentWave = number
+	currentWave = number
 	var waveFound: bool = false
 	
 	for wave in levelInfo.waves:
@@ -95,11 +93,6 @@ func _startWave(number: int) -> void:
 	
 	if not waveFound: _finishLevel()
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	if _waitDelayedEnemiesLoading:
-		_finishEnemiesLoading()
-
 func _spawnEnemy() -> void:
 	var spawnPointNumber = randi_range(1, 5)
 	while spawnPointNumber == _lastSpawnUsed: spawnPointNumber = randi_range(1, 5)
@@ -112,7 +105,7 @@ func _spawnEnemy() -> void:
 	var contentNumber: int = levelInfo.contentList[contentIndex - 1]
 	var contentDifficulties: Array = [1]
 	for wave in levelInfo.waves:
-		if wave["order"] == _currentWave:
+		if wave["order"] == currentWave:
 			contentDifficulties = wave.contentDifficultyList[contentIndex - 1]
 	enemy.setup(contentNumber, contentDifficulties)
 	enemies.add_child(enemy)
@@ -122,17 +115,20 @@ func _spawnEnemy() -> void:
 	_currentEnemies.append(enemy)
 
 func _on_spawn_timer_timeout() -> void:
-	if _currentWave == 0:
+	if currentWave == 0:
 		_finishEnemiesLoading()
 	else:
 		if len(_enemiesToSpawn) > 0:
 			_spawnEnemy()
 		elif enemies.get_child_count() == 0:
-			_currentWave += 1
-			_startWave(_currentWave)
+			currentWave += 1
+			_startWave(currentWave)
 
 func returnEnemies() -> Array[Node]:
 	return enemies.get_children()
+
+func returnEnemiesToSpawn() -> Array[PackedScene]:
+	return _enemiesToSpawn
 
 func _finishLevel() -> void:
 	finishLevelSignal.emit()
