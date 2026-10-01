@@ -57,11 +57,13 @@ func _ready() -> void:
 	
 	_createEquationCanvas()
 	
-	## Gets the current Level info through the LevelService
-	levelInfo = LevelService.returnLevel(levelNumber)
-	
-	## Passes the LevelInfo to the EnemySpawner
-	enemySpawnManager.levelInfo = levelInfo
+	if currentPlayingLevel != null:
+		_loadExistingLevel(currentPlayingLevel)
+	else:
+		## Gets the current Level info through the LevelService
+		levelInfo = LevelService.returnLevel(levelNumber)
+		## Passes the LevelInfo to the EnemySpawner
+		enemySpawnManager.levelInfo = levelInfo
 	
 	## Connects the signal emitted when the level is completed
 	enemySpawnManager.finishLevelSignal.connect(_levelCompleted)
@@ -73,6 +75,11 @@ func _ready() -> void:
 	_configureImageRecongition()
 	## Timer to start the level after 3 seconds
 	get_tree().create_timer(3).timeout.connect(_startLevelTimeout)
+
+func _loadExistingLevel(level: PlayingLevelInfo) -> void:
+	levelInfo = level.levelInfo
+	enemySpawnManager.levelInfo = levelInfo
+	enemySpawnManager.setExistingLevelVariables(level.currentWave, level.currentSpawnedEnemies, level.enemiesToSpawn)
 
 func _startLevelTimeout() -> void:
 	levelStarted = true
@@ -199,8 +206,7 @@ func _saveCurrentLevel() -> void:
 	currentPlayingLevel.levelInfo = levelInfo
 	currentPlayingLevel.currentWave = enemySpawnManager.currentWave
 	currentPlayingLevel.enemiesToSpawn = enemySpawnManager.returnEnemiesToSpawn()
-	currentPlayingLevel.currentSpawnedEnemies = enemySpawnManager.returnEnemies()
-	
+	currentPlayingLevel.currentSpawnedEnemies = enemySpawnManager.returnEnemyStates()
 	GameManager.setCurrentPlayingLevel(currentPlayingLevel)
 
 #region PopupHandling
@@ -259,8 +265,8 @@ func _goToMainMenuMethod() -> void:
 	goToMainMenu.emit()
 
 func _goToOptions() -> void:
+	_saveCurrentLevel()
 	get_tree().paused = false
 	goToOptions.emit()
-	_saveCurrentLevel()
 
 #endregion

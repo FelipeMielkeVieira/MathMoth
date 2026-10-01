@@ -2,15 +2,25 @@ extends Control
 
 @export var _contentLevel: int = 1
 @export var _contentPossibleDifficulties: Array = []
+var _equationState: Dictionary = {}
 
 @onready var equationLabel: Label = $EquationLabel
 
 var equation: Equation
 
-func setup(contentLevel: int, contentPossibleDifficulties) -> void:
+func setup(contentLevel: int, contentPossibleDifficulties, equationState: Dictionary = {}) -> void:
 	_contentLevel = contentLevel
 	_contentPossibleDifficulties = contentPossibleDifficulties
+	_equationState = equationState
 
 func _ready() -> void:
-	equation = MathService.returnRandomQuestion(_contentLevel, _contentPossibleDifficulties)
+	if _equationState.is_empty():
+		equation = MathService.returnRandomQuestion(_contentLevel, _contentPossibleDifficulties)
+	else:
+		equation = Equation.new(
+			_equationState["text"],
+			_equationState["answer"],
+			_equationState["contentLevel"],
+			_equationState["difficultyLevel"]
+		)
 	equationLabel.text = equation.text

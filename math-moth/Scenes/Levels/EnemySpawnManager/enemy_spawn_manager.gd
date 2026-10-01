@@ -17,6 +17,8 @@ var _enemyObjectDict: Dictionary[String, PackedScene]
 var _enemiesToSpawn: Array[PackedScene]
 ## Enemies currently spawned in the level
 var _currentEnemies: Array[Enemy]
+var _existingEnemyStates: Array[Dictionary] = []
+var _hasExistingLevelState: bool = false
 ## Last Spawn point number to be used. Used to not repeat the same spawn twice
 var _lastSpawnUsed: int = 0
 
@@ -36,11 +38,11 @@ func startup() -> void:
 func _startLoadEnemies() -> void:
 	_enemyPaths.clear()
 	var totalEnemies: Array[String] = []
-	
+
 	for wave in levelInfo.waves:
 		for enemyName in wave["enemies"]:
 			if not totalEnemies.has(enemyName): totalEnemies.append(enemyName)
-	
+
 	for enemyName in totalEnemies:
 		var enemyPath: String = LevelService.returnEnemyPath(enemyName)
 		_enemyPaths[enemyName] = enemyPath
@@ -54,14 +56,14 @@ func _startLoadEnemies() -> void:
 func _finishEnemiesLoading() -> void:
 	spawnTimer.stop()
 	var finished: bool = true
-	
+
 	for enemyName in _enemyPaths:
 		var path: String = _enemyPaths[enemyName]
 		var currentEnemyProgress: Array = [0]
 		ResourceLoader.load_threaded_get_status(path, currentEnemyProgress)
 		
 		if currentEnemyProgress[0] < 1: finished = false
-	
+
 	if finished: _loadEnemies()
 	else: get_tree().create_timer(0.1).timeout.connect(_finishEnemiesLoading)
 
@@ -71,14 +73,44 @@ func _loadEnemies() -> void:
 	for enemyName in _enemyPaths:
 		var path: String = _enemyPaths[enemyName]
 		var currentEnemyScene: PackedScene = ResourceLoader.load_threaded_get(path)
-		
 		_enemyObjectDict[enemyName] = currentEnemyScene
-	_startWave(1)
+
+	if _hasExistingLevelState:
+		_restoreExistingEnemies()
+		_hasExistingLevelState = false
+		if currentWave == 0:
+			_startWave(1)
+		else:
+			spawnTimer.wait_time = _getWaveInterval(currentWave)
+			spawnTimer.start()
+	else:
+		_startWave(1)
+
+func _restoreExistingEnemies() -> void:
+	for enemyState in _existingEnemyStates:
+		var enemyScene: PackedScene = load(enemyState["scenePath"]) as PackedScene
+		if enemyScene == null:
+			continue
+
+		var enemy: Enemy = enemyScene.instantiate() as Enemy
+		enemy.setup(enemyState["equationContent"], enemyState["equationContentDifficulties"], enemyState["equation"])
+		enemies.add_child(enemy)
+		enemy.global_position = enemyState["position"]
+		enemy.state = enemyState["state"]
+		enemy.attackDirection = enemyState["attackDirection"]
+		enemy.velocity = enemyState["velocity"]
+		enemy.sprite.rotation = enemyState["spriteRotation"]
+
+func _getWaveInterval(waveNumber: int) -> float:
+	for wave in levelInfo.waves:
+		if wave["order"] == waveNumber:
+			return wave["interval"]
+	return spawnTimer.wait_time
 
 func _startWave(number: int) -> void:
 	currentWave = number
 	var waveFound: bool = false
-	
+
 	for wave in levelInfo.waves:
 		if wave["order"] == number:
 			waveFound = true
@@ -90,13 +122,13 @@ func _startWave(number: int) -> void:
 			spawnTimer.wait_time = wave["interval"]
 			spawnTimer.start()
 			spawnTimer.one_shot = false
-	
+
 	if not waveFound: _finishLevel()
 
 func _spawnEnemy() -> void:
 	var spawnPointNumber = randi_range(1, 5)
 	while spawnPointNumber == _lastSpawnUsed: spawnPointNumber = randi_range(1, 5)
-	
+
 	var spawnPoint = spawnPoints.get_node("Spawn0" + str(spawnPointNumber))
 	_lastSpawnUsed = spawnPointNumber
 
@@ -129,6 +161,37 @@ func returnEnemies() -> Array[Node]:
 
 func returnEnemiesToSpawn() -> Array[PackedScene]:
 	return _enemiesToSpawn
+
+func returnEnemyStates() -> Array[Dictionary]:
+	var enemyStates: Array[Dictionary] = []
+	for enemy: Enemy in enemies.get_children():
+		var equation: Equation = enemy.returnEquationObject()
+		if equation == null:
+			continue
+
+		enemyStates.append({
+			"scenePath": enemy.scene_file_path,
+			"position": enemy.global_position,
+			"equationContent": enemy._equationContent,
+			"equationContentDifficulties": enemy._equationContentDifficulties,
+			"equation": {
+				"text": equation.text,
+				"answer": equation.answer,
+				"contentLevel": equation.contentLevel,
+				"difficultyLevel": equation.difficultyLevel
+			},
+			"state": enemy.state,
+			"attackDirection": enemy.attackDirection,
+			"velocity": enemy.velocity,
+			"spriteRotation": enemy.sprite.rotation
+		})
+	return enemyStates
+
+func setExistingLevelVariables(_currentWave: int, enemyStates: Array[Dictionary], enemiesToSpawn: Array[PackedScene]) -> void:
+	currentWave = _currentWave
+	_enemiesToSpawn = enemiesToSpawn
+	_existingEnemyStates = enemyStates
+	_hasExistingLevelState = true
 
 func _finishLevel() -> void:
 	finishLevelSignal.emit()

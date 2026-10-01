@@ -21,17 +21,19 @@ var attackDirection: Vector2
 @export var _equationContent: int = 1
 @export var _equationContentDifficulties: Array = []
 var _equationComponent = null
+var _equationState: Dictionary = {}
 
-func setup(equationContent: int, equationContentDifficulties: Array) -> void:
+func setup(equationContent: int, equationContentDifficulties: Array, equationState: Dictionary = {}) -> void:
 	_equationContent = equationContent
 	_equationContentDifficulties = equationContentDifficulties
+	_equationState = equationState
 
 func _ready() -> void:
 	_createEquation()
 
 func _createEquation() -> void:
 	_equationComponent = enemyEquationComponent.instantiate()
-	_equationComponent.setup(_equationContent, _equationContentDifficulties)
+	_equationComponent.setup(_equationContent, _equationContentDifficulties, _equationState)
 	add_child(_equationComponent)
 
 func returnEquationObject() -> Equation:
