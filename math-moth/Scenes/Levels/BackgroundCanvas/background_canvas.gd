@@ -25,6 +25,23 @@ func _ready() -> void:
 func startLevel() -> void:
 	levelStarted = true
 
+func stopLevel() -> void:
+	levelStarted = false
+	finishingLevel = false
+
+func getSaveState() -> Dictionary:
+	return {
+		"floorPosition": backgroundFloor.position,
+		"scrollOffset": background.scroll_offset
+	}
+
+func restoreState(floorPosition: Vector2, scrollOffset: Vector2) -> void:
+	backgroundFloor.position = floorPosition
+	background.scroll_offset = scrollOffset
+
+func isMothAboveFloor(mothPosition: Vector2) -> bool:
+	return mothPosition.y < backgroundFloor.global_position.y
+
 func _physics_process(delta: float) -> void:
 	if levelStarted or finishingLevel:
 		
@@ -48,15 +65,18 @@ func _physics_process(delta: float) -> void:
 func animateLevelCompletion() -> Tween:
 	
 	finishingLevel = true
+	levelStarted = false
 	var ceilingTween := create_tween()
 	
-	ceilingTween.set_trans(Tween.TRANS_QUAD)
-	ceilingTween.set_ease(Tween.EASE_IN_OUT)
+	ceilingTween.set_trans(Tween.TRANS_CUBIC)
+	ceilingTween.set_ease(Tween.EASE_OUT)
+	var viewportSize: Vector2 = get_viewport_rect().size
+	var targetPosition := Vector2(viewportSize.x / 2.0, viewportSize.y / 4.5)
 	
 	ceilingTween.tween_property(
 		backgroundCeiling,
 		"global_position",
-		ceilingFinalPosition.global_position,
+		targetPosition,
 		levelEndAnimationDuration
 	)
 	return ceilingTween

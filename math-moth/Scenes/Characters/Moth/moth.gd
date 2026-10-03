@@ -3,6 +3,22 @@ extends CharacterBody2D
 signal takeDamage
 
 @onready var sprite: AnimatedSprite2D = $Sprite2D
+@export var idleHorizontalDrift: float = 2.0
+@export var idleVerticalDrift: float = 2.0
+@export var idleDriftSpeed: float = 2.0
+
+var _idleTime: float = 0.0
+var _spriteOffsetAnchor: Vector2
+
+func _ready() -> void:
+	_spriteOffsetAnchor = sprite.offset
+
+func _process(delta: float) -> void:
+	_idleTime += delta
+	sprite.offset = _spriteOffsetAnchor + Vector2(
+		sin(_idleTime * idleDriftSpeed) * idleHorizontalDrift,
+		sin(_idleTime * idleDriftSpeed * 1.4 + PI / 2.0) * idleVerticalDrift
+	)
 
 func takeDamageFunction() -> void:
 	_play_hit_shake()

@@ -2,6 +2,8 @@ extends Node2D
 
 @onready var numberLabel: Label = $NumberLabel
 @export var _number: String
+## Success = 1, Fail = 2
+@export var _animationIndex: int = 1
 
 @export var displayDuration: float = 1.0
 @export var animationDuration: float = 0.35
@@ -13,19 +15,21 @@ extends Node2D
 
 @onready var cpuParticles: CPUParticles2D = $CPUParticles2D
 
-func setup(number: String) -> void:
+func setup(number: String, animationIndex: int) -> void:
 	_number = number
+	_animationIndex = animationIndex
 
 func _ready() -> void:
-	cpuParticles.emitting = true
+	cpuParticles.emitting = _animationIndex == 1
 	numberLabel.text = _number
 	
 	await get_tree().process_frame
 	numberLabel.pivot_offset = numberLabel.size / 2.0
 	
-	_playAnimation()
+	if _animationIndex == 1: _playSuccessAnimation()
+	else: _playFailedAnimation()
 
-func _playAnimation() -> void:
+func _playSuccessAnimation() -> void:
 	numberLabel.modulate.a = 0.0
 	numberLabel.scale = Vector2.ONE * initialScale
 	
@@ -72,6 +76,35 @@ func _playAnimation() -> void:
 	await tween.finished
 	await cpuParticles.finished
 	
+	_destroy()
+
+func _playFailedAnimation() -> void:
+	var originalPosition: Vector2 = numberLabel.position
+	numberLabel.modulate = Color(1.0, 0.2, 0.2, 1.0)
+	var tween := create_tween()
+	var shakeDistance: float = 8.0
+	var shakeDuration: float = 0.055
+
+	for direction in [-1.0, 1.0, -1.0, 1.0, 0.0]:
+		tween.tween_property(
+			numberLabel,
+			"position:x",
+			originalPosition.x + shakeDistance * direction,
+			shakeDuration
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	displayDuration = 0.4
+	tween.tween_interval(displayDuration)
+	
+	fadeOutDuration = 0.2
+	tween.tween_property(
+		numberLabel,
+		"modulate:a",
+		0.0,
+		fadeOutDuration
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+	await tween.finished
 	_destroy()
 
 func _destroy() -> void:

@@ -5,3 +5,9 @@ class_name PlayingLevelInfo
 @export var currentWave: int = 0
 @export var currentSpawnedEnemies: Array[Dictionary] = []
 @export var enemiesToSpawn: Array[PackedScene] = []
+@export var currentHealth: int = 3
+@export var healthCreationCompleted: bool = false
+@export var backgroundFloorPosition: Vector2 = Vector2(0, 197)
+@export var backgroundScrollOffset: Vector2 = Vector2.ZERO
+@export var mothPosition: Vector2 = Vector2(320, 288)
+@export var mothAboveFloor: bool = false

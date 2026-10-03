@@ -19,22 +19,52 @@ var _enemiesToSpawn: Array[PackedScene]
 var _currentEnemies: Array[Enemy]
 var _existingEnemyStates: Array[Dictionary] = []
 var _hasExistingLevelState: bool = false
+var _isPrepared: bool = false
+var _spawningStarted: bool = false
+var _levelFinished: bool = false
 ## Last Spawn point number to be used. Used to not repeat the same spawn twice
 var _lastSpawnUsed: int = 0
 
 @onready var enemies: Node2D = $Enemies
 
 signal finishLevelSignal
+signal preparationCompleted
+
+func _ready() -> void:
+	enemies.process_mode = Node.PROCESS_MODE_DISABLED
 
 ## Starts the Spawner
 func startup() -> void:
 	if levelInfo:
 		_startLoadEnemies()
-		spawnTimer.start()
+		_finishEnemiesLoading()
+	else:
+		_isPrepared = true
+		preparationCompleted.emit()
+
+func startSpawning() -> void:
+	if _spawningStarted or _levelFinished:
+		return
+	_spawningStarted = true
+	enemies.process_mode = Node.PROCESS_MODE_INHERIT
+	for enemy: Enemy in enemies.get_children():
+		enemy.set_physics_process(true)
+	if _isPrepared:
+		_startCurrentWave()
+
+func stopLevelActivity() -> void:
+	_spawningStarted = false
+	spawnTimer.stop()
+	enemies.process_mode = Node.PROCESS_MODE_DISABLED
+	for enemy: Enemy in enemies.get_children():
+		enemy.set_physics_process(false)
+		var hitArea: Area2D = enemy.get_node_or_null("HitArea") as Area2D
+		if hitArea:
+			hitArea.set_deferred("monitoring", false)
+			hitArea.set_deferred("monitorable", false)
 
 ## Loads all different enemies found in the current Level asynchronously using the ResourceLoader
 ## All different enemies' Scenes are loaded before starting the spawner, for better performance
-## When the first SpawnTimer timeout reaches, the _finishEnemiesLoading method is called to gather these enemy scenes
 func _startLoadEnemies() -> void:
 	_enemyPaths.clear()
 	var totalEnemies: Array[String] = []
@@ -78,13 +108,18 @@ func _loadEnemies() -> void:
 	if _hasExistingLevelState:
 		_restoreExistingEnemies()
 		_hasExistingLevelState = false
-		if currentWave == 0:
-			_startWave(1)
-		else:
-			spawnTimer.wait_time = _getWaveInterval(currentWave)
-			spawnTimer.start()
-	else:
+	_isPrepared = true
+	if _spawningStarted:
+		_startCurrentWave()
+	preparationCompleted.emit()
+
+func _startCurrentWave() -> void:
+	if currentWave == 0:
 		_startWave(1)
+	else:
+		spawnTimer.wait_time = _getWaveInterval(currentWave)
+		spawnTimer.one_shot = false
+		spawnTimer.start()
 
 func _restoreExistingEnemies() -> void:
 	for enemyState in _existingEnemyStates:
@@ -93,9 +128,11 @@ func _restoreExistingEnemies() -> void:
 			continue
 
 		var enemy: Enemy = enemyScene.instantiate() as Enemy
-		enemy.setup(enemyState["equationContent"], enemyState["equationContentDifficulties"], enemyState["equation"])
+		enemy.setup(enemyState["equationContent"], enemyState["equationContentDifficulties"], enemyState["equation"], enemyState.get("movementCurve", {}))
+		enemy.set_physics_process(false)
 		enemies.add_child(enemy)
 		enemy.global_position = enemyState["position"]
+		enemy.initializeMovementCurve()
 		enemy.state = enemyState["state"]
 		enemy.attackDirection = enemyState["attackDirection"]
 		enemy.velocity = enemyState["velocity"]
@@ -143,18 +180,18 @@ func _spawnEnemy() -> void:
 	enemies.add_child(enemy)
 
 	enemy.global_position = spawnPoint.global_position
+	enemy.initializeMovementCurve()
 	_enemiesToSpawn.remove_at(0)
 	_currentEnemies.append(enemy)
 
 func _on_spawn_timer_timeout() -> void:
-	if currentWave == 0:
-		_finishEnemiesLoading()
-	else:
-		if len(_enemiesToSpawn) > 0:
-			_spawnEnemy()
-		elif enemies.get_child_count() == 0:
-			currentWave += 1
-			_startWave(currentWave)
+	if not _spawningStarted:
+		return
+	if len(_enemiesToSpawn) > 0:
+		_spawnEnemy()
+	elif enemies.get_child_count() == 0:
+		currentWave += 1
+		_startWave(currentWave)
 
 func returnEnemies() -> Array[Node]:
 	return enemies.get_children()
@@ -183,7 +220,8 @@ func returnEnemyStates() -> Array[Dictionary]:
 			"state": enemy.state,
 			"attackDirection": enemy.attackDirection,
 			"velocity": enemy.velocity,
-			"spriteRotation": enemy.sprite.rotation
+			"spriteRotation": enemy.sprite.rotation,
+			"movementCurve": enemy.getMovementCurveState()
 		})
 	return enemyStates
 
@@ -194,4 +232,8 @@ func setExistingLevelVariables(_currentWave: int, enemyStates: Array[Dictionary]
 	_hasExistingLevelState = true
 
 func _finishLevel() -> void:
+	if _levelFinished:
+		return
+	_levelFinished = true
+	stopLevelActivity()
 	finishLevelSignal.emit()
