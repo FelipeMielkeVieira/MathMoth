@@ -5,17 +5,13 @@
 [ext_resource type="Texture2D" uid="uid://dxllgj6j8ju8l" path="res://Assets/Sprites/UI/Botoes/MenuPrincipal/Pressed.png" id="3_i3j2m"]
 [ext_resource type="FontFile" uid="uid://c6e6d1k88nsx2" path="res://Assets/Fonts/PixelPurl.ttf" id="4_v2p8t"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w2g7n"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.3)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ithn6"]
+texture = ExtResource("1_djk61")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 7.0
+region_rect = Rect2(252.868, 163.697, 134.163, 34.461)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1gamf"]
 content_margin_left = 4.0
@@ -86,7 +82,7 @@ Button/constants/icon_max_width = 0
 Button/constants/outline_size = 0
 Button/font_sizes/font_size = 16
 Button/fonts/font = ExtResource("4_v2p8t")
-Button/styles/disabled = SubResource("StyleBoxFlat_w2g7n")
+Button/styles/disabled = SubResource("StyleBoxTexture_ithn6")
 Button/styles/focus = SubResource("StyleBoxFlat_1gamf")
 Button/styles/hover = SubResource("StyleBoxTexture_ehq06")
 Button/styles/normal = SubResource("StyleBoxTexture_gwdte")

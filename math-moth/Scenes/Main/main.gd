@@ -110,6 +110,7 @@ func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 		newScene.goToMainMenu.connect(_mainMenuScene)
 		newScene.goToLevelSelection.connect(_levelSelectionMenuScene)
 		newScene.restartLevelRequested.connect(_restartLevel)
+		newScene.nextLevelRequested.connect(_nextLevelScene)
 		newScene.goToOptions.connect(_optionsMenuScene)
 
 func _verifyBackingScene() -> bool:
@@ -135,4 +136,10 @@ func _selectLevel(parameters: Dictionary) -> void:
 	changeMainScene(_levelPath, true, parameters)
 
 func _restartLevel(levelNumber: int) -> void:
+	changeMainScene(_levelPath, true, {"levelNumber": levelNumber})
+
+func _nextLevelScene(levelNumber: int) -> void:
+	if LevelService.returnLevel(levelNumber) == null:
+		changeMainScene(_levelSelectionMenuPath)
+		return
 	changeMainScene(_levelPath, true, {"levelNumber": levelNumber})

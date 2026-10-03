@@ -46,6 +46,7 @@ signal goToMainMenu
 signal goToLevelSelection
 signal goToOptions
 signal restartLevelRequested(levelNumber: int)
+signal nextLevelRequested(levelNumber: int)
 
 ## Sets parameters before starting the Level
 func setup(parameters: Dictionary) -> void:
@@ -182,6 +183,11 @@ func _levelCompleted() -> void:
 	
 	## Start the ceiling and moth animation
 	_animateLevelCompletion()
+	
+	## Save the level completion in the GameManager
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	levelSave.currentLevelNumber = maxi(levelSave.currentLevelNumber, levelNumber + 1)
+	GameManager.setLevelInfo(levelSave)
 
 ## Animates everything involved in the level completion
 func _animateLevelCompletion() -> void:
@@ -283,6 +289,8 @@ func _togglePopup(popupName: String):
 		
 	if popupName == "Complete": 
 		popup = completeLevelPopup.instantiate()
+		popup.nextLevel.connect(_nextLevel)
+		popup.levelSelection.connect(_goToLevelSelection)
 		popup.goToMainMenu.connect(_goToMainMenuMethod)
 	
 	if popupName == "Defeat":
@@ -305,6 +313,10 @@ func _pauseMenuContinueGame() -> void:
 func _restartLevel() -> void:
 	get_tree().paused = false
 	restartLevelRequested.emit(levelNumber)
+
+func _nextLevel() -> void:
+	get_tree().paused = false
+	nextLevelRequested.emit(levelNumber + 1)
 
 func _goToLevelSelection() -> void:
 	get_tree().paused = false

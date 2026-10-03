@@ -37,16 +37,46 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="NextLevelButton" type="Button" parent="BackgroundPanel/MainPanel" unique_id=1926668445]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.19266056
+anchor_top = 0.20645161
+anchor_right = 0.8348624
+anchor_bottom = 0.42469162
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_u3chn")
+text = "Próximo Nível"
+metadata/_edit_use_anchors_ = true
+
+[node name="LevelSelectionButton" type="Button" parent="BackgroundPanel/MainPanel" unique_id=418845992]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.17300142
+anchor_top = -2.4368188
+anchor_right = 0.0124981385
+anchor_bottom = -2.4368188
+offset_left = 79.71431
+offset_top = 449.7069
+offset_right = 179.2754
+offset_bottom = 483.53412
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_u3chn")
+text = "Seleção de Níveis"
+metadata/_edit_use_anchors_ = true
+
 [node name="MainMenuButton" type="Button" parent="BackgroundPanel/MainPanel" unique_id=617274852]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.18348624
-anchor_top = 0.70967746
-anchor_right = 0.82568806
-anchor_bottom = 0.87741935
+anchor_left = 0.19266056
+anchor_top = 0.7225807
+anchor_right = 0.8348624
+anchor_bottom = 0.8903225
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_u3chn")
 text = "Menu Principal"
 metadata/_edit_use_anchors_ = true
 
+[connection signal="pressed" from="BackgroundPanel/MainPanel/NextLevelButton" to="." method="_on_next_level_button_pressed"]
+[connection signal="pressed" from="BackgroundPanel/MainPanel/LevelSelectionButton" to="." method="_on_level_selection_button_pressed"]
 [connection signal="pressed" from="BackgroundPanel/MainPanel/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
