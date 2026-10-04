@@ -1,5 +1,105 @@
 extends Enemy
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(_delta: float) -> void:
-	pass
+enum AnimationState {IDLE, UPPERLEFT, UPPERRIGHT, UPPERBOTH}
+
+const ANIMATION_STATES: Array[int] = [
+	AnimationState.IDLE,
+	AnimationState.UPPERLEFT,
+	AnimationState.UPPERRIGHT,
+	AnimationState.UPPERBOTH
+]
+
+const ANIMATION_CHANGE_INTERVAL_MIN: float = 0.7
+const ANIMATION_CHANGE_INTERVAL_MAX: float = 1.5
+const ATTACK_ALIGNMENT_TOLERANCE: float = 8.0
+const ATTACK_TARGET_DISTANCE: float = 12.0
+
+enum AttackPhase {APPROACH, ESCAPE}
+
+@onready var animatedSprite: AnimatedSprite2D = $Sprite2D
+
+var spiderAnimationState: int = AnimationState.IDLE
+var _animationTimeRemaining: float = 0.0
+var _attackPhase: AttackPhase = AttackPhase.APPROACH
+var _attackTarget: Node2D
+
+func _ready() -> void:
+	speed = 10.0
+
+	super._ready()
+	_set_animation_state(ANIMATION_STATES[randi_range(0, ANIMATION_STATES.size() - 1)])
+	_reset_animation_timer()
+
+func _process(delta: float) -> void:
+	_animationTimeRemaining -= delta
+	if _animationTimeRemaining <= 0.0:
+		var nextState: int = spiderAnimationState
+		while nextState == spiderAnimationState:
+			nextState = ANIMATION_STATES[randi_range(0, ANIMATION_STATES.size() - 1)]
+		_set_animation_state(nextState)
+		_reset_animation_timer()
+
+func _move(_delta: float) -> void:
+	var moth := get_tree().get_first_node_in_group("Moth") as Node2D
+	if moth != null and absf(moth.global_position.y - global_position.y) <= ATTACK_ALIGNMENT_TOLERANCE:
+		_start_attack(moth)
+		return
+
+	velocity = Vector2.DOWN * speed
+	move_and_slide()
+
+func _on_hit_area_body_entered(body: Node2D) -> void:
+	if body.is_in_group("Moth") and absf(body.global_position.y - global_position.y) <= ATTACK_ALIGNMENT_TOLERANCE:
+		_start_attack(body)
+
+func _start_attack(moth: Node2D) -> void:
+	if state == State.ATTACK or not moth.is_in_group("Moth"):
+		return
+
+	state = State.ATTACK
+	_attackPhase = AttackPhase.APPROACH
+	_attackTarget = moth
+	attackDirection = (_attackTarget.global_position - global_position).normalized()
+	if attackDirection == Vector2.ZERO:
+		attackDirection = Vector2.DOWN
+	animatedSprite.rotation = attackDirection.angle() - PI / 2.0
+
+	var spiderWeb := get_node_or_null("SpiderWeb")
+	if spiderWeb != null:
+		spiderWeb.queue_free()
+
+func _attack_move() -> void:
+	if _attackPhase == AttackPhase.APPROACH:
+		var directionToTarget: Vector2 = Vector2.ZERO
+		if is_instance_valid(_attackTarget):
+			directionToTarget = _attackTarget.global_position - global_position
+		if directionToTarget.length() <= ATTACK_TARGET_DISTANCE:
+			if is_instance_valid(_attackTarget):
+				_attackTarget.takeDamageFunction()
+			_attackPhase = AttackPhase.ESCAPE
+			animatedSprite.rotation = 0.0
+			velocity = Vector2.DOWN * attackSpeed
+		else:
+			attackDirection = directionToTarget.normalized()
+			velocity = attackDirection * attackSpeed
+	else:
+		velocity = Vector2.DOWN * attackSpeed
+	move_and_slide()
+
+func _set_animation_state(nextState: int) -> void:
+	spiderAnimationState = nextState
+	match spiderAnimationState:
+		AnimationState.IDLE:
+			animatedSprite.play("idle")
+		AnimationState.UPPERLEFT:
+			animatedSprite.play("upperLeftAnimation")
+		AnimationState.UPPERRIGHT:
+			animatedSprite.play("upperRightAnimation")
+		AnimationState.UPPERBOTH:
+			animatedSprite.play("upperBothAnimation")
+
+func _reset_animation_timer() -> void:
+	_animationTimeRemaining = randf_range(
+		ANIMATION_CHANGE_INTERVAL_MIN,
+		ANIMATION_CHANGE_INTERVAL_MAX
+	)

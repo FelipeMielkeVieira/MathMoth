@@ -17,7 +17,7 @@ var attackDirection: Vector2
 @export var horizontalAcceleration: float = 30.0
 @export var curveAmplitude: float = 45.0
 
-@onready var sprite: Sprite2D = $Sprite2D
+@onready var sprite: AnimatedSprite2D = $Sprite2D
 
 @export var _equationContent: int = 1
 @export var _equationContentDifficulties: Array = []
@@ -54,6 +54,7 @@ func _ready() -> void:
 
 func _createEquation() -> void:
 	_equationComponent = enemyEquationComponent.instantiate()
+	_equationComponent.z_index = sprite.z_index + 1
 	_equationComponent.setup(_equationContent, _equationContentDifficulties, _equationState)
 	add_child(_equationComponent)
 

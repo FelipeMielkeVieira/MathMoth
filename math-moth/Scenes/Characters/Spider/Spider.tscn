@@ -2,6 +2,102 @@
 
 [ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_f8cox"]
 [ext_resource type="Script" uid="uid://p4cpcil2he34" path="res://Scenes/Characters/Spider/spider.gd" id="2_ryu0p"]
+[ext_resource type="Texture2D" uid="uid://dct1oxf6mijaj" path="res://Assets/Sprites/Personagens/Spider/Normal.png" id="3_ryu0p"]
+[ext_resource type="Texture2D" uid="uid://ddqy6hsye5d46" path="res://Assets/Sprites/Personagens/Spider/UpperBothMiddle.png" id="4_j15mq"]
+[ext_resource type="Texture2D" uid="uid://cxbjxtos6kk1u" path="res://Assets/Sprites/Personagens/Spider/UpperBothFull.png" id="5_d3e5i"]
+[ext_resource type="Texture2D" uid="uid://6hdggljs1l6c" path="res://Assets/Sprites/Personagens/Spider/UpperLeftMiddle.png" id="6_os3ih"]
+[ext_resource type="Texture2D" uid="uid://eph35qlgfq15" path="res://Assets/Sprites/Personagens/Spider/UpperLeftFull.png" id="7_3adje"]
+[ext_resource type="Texture2D" uid="uid://drfr266s3dost" path="res://Assets/Sprites/Personagens/Spider/UpperRightMiddle.png" id="8_j30pc"]
+[ext_resource type="Texture2D" uid="uid://cxf4svvsyp3xn" path="res://Assets/Sprites/Personagens/Spider/UpperRightFull.png" id="9_f8kvm"]
+[ext_resource type="PackedScene" uid="uid://61481xu1ekru" path="res://Scenes/Characters/Spider/SpiderWeb/SpiderWeb.tscn" id="10_d3e5i"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4uku2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ryu0p")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ryu0p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_j15mq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_d3e5i")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_j15mq")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ryu0p")
+}],
+"loop": 1,
+"name": &"upperBothAnimation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ryu0p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_os3ih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3adje")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_os3ih")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ryu0p")
+}],
+"loop": 1,
+"name": &"upperLeftAnimation",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_ryu0p")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_j30pc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_f8kvm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_j30pc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_ryu0p")
+}],
+"loop": 1,
+"name": &"upperRightAnimation",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(89, 72.5)
 
 [node name="Spider" unique_id=930838569 instance=ExtResource("1_f8cox")]
 script = ExtResource("2_ryu0p")
+
+[node name="Sprite2D" parent="." index="0" unique_id=925524656]
+z_index = 1
+position = Vector2(0, -6)
+sprite_frames = SubResource("SpriteFrames_4uku2")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.9858871
+
+[node name="SpiderWeb" parent="." index="1" unique_id=196301304 instance=ExtResource("10_d3e5i")]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1905882984) index="0" unique_id=1283826360]
+position = Vector2(0, -3.75)
+shape = SubResource("RectangleShape2D_bhunq")

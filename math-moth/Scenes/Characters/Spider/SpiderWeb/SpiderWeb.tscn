@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://61481xu1ekru"]
+
+[ext_resource type="Script" uid="uid://ikrqtwhhq0t" path="res://Scenes/Characters/Spider/SpiderWeb/spider_web.gd" id="1_ra3vp"]
+[ext_resource type="Texture2D" uid="uid://dohhc4lc8oo6s" path="res://Assets/Sprites/Personagens/Spider/Web.png" id="1_xbclb"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Spider/Web02.png" id="2_web02"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Spider/Web03.png" id="3_web03"]
+
+[node name="SpiderWeb" type="Node2D" unique_id=196301304]
+script = ExtResource("1_ra3vp")
+webVariants = Array[Texture2D]([ExtResource("2_web02"), ExtResource("3_web03")])
+
+[node name="Web" type="Sprite2D" parent="." unique_id=262706032]
+texture = ExtResource("1_xbclb")

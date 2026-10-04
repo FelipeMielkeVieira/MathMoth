@@ -1,21 +1,26 @@
 [gd_scene format=3 uid="uid://ba87jrmnnfp5a"]
 
-[ext_resource type="Texture2D" uid="uid://gymf7orynx6m" path="res://Assets/Sprites/Personagens/aranha.png" id="1_gbiqi"]
 [ext_resource type="Script" uid="uid://b2wndtwghant3" path="res://Scenes/Characters/Enemy/enemy.gd" id="1_ohplv"]
+[ext_resource type="Texture2D" uid="uid://dct1oxf6mijaj" path="res://Assets/Sprites/Personagens/Spider/Normal.png" id="2_ohplv"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_bhunq"]
-radius = 47.26521
+[sub_resource type="SpriteFrames" id="SpriteFrames_gbiqi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_ohplv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=930838569]
 script = ExtResource("1_ohplv")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1583853574]
-texture = ExtResource("1_gbiqi")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=925524656]
+sprite_frames = SubResource("SpriteFrames_gbiqi")
 
 [node name="HitArea" type="Area2D" parent="." unique_id=1905882984]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" unique_id=1895302901]
-shape = SubResource("CircleShape2D_bhunq")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=91283547]
 
