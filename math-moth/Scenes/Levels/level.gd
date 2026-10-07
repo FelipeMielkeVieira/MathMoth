@@ -146,7 +146,8 @@ func onTypingSubmit(number: int) -> void:
 ## Image recognition has completed successfully
 func onRecognitionCompleted(number: String) -> void:
 	print(number)
-	_resolveEquation(int(number))
+	if number.is_valid_int():
+		_resolveEquation(int(number))
 
 ## Image recognition returned an error
 func onRecognitionFailed(number: String) -> void:

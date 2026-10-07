@@ -38,7 +38,8 @@ func _runAPI() -> void:
 		return
 
 	backend_pid = OS.create_process(exe_path, [])
-	print("Backend iniciado. PID recebido: ", backend_pid)
+	if backend_pid != -1:
+		print("Backend iniciado. PID recebido: ", backend_pid)
 
 func stopAPI() -> void:
 	if backend_pid <= 0:
@@ -84,9 +85,10 @@ func getConfiguration() -> Configuration:
 	return _config
 	
 ## Saves a [param config] parameter
-func setConfiguration(config: Configuration) -> void:
+func setConfiguration(config: Configuration, saveToUser: bool = true) -> void:
 	_config = config
-	SaveGameService.saveConfig(_config)
+	if saveToUser:
+		SaveGameService.saveConfig(_config)
 
 func getLevelInfo() -> LevelSave:
 	return _levelInfo

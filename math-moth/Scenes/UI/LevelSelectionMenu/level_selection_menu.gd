@@ -3,6 +3,8 @@ extends Node2D
 signal changeToMainMenu
 signal selectLevel
 
+var lockTexture: Texture2D = preload("res://Assets/Sprites/UI/Icons/Lock/Lock.png")
+
 func _ready() -> void:
 	var levelInfo: LevelSave = GameManager.getLevelInfo()
 	for levelButton: Button in get_tree().get_nodes_in_group("LevelButton"):
@@ -10,6 +12,10 @@ func _ready() -> void:
 		var levelNumber: int = levelButton.text.to_int()
 		if levelInfo.currentLevelNumber < levelNumber:
 			levelButton.disabled = true
+			levelButton.text = ""
+			levelButton.icon = lockTexture
+			levelButton.add_theme_color_override("icon_disabled_color", Color.WHITE)
+			levelButton.add_theme_constant_override("icon_max_width", 12)
 			continue
 		
 		var pressedCallback := _on_level_button_pressed.bind(levelButton)

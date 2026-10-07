@@ -49,7 +49,7 @@ func _move(_delta: float) -> void:
 	move_and_slide()
 
 func _on_hit_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Moth") and absf(body.global_position.y - global_position.y) <= ATTACK_ALIGNMENT_TOLERANCE:
+	if body.is_in_group("Moth"):
 		_start_attack(body)
 
 func _start_attack(moth: Node2D) -> void:
@@ -103,3 +103,18 @@ func _reset_animation_timer() -> void:
 		ANIMATION_CHANGE_INTERVAL_MIN,
 		ANIMATION_CHANGE_INTERVAL_MAX
 	)
+
+func destroy() -> void:
+	#var spiderWeb := get_node_or_null("SpiderWeb")
+	#if spiderWeb != null:
+		#spiderWeb.queue_free()
+	#
+	#var hitArea: Area2D = get_node_or_null("HitArea") as Area2D
+	#if hitArea:
+		#hitArea.set_deferred("monitoring", false)
+		#hitArea.set_deferred("monitorable", false)
+	#
+	#velocity = Vector2.DOWN * 50
+	#move_and_slide()
+	
+	queue_free()

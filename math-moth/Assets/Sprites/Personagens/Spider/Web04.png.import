@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7ceggqgc4nm1"
-path="res://.godot/imported/ned.png-f444eace145ad6c11de77e156026e85f.ctex"
+uid="uid://dnrf3v0chtpnn"
+path="res://.godot/imported/Web04.png-7e21e8f802064886eab476916cacc800.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Personagens/ned.png"
-dest_files=["res://.godot/imported/ned.png-f444eace145ad6c11de77e156026e85f.ctex"]
+source_file="res://Assets/Sprites/Personagens/Spider/Web04.png"
+dest_files=["res://.godot/imported/Web04.png-7e21e8f802064886eab476916cacc800.ctex"]
 
 [params]
 

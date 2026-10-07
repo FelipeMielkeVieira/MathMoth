@@ -85,6 +85,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
 size = Vector2(89, 72.5)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_riqys"]
+size = Vector2(89, 56)
+
 [node name="Spider" unique_id=930838569 instance=ExtResource("1_f8cox")]
 script = ExtResource("2_ryu0p")
 
@@ -101,3 +104,7 @@ frame_progress = 0.9858871
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1905882984) index="0" unique_id=1283826360]
 position = Vector2(0, -3.75)
 shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1905882984) index="1" unique_id=2126149195]
+position = Vector2(0, 18)
+shape = SubResource("RectangleShape2D_riqys")

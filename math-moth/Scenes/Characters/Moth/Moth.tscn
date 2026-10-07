@@ -1,67 +1,49 @@
-[gd_scene format=4 uid="uid://lvd8wyochyle"]
+[gd_scene format=3 uid="uid://lvd8wyochyle"]
 
 [ext_resource type="Script" uid="uid://bt652sdb1pbwp" path="res://Scenes/Characters/Moth/moth.gd" id="1_0x7nx"]
-
-[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_4vaog"]
-_data = PackedByteArray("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")
-size_override = Vector2(192, 128)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0x7nx"]
-atlas = SubResource("PortableCompressedTexture2D_4vaog")
-region = Rect2(0, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_l012q"]
-atlas = SubResource("PortableCompressedTexture2D_4vaog")
-region = Rect2(64, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_y0rsh"]
-atlas = SubResource("PortableCompressedTexture2D_4vaog")
-region = Rect2(128, 0, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_jxt3g"]
-atlas = SubResource("PortableCompressedTexture2D_4vaog")
-region = Rect2(0, 64, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_styyn"]
-atlas = SubResource("PortableCompressedTexture2D_4vaog")
-region = Rect2(64, 64, 64, 64)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_xifpj"]
-atlas = SubResource("PortableCompressedTexture2D_4vaog")
-region = Rect2(128, 64, 64, 64)
+[ext_resource type="Texture2D" uid="uid://u8fmfp7k6hcl" path="res://Assets/Sprites/Personagens/Moth/moth1.png" id="2_hcd5k"]
+[ext_resource type="Texture2D" uid="uid://dsgqp60jcqtg6" path="res://Assets/Sprites/Personagens/Moth/moth2.png" id="3_fx5sq"]
+[ext_resource type="Texture2D" uid="uid://q2pw0c0mpuv4" path="res://Assets/Sprites/Personagens/Moth/moth3.png" id="4_yttsu"]
+[ext_resource type="Texture2D" uid="uid://dhjwwulpnr4m" path="res://Assets/Sprites/Personagens/Moth/moth4.png" id="5_0j468"]
+[ext_resource type="Texture2D" uid="uid://cxa2crxtod232" path="res://Assets/Sprites/Personagens/Moth/moth5.png" id="6_h3khe"]
+[ext_resource type="Texture2D" uid="uid://emsn32w52vg6" path="res://Assets/Sprites/Personagens/Moth/moth6.png" id="7_vhprb"]
+[ext_resource type="Texture2D" uid="uid://bbyrtaqm1g7mq" path="res://Assets/Sprites/Personagens/Moth/moth7.png" id="8_0qxfy"]
+[ext_resource type="Texture2D" uid="uid://djtomvpnyed1l" path="res://Assets/Sprites/Personagens/Moth/moth8.png" id="9_mxkm6"]
+[ext_resource type="Texture2D" uid="uid://dlxfqg130o1ka" path="res://Assets/Sprites/Personagens/Moth/moth9.png" id="10_6xt7q"]
+[ext_resource type="Texture2D" uid="uid://c28ek7yedv64b" path="res://Assets/Sprites/Personagens/Moth/moth10.png" id="11_fst0q"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_hi73y"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_0x7nx")
+"texture": ExtResource("2_hcd5k")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l012q")
+"texture": ExtResource("3_fx5sq")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_y0rsh")
+"texture": ExtResource("4_yttsu")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jxt3g")
+"texture": ExtResource("5_0j468")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_styyn")
+"texture": ExtResource("6_h3khe")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_xifpj")
+"texture": ExtResource("7_vhprb")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_styyn")
+"texture": ExtResource("8_0qxfy")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_jxt3g")
+"texture": ExtResource("9_mxkm6")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_y0rsh")
+"texture": ExtResource("10_6xt7q")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_l012q")
+"texture": ExtResource("11_fst0q")
 }],
 "loop": 1,
 "name": &"default",
