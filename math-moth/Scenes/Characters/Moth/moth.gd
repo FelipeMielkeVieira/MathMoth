@@ -14,16 +14,20 @@ func _ready() -> void:
 	_spriteOffsetAnchor = sprite.offset
 
 func _process(delta: float) -> void:
+	## Plays an offset "animation" to move the Moth sideways during the flight
 	_idleTime += delta
 	sprite.offset = _spriteOffsetAnchor + Vector2(
 		sin(_idleTime * idleDriftSpeed) * idleHorizontalDrift,
 		sin(_idleTime * idleDriftSpeed * 1.4 + PI / 2.0) * idleVerticalDrift
 	)
 
+## Moth has taken damage from an Enemy
 func takeDamageFunction() -> void:
 	_play_hit_shake()
+	## TakeDamage is emitted externally to update the Health component in the Level
 	takeDamage.emit()
 
+## Plays a damage animation when the moth is hit
 func _play_hit_shake(duration: float = 0.2, strength: float = 8.0) -> void:
 	var tween = create_tween()
 	

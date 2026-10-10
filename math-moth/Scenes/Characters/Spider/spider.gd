@@ -28,17 +28,24 @@ func _ready() -> void:
 	speed = 10.0
 
 	super._ready()
-	_set_animation_state(ANIMATION_STATES[randi_range(0, ANIMATION_STATES.size() - 1)])
+	animatedSprite.animation_finished.connect(_on_animation_finished)
+	_set_animation_state(AnimationState.IDLE)
 	_reset_animation_timer()
 
 func _process(delta: float) -> void:
+	if state != State.NORMAL or spiderAnimationState != AnimationState.IDLE:
+		return
+
 	_animationTimeRemaining -= delta
 	if _animationTimeRemaining <= 0.0:
-		var nextState: int = spiderAnimationState
-		while nextState == spiderAnimationState:
-			nextState = ANIMATION_STATES[randi_range(0, ANIMATION_STATES.size() - 1)]
+		var nextState: int = ANIMATION_STATES[randi_range(1, ANIMATION_STATES.size() - 1)]
 		_set_animation_state(nextState)
-		_reset_animation_timer()
+
+func _on_animation_finished() -> void:
+	if spiderAnimationState == AnimationState.IDLE:
+		return
+	_set_animation_state(AnimationState.IDLE)
+	_reset_animation_timer()
 
 func _move(_delta: float) -> void:
 	## If death is enabled, the spider falls
@@ -63,6 +70,7 @@ func _start_attack(moth: Node2D) -> void:
 	if state == State.ATTACK or not moth.is_in_group("Moth"):
 		return
 
+	set_process(false)
 	state = State.ATTACK
 	_attackPhase = AttackPhase.APPROACH
 	_attackTarget = moth
@@ -122,6 +130,7 @@ func destroy() -> void:
 		hitArea.set_deferred("monitorable", false)
 	
 	set_process(false)
+	state = State.NORMAL
 	animatedSprite.play("idle")
 	_attackPhase = AttackPhase.DEATH
 	

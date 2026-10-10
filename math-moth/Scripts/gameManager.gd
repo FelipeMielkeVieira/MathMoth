@@ -13,7 +13,7 @@ var _currentPlayingLevelInfo: PlayingLevelInfo
 ## Indicates whether the game initialization has been completed (function _loadSave)
 signal initializationFinished
 
-var backend_pid: int = -1
+var _backend_pid: int = -1
 
 func init() -> void:
 	_loadSave()
@@ -21,7 +21,7 @@ func init() -> void:
 
 func _runAPI() -> void:
 
-	if backend_pid > 0 and OS.is_process_running(backend_pid):
+	if _backend_pid > 0 and OS.is_process_running(_backend_pid):
 		return
 
 	var exe_name = "mathmoth_backend.exe"
@@ -37,20 +37,22 @@ func _runAPI() -> void:
 	if not FileAccess.file_exists(exe_path):
 		return
 
-	backend_pid = OS.create_process(exe_path, [])
-	if backend_pid != -1:
-		print("Backend iniciado. PID recebido: ", backend_pid)
+	_backend_pid = OS.create_process(exe_path, [])
+	if _backend_pid != -1:
+		print("Backend iniciado. PID recebido: ", _backend_pid)
+	else:
+		print("Erro rodando backend. Iniciando modo de digitação automático")
 
 func stopAPI() -> void:
-	if backend_pid <= 0:
+	if _backend_pid <= 0:
 		return
 
 	if OS.get_name() == "Windows":
-		OS.execute("taskkill", ["/PID", str(backend_pid), "/T", "/F"])
-	elif OS.is_process_running(backend_pid):
-		OS.kill(backend_pid)
+		OS.execute("taskkill", ["/PID", str(_backend_pid), "/T", "/F"])
+	elif OS.is_process_running(_backend_pid):
+		OS.kill(_backend_pid)
 
-	backend_pid = -1
+	_backend_pid = -1
 
 func _notification(what: int) -> void:
 
@@ -83,6 +85,10 @@ func _loadSave() -> void:
 ## Returns the current player Configuration
 func getConfiguration() -> Configuration:
 	return _config
+
+## Returns the backend API PID. Used to verify if the API is running properly
+func getBackendPID() -> int:
+	return _backend_pid
 	
 ## Saves a [param config] parameter
 func setConfiguration(config: Configuration, saveToUser: bool = true) -> void:

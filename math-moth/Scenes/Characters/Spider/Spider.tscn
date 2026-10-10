@@ -37,7 +37,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_ryu0p")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"upperBothAnimation",
 "speed": 5.0
 }, {
@@ -57,7 +57,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_ryu0p")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"upperLeftAnimation",
 "speed": 5.0
 }, {
@@ -77,7 +77,7 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_ryu0p")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"upperRightAnimation",
 "speed": 5.0
 }]

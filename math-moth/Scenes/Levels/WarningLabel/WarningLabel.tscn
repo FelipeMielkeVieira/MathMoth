@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cq3mvwc1vgx0t"]
+
+[ext_resource type="Script" uid="uid://cjl6gl0a8dt5n" path="res://Scenes/Levels/WarningLabel/warning_label.gd" id="1_jc4co"]
+[ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="2_1ghm5"]
+
+[node name="WarningLabel" type="Control" unique_id=28966347]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_jc4co")
+
+[node name="Label" type="Label" parent="." unique_id=911742836]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme = ExtResource("2_1ghm5")
+theme_override_font_sizes/font_size = 12

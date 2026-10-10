@@ -13,6 +13,7 @@ var attackDirection: Vector2
 @export var speed: float = 30.0
 @export var attackSpeed: float = 250.0
 
+## Used for the curving mechanic
 @export var horizontalSpeed: float = 40.0
 @export var horizontalAcceleration: float = 30.0
 @export var curveAmplitude: float = 45.0
@@ -22,36 +23,38 @@ var attackDirection: Vector2
 @export var _equationContent: int = 1
 @export var _equationContentDifficulties: Array = []
 var _equationComponent = null
+## An already saved/instantiated Equation component
 var _equationState: Dictionary = {}
+## An already saved/instantiated Movement curve
 var _savedMovementCurve: Dictionary = {}
 var _curveStartPosition: Vector2
 var _curveDirection: float = 1.0
 var _curveInitialized: bool = false
 
+## Assigning the global variables before the enemy is created
 func setup(equationContent: int, equationContentDifficulties: Array, equationState: Dictionary = {}, movementCurve: Dictionary = {}) -> void:
 	_equationContent = equationContent
 	_equationContentDifficulties = equationContentDifficulties
+	## Equation and Movement curve states are only used when returning to a saved Level instance
 	_equationState = equationState
 	_savedMovementCurve = movementCurve
-
-func initializeMovementCurve() -> void:
-	if _savedMovementCurve.has("startPosition") and _savedMovementCurve.has("direction"):
-		_curveStartPosition = _savedMovementCurve["startPosition"]
-		_curveDirection = _savedMovementCurve["direction"]
-	else:
-		_curveStartPosition = global_position
-		_curveDirection = -1.0 if randf() < 0.5 else 1.0
-	_curveInitialized = true
-
-func getMovementCurveState() -> Dictionary:
-	return {
-		"startPosition": _curveStartPosition,
-		"direction": _curveDirection
-	}
 
 func _ready() -> void:
 	_createEquation()
 
+func _physics_process(delta: float) -> void:
+	match state:
+		## When on default state, moves through the Curve
+		State.NORMAL:
+			_move(delta)
+		
+		## When on Attack State, moves directly to the Moth
+		State.ATTACK:
+			_attack_move()
+
+#region Equation Methods
+
+## Creates the Equation component of the Enemy
 func _createEquation() -> void:
 	_equationComponent = enemyEquationComponent.instantiate()
 	_equationComponent.z_index = sprite.z_index + 1
@@ -63,13 +66,29 @@ func returnEquationObject() -> Equation:
 		return _equationComponent.equation
 	return null
 
-func _physics_process(delta: float) -> void:
-	match state:
-		State.NORMAL:
-			_move(delta)
-		
-		State.ATTACK:
-			_attack_move()
+#endregion
+
+#region Movement
+
+## Initializes the curve movement for the current Enemy.
+## Called on move() function on the very first process iteration
+func initializeMovementCurve() -> void:
+	## Saved Movement Curve from a previously instantiated Level
+	if _savedMovementCurve.has("startPosition") and _savedMovementCurve.has("direction"):
+		_curveStartPosition = _savedMovementCurve["startPosition"]
+		_curveDirection = _savedMovementCurve["direction"]
+	## Initializing new curve
+	else:
+		_curveStartPosition = global_position
+		_curveDirection = -1.0 if randf() < 0.5 else 1.0
+	_curveInitialized = true
+
+## Returns the current Movement curve to be saved
+func getMovementCurveState() -> Dictionary:
+	return {
+		"startPosition": _curveStartPosition,
+		"direction": _curveDirection
+	}
 
 func _move(delta: float) -> void:
 	if not _curveInitialized:
@@ -82,6 +101,7 @@ func _move(delta: float) -> void:
 		move_and_slide()
 		return
 	
+	## Variables for Movement Curve
 	var verticalDistance: float = maxf(moth.global_position.y - _curveStartPosition.y, 1.0)
 	var progress: float = clampf((global_position.y - _curveStartPosition.y) / verticalDistance, 0.0, 1.0)
 	var curveOffset: float = sin(progress * PI) * curveAmplitude * _curveDirection
@@ -98,13 +118,16 @@ func _move(delta: float) -> void:
 	
 	move_and_slide()
 
+#endregion
+
+#region Attack Methods
+
+## Moves directly to the target (Moth) during the Attack State
 func _attack_move() -> void:
 	velocity = attackDirection * attackSpeed
 	move_and_slide()
 
-func destroy() -> void:
-	queue_free()
-
+## Called whenever the Moth enters its HitArea collision, triggering an Attack
 func _on_hit_area_body_entered(body: Node2D) -> void:
 	if state == State.ATTACK:
 		return
@@ -112,6 +135,7 @@ func _on_hit_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("Moth"):
 		_start_attack(body)
 
+## Starts the Attack state in the Moth's direction
 func _start_attack(moth: Node2D) -> void:
 	state = State.ATTACK
 	
@@ -122,5 +146,12 @@ func _start_attack(moth: Node2D) -> void:
 	
 	moth.takeDamageFunction()
 
+#endregion
+
+## Called when the enemy is destroyed by the Moth
+func destroy() -> void:
+	queue_free()
+
+## Called to destroy the Enemy if the current Scene leaves the camera (after an Attack)
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
 	queue_free()

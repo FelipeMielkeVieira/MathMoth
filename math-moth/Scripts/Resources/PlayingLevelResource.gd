@@ -11,3 +11,4 @@ class_name PlayingLevelInfo
 @export var backgroundScrollOffset: Vector2 = Vector2.ZERO
 @export var mothPosition: Vector2 = Vector2(320, 288)
 @export var mothAboveFloor: bool = false
+@export var warningLabelShown: bool = false

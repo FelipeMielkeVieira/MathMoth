@@ -12,7 +12,9 @@ var _currentOpenedPopupName: String = ""
 const painterCanvas = preload("res://Scenes/Levels/PainterCanvas/painterCanvas.tscn")
 const typingCanvas = preload("res://Scenes/Levels/TypingCanvas/TypingCanvas.tscn")
 const numberAnimation = preload("res://Scenes/Levels/RecognizedNumberAnimation/RecognizedNumberAnimation.tscn")
-@onready var resolvedNumberPosition: Marker2D = $ResolvedNumberPosition
+const warningLabel = preload("res://Scenes/Levels/WarningLabel/WarningLabel.tscn")
+@onready var resolvedNumberPosition: Marker2D = $GlobalPositions/ResolvedNumberPosition
+@onready var warningLabelPosition: Marker2D = $GlobalPositions/WarningLabelPosition
 
 ## Position where the moth should stop at the end of the level
 @onready var mothFinalPosition: Marker2D = $MothFinalPosition
@@ -40,6 +42,7 @@ var _startTimerFinished: bool = false
 var _enemySpawnerPrepared: bool = false
 var _mothFloorSpawnPosition: Vector2
 var _endingAnimationStarted: bool = false
+var _warningLabelShown: bool = false
 
 ## Signals used on popups to return to menus/restart level
 signal goToMainMenu
@@ -59,6 +62,7 @@ func _ready() -> void:
 	
 	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
 	if currentPlayingLevel != null:
+		_warningLabelShown = currentPlayingLevel.warningLabelShown
 		GameManager.setCurrentPlayingLevel(null)
 	
 	_createEquationCanvas()
@@ -83,6 +87,14 @@ func _ready() -> void:
 	enemySpawnManager.startup()
 	## Timer to start the level after 3 seconds
 	get_tree().create_timer(3).timeout.connect(_startLevelTimeout)
+
+func _input(event: InputEvent) -> void:
+	## Pressing Esc to toggle pause
+	if event.is_action_pressed("ui_cancel"):
+		_togglePopup("Pause")
+		get_viewport().set_input_as_handled()
+
+#region Initial Configuration
 
 func _loadExistingLevel(level: PlayingLevelInfo) -> void:
 	levelInfo = level.levelInfo
@@ -115,12 +127,30 @@ func _createEquationCanvas() -> void:
 	var configuration: Configuration = GameManager.getConfiguration()
 	var canvas: Node2D = null
 	
-	if configuration.enableEquationTyping: 
+	if configuration.enableEquationTyping:
 		canvas = typingCanvas.instantiate()
 		canvas.answerSubmitted.connect(onTypingSubmit)
-	else: canvas = painterCanvas.instantiate()
+	else: 
+		var backendPID: int = GameManager.getBackendPID()
+		## If the API is not running properly, forces the Typing canvas
+		if backendPID == -1:
+			canvas = typingCanvas.instantiate()
+			canvas.answerSubmitted.connect(onTypingSubmit)
+			_apiErrorWarning()
+		else:
+			canvas = painterCanvas.instantiate()
 	
 	if canvas: equationResolve.add_child(canvas)
+
+func _apiErrorWarning() -> void:
+	if _warningLabelShown:
+		return
+	_warningLabelShown = true
+
+	var warning = warningLabel.instantiate()
+	warning.setup("Erro no reconhecimento de imagens desenhadas. Modo de digitação ativado", 5)
+	warning.global_position = warningLabelPosition.global_position
+	add_child(warning)
 
 ## Connects both signals of the ImageRecognitionService
 ## to local functions
@@ -133,11 +163,9 @@ func _configureImageRecongition() -> void:
 		onRecognitionFailed
 	)
 
-func _input(event: InputEvent) -> void:
-	## Pressing Esc to toggle pause
-	if event.is_action_pressed("ui_cancel"):
-		_togglePopup("Pause")
-		get_viewport().set_input_as_handled()
+#endregion
+
+#region Equation Resolving
 
 ## Typing scene has returned/submitted a number
 func onTypingSubmit(number: int) -> void:
@@ -172,6 +200,28 @@ func _resolveEquation(number: int) -> void:
 			return
 	
 	_numberAnimation(str(number), 2)
+
+#endregion
+
+#region Level Completion
+
+func _saveCurrentLevel() -> void:
+	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
+	if currentPlayingLevel == null: currentPlayingLevel = PlayingLevelInfo.new()
+	
+	currentPlayingLevel.levelInfo = levelInfo
+	currentPlayingLevel.currentWave = enemySpawnManager.currentWave
+	currentPlayingLevel.enemiesToSpawn = enemySpawnManager.returnEnemiesToSpawn()
+	currentPlayingLevel.currentSpawnedEnemies = enemySpawnManager.returnEnemyStates()
+	currentPlayingLevel.currentHealth = health.life
+	currentPlayingLevel.healthCreationCompleted = health.creationAnimationCompleted
+	var backgroundState: Dictionary = backgroundCanvas.getSaveState()
+	currentPlayingLevel.backgroundFloorPosition = backgroundState["floorPosition"]
+	currentPlayingLevel.backgroundScrollOffset = backgroundState["scrollOffset"]
+	currentPlayingLevel.mothPosition = moth.global_position
+	currentPlayingLevel.mothAboveFloor = backgroundCanvas.isMothAboveFloor(moth.global_position)
+	currentPlayingLevel.warningLabelShown = _warningLabelShown
+	GameManager.setCurrentPlayingLevel(currentPlayingLevel)
 
 ## Called by EnemySpawnManager when the level is completed
 func _levelCompleted() -> void:
@@ -250,22 +300,7 @@ func _levelDefeatAnimationFinished() -> void:
 	await get_tree().create_timer(0.5).timeout
 	_togglePopup("Defeat")
 
-func _saveCurrentLevel() -> void:
-	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
-	if currentPlayingLevel == null: currentPlayingLevel = PlayingLevelInfo.new()
-	
-	currentPlayingLevel.levelInfo = levelInfo
-	currentPlayingLevel.currentWave = enemySpawnManager.currentWave
-	currentPlayingLevel.enemiesToSpawn = enemySpawnManager.returnEnemiesToSpawn()
-	currentPlayingLevel.currentSpawnedEnemies = enemySpawnManager.returnEnemyStates()
-	currentPlayingLevel.currentHealth = health.life
-	currentPlayingLevel.healthCreationCompleted = health.creationAnimationCompleted
-	var backgroundState: Dictionary = backgroundCanvas.getSaveState()
-	currentPlayingLevel.backgroundFloorPosition = backgroundState["floorPosition"]
-	currentPlayingLevel.backgroundScrollOffset = backgroundState["scrollOffset"]
-	currentPlayingLevel.mothPosition = moth.global_position
-	currentPlayingLevel.mothAboveFloor = backgroundCanvas.isMothAboveFloor(moth.global_position)
-	GameManager.setCurrentPlayingLevel(currentPlayingLevel)
+#endregion
 
 #region PopupHandling
 

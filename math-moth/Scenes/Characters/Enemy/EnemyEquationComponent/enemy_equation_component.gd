@@ -15,8 +15,10 @@ func setup(contentLevel: int, contentPossibleDifficulties, equationState: Dictio
 
 func _ready() -> void:
 	if _equationState.is_empty():
+		## Gets a random question in the current content
 		equation = MathService.returnRandomQuestion(_contentLevel, _contentPossibleDifficulties)
 	else:
+		## Restores an existing Equation (when returning to a saved Level instance)
 		equation = Equation.new(
 			_equationState["text"],
 			_equationState["answer"],

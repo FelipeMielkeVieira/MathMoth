@@ -130,6 +130,12 @@ func _restoreExistingEnemies() -> void:
 		var enemy: Enemy = enemyScene.instantiate() as Enemy
 		enemy.setup(enemyState["equationContent"], enemyState["equationContentDifficulties"], enemyState["equation"], enemyState.get("movementCurve", {}))
 		enemy.set_physics_process(false)
+		var spiderWeb: Node = enemy.get_node_or_null("SpiderWeb")
+		if spiderWeb != null:
+			if enemyState["state"] == Enemy.State.ATTACK:
+				spiderWeb.queue_free()
+			elif enemyState.has("spiderWebStartPosition") and spiderWeb.has_method("restore_start_position"):
+				spiderWeb.call("restore_start_position", enemyState["spiderWebStartPosition"])
 		enemies.add_child(enemy)
 		enemy.global_position = enemyState["position"]
 		enemy.initializeMovementCurve()
@@ -206,7 +212,7 @@ func returnEnemyStates() -> Array[Dictionary]:
 		if equation == null:
 			continue
 
-		enemyStates.append({
+		var enemyState: Dictionary = {
 			"scenePath": enemy.scene_file_path,
 			"position": enemy.global_position,
 			"equationContent": enemy._equationContent,
@@ -222,7 +228,11 @@ func returnEnemyStates() -> Array[Dictionary]:
 			"velocity": enemy.velocity,
 			"spriteRotation": enemy.sprite.rotation,
 			"movementCurve": enemy.getMovementCurveState()
-		})
+		}
+		var spiderWeb: Node = enemy.get_node_or_null("SpiderWeb")
+		if spiderWeb != null and spiderWeb.has_method("get_start_position"):
+			enemyState["spiderWebStartPosition"] = spiderWeb.call("get_start_position")
+		enemyStates.append(enemyState)
 	return enemyStates
 
 func setExistingLevelVariables(_currentWave: int, enemyStates: Array[Dictionary], enemiesToSpawn: Array[PackedScene]) -> void:

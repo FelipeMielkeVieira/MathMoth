@@ -13,6 +13,7 @@ var _availableWebTextures: Array[Texture2D] = []
 var _segmentWidth: float
 var _segmentHeight: float
 var _anchored: bool = false
+var _hasRestoredStartPosition: bool = false
 
 func _ready() -> void:
 	_spider = get_parent() as CharacterBody2D
@@ -43,10 +44,22 @@ func _ready() -> void:
 func _anchor_at_spawn() -> void:
 	if not is_instance_valid(_spider):
 		return
-	_startPosition = _spider.global_position - Vector2(0.0, SPIDER_ATTACHMENT_OFFSET)
+	if not _hasRestoredStartPosition:
+		_startPosition = _spider.global_position - Vector2(0.0, SPIDER_ATTACHMENT_OFFSET)
 	global_position = _startPosition
 	_anchored = true
 	_update_web()
+
+func get_start_position() -> Vector2:
+	if _anchored:
+		return _startPosition
+	if is_instance_valid(_spider):
+		return _spider.global_position - Vector2(0.0, SPIDER_ATTACHMENT_OFFSET)
+	return _startPosition
+
+func restore_start_position(startPosition: Vector2) -> void:
+	_startPosition = startPosition
+	_hasRestoredStartPosition = true
 
 func _process(_delta: float) -> void:
 	if _anchored:
