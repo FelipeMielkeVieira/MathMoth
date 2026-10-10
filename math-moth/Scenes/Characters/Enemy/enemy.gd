@@ -123,4 +123,4 @@ func _start_attack(moth: Node2D) -> void:
 	moth.takeDamageFunction()
 
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
-	destroy()
+	queue_free()

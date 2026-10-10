@@ -14,7 +14,7 @@ const ANIMATION_CHANGE_INTERVAL_MAX: float = 1.5
 const ATTACK_ALIGNMENT_TOLERANCE: float = 8.0
 const ATTACK_TARGET_DISTANCE: float = 12.0
 
-enum AttackPhase {APPROACH, ESCAPE}
+enum AttackPhase {APPROACH, ESCAPE, DEATH}
 
 @onready var animatedSprite: AnimatedSprite2D = $Sprite2D
 
@@ -22,6 +22,7 @@ var spiderAnimationState: int = AnimationState.IDLE
 var _animationTimeRemaining: float = 0.0
 var _attackPhase: AttackPhase = AttackPhase.APPROACH
 var _attackTarget: Node2D
+var _deathAnimationSpeed: float = 100.0
 
 func _ready() -> void:
 	speed = 10.0
@@ -40,6 +41,12 @@ func _process(delta: float) -> void:
 		_reset_animation_timer()
 
 func _move(_delta: float) -> void:
+	## If death is enabled, the spider falls
+	if _attackPhase == AttackPhase.DEATH:
+		velocity = Vector2.DOWN * _deathAnimationSpeed
+		move_and_slide()
+		return
+	
 	var moth := get_tree().get_first_node_in_group("Moth") as Node2D
 	if moth != null and absf(moth.global_position.y - global_position.y) <= ATTACK_ALIGNMENT_TOLERANCE:
 		_start_attack(moth)
@@ -105,16 +112,23 @@ func _reset_animation_timer() -> void:
 	)
 
 func destroy() -> void:
-	#var spiderWeb := get_node_or_null("SpiderWeb")
-	#if spiderWeb != null:
-		#spiderWeb.queue_free()
-	#
-	#var hitArea: Area2D = get_node_or_null("HitArea") as Area2D
-	#if hitArea:
-		#hitArea.set_deferred("monitoring", false)
-		#hitArea.set_deferred("monitorable", false)
-	#
-	#velocity = Vector2.DOWN * 50
-	#move_and_slide()
+	var spiderWeb := get_node_or_null("SpiderWeb")
+	if spiderWeb != null:
+		spiderWeb.queue_free()
 	
-	queue_free()
+	var hitArea: Area2D = get_node_or_null("HitArea") as Area2D
+	if hitArea:
+		hitArea.set_deferred("monitoring", false)
+		hitArea.set_deferred("monitorable", false)
+	
+	set_process(false)
+	animatedSprite.play("idle")
+	_attackPhase = AttackPhase.DEATH
+	
+	var deathSpeedTween := create_tween()
+	deathSpeedTween.tween_property(
+		self,
+		"_deathAnimationSpeed",
+		700,
+		0.4
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
