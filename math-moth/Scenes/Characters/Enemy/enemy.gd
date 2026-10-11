@@ -23,6 +23,7 @@ var attackDirection: Vector2
 @export var _equationContent: int = 1
 @export var _equationContentDifficulties: Array = []
 var _equationComponent = null
+@onready var visibleOnScreenNotifier: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
 ## An already saved/instantiated Equation component
 var _equationState: Dictionary = {}
 ## An already saved/instantiated Movement curve
@@ -65,6 +66,16 @@ func returnEquationObject() -> Equation:
 	if _equationComponent:
 		return _equationComponent.equation
 	return null
+
+func replaceEquation() -> void:
+	if is_instance_valid(_equationComponent):
+		remove_child(_equationComponent)
+		_equationComponent.queue_free()
+	_equationComponent = null
+	_createEquation()
+
+func isVisibleOnScreen() -> bool:
+	return visibleOnScreenNotifier.is_on_screen()
 
 #endregion
 

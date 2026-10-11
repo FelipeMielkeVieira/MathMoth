@@ -17,6 +17,7 @@ const painterCanvas = preload("res://Scenes/Levels/PainterCanvas/painterCanvas.t
 const typingCanvas = preload("res://Scenes/Levels/TypingCanvas/TypingCanvas.tscn")
 const numberAnimation = preload("res://Scenes/Levels/RecognizedNumberAnimation/RecognizedNumberAnimation.tscn")
 const warningLabel = preload("res://Scenes/Levels/WarningLabel/WarningLabel.tscn")
+const LevelStartAnimationScript = preload("res://Scenes/Levels/LevelStartAnimation/level_start_animation.gd")
 @onready var resolvedNumberPosition: Marker2D = $GlobalPositions/ResolvedNumberPosition
 @onready var warningLabelPosition: Marker2D = $GlobalPositions/WarningLabelPosition
 
@@ -29,8 +30,11 @@ const warningLabel = preload("res://Scenes/Levels/WarningLabel/WarningLabel.tscn
 @onready var health: Node2D = $IconsUI/Health
 
 @onready var backgroundCanvas: Node2D = $BackgroundCanvas
+@onready var levelStartAnimation: LevelStartAnimationScript = $LevelStartAnimation
 ## Time used for the final ceiling/moth animation
 @export var levelEndAnimationDuration: float = 8.0
+
+const START_TIMER_DURATION: float = 3.0
 
 ## True while the normal gameplay is running
 var levelStarted: bool = false
@@ -94,8 +98,9 @@ func _ready() -> void:
 	
 	_configureImageRecongition()
 	enemySpawnManager.startup()
-	## Timer to start the level after 3 seconds
-	get_tree().create_timer(3).timeout.connect(_startLevelTimeout)
+	levelStartAnimation.play(START_TIMER_DURATION)
+	## Timer to start the level after the countdown
+	get_tree().create_timer(START_TIMER_DURATION, false).timeout.connect(_startLevelTimeout)
 
 func _input(event: InputEvent) -> void:
 	## Pressing Esc to toggle pause
@@ -202,15 +207,20 @@ func _numberAnimation(number: String, animationIndex: int) -> void:
 ## Searches an existing enemy with the answer for the current sumited number, and destroy them
 func _resolveEquation(number: int) -> void:
 	var enemies = enemySpawnManager.returnEnemies()
+	var anyEnemyFound: bool = false
+
 	for enemy in enemies:
+		if not enemy.isVisibleOnScreen():
+			continue
+
 		var equation: Equation = enemy.returnEquationObject()
 		
-		if equation.answer == number:
-			_numberAnimation(str(number), 1)
+		if equation != null && equation.answer == number:
 			enemy.destroy()
-			return
+			anyEnemyFound = true
 	
-	_numberAnimation(str(number), 2)
+	if anyEnemyFound: _numberAnimation(str(number), 1)
+	else: _numberAnimation(str(number), 2)
 
 #endregion
 
@@ -322,11 +332,14 @@ func _togglePopup(popupName: String):
 	if _currentOpenedPopup:
 		if _currentOpenedPopupName != popupName: return
 		
+		var wasPausePopup: bool = _currentOpenedPopupName == "Pause"
 		get_tree().paused = false
 		_currentOpenedPopup.queue_free()
 		_currentOpenedPopup = null
 		if popupName == "Pause":
 			pauseButtonCanvas.layer = 0
+		if wasPausePopup:
+			_restoreTypingCanvasFocus()
 		return
 	
 	var popup: Node2D
@@ -411,5 +424,16 @@ func _closeBookPopup() -> void:
 		_bookPopup.queue_free()
 	_bookPopup = null
 	bookButtonCanvas.layer = 0
+
+	_restoreTypingCanvasFocus()
+
+func _restoreTypingCanvasFocus() -> void:
+	var typingCanvasNode: Node = equationResolve.get_node_or_null("TypingCanvas")
+	if typingCanvasNode == null:
+		return
+
+	await get_tree().process_frame
+	if is_instance_valid(typingCanvasNode) and not get_tree().paused:
+		typingCanvasNode.call("focus")
 
 #endregion

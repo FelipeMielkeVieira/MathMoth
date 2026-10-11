@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dx0rh04pekbet"
-path="res://.godot/imported/besouro.png-aeb77151fd1c6ff07bedd120c0576e39.ctex"
+uid="uid://co480lt3lwon7"
+path="res://.godot/imported/Normal.png-b9b970968cdfe9599aa1307ed8cbb2ba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Personagens/besouro.png"
-dest_files=["res://.godot/imported/besouro.png-aeb77151fd1c6ff07bedd120c0576e39.ctex"]
+source_file="res://Assets/Sprites/Personagens/Beetle/Normal.png"
+dest_files=["res://.godot/imported/Normal.png-b9b970968cdfe9599aa1307ed8cbb2ba.ctex"]
 
 [params]
 

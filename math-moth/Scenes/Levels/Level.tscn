@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://2u6bsx2hebgc" path="res://Assets/Sprites/UI/Icons/Pause/Pause.png" id="6_l0mwj"]
 [ext_resource type="PackedScene" uid="uid://cylottglomqys" path="res://Scenes/Levels/Health/Health.tscn" id="7_4nh8f"]
 [ext_resource type="Texture2D" uid="uid://c72e2l8ykexm5" path="res://Assets/Sprites/UI/Icons/Book/Book.png" id="7_etd3f"]
+[ext_resource type="PackedScene" uid="uid://b30c0wjyo1cuw" path="res://Scenes/Levels/LevelStartAnimation/LevelStartAnimation.tscn" id="8_start_animation"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_riqys"]
 
@@ -32,6 +33,8 @@
 script = ExtResource("1_echjq")
 
 [node name="BackgroundCanvas" parent="." unique_id=1272486169 instance=ExtResource("2_5lnup")]
+
+[node name="LevelStartAnimation" parent="." unique_id=1773996592 instance=ExtResource("8_start_animation")]
 
 [node name="MothFinalPosition" type="Marker2D" parent="." unique_id=1040200981]
 position = Vector2(320, 181)

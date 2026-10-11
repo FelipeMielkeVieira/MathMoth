@@ -8,19 +8,20 @@
 script = ExtResource("1_4yw67")
 
 [node name="Panel" type="Panel" parent="." unique_id=743919705]
-offset_left = 450.0
-offset_top = 249.0
-offset_right = 623.0
-offset_bottom = 344.0
+offset_left = 472.0
+offset_top = 255.0
+offset_right = 622.0
+offset_bottom = 340.0
 theme = ExtResource("2_pgyhw")
 metadata/_edit_use_anchors_ = true
 
 [node name="LineEdit" type="LineEdit" parent="Panel" unique_id=1571188155]
-layout_mode = 0
-anchor_left = 0.13872832
-anchor_top = 0.12631579
-anchor_right = 0.867052
-anchor_bottom = 0.84210527
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06666675
+anchor_top = 0.12941171
+anchor_right = 0.9200001
+anchor_bottom = 0.8452012
 theme = ExtResource("2_4yw67")
 theme_override_colors/caret_color = Color(0.9490196, 0.9490196, 0.9490196, 0)
 alignment = 1

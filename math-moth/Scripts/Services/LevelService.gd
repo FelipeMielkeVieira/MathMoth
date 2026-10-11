@@ -20,7 +20,7 @@ func _init() -> void:
 		{
 			"order": 1,
 			"interval": 2,
-			"enemies": ["Spider", "Gecko"],
+			"enemies": ["Spider", "Gecko", "Beetle"],
 			"contentDifficultyList": [
 				[1]
 			]
@@ -28,7 +28,7 @@ func _init() -> void:
 		{
 			"order": 2,
 			"interval": 6,
-			"enemies": ["Gecko", "Gecko", "Spider"],
+			"enemies": ["Gecko", "Beetle", "Spider"],
 			"contentDifficultyList": [
 				[1]
 			]
@@ -79,6 +79,7 @@ func returnLevel(number: int) -> Level:
 func returnEnemyPath(enemyName: String) -> String:
 	if enemyName == "Spider": return "res://Scenes/Characters/Spider/Spider.tscn"
 	if enemyName == "Gecko": return "res://Scenes/Characters/Gecko/Gecko.tscn"
+	if enemyName == "Beetle": return "res://Scenes/Characters/Beetle/Beetle.tscn"
 	return ""
 
 func createDefaultLevelSave() -> LevelSave:
