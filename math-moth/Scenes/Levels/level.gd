@@ -1,12 +1,16 @@
 extends Node2D
 
 @onready var popupCanvas: CanvasLayer = $UIPopupCanvas
+@onready var bookButtonCanvas: CanvasLayer = $BookButtonCanvas
+@onready var pauseButtonCanvas: CanvasLayer = $PauseButtonCanvas
 
 const pausePopup: PackedScene = preload("res://Scenes/UI/Popups/PausePopup/PausePopup.tscn")
 const completeLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/CompleteLevelPopup/CompleteLevelPopup.tscn")
 const defeatLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/DefeatLevelPopup/DefeatLevelPopup.tscn")
+const bookPopup = preload("res://Scenes/UI/Popups/BookPopup/BookPopup.tscn")
 var _currentOpenedPopup: Node2D
 var _currentOpenedPopupName: String = ""
+var _bookPopup: Node2D
 
 @onready var equationResolve: Node2D = $EquationResolve
 const painterCanvas = preload("res://Scenes/Levels/PainterCanvas/painterCanvas.tscn")
@@ -22,7 +26,7 @@ const warningLabel = preload("res://Scenes/Levels/WarningLabel/WarningLabel.tscn
 ## Scene used to spawn the enemies of the current level
 @onready var enemySpawnManager: Node2D = $EnemySpawnManager
 @onready var moth: CharacterBody2D = $Moth
-@onready var health: Node2D = $Health
+@onready var health: Node2D = $IconsUI/Health
 
 @onready var backgroundCanvas: Node2D = $BackgroundCanvas
 ## Time used for the final ceiling/moth animation
@@ -68,10 +72,15 @@ func _ready() -> void:
 	_createEquationCanvas()
 	
 	if currentPlayingLevel != null:
-		_loadExistingLevel(currentPlayingLevel)
+		levelInfo = currentPlayingLevel.levelInfo
 	else:
 		## Gets the current Level info through the LevelService
 		levelInfo = LevelService.returnLevel(levelNumber)
+
+	backgroundCanvas.setup(levelInfo.packageNumber)
+	if currentPlayingLevel != null:
+		_loadExistingLevel(currentPlayingLevel)
+	else:
 		## Passes the LevelInfo to the EnemySpawner
 		enemySpawnManager.levelInfo = levelInfo
 	
@@ -91,13 +100,15 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	## Pressing Esc to toggle pause
 	if event.is_action_pressed("ui_cancel"):
-		_togglePopup("Pause")
+		if is_instance_valid(_bookPopup):
+			_closeBookPopup()
+		else:
+			_togglePopup("Pause")
 		get_viewport().set_input_as_handled()
 
 #region Initial Configuration
 
 func _loadExistingLevel(level: PlayingLevelInfo) -> void:
-	levelInfo = level.levelInfo
 	enemySpawnManager.levelInfo = levelInfo
 	enemySpawnManager.setExistingLevelVariables(level.currentWave, level.currentSpawnedEnemies, level.enemiesToSpawn)
 	health.restoreState(level.currentHealth, level.healthCreationCompleted)
@@ -314,6 +325,8 @@ func _togglePopup(popupName: String):
 		get_tree().paused = false
 		_currentOpenedPopup.queue_free()
 		_currentOpenedPopup = null
+		if popupName == "Pause":
+			pauseButtonCanvas.layer = 0
 		return
 	
 	var popup: Node2D
@@ -338,6 +351,8 @@ func _togglePopup(popupName: String):
 	popupCanvas.add_child(popup)
 	_currentOpenedPopup = popup
 	_currentOpenedPopupName = popupName
+	if popupName == "Pause":
+		pauseButtonCanvas.layer = popupCanvas.layer + 1
 	
 	get_tree().paused = true
 
@@ -367,5 +382,34 @@ func _goToOptions() -> void:
 	_saveCurrentLevel()
 	get_tree().paused = false
 	goToOptions.emit()
+
+func _on_pause_button_pressed() -> void:
+	_togglePopup("Pause")
+
+#endregion
+
+#region Book Handling
+
+func _on_book_button_pressed() -> void:
+	if is_instance_valid(_bookPopup):
+		_closeBookPopup()
+	else:
+		_openBookPopup()
+
+func _openBookPopup() -> void:
+	_bookPopup = bookPopup.instantiate()
+
+	_bookPopup.exit.connect(_closeBookPopup)
+	popupCanvas.add_child(_bookPopup)
+	bookButtonCanvas.layer = popupCanvas.layer + 1
+
+	get_tree().paused = true
+
+func _closeBookPopup() -> void:
+	get_tree().paused = false
+	if is_instance_valid(_bookPopup):
+		_bookPopup.queue_free()
+	_bookPopup = null
+	bookButtonCanvas.layer = 0
 
 #endregion

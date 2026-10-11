@@ -13,13 +13,14 @@ func _init() -> void:
 	# Level 01
 	var level: Level = Level.new()
 	level.number = 1
+	level.packageNumber = 1
 	level.order = 1
 	level.contentList = [1]
 	level.waves = [
 		{
 			"order": 1,
 			"interval": 2,
-			"enemies": ["Spider", "Spider"],
+			"enemies": ["Spider", "Gecko"],
 			"contentDifficultyList": [
 				[1]
 			]
@@ -27,7 +28,7 @@ func _init() -> void:
 		{
 			"order": 2,
 			"interval": 6,
-			"enemies": ["Spider", "Spider", "Spider"],
+			"enemies": ["Gecko", "Gecko", "Spider"],
 			"contentDifficultyList": [
 				[1]
 			]
@@ -77,6 +78,7 @@ func returnLevel(number: int) -> Level:
 ## This method return the complete String Path of a determined enemy Scene, with its name as a parameter
 func returnEnemyPath(enemyName: String) -> String:
 	if enemyName == "Spider": return "res://Scenes/Characters/Spider/Spider.tscn"
+	if enemyName == "Gecko": return "res://Scenes/Characters/Gecko/Gecko.tscn"
 	return ""
 
 func createDefaultLevelSave() -> LevelSave:

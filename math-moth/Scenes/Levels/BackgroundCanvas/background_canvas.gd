@@ -1,14 +1,17 @@
 extends Node2D
 
 @onready var background: Parallax2D = $Background
+@onready var backgroundRoll: Sprite2D = $Background/Roll
 @onready var backgroundFloor: Sprite2D = $Floor
 @onready var backgroundCeiling: Sprite2D = $Ceiling
+
+const package02Roll = preload("res://Assets/Sprites/Background/Background02/Roll.png")
 
 ## Position where the ceiling should stop at the end of the level
 @onready var ceilingFinalPosition: Marker2D = $CeilingFinalPosition
 
 ## Initial speed of the background
-@export var initialBackgroundSpeed: float = 15.0
+@export var initialBackgroundSpeed: float = 30.0
 ## How quickly the background slows down when the level ends
 @export var levelEndDeceleration: float = 4.0
 ## Time used for the final ceiling/moth animation
@@ -17,10 +20,24 @@ var backgroundSpeed: float = initialBackgroundSpeed
 
 var levelStarted: bool = false
 var finishingLevel: bool = false
+var _packageNumber: int = 1
+
+func setup(packageNumber: int) -> void:
+	_packageNumber = packageNumber
+	if is_node_ready():
+		_loadBackgroundSprites()
 
 func _ready() -> void:
 	## Reset the background speed in case the level is restarted
 	backgroundSpeed = initialBackgroundSpeed
+
+	_loadBackgroundSprites()
+
+func _loadBackgroundSprites() -> void:
+	## For the default package 01, the sprites are already loaded
+
+	if _packageNumber == 2:
+		backgroundRoll.texture = package02Roll
 
 func startLevel() -> void:
 	levelStarted = true

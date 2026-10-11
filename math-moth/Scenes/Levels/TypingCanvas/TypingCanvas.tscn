@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://csn8lje1bkjyi" path="res://Scenes/Levels/TypingCanvas/typing_canvas.gd" id="1_4yw67"]
 [ext_resource type="Theme" uid="uid://cd4m6g34pobb" path="res://Assets/Themes/NumberTypingEdit.tres" id="2_4yw67"]
+[ext_resource type="Theme" uid="uid://cb2k4vwayehtp" path="res://Assets/Themes/TypingModal.tres" id="2_pgyhw"]
 
 [node name="TypingCanvas" type="Node2D" unique_id=1136312708]
 script = ExtResource("1_4yw67")
@@ -11,6 +12,7 @@ offset_left = 450.0
 offset_top = 249.0
 offset_right = 623.0
 offset_bottom = 344.0
+theme = ExtResource("2_pgyhw")
 metadata/_edit_use_anchors_ = true
 
 [node name="LineEdit" type="LineEdit" parent="Panel" unique_id=1571188155]

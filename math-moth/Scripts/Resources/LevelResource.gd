@@ -2,6 +2,7 @@ extends Resource
 class_name Level
 
 @export var number: int
+@export var packageNumber: int = 1
 @export var order: int
 @export var waves: Array
 

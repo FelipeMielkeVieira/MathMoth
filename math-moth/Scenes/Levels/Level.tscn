@@ -4,7 +4,29 @@
 [ext_resource type="PackedScene" uid="uid://bhjrf4cf4rax" path="res://Scenes/Levels/BackgroundCanvas/BackgroundCanvas.tscn" id="2_5lnup"]
 [ext_resource type="PackedScene" uid="uid://byvngpy4y2lch" path="res://Scenes/Levels/EnemySpawnManager/EnemySpawnManager.tscn" id="4_5lnup"]
 [ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Characters/Moth/Moth.tscn" id="4_65pnq"]
+[ext_resource type="Texture2D" uid="uid://2u6bsx2hebgc" path="res://Assets/Sprites/UI/Icons/Pause/Pause.png" id="6_l0mwj"]
 [ext_resource type="PackedScene" uid="uid://cylottglomqys" path="res://Scenes/Levels/Health/Health.tscn" id="7_4nh8f"]
+[ext_resource type="Texture2D" uid="uid://c72e2l8ykexm5" path="res://Assets/Sprites/UI/Icons/Book/Book.png" id="7_etd3f"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_riqys"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sn0t7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6f8o3"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qr0ht"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1esiv"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bhunq"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2r0jt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xvofd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jyycw"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c0dwe"]
 
 [node name="Level" type="Node2D" unique_id=866843533]
 script = ExtResource("1_echjq")
@@ -32,5 +54,44 @@ layer = 3
 
 [node name="EnemySpawnManager" parent="." unique_id=984700691 instance=ExtResource("4_5lnup")]
 
-[node name="Health" parent="." unique_id=637647616 instance=ExtResource("7_4nh8f")]
+[node name="IconsUI" type="Node2D" parent="." unique_id=1182680215]
+
+[node name="Health" parent="IconsUI" unique_id=637647616 instance=ExtResource("7_4nh8f")]
 position = Vector2(22, 24)
+
+[node name="PauseButtonCanvas" type="CanvasLayer" parent="."]
+
+[node name="PauseButton" type="Button" parent="PauseButtonCanvas" unique_id=994448672]
+offset_left = 607.0
+offset_top = 8.0
+offset_right = 633.0
+offset_bottom = 34.0
+process_mode = 3
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_riqys")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_sn0t7")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_6f8o3")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_qr0ht")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_1esiv")
+icon = ExtResource("6_l0mwj")
+
+[node name="BookButtonCanvas" type="CanvasLayer" parent="."]
+
+[node name="BookButton" type="Button" parent="BookButtonCanvas" unique_id=1432061165]
+offset_left = 611.0
+offset_top = 45.0
+offset_right = 635.0
+offset_bottom = 77.0
+scale = Vector2(0.8, 0.8)
+process_mode = 3
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_bhunq")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_2r0jt")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_xvofd")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_jyycw")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_c0dwe")
+icon = ExtResource("7_etd3f")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="PauseButtonCanvas/PauseButton" to="." method="_on_pause_button_pressed"]
+[connection signal="pressed" from="BookButtonCanvas/BookButton" to="." method="_on_book_button_pressed"]

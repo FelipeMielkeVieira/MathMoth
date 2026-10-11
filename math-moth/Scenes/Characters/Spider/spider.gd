@@ -25,7 +25,7 @@ var _attackTarget: Node2D
 var _deathAnimationSpeed: float = 100.0
 
 func _ready() -> void:
-	speed = 10.0
+	speed = 15.0
 
 	super._ready()
 	animatedSprite.animation_finished.connect(_on_animation_finished)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d4fg5w24ataee"
-path="res://.godot/imported/largatixa.png-f8f251091a2575d062db12cae6112138.ctex"
+uid="uid://vpxjmfv1rcpr"
+path="res://.godot/imported/Roll.png-82f2519ae6bd82028feb007585bb3993.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Personagens/largatixa.png"
-dest_files=["res://.godot/imported/largatixa.png-f8f251091a2575d062db12cae6112138.ctex"]
+source_file="res://Assets/Sprites/Background/Background02/Roll.png"
+dest_files=["res://.godot/imported/Roll.png-82f2519ae6bd82028feb007585bb3993.ctex"]
 
 [params]
 

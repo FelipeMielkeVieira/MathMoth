@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://cb2k4vwayehtp"]
+
+[ext_resource type="Texture2D" uid="uid://du5ibg3j1vf0p" path="res://Assets/Sprites/UI/TypingModal.png" id="1_0b70o"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_l81sj"]
+texture = ExtResource("1_0b70o")
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxTexture_l81sj")

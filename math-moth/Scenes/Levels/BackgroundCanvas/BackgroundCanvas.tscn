@@ -12,7 +12,7 @@ script = ExtResource("1_alhgc")
 repeat_size = Vector2(0, 163)
 repeat_times = 4
 
-[node name="Sprite2D" type="Sprite2D" parent="Background" unique_id=946972731]
+[node name="Roll" type="Sprite2D" parent="Background" unique_id=946972731]
 position = Vector2(0, 33)
 texture = ExtResource("1_i34nu")
 centered = false

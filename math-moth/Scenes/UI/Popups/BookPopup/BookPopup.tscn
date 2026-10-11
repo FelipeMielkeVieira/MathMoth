@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bb5v6yitlkcvf"]
+
+[ext_resource type="Texture2D" uid="uid://dmr1nuywwkkyy" path="res://Assets/Sprites/UI/BookBackground.png" id="1_5i2xk"]
+[ext_resource type="Script" uid="uid://dfmq8ly3k0jih" path="res://Scenes/UI/Popups/BookPopup/book_popup.gd" id="1_y25ig"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bhunq"]
+texture = ExtResource("1_5i2xk")
+
+[node name="BookPopup" type="Node2D" unique_id=1450627953]
+script = ExtResource("1_y25ig")
+
+[node name="Panel" type="Panel" parent="." unique_id=1333360081]
+offset_right = 640.0
+offset_bottom = 359.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_bhunq")

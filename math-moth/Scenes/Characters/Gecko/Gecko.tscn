@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://10pro4vjo5el"]
+
+[ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_jdbgc"]
+[ext_resource type="Texture2D" uid="uid://d4fg5w24ataee" path="res://Assets/Sprites/Personagens/Gecko/Normal.png" id="2_54ffj"]
+[ext_resource type="Script" uid="uid://cmh0qup0vndec" path="res://Scenes/Characters/Gecko/gecko.gd" id="2_wo0g7"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_jdbgc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_54ffj")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(56, 97)
+
+[node name="Gecko" unique_id=930838569 instance=ExtResource("1_jdbgc")]
+script = ExtResource("2_wo0g7")
+
+[node name="Sprite2D" parent="." index="0" unique_id=925524656]
+sprite_frames = SubResource("SpriteFrames_jdbgc")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1905882984) index="0" unique_id=1007438248]
+position = Vector2(-5, 4.5)
+shape = SubResource("RectangleShape2D_bhunq")
