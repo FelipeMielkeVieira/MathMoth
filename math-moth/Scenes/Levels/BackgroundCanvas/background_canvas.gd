@@ -2,10 +2,17 @@ extends Node2D
 
 @onready var background: Parallax2D = $Background
 @onready var backgroundRoll: Sprite2D = $Background/Roll
+@onready var windowLayer: Node2D = $WindowLayer
 @onready var backgroundFloor: Sprite2D = $Floor
 @onready var backgroundCeiling: Sprite2D = $Ceiling
 
 const package02Roll = preload("res://Assets/Sprites/Background/Background02/Roll.png")
+const MIN_WINDOW_INTERVAL: float = 25.0
+const MAX_WINDOW_INTERVAL: float = 40.0
+
+@export var windowTextures: Array[Texture2D] = [
+	preload("res://Assets/Sprites/Background/Window/Window01.png")
+]
 
 ## Position where the ceiling should stop at the end of the level
 @onready var ceilingFinalPosition: Marker2D = $CeilingFinalPosition
@@ -21,6 +28,8 @@ var backgroundSpeed: float = initialBackgroundSpeed
 var levelStarted: bool = false
 var finishingLevel: bool = false
 var _packageNumber: int = 1
+var _timeUntilNextWindow: float = 0.0
+var _activeWindows: Array[Sprite2D] = []
 
 func setup(packageNumber: int) -> void:
 	_packageNumber = packageNumber
@@ -30,6 +39,7 @@ func setup(packageNumber: int) -> void:
 func _ready() -> void:
 	## Reset the background speed in case the level is restarted
 	backgroundSpeed = initialBackgroundSpeed
+	_timeUntilNextWindow = randf_range(MIN_WINDOW_INTERVAL, MAX_WINDOW_INTERVAL)
 
 	_loadBackgroundSprites()
 
@@ -47,14 +57,48 @@ func stopLevel() -> void:
 	finishingLevel = false
 
 func getSaveState() -> Dictionary:
+	var windowStates: Array[Dictionary] = []
+	for windowSprite: Sprite2D in _activeWindows:
+		windowStates.append({
+			"texturePath": windowSprite.texture.resource_path,
+			"position": windowSprite.position,
+			"scale": windowSprite.scale
+		})
+
 	return {
 		"floorPosition": backgroundFloor.position,
-		"scrollOffset": background.scroll_offset
+		"scrollOffset": background.scroll_offset,
+		"windows": windowStates,
+		"windowTimeUntilNext": _timeUntilNextWindow
 	}
 
-func restoreState(floorPosition: Vector2, scrollOffset: Vector2) -> void:
+func restoreState(
+	floorPosition: Vector2,
+	scrollOffset: Vector2,
+	windowStates: Array[Dictionary] = [],
+	windowTimeUntilNext: float = -1.0
+) -> void:
 	backgroundFloor.position = floorPosition
 	background.scroll_offset = scrollOffset
+	if windowTimeUntilNext >= 0.0:
+		_timeUntilNextWindow = windowTimeUntilNext
+
+	for windowState: Dictionary in windowStates:
+		var texturePath: String = windowState.get("texturePath", "")
+		if texturePath.is_empty():
+			push_warning("Could not restore background window without a texture path.")
+			continue
+		var texture := ResourceLoader.load(texturePath) as Texture2D
+		if texture == null:
+			push_warning("Could not restore background window texture: %s" % texturePath)
+			continue
+
+		var windowSprite := Sprite2D.new()
+		windowSprite.texture = texture
+		windowSprite.scale = windowState.get("scale", Vector2(1.5, 1.5))
+		windowSprite.position = windowState["position"]
+		windowLayer.add_child(windowSprite)
+		_activeWindows.append(windowSprite)
 
 func isMothAboveFloor(mothPosition: Vector2) -> bool:
 	return mothPosition.y < backgroundFloor.global_position.y
@@ -76,6 +120,53 @@ func _physics_process(delta: float) -> void:
 		## Moving the background
 		background.scroll_offset.y += movement
 		backgroundFloor.position.y += movement
+		_moveWindows(movement)
+
+		if levelStarted:
+			_timeUntilNextWindow -= delta
+			if _timeUntilNextWindow <= 0.0:
+				_spawnWindow()
+				_timeUntilNextWindow = randf_range(
+					MIN_WINDOW_INTERVAL,
+					MAX_WINDOW_INTERVAL
+				)
+
+func _spawnWindow() -> void:
+	if windowTextures.is_empty():
+		push_warning("BackgroundCanvas has no window textures configured.")
+		return
+
+	var texture: Texture2D = windowTextures.pick_random()
+	var windowSprite := Sprite2D.new()
+	windowSprite.texture = texture
+	windowSprite.scale = Vector2(1.5, 1.5)
+	var scaledHalfHeight: float = (
+		texture.get_height()
+		* absf(windowSprite.scale.y)
+		/ 2.0
+	)
+	windowSprite.position = Vector2(
+		get_viewport_rect().size.x / 2.0,
+		-scaledHalfHeight - 1.0
+	)
+	windowLayer.add_child(windowSprite)
+	_activeWindows.append(windowSprite)
+
+func _moveWindows(movement: float) -> void:
+	var viewportHeight: float = get_viewport_rect().size.y
+	for index in range(_activeWindows.size() - 1, -1, -1):
+		var windowSprite: Sprite2D = _activeWindows[index]
+		windowSprite.position.y += movement
+
+		var scaledHalfHeight: float = (
+			windowSprite.texture.get_height()
+			* absf(windowSprite.scale.y)
+			/ 2.0
+		)
+		if windowSprite.position.y - scaledHalfHeight > viewportHeight:
+			windowLayer.remove_child(windowSprite)
+			windowSprite.queue_free()
+			_activeWindows.remove_at(index)
 
 ## Animates the level completion
 ## Returns the animation Tween to be awaited on the Level scene

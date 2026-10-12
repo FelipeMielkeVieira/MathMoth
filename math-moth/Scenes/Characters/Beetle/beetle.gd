@@ -25,6 +25,9 @@ func _createEquation() -> void:
 	_equationComponent.setup(_equationContent, [maxDifficulty], _equationState)
 	add_child(_equationComponent)
 
+func _getAttackSpriteRotationOffset() -> float:
+	return PI
+
 ## Plays a damage animation when the moth is hit
 func _play_hit_shake(duration: float = 0.2, strength: float = 8.0) -> void:
 	var tween = create_tween()

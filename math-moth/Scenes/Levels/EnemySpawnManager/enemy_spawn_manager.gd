@@ -7,6 +7,7 @@ extends Node2D
 var levelInfo: Level
 ## Number of the current wave
 var currentWave: int = 0
+var movementSpeedMultiplier: float = 1.0
 
 ## Dictionary containing all the enemyPaths of the current enemies to be used in the level. 
 ## Key: enemyName, Value: enemyPath
@@ -129,6 +130,7 @@ func _restoreExistingEnemies() -> void:
 
 		var enemy: Enemy = enemyScene.instantiate() as Enemy
 		enemy.setup(enemyState["equationContent"], enemyState["equationContentDifficulties"], enemyState["equation"], enemyState.get("movementCurve", {}))
+		enemy.movementSpeedMultiplier = movementSpeedMultiplier
 		enemy.set_physics_process(false)
 		var spiderWeb: Node = enemy.get_node_or_null("SpiderWeb")
 		if spiderWeb != null:
@@ -188,6 +190,7 @@ func _spawnEnemy() -> void:
 		if wave["order"] == currentWave:
 			contentDifficulties = wave.contentDifficultyList[contentIndex - 1]
 	enemy.setup(contentNumber, contentDifficulties)
+	enemy.movementSpeedMultiplier = movementSpeedMultiplier
 	enemies.add_child(enemy)
 
 	enemy.global_position = spawnPoint.global_position

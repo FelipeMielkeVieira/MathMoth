@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://cylottglomqys"]
 
 [ext_resource type="Script" uid="uid://b2wfwxl7ajvpy" path="res://Scenes/Levels/Health/health.gd" id="1_5qwgo"]
+[ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="2_6eu44"]
 
 [sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_1iwl2"]
 _data = PackedByteArray("AAADAAUAAAABAAAAIAAAACAAAACyAAAAUklGRqoAAABXRUJQVlA4TJ4AAAAvH8AHECcgkE2+/J3TEAgk+QOsu4Akkf5/bv4D0GwVOIgkSYpmHDyBgel1gAT8q4LeHrgzENF/hW3bNupeaaszLNIs3URqeKAEAVTjctGeCwAOBSYgyHxYOwG4rgLXgPXBgQAOFE4b9UlulAZqhna/Uze65Tt/k9Ish8s8wDpooVGNeuJVl/LF8fxmbYhwP4I9Ct/KY1DLHiff4f/0bQ==")
@@ -81,6 +82,17 @@ animations = [{
 
 [node name="Health" type="Node2D" unique_id=637647616]
 script = ExtResource("1_5qwgo")
+
+[node name="LevelNumberLabel" type="Label" parent="." unique_id=1895226564]
+offset_left = -10.0
+offset_top = 10.0
+offset_right = 70.0
+offset_bottom = 38.0
+theme = ExtResource("2_6eu44")
+theme_override_font_sizes/font_size = 12
+text = "Nível"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="StartTimer" type="Timer" parent="." unique_id=997060041]
 wait_time = 0.5

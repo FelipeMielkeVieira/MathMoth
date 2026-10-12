@@ -1,5 +1,6 @@
 extends Node2D
 
+@onready var levelNumberLabel: Label = $LevelNumberLabel
 @onready var heart01: AnimatedSprite2D = $Heart01
 @onready var heart02: AnimatedSprite2D = $Heart02
 @onready var heart03: AnimatedSprite2D = $Heart03
@@ -13,6 +14,9 @@ func _ready() -> void:
 	heart01.hide()
 	heart02.hide()
 	heart03.hide()
+
+func setLevel(levelNumber: int) -> void:
+	levelNumberLabel.text = "Nível " + str(levelNumber)
 
 func _on_start_timer_timeout() -> void:
 	if creationAnimationCompleted:

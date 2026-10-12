@@ -60,16 +60,16 @@ layer = 3
 [node name="IconsUI" type="Node2D" parent="." unique_id=1182680215]
 
 [node name="Health" parent="IconsUI" unique_id=637647616 instance=ExtResource("7_4nh8f")]
-position = Vector2(22, 24)
+position = Vector2(21, 24)
 
-[node name="PauseButtonCanvas" type="CanvasLayer" parent="."]
+[node name="PauseButtonCanvas" type="CanvasLayer" parent="." unique_id=2013907645]
 
 [node name="PauseButton" type="Button" parent="PauseButtonCanvas" unique_id=994448672]
+process_mode = 3
 offset_left = 607.0
 offset_top = 8.0
 offset_right = 633.0
 offset_bottom = 34.0
-process_mode = 3
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_riqys")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_sn0t7")
@@ -78,15 +78,15 @@ theme_override_styles/disabled = SubResource("StyleBoxEmpty_qr0ht")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_1esiv")
 icon = ExtResource("6_l0mwj")
 
-[node name="BookButtonCanvas" type="CanvasLayer" parent="."]
+[node name="BookButtonCanvas" type="CanvasLayer" parent="." unique_id=2019155930]
 
 [node name="BookButton" type="Button" parent="BookButtonCanvas" unique_id=1432061165]
+process_mode = 3
 offset_left = 611.0
 offset_top = 45.0
 offset_right = 635.0
 offset_bottom = 77.0
 scale = Vector2(0.8, 0.8)
-process_mode = 3
 mouse_default_cursor_shape = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_bhunq")
 theme_override_styles/pressed = SubResource("StyleBoxEmpty_2r0jt")

@@ -106,3 +106,12 @@ func returnRandomQuestion(content: int, difficulty: Array = []) -> Equation:
 	
 	if randomItem: return randomItem
 	else: return null
+
+## Returns whether an equation exists for the given content and difficulty levels
+func hasQuestion(content: int, difficulty: Array = []) -> bool:
+	for equation: Equation in _questionBank:
+		if equation.contentLevel != content:
+			continue
+		if difficulty.is_empty() or equation.difficultyLevel in difficulty:
+			return true
+	return false

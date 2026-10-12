@@ -36,6 +36,7 @@ const LevelStartAnimationScript = preload("res://Scenes/Levels/LevelStartAnimati
 @export var levelEndAnimationDuration: float = 8.0
 
 const START_TIMER_DURATION: float = 3.0
+const PAINTER_CANVAS_ENEMY_SPEED_MULTIPLIER: float = 0.4
 
 ## True while the normal gameplay is running
 var levelStarted: bool = false
@@ -96,6 +97,7 @@ func _ready() -> void:
 	## Connects the Moth's damage signal to the Health component
 	moth.takeDamage.connect(health.takeDamage)
 	health.death.connect(_levelDefeat)
+	health.setLevel(levelInfo.number)
 	
 	_configureImageRecongition()
 	enemySpawnManager.startup()
@@ -118,7 +120,12 @@ func _loadExistingLevel(level: PlayingLevelInfo) -> void:
 	enemySpawnManager.levelInfo = levelInfo
 	enemySpawnManager.setExistingLevelVariables(level.currentWave, level.currentSpawnedEnemies, level.enemiesToSpawn)
 	health.restoreState(level.currentHealth, level.healthCreationCompleted)
-	backgroundCanvas.restoreState(level.backgroundFloorPosition, level.backgroundScrollOffset)
+	backgroundCanvas.restoreState(
+		level.backgroundFloorPosition,
+		level.backgroundScrollOffset,
+		level.backgroundWindowStates,
+		level.backgroundWindowTimeUntilNext
+	)
 	moth.global_position = level.mothPosition
 	if level.mothAboveFloor:
 		moth.global_position = _mothFloorSpawnPosition
@@ -156,6 +163,7 @@ func _createEquationCanvas() -> void:
 			_apiErrorWarning()
 		else:
 			canvas = painterCanvas.instantiate()
+			enemySpawnManager.movementSpeedMultiplier = PAINTER_CANVAS_ENEMY_SPEED_MULTIPLIER
 	
 	if canvas: equationResolve.add_child(canvas)
 
@@ -244,6 +252,8 @@ func _saveCurrentLevel() -> void:
 	var backgroundState: Dictionary = backgroundCanvas.getSaveState()
 	currentPlayingLevel.backgroundFloorPosition = backgroundState["floorPosition"]
 	currentPlayingLevel.backgroundScrollOffset = backgroundState["scrollOffset"]
+	currentPlayingLevel.backgroundWindowStates = backgroundState["windows"]
+	currentPlayingLevel.backgroundWindowTimeUntilNext = backgroundState["windowTimeUntilNext"]
 	currentPlayingLevel.mothPosition = moth.global_position
 	currentPlayingLevel.mothAboveFloor = backgroundCanvas.isMothAboveFloor(moth.global_position)
 	currentPlayingLevel.warningLabelShown = _warningLabelShown

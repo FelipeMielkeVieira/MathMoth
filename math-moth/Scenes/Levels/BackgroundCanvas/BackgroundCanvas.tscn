@@ -17,6 +17,8 @@ position = Vector2(0, 33)
 texture = ExtResource("1_i34nu")
 centered = false
 
+[node name="WindowLayer" type="Node2D" parent="." unique_id=216076128]
+
 [node name="Floor" type="Sprite2D" parent="." unique_id=1957139855]
 position = Vector2(0, 197)
 texture = ExtResource("2_alhgc")

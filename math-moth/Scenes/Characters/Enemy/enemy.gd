@@ -12,6 +12,7 @@ var state: State = State.NORMAL
 var attackDirection: Vector2
 @export var speed: float = 30.0
 @export var attackSpeed: float = 250.0
+var movementSpeedMultiplier: float = 1.0
 
 ## Used for the curving mechanic
 @export var horizontalSpeed: float = 40.0
@@ -41,6 +42,10 @@ func setup(equationContent: int, equationContentDifficulties: Array, equationSta
 	_savedMovementCurve = movementCurve
 
 func _ready() -> void:
+	speed *= movementSpeedMultiplier
+	attackSpeed *= movementSpeedMultiplier
+	horizontalSpeed *= movementSpeedMultiplier
+	horizontalAcceleration *= movementSpeedMultiplier
 	_createEquation()
 
 func _physics_process(delta: float) -> void:
@@ -153,9 +158,12 @@ func _start_attack(moth: Node2D) -> void:
 	attackDirection = (
 		moth.global_position - global_position
 	).normalized()
-	sprite.rotation = attackDirection.angle() - PI / 2
+	sprite.rotation = attackDirection.angle() - PI / 2 + _getAttackSpriteRotationOffset()
 	
 	moth.takeDamageFunction()
+
+func _getAttackSpriteRotationOffset() -> float:
+	return 0.0
 
 #endregion
 
