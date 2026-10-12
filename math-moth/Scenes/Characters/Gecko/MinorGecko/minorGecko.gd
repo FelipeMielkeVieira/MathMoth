@@ -5,7 +5,7 @@ const SPAWN_ANIMATION_DURATION: float = 0.3
 var _hasInitialTimerEnded: bool = false
 
 func _ready() -> void:
-	speed = 40.0
+	speed = 20.0
 	super._ready()
 	
 	get_tree().create_timer(1).timeout.connect(_startMoving)

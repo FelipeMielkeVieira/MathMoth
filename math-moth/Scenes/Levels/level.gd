@@ -11,6 +11,7 @@ const bookPopup = preload("res://Scenes/UI/Popups/BookPopup/BookPopup.tscn")
 var _currentOpenedPopup: Node2D
 var _currentOpenedPopupName: String = ""
 var _bookPopup: Node2D
+var _currentNumberAnimationLabel: Label
 
 @onready var equationResolve: Node2D = $EquationResolve
 const painterCanvas = preload("res://Scenes/Levels/PainterCanvas/painterCanvas.tscn")
@@ -199,10 +200,14 @@ func onRecognitionFailed(number: String) -> void:
 
 ## Creates the number animation in the middle screen when a number is submitted
 func _numberAnimation(number: String, animationIndex: int) -> void:
-	var animation = numberAnimation.instantiate()
+	if is_instance_valid(_currentNumberAnimationLabel):
+		_currentNumberAnimationLabel.hide()
+
+	var animation: Node2D = numberAnimation.instantiate()
 	animation.setup(number, animationIndex)
 	animation.global_position = resolvedNumberPosition.global_position
 	add_child(animation)
+	_currentNumberAnimationLabel = animation.get_node("NumberLabel") as Label
 
 ## Searches an existing enemy with the answer for the current sumited number, and destroy them
 func _resolveEquation(number: int) -> void:
@@ -351,6 +356,7 @@ func _togglePopup(popupName: String):
 		
 	if popupName == "Complete": 
 		popup = completeLevelPopup.instantiate()
+		popup.call("setNextLevelAvailable", LevelService.returnLevel(levelNumber + 1) != null)
 		popup.nextLevel.connect(_nextLevel)
 		popup.levelSelection.connect(_goToLevelSelection)
 		popup.goToMainMenu.connect(_goToMainMenuMethod)

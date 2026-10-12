@@ -7,6 +7,9 @@ signal goToMainMenu
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
 
+func setNextLevelAvailable(isAvailable: bool) -> void:
+	$BackgroundPanel/MainPanel/NextLevelButton.visible = isAvailable
+
 func _on_next_level_button_pressed() -> void:
 	nextLevel.emit()
 

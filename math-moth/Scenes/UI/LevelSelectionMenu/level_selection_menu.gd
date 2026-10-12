@@ -18,6 +18,10 @@ func _ready() -> void:
 			levelButton.add_theme_constant_override("icon_max_width", 12)
 			continue
 		
+		if LevelService.returnLevel(levelNumber) == null:
+			levelButton.disabled = true
+			continue
+
 		var pressedCallback := _on_level_button_pressed.bind(levelButton)
 		if not levelButton.pressed.is_connected(pressedCallback):
 			levelButton.pressed.connect(pressedCallback)
@@ -28,5 +32,7 @@ func _on_main_menu_button_pressed() -> void:
 func _on_level_button_pressed(levelButton: Button) -> void:
 	var levelNumber: int = levelButton.text.to_int()
 	if levelNumber <= 0:
+		return
+	if LevelService.returnLevel(levelNumber) == null:
 		return
 	selectLevel.emit({"levelNumber": levelNumber})

@@ -1,6 +1,6 @@
 extends Control
 
-signal finished
+signal finished(skipped: bool)
 
 @onready var initializationPanel: Control = $MainPanel/InitializationPanel
 @onready var skipLabel: Label = $MainPanel/SkipLabel
@@ -66,7 +66,7 @@ func _tryFinish() -> void:
 	)
 	
 	await fadeOutTween.finished
-	finished.emit()
+	finished.emit(false)
 
 func _forceSkip() -> void:
 	if _finished:
@@ -76,7 +76,7 @@ func _forceSkip() -> void:
 		return
 	
 	_finished = true
-	finished.emit()
+	finished.emit(true)
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton:

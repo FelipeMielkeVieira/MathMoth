@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://co3hgr402cwpr"]
+
+[ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_8ywum"]
+[ext_resource type="Script" uid="uid://4l1ocqkmk2p7" path="res://Scenes/Characters/Frog/frog.gd" id="2_5em22"]
+[ext_resource type="Texture2D" uid="uid://civsgynelrnks" path="res://Assets/Sprites/Personagens/Frog/Normal.png" id="2_abha4"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_o8hby"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_abha4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
+size = Vector2(63, 64)
+
+[node name="Frog" unique_id=930838569 instance=ExtResource("1_8ywum")]
+script = ExtResource("2_5em22")
+
+[node name="Sprite2D" parent="." index="0" unique_id=925524656]
+rotation = 3.1415927
+sprite_frames = SubResource("SpriteFrames_o8hby")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1905882984) index="0" unique_id=1538079913]
+position = Vector2(0.5, -1)
+shape = SubResource("RectangleShape2D_bhunq")

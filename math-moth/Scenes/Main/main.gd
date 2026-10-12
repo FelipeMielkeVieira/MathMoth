@@ -16,6 +16,9 @@ var _currentScene: Node
 
 var _gameInitialized: bool = false
 var _initialLoadingFinished: bool = false
+var _initialLoadingSkipped: bool = false
+
+const INITIAL_MAIN_MENU_FADE_DURATION: float = 4.0
 
 func _ready() -> void:
 	set_process(false)
@@ -28,8 +31,9 @@ func _onGameInitializationFinished() -> void:
 	_gameInitialized = true
 	_tryStartMainMenu()
 
-func _onInitialLoadingFinished() -> void:
+func _onInitialLoadingFinished(skipped: bool) -> void:
 	_initialLoadingFinished = true
+	_initialLoadingSkipped = skipped
 	_tryStartMainMenu()
 
 func _tryStartMainMenu() -> void:
@@ -40,6 +44,18 @@ func _tryStartMainMenu() -> void:
 		return
 	
 	changeMainScene(_mainMenuPath)
+	if _initialLoadingSkipped:
+		return
+
+	var mainMenu := _currentScene as CanvasItem
+	mainMenu.modulate.a = 0.0
+	var fadeInTween := create_tween()
+	fadeInTween.tween_property(
+		mainMenu,
+		"modulate:a",
+		1.0,
+		INITIAL_MAIN_MENU_FADE_DURATION
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 
 func _process(_delta: float) -> void:
 	
