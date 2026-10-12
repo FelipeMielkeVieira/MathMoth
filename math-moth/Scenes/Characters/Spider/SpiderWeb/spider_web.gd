@@ -1,6 +1,13 @@
 extends Node2D
 
 const SPIDER_ATTACHMENT_OFFSET: float = 14.0
+const SWAY_AMPLITUDE: float = 2.0
+const SWAY_FREQUENCY: float = 1.5
+const SWAY_RAMP_DISTANCE: float = 100.0
+const CUT_SWAY_DURATION: float = 1.3
+const CUT_STAY_DURATION: float = 0.5
+const CUT_FADE_DURATION: float = 0.8
+const WEB_CUT_TEXTURE: Texture2D = preload("res://Assets/Sprites/Personagens/Spider/WebCut.png")
 
 @export var webVariants: Array[Texture2D] = []
 
@@ -14,6 +21,11 @@ var _segmentWidth: float
 var _segmentHeight: float
 var _anchored: bool = false
 var _hasRestoredStartPosition: bool = false
+var _swayTime: float = 0.0
+var _isCut: bool = false
+var _cutElapsed: float = 0.0
+var _cutWebLength: float = 0.0
+var _cutSwayAmplitude: float = 0.0
 
 func _ready() -> void:
 	_spider = get_parent() as CharacterBody2D
@@ -48,7 +60,7 @@ func _anchor_at_spawn() -> void:
 		_startPosition = _spider.global_position - Vector2(0.0, SPIDER_ATTACHMENT_OFFSET)
 	global_position = _startPosition
 	_anchored = true
-	_update_web()
+	_update_attached_web()
 
 func get_start_position() -> Vector2:
 	if _anchored:
@@ -61,14 +73,29 @@ func restore_start_position(startPosition: Vector2) -> void:
 	_startPosition = startPosition
 	_hasRestoredStartPosition = true
 
-func _process(_delta: float) -> void:
-	if _anchored:
-		_update_web()
+func _process(delta: float) -> void:
+	if not _anchored:
+		return
 
-func _update_web() -> void:
+	_swayTime += delta
+	if _isCut:
+		_cutElapsed = minf(_cutElapsed + delta, CUT_SWAY_DURATION)
+		var swayDamping: float = 1.0 - _cutElapsed / CUT_SWAY_DURATION
+		var sway: float = sin(_swayTime * SWAY_FREQUENCY) * _cutSwayAmplitude * swayDamping
+		_update_web(_cutWebLength, sway)
+		return
+
+	_update_attached_web()
+
+func _update_attached_web() -> void:
+	var webLength: float = maxf(_spider.global_position.y - SPIDER_ATTACHMENT_OFFSET - _startPosition.y, 0.0)
+	var swayAmplitude: float = SWAY_AMPLITUDE * clampf(webLength / SWAY_RAMP_DISTANCE, 0.0, 1.0)
+	var sway: float = sin(_swayTime * SWAY_FREQUENCY) * swayAmplitude
+	_spider.global_position.x = _startPosition.x + sway
+	_update_web(webLength, sway)
+
+func _update_web(webLength: float, sway: float) -> void:
 	global_position = _startPosition
-	var attachmentY: float = _spider.global_position.y - SPIDER_ATTACHMENT_OFFSET
-	var webLength: float = maxf(attachmentY - _startPosition.y, 0.0)
 	var segmentCount: int = ceili(webLength / _segmentHeight)
 
 	while _webSegments.size() < segmentCount:
@@ -88,10 +115,37 @@ func _update_web() -> void:
 			_segmentHeight
 		)
 		segment.centered = false
-		segment.position = Vector2(-_segmentWidth * 0.5, index * _segmentHeight)
+		var progress: float = minf(index * _segmentHeight / maxf(webLength, 1.0), 1.0)
+		segment.position = Vector2(
+			-_segmentWidth * 0.5 + sway * progress * progress,
+			index * _segmentHeight
+		)
 		segment.region_enabled = true
 		segment.region_rect = Rect2(0.0, 0.0, _segmentWidth, segmentLength)
 		segment.visible = segmentLength > 0.0
+
+func cut_and_fade() -> void:
+	if _isCut:
+		return
+	_isCut = true
+	_cutWebLength = maxf(_spider.global_position.y - SPIDER_ATTACHMENT_OFFSET - _startPosition.y, 0.0)
+	_cutSwayAmplitude = SWAY_AMPLITUDE * clampf(_cutWebLength / SWAY_RAMP_DISTANCE, 0.0, 1.0)
+
+	for index in range(_webSegments.size() - 1, -1, -1):
+		var segment: Sprite2D = _webSegments[index]
+		if segment.visible:
+			segment.texture = WEB_CUT_TEXTURE
+			break
+
+	var enemyContainer: Node = _spider.get_parent() if is_instance_valid(_spider) else null
+	var webParent: Node = enemyContainer.get_parent() if enemyContainer != null else null
+	if webParent != null:
+		reparent(webParent, true)
+
+	var fadeTween := create_tween()
+	fadeTween.tween_interval(CUT_STAY_DURATION)
+	fadeTween.tween_property(self, "modulate:a", 0.0, CUT_FADE_DURATION)
+	fadeTween.tween_callback(queue_free)
 
 func _get_random_web_texture() -> Texture2D:
 	return _availableWebTextures[randi_range(0, _availableWebTextures.size() - 1)]

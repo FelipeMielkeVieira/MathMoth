@@ -23,6 +23,7 @@ var _animationTimeRemaining: float = 0.0
 var _attackPhase: AttackPhase = AttackPhase.APPROACH
 var _attackTarget: Node2D
 var _deathAnimationSpeed: float = 100.0
+var _spiderIsDying: bool = false
 
 func _ready() -> void:
 	speed = 25.0
@@ -80,8 +81,8 @@ func _start_attack(moth: Node2D) -> void:
 	animatedSprite.rotation = attackDirection.angle() - PI / 2.0
 
 	var spiderWeb := get_node_or_null("SpiderWeb")
-	if spiderWeb != null:
-		spiderWeb.queue_free()
+	if spiderWeb != null and spiderWeb.has_method("cut_and_fade"):
+		spiderWeb.call("cut_and_fade")
 
 func _attack_move() -> void:
 	if _attackPhase == AttackPhase.APPROACH:
@@ -120,16 +121,20 @@ func _reset_animation_timer() -> void:
 	)
 
 func destroy() -> void:
+	if _spiderIsDying:
+		return
+	_spiderIsDying = true
+	set_process(false)
+
 	var spiderWeb := get_node_or_null("SpiderWeb")
-	if spiderWeb != null:
-		spiderWeb.queue_free()
+	if spiderWeb != null and spiderWeb.has_method("cut_and_fade"):
+		spiderWeb.call("cut_and_fade")
 	
 	var hitArea: Area2D = get_node_or_null("HitArea") as Area2D
 	if hitArea:
 		hitArea.set_deferred("monitoring", false)
 		hitArea.set_deferred("monitorable", false)
 	
-	set_process(false)
 	state = State.NORMAL
 	animatedSprite.play("idle")
 	_attackPhase = AttackPhase.DEATH
@@ -141,3 +146,8 @@ func destroy() -> void:
 		700,
 		0.4
 	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+
+func _on_visible_on_screen_notifier_2d_screen_exited() -> void:
+	if _spiderIsDying:
+		set_physics_process(false)
+	queue_free()

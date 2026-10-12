@@ -12,7 +12,8 @@ func destroy() -> void:
 	if _health > 0: 
 		_play_hit_shake()
 		replaceEquation()
-	else: queue_free()
+		sprite.play("brokenIdle")
+	else: super.destroy()
 
 ## Creates the Equation component of the Enemy
 ## For the Beetle, always appends only the maximum difficulty in the list

@@ -2,6 +2,12 @@ class_name Enemy
 extends CharacterBody2D
 
 const enemyEquationComponent = preload("res://Scenes/Characters/Enemy/EnemyEquationComponent/EnemyEquationComponent.tscn")
+const DEATH_RISE_DISTANCE: float = 55.0
+const DEATH_RISE_DURATION: float = 0.25
+const DEATH_FALL_DURATION: float = 0.9
+const DEATH_ZOOM_DURATION: float = 0.15
+const DEATH_ZOOM_SCALE: float = 1.2
+const DEATH_SPIN_ROTATIONS: float = 1.5
 
 enum State {
 	NORMAL,
@@ -32,6 +38,7 @@ var _savedMovementCurve: Dictionary = {}
 var _curveStartPosition: Vector2
 var _curveDirection: float = 1.0
 var _curveInitialized: bool = false
+var _isDying: bool = false
 
 ## Assigning the global variables before the enemy is created
 func setup(equationContent: int, equationContentDifficulties: Array, equationState: Dictionary = {}, movementCurve: Dictionary = {}) -> void:
@@ -49,6 +56,9 @@ func _ready() -> void:
 	_createEquation()
 
 func _physics_process(delta: float) -> void:
+	if _isDying:
+		return
+
 	match state:
 		## When on default state, moves through the Curve
 		State.NORMAL:
@@ -169,7 +179,59 @@ func _getAttackSpriteRotationOffset() -> float:
 
 ## Called when the enemy is destroyed by the Moth
 func destroy() -> void:
-	queue_free()
+	if _isDying:
+		return
+	_isDying = true
+	velocity = Vector2.ZERO
+
+	var hitArea := get_node_or_null("HitArea") as Area2D
+	if hitArea != null:
+		hitArea.set_deferred("monitoring", false)
+		hitArea.set_deferred("monitorable", false)
+
+	if is_instance_valid(_equationComponent):
+		remove_child(_equationComponent)
+		_equationComponent.queue_free()
+		_equationComponent = null
+
+	var startPosition: Vector2 = global_position
+	var horizontalDirection: float = -1.0 if randf() < 0.5 else 1.0
+	var risePosition: Vector2 = startPosition + Vector2(horizontalDirection * 25.0, -DEATH_RISE_DISTANCE)
+	var fallPosition: Vector2 = startPosition + Vector2(
+		horizontalDirection * 90.0,
+		get_viewport_rect().size.y + 100.0
+	)
+
+	var deathTween := create_tween()
+	deathTween.tween_property(
+		self,
+		"global_position",
+		risePosition,
+		DEATH_RISE_DURATION
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	deathTween.tween_property(
+		self,
+		"global_position",
+		fallPosition,
+		DEATH_FALL_DURATION
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	deathTween.tween_callback(queue_free)
+
+	var spinTween := create_tween()
+	spinTween.tween_property(
+		sprite,
+		"rotation",
+		sprite.rotation + TAU * DEATH_SPIN_ROTATIONS,
+		DEATH_RISE_DURATION + DEATH_FALL_DURATION
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+	var zoomTween := create_tween()
+	zoomTween.tween_property(
+		sprite,
+		"scale",
+		sprite.scale * DEATH_ZOOM_SCALE,
+		DEATH_ZOOM_DURATION
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 ## Called to destroy the Enemy if the current Scene leaves the camera (after an Attack)
 func _on_visible_on_screen_notifier_2d_screen_exited() -> void:

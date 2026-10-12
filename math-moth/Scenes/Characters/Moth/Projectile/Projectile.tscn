@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cgwq8aht6pups"]
+
+[ext_resource type="Script" uid="uid://c4lul5qb76bjh" path="res://Scenes/Characters/Moth/Projectile/projectile.gd" id="1_0fblu"]
+
+[node name="Projectile" type="Node2D" unique_id=895492062]
+script = ExtResource("1_0fblu")

@@ -19,6 +19,7 @@ const typingCanvas = preload("res://Scenes/Levels/TypingCanvas/TypingCanvas.tscn
 const numberAnimation = preload("res://Scenes/Levels/RecognizedNumberAnimation/RecognizedNumberAnimation.tscn")
 const warningLabel = preload("res://Scenes/Levels/WarningLabel/WarningLabel.tscn")
 const LevelStartAnimationScript = preload("res://Scenes/Levels/LevelStartAnimation/level_start_animation.gd")
+const projectileScene: PackedScene = preload("res://Scenes/Characters/Moth/Projectile/Projectile.tscn")
 @onready var resolvedNumberPosition: Marker2D = $GlobalPositions/ResolvedNumberPosition
 @onready var warningLabelPosition: Marker2D = $GlobalPositions/WarningLabelPosition
 
@@ -229,7 +230,27 @@ func _resolveEquation(number: int) -> void:
 		var equation: Equation = enemy.returnEquationObject()
 		
 		if equation != null && equation.answer == number:
-			enemy.destroy()
+			var projectile := projectileScene.instantiate() as Node2D
+			if projectile == null:
+				push_error("Could not instantiate the Moth Projectile scene.")
+				enemy.destroy()
+				anyEnemyFound = true
+				continue
+
+			add_child(projectile)
+			var connectionError: Error = projectile.connect(
+				"target_reached",
+				Callable(enemy, "destroy"),
+				CONNECT_ONE_SHOT
+			)
+			if connectionError != OK:
+				push_error("Could not connect the Moth Projectile impact to the enemy.")
+				projectile.queue_free()
+				enemy.destroy()
+				anyEnemyFound = true
+				continue
+
+			projectile.call("launch", moth.global_position, enemy.global_position)
 			anyEnemyFound = true
 	
 	if anyEnemyFound: _numberAnimation(str(number), 1)
