@@ -157,10 +157,15 @@ func _startWave(number: int) -> void:
 	for wave in levelInfo.waves:
 		if wave["order"] == number:
 			waveFound = true
-			var waveEnemies: Array = wave["enemies"]
-			
-			for waveEnemyName in waveEnemies:
-				if _enemyObjectDict.has(waveEnemyName): _enemiesToSpawn.append(_enemyObjectDict[waveEnemyName])
+			var waveEnemyPool: Array[PackedScene] = []
+			for waveEnemyName in wave["enemies"]:
+				if _enemyObjectDict.has(waveEnemyName):
+					waveEnemyPool.append(_enemyObjectDict[waveEnemyName])
+
+			for spawnIndex in range(wave["enemyCount"]):
+				if waveEnemyPool.is_empty():
+					break
+				_enemiesToSpawn.append(waveEnemyPool[randi_range(0, waveEnemyPool.size() - 1)])
 			
 			spawnTimer.wait_time = wave["interval"]
 			spawnTimer.start()

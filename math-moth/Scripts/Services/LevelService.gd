@@ -10,7 +10,27 @@ static var levels: Array[Level] = []
 ## Called on Game initialization, setting all the levels
 func _init() -> void:
 	
-	# Level 01
+	# Configuração anterior do nível 1:
+	# var level: Level = Level.new()
+	# level.number = 1
+	# level.packageNumber = 1
+	# level.order = 1
+	# level.contentList = [1]
+	# level.waves = [
+	# 	{
+	# 		"order": 1,
+	# 		"interval": 2,
+	# 		"enemies": ["Spider", "Gecko", "Beetle"],
+	# 		"contentDifficultyList": [[1]]
+	# 	},
+	# 	{
+	# 		"order": 2,
+	# 		"interval": 6,
+	# 		"enemies": ["Gecko", "Beetle", "Spider"],
+	# 		"contentDifficultyList": [[1]]
+	# 	}
+	# ]
+
 	var level: Level = Level.new()
 	level.number = 1
 	level.packageNumber = 1
@@ -19,54 +39,147 @@ func _init() -> void:
 	level.waves = [
 		{
 			"order": 1,
-			"interval": 2,
-			"enemies": ["Spider", "Gecko", "Beetle"],
-			"contentDifficultyList": [
-				[1]
-			]
+			"interval": 5,
+			"enemies": ["Spider"],
+			"enemyCount": 10,
+			"contentDifficultyList": [[1]]
+		}
+	]
+	levels.append(level)
+
+	var secondLevel: Level = Level.new()
+	secondLevel.number = 2
+	secondLevel.packageNumber = 1
+	secondLevel.order = 2
+	secondLevel.contentList = [1]
+	secondLevel.waves = [
+		{
+			"order": 1,
+			"interval": 6,
+			"enemies": ["Spider"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[1]]
 		},
 		{
 			"order": 2,
-			"interval": 6,
-			"enemies": ["Gecko", "Beetle", "Spider"],
-			"contentDifficultyList": [
-				[1]
-			]
+			"interval": 5,
+			"enemies": ["Spider"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[1, 2]]
+		},
+		{
+			"order": 3,
+			"interval": 4,
+			"enemies": ["Spider"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[2]]
 		}
-		#{
-			#"order": 3,
-			#"interval": 4,
-			#"enemies": ["Spider", "Spider"],
-			#"contentDifficultyList": [
-				#[1]
-			#]
-		#},
-		#{
-			#"order": 4,
-			#"interval": 6,
-			#"enemies": ["Spider", "Spider", "Spider", "Spider"],
-			#"contentDifficultyList": [
-				#[1]
-			#]
-		#},
-		#{
-			#"order": 5,
-			#"interval": 4,
-			#"enemies": ["Spider", "Spider", "Spider"],
-			#"contentDifficultyList": [
-				#[1]
-			#]
-		#},
-		#{
-			#"order": 6,
-			#"interval": 3,
-			#"enemies": ["Spider", "Spider"],
-			#"contentDifficultyList": [
-				#[1]
-			#]
-		#}
 	]
-	levels.append(level)
+	levels.append(secondLevel)
+
+	var thirdLevel: Level = Level.new()
+	thirdLevel.number = 3
+	thirdLevel.packageNumber = 1
+	thirdLevel.order = 3
+	thirdLevel.contentList = [1]
+	thirdLevel.waves = [
+		{
+			"order": 1,
+			"interval": 6,
+			"enemies": ["Spider"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[1]]
+		},
+		{
+			"order": 2,
+			"interval": 5,
+			"enemies": ["Gecko"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[2]]
+		},
+		{
+			"order": 3,
+			"interval": 4,
+			"enemies": ["Spider", "Gecko"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[1, 2, 3]]
+		},
+		{
+			"order": 4,
+			"interval": 3,
+			"enemies": ["Spider", "Gecko"],
+			"enemyCount": 2,
+			"contentDifficultyList": [[3]]
+		}
+	]
+	levels.append(thirdLevel)
+
+	var fourthLevel: Level = Level.new()
+	fourthLevel.number = 4
+	fourthLevel.packageNumber = 1
+	fourthLevel.order = 4
+	fourthLevel.contentList = [1]
+	fourthLevel.waves = [
+		{
+			"order": 1,
+			"interval": 5,
+			"enemies": ["Gecko"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[2]]
+		},
+		{
+			"order": 2,
+			"interval": 4,
+			"enemies": ["Spider", "Gecko"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[2, 3]]
+		},
+		{
+			"order": 3,
+			"interval": 3,
+			"enemies": ["Spider", "Gecko"],
+			"enemyCount": 5,
+			"contentDifficultyList": [[3]]
+		}
+	]
+	levels.append(fourthLevel)
+
+	var fifthLevel: Level = Level.new()
+	fifthLevel.number = 5
+	fifthLevel.packageNumber = 1
+	fifthLevel.order = 5
+	fifthLevel.contentList = [1]
+	fifthLevel.waves = [
+		{
+			"order": 1,
+			"interval": 5,
+			"enemies": ["Beetle"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[3]]
+		},
+		{
+			"order": 2,
+			"interval": 4,
+			"enemies": ["Spider", "Gecko"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[3]]
+		},
+		{
+			"order": 3,
+			"interval": 3,
+			"enemies": ["Spider", "Gecko", "Beetle"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[3, 4]]
+		},
+		{
+			"order": 4,
+			"interval": 2,
+			"enemies": ["Spider", "Gecko", "Beetle"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[4]]
+		}
+	]
+	levels.append(fifthLevel)
 
 ## This method returns all the information of a determined level, receiving its number as a parameter
 ## Returns a Level object
