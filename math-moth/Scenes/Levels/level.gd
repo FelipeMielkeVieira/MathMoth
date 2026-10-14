@@ -375,7 +375,7 @@ func _togglePopup(popupName: String):
 		if popupName == "Pause":
 			pauseButtonCanvas.layer = 0
 		if wasPausePopup:
-			_restoreTypingCanvasFocus()
+			_restoreEquationCanvasFocus()
 		return
 	
 	var popup: Node2D
@@ -462,15 +462,21 @@ func _closeBookPopup() -> void:
 	_bookPopup = null
 	bookButtonCanvas.layer = 0
 
-	_restoreTypingCanvasFocus()
+	_restoreEquationCanvasFocus()
 
-func _restoreTypingCanvasFocus() -> void:
+func _restoreEquationCanvasFocus() -> void:
 	var typingCanvasNode: Node = equationResolve.get_node_or_null("TypingCanvas")
-	if typingCanvasNode == null:
+	var painterCanvasNode: Node = equationResolve.get_node_or_null("PainterCanvas")
+	if typingCanvasNode == null and painterCanvasNode == null:
 		return
 
 	await get_tree().process_frame
-	if is_instance_valid(typingCanvasNode) and not get_tree().paused:
+	if get_tree().paused:
+		return
+
+	if is_instance_valid(typingCanvasNode):
 		typingCanvasNode.call("focus")
+	elif is_instance_valid(painterCanvasNode):
+		get_viewport().gui_release_focus()
 
 #endregion
