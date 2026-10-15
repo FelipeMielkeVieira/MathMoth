@@ -1,0 +1,17 @@
+[gd_resource type="Theme" format=3 uid="uid://ck3gd4yvmyxbq"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2gdjc"]
+bg_color = Color(0.76862746, 0.6039216, 0.2627451, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.2901961, 0.15686275, 0.10980392, 1)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxFlat_2gdjc")
