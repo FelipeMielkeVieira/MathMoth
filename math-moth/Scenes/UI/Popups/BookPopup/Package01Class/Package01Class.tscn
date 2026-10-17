@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://blrtj3oaukenb"]
 
-[ext_resource type="Texture2D" uid="uid://dmr1nuywwkkyy" path="res://Assets/Sprites/UI/BookBackground.png" id="1_x8osw"]
 [ext_resource type="Theme" uid="uid://cl3a1xbscdp2a" path="res://Assets/Themes/BookThemes/TitleText.tres" id="2_ootw7"]
 [ext_resource type="Theme" uid="uid://ck3gd4yvmyxbq" path="res://Assets/Themes/BookThemes/HighlightPanel.tres" id="3_7lyfn"]
 [ext_resource type="Theme" uid="uid://dt3ilgyh8nloo" path="res://Assets/Themes/BookThemes/RomanNumeralText.tres" id="3_ootw7"]
@@ -9,20 +8,11 @@
 [ext_resource type="Theme" uid="uid://bnb55gq33g4o" path="res://Assets/Themes/BookThemes/CuriosityPanel.tres" id="7_5imng"]
 [ext_resource type="Theme" uid="uid://boxfjqnqnxi4n" path="res://Assets/Themes/BookThemes/CuriosityText.tres" id="8_cndjc"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2nbcm"]
-texture = ExtResource("1_x8osw")
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bhunq"]
 
 [node name="Package01Class" type="Control" unique_id=1154808342]
 layout_mode = 3
 anchors_preset = 0
-
-[node name="Remove" type="Panel" parent="." unique_id=1041300924]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 359.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_2nbcm")
 
 [node name="Panel2" type="Panel" parent="." unique_id=1347234499]
 layout_mode = 0

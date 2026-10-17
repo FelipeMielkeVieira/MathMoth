@@ -74,7 +74,10 @@ func _physics_process(delta: float) -> void:
 func _createEquation() -> void:
 	_equationComponent = enemyEquationComponent.instantiate()
 	_equationComponent.z_index = sprite.z_index + 1
-	_equationComponent.setup(_equationContent, _equationContentDifficulties, _equationState)
+	var equationDifficulties: Array = _equationContentDifficulties
+	if not equationDifficulties.is_empty():
+		equationDifficulties = [equationDifficulties.pick_random()]
+	_equationComponent.setup(_equationContent, equationDifficulties, _equationState)
 	add_child(_equationComponent)
 
 func returnEquationObject() -> Equation:

@@ -198,7 +198,7 @@ func showLamp() -> void:
 	_lamp = LAMP_SCENE.instantiate()
 	backgroundCeiling.add_child(_lamp)
 	var lampSprite: AnimatedSprite2D = _lamp.get_node("AnimatedSprite2D")
-	var lampFrame: Texture2D = lampSprite.sprite_frames.get_frame_texture("default", 0)
+	var lampFrame: Texture2D = lampSprite.sprite_frames.get_frame_texture("light_on", 0)
 	_lamp.position.y = (
 		lampFrame.get_height()
 		* absf(_lamp.scale.y)
@@ -206,3 +206,11 @@ func showLamp() -> void:
 		/ 2.0
 		- get_viewport_rect().size.y / 4.5
 	)
+
+func turnLampOff() -> void:
+	if not is_instance_valid(_lamp):
+		return
+
+	var lampSprite: AnimatedSprite2D = _lamp.get_node("AnimatedSprite2D")
+	lampSprite.play("power_off")
+	await lampSprite.animation_finished

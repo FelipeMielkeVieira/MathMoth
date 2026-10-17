@@ -418,8 +418,52 @@ func _restartLevel() -> void:
 	restartLevelRequested.emit(levelNumber)
 
 func _nextLevel() -> void:
-	get_tree().paused = false
+	var packageConcluded: bool = LevelService.isLastLevelInPackage(levelNumber)
+	_togglePopup("Complete")
+	await get_tree().process_frame
+
+	if packageConcluded:
+		await backgroundCanvas.turnLampOff()
+		var mothFlightTween: Tween = _animateMothLeavingToFindNextLamp()
+		await mothFlightTween.finished
 	nextLevelRequested.emit(levelNumber + 1)
+
+func _animateMothLeavingToFindNextLamp() -> Tween:
+	var viewportSize: Vector2 = get_viewport_rect().size
+	var startPosition: Vector2 = moth.global_position
+	var controlPointOne := startPosition + Vector2(85.0, -100.0)
+	var endPosition := Vector2(viewportSize.x + 70.0, viewportSize.y * 0.35)
+	var controlPointTwo := endPosition + Vector2(-100.0, -45.0)
+	var sprite: AnimatedSprite2D = moth.get_node("Sprite2D") as AnimatedSprite2D
+	var flightDuration: float = 1.8
+
+	var flightTween := create_tween()
+	flightTween.set_trans(Tween.TRANS_CUBIC)
+	flightTween.set_ease(Tween.EASE_IN_OUT)
+	flightTween.tween_method(
+		_setMothFlightPosition.bind(startPosition, controlPointOne, controlPointTwo, endPosition),
+		0.0,
+		1.0,
+		flightDuration
+	)
+	flightTween.parallel().tween_property(sprite, "rotation", PI / 2.0, 0.45)
+	flightTween.parallel().tween_property(sprite, "scale", sprite.scale * 0.65, flightDuration)
+	return flightTween
+
+func _setMothFlightPosition(
+	progress: float,
+	startPosition: Vector2,
+	controlPointOne: Vector2,
+	controlPointTwo: Vector2,
+	endPosition: Vector2
+) -> void:
+	var inverseProgress: float = 1.0 - progress
+	moth.global_position = (
+		inverseProgress * inverseProgress * inverseProgress * startPosition
+		+ 3.0 * inverseProgress * inverseProgress * progress * controlPointOne
+		+ 3.0 * inverseProgress * progress * progress * controlPointTwo
+		+ progress * progress * progress * endPosition
+	)
 
 func _goToLevelSelection() -> void:
 	get_tree().paused = false
@@ -451,6 +495,7 @@ func _on_book_button_pressed() -> void:
 func _openBookPopup() -> void:
 	_bookPopup = bookPopup.instantiate()
 
+	_bookPopup.call("setPackageNumber", levelInfo.packageNumber)
 	_bookPopup.exit.connect(_closeBookPopup)
 	popupCanvas.add_child(_bookPopup)
 	bookButtonCanvas.layer = popupCanvas.layer + 1

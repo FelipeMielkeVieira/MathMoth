@@ -109,19 +109,21 @@ text = "05"
 icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Sprite2D2" type="Sprite2D" parent="Panel/Package01Group"]
-position = Vector2(352, 184)
+[node name="Package02Group" type="Node" parent="Panel" unique_id=991576127]
+
+[node name="Sprite2D2" type="Sprite2D" parent="Panel/Package02Group" unique_id=2073230646]
+position = Vector2(352, 143)
 scale = Vector2(1, 1.25)
 texture = ExtResource("4_ithn6")
 
-[node name="Level06Button" type="Button" parent="Panel/Package01Group" groups=["LevelButton"]]
+[node name="Level06Button" type="Button" parent="Panel/Package02Group" unique_id=1130181026 groups=["LevelButton"]]
 anchors_preset = -1
 anchor_left = 0.29375
 anchor_top = 0.4722222
 anchor_right = 0.35625
 anchor_bottom = 0.55
-offset_top = -1.0
-offset_bottom = -1.0
+offset_top = -42.0
+offset_bottom = -42.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_t880l")
 theme_override_font_sizes/font_size = 14
@@ -129,14 +131,14 @@ text = "06"
 icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Level07Button" type="Button" parent="Panel/Package01Group" groups=["LevelButton"]]
+[node name="Level07Button" type="Button" parent="Panel/Package02Group" unique_id=773708090 groups=["LevelButton"]]
 anchors_preset = -1
 anchor_left = 0.41875
 anchor_top = 0.4722222
 anchor_right = 0.48125
 anchor_bottom = 0.55
-offset_top = -1.0
-offset_bottom = -1.0
+offset_top = -42.0
+offset_bottom = -42.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_t880l")
 theme_override_font_sizes/font_size = 14
@@ -144,14 +146,14 @@ text = "07"
 icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Level08Button" type="Button" parent="Panel/Package01Group" groups=["LevelButton"]]
+[node name="Level08Button" type="Button" parent="Panel/Package02Group" unique_id=206114898 groups=["LevelButton"]]
 anchors_preset = -1
 anchor_left = 0.54375
 anchor_top = 0.4722222
 anchor_right = 0.60625
 anchor_bottom = 0.55
-offset_top = -1.0
-offset_bottom = -1.0
+offset_top = -42.0
+offset_bottom = -42.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_t880l")
 theme_override_font_sizes/font_size = 14
@@ -159,14 +161,14 @@ text = "08"
 icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Level09Button" type="Button" parent="Panel/Package01Group" groups=["LevelButton"]]
+[node name="Level09Button" type="Button" parent="Panel/Package02Group" unique_id=1330950076 groups=["LevelButton"]]
 anchors_preset = -1
 anchor_left = 0.66875
 anchor_top = 0.4722222
 anchor_right = 0.73125
 anchor_bottom = 0.55
-offset_top = -1.0
-offset_bottom = -1.0
+offset_top = -42.0
+offset_bottom = -42.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_t880l")
 theme_override_font_sizes/font_size = 14
@@ -174,14 +176,14 @@ text = "09"
 icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Level10Button" type="Button" parent="Panel/Package01Group" groups=["LevelButton"]]
+[node name="Level10Button" type="Button" parent="Panel/Package02Group" unique_id=679276529 groups=["LevelButton"]]
 anchors_preset = -1
 anchor_left = 0.79375
 anchor_top = 0.4722222
 anchor_right = 0.85625
 anchor_bottom = 0.55
-offset_top = -1.0
-offset_bottom = -1.0
+offset_top = -42.0
+offset_bottom = -42.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("2_t880l")
 theme_override_font_sizes/font_size = 14

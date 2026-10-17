@@ -2,7 +2,6 @@
 
 [ext_resource type="Texture2D" uid="uid://dmr1nuywwkkyy" path="res://Assets/Sprites/UI/BookBackground.png" id="1_5i2xk"]
 [ext_resource type="Script" uid="uid://dfmq8ly3k0jih" path="res://Scenes/UI/Popups/BookPopup/book_popup.gd" id="1_y25ig"]
-[ext_resource type="PackedScene" uid="uid://blrtj3oaukenb" path="res://Scenes/UI/Popups/BookPopup/Package01Class/Package01Class.tscn" id="3_nl2fx"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bhunq"]
 texture = ExtResource("1_5i2xk")
@@ -14,6 +13,3 @@ script = ExtResource("1_y25ig")
 offset_right = 640.0
 offset_bottom = 359.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_bhunq")
-
-[node name="Package01Class" parent="Panel" unique_id=1154808342 instance=ExtResource("3_nl2fx")]
-layout_mode = 0

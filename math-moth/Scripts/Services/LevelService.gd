@@ -150,50 +150,40 @@ func _init() -> void:
 	fifthLevel.order = 5
 	fifthLevel.contentList = [1]
 	fifthLevel.waves = [
-		{
-			"order": 1,
-			"interval": 5,
-			"enemies": ["Beetle"],
-			"enemyCount": 3,
-			"contentDifficultyList": [[3]]
-		},
-		{
-			"order": 2,
-			"interval": 4,
-			"enemies": ["Spider", "Gecko"],
-			"enemyCount": 4,
-			"contentDifficultyList": [[3]]
-		},
-		{
-			"order": 3,
-			"interval": 3,
-			"enemies": ["Spider", "Gecko", "Beetle"],
-			"enemyCount": 4,
-			"contentDifficultyList": [[3, 4]]
-		},
-		{
-			"order": 4,
-			"interval": 2,
-			"enemies": ["Spider", "Gecko", "Beetle"],
-			"enemyCount": 4,
-			"contentDifficultyList": [[4]]
-		}
+		#{
+			#"order": 1,
+			#"interval": 5,
+			#"enemies": ["Beetle"],
+			#"enemyCount": 3,
+			#"contentDifficultyList": [[3]]
+		#},
+		#{
+			#"order": 2,
+			#"interval": 4,
+			#"enemies": ["Spider", "Gecko"],
+			#"enemyCount": 4,
+			#"contentDifficultyList": [[3]]
+		#},
+		#{
+			#"order": 3,
+			#"interval": 3,
+			#"enemies": ["Spider", "Gecko", "Beetle"],
+			#"enemyCount": 4,
+			#"contentDifficultyList": [[3, 4]]
+		#},
+		#{
+			#"order": 4,
+			#"interval": 2,
+			#"enemies": ["Spider", "Gecko", "Beetle"],
+			#"enemyCount": 4,
+			#"contentDifficultyList": [[4]]
+		#}
 	]
 	levels.append(fifthLevel)
-	
-	var sixthLevel: Level = Level.new()
-	sixthLevel.number = 6
-	sixthLevel.packageNumber = 2
-	sixthLevel.order = 6
-	sixthLevel.contentList = [2]
-	sixthLevel.waves = [
-		
-	]
-	levels.append(sixthLevel)
 
 	var sixthLevel: Level = Level.new()
 	sixthLevel.number = 6
-	sixthLevel.packageNumber = 1
+	sixthLevel.packageNumber = 2
 	sixthLevel.order = 6
 	sixthLevel.contentList = [2]
 	sixthLevel.waves = [
@@ -209,7 +199,7 @@ func _init() -> void:
 
 	var seventhLevel: Level = Level.new()
 	seventhLevel.number = 7
-	seventhLevel.packageNumber = 1
+	seventhLevel.packageNumber = 2
 	seventhLevel.order = 7
 	seventhLevel.contentList = [2]
 	seventhLevel.waves = [
@@ -246,7 +236,7 @@ func _init() -> void:
 
 	var eighthLevel: Level = Level.new()
 	eighthLevel.number = 8
-	eighthLevel.packageNumber = 1
+	eighthLevel.packageNumber = 2
 	eighthLevel.order = 8
 	eighthLevel.contentList = [2]
 	eighthLevel.waves = [
@@ -276,7 +266,7 @@ func _init() -> void:
 
 	var ninthLevel: Level = Level.new()
 	ninthLevel.number = 9
-	ninthLevel.packageNumber = 1
+	ninthLevel.packageNumber = 2
 	ninthLevel.order = 9
 	ninthLevel.contentList = [2]
 	ninthLevel.waves = [
@@ -313,7 +303,7 @@ func _init() -> void:
 
 	var tenthLevel: Level = Level.new()
 	tenthLevel.number = 10
-	tenthLevel.packageNumber = 1
+	tenthLevel.packageNumber = 2
 	tenthLevel.order = 10
 	tenthLevel.contentList = [2]
 	tenthLevel.waves = [

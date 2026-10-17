@@ -15,15 +15,19 @@ func destroy() -> void:
 		sprite.play("brokenIdle")
 	else: super.destroy()
 
-## Creates the Equation component of the Enemy
-## For the Beetle, always appends only the maximum difficulty in the list
+## Creates the Equation component, switching to the lowest difficulty after the first hit
 func _createEquation() -> void:
 	_equationComponent = enemyEquationComponent.instantiate()
 	_equationComponent.z_index = sprite.z_index + 1
-	var maxDifficulty: int = 0
+	var selectedDifficulty: int = 0
 	for difficulty in _equationContentDifficulties:
-		if difficulty > maxDifficulty: maxDifficulty = difficulty
-	_equationComponent.setup(_equationContent, [maxDifficulty], _equationState)
+		if selectedDifficulty == 0:
+			selectedDifficulty = difficulty
+		elif _health > 1:
+			selectedDifficulty = maxi(selectedDifficulty, difficulty)
+		else:
+			selectedDifficulty = mini(selectedDifficulty, difficulty)
+	_equationComponent.setup(_equationContent, [selectedDifficulty], _equationState)
 	add_child(_equationComponent)
 
 func _getAttackSpriteRotationOffset() -> float:
