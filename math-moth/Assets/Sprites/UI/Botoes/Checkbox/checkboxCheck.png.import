@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cq5sgsxuwpx22"
-path="res://.godot/imported/checkbox-on.png-fe26feefbdd4a8f5d4e51134ba205c45.ctex"
+uid="uid://dkhv6jbhrvsel"
+path="res://.godot/imported/checkboxCheck.png-627c7ad21980f6995714d21440628584.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/UI/Botoes/Checkbox/checkbox-on.png"
-dest_files=["res://.godot/imported/checkbox-on.png-fe26feefbdd4a8f5d4e51134ba205c45.ctex"]
+source_file="res://Assets/Sprites/UI/Botoes/Checkbox/checkboxCheck.png"
+dest_files=["res://.godot/imported/checkboxCheck.png-627c7ad21980f6995714d21440628584.ctex"]
 
 [params]
 

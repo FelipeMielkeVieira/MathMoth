@@ -7,6 +7,7 @@ extends Node2D
 @onready var backgroundCeiling: Sprite2D = $Ceiling
 
 const package02Roll = preload("res://Assets/Sprites/Background/Background02/Roll.png")
+const LAMP_SCENE: PackedScene = preload("res://Scenes/Levels/Lamp/Lamp.tscn")
 const MIN_WINDOW_INTERVAL: float = 25.0
 const MAX_WINDOW_INTERVAL: float = 40.0
 
@@ -30,6 +31,7 @@ var finishingLevel: bool = false
 var _packageNumber: int = 1
 var _timeUntilNextWindow: float = 0.0
 var _activeWindows: Array[Sprite2D] = []
+var _lamp: Node2D
 
 func setup(packageNumber: int) -> void:
 	_packageNumber = packageNumber
@@ -188,3 +190,19 @@ func animateLevelCompletion() -> Tween:
 		levelEndAnimationDuration
 	)
 	return ceilingTween
+
+func showLamp() -> void:
+	if is_instance_valid(_lamp):
+		return
+
+	_lamp = LAMP_SCENE.instantiate()
+	backgroundCeiling.add_child(_lamp)
+	var lampSprite: AnimatedSprite2D = _lamp.get_node("AnimatedSprite2D")
+	var lampFrame: Texture2D = lampSprite.sprite_frames.get_frame_texture("default", 0)
+	_lamp.position.y = (
+		lampFrame.get_height()
+		* absf(_lamp.scale.y)
+		* absf(lampSprite.scale.y)
+		/ 2.0
+		- get_viewport_rect().size.y / 4.5
+	)

@@ -74,9 +74,12 @@ anchor_left = 0.59090906
 anchor_top = 0.4796748
 anchor_right = 0.9449496
 anchor_bottom = 0.6422764
+offset_left = 0.0
+offset_right = 0.0
 grow_horizontal = 0
 theme = ExtResource("4_6loya")
-fit_to_longest_item = false
+fit_to_longest_item = true
+mouse_default_cursor_shape = 2
 metadata/_edit_use_anchors_ = true
 
 [node name="ResolutionLabel" type="Label" parent="MainPanel/WindowBlock" unique_id=1714115393]
@@ -110,15 +113,17 @@ metadata/_edit_use_anchors_ = true
 [node name="ScreenModeComboBox" type="OptionButton" parent="MainPanel/WindowBlock" unique_id=677998778]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.5914514
+anchor_left = 0.59090906
 anchor_top = 0.26829267
-anchor_right = 0.9505423
+anchor_right = 0.9449496
 anchor_bottom = 0.4308943
+offset_left = 0.0
+offset_right = 0.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("4_6loya")
-fit_to_longest_item = false
+fit_to_longest_item = true
 metadata/_edit_use_anchors_ = true
 
 [node name="VSyncLabel" type="Label" parent="MainPanel/WindowBlock" unique_id=124541725]
@@ -138,11 +143,16 @@ autowrap_trim_flags = 128
 metadata/_edit_use_anchors_ = true
 
 [node name="VSyncCheckbox" type="CheckBox" parent="MainPanel/WindowBlock" unique_id=1675231421]
-layout_mode = 0
-anchor_left = 0.82323235
-anchor_top = 0.6910569
-anchor_right = 0.9444444
-anchor_bottom = 0.88617885
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.8838384
+anchor_top = 0.78861785
+anchor_right = 0.8838384
+anchor_bottom = 0.78861785
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("6_3f8ke")
 metadata/_edit_use_anchors_ = true
@@ -187,12 +197,14 @@ metadata/_edit_use_anchors_ = true
 [node name="TypingModeCheckbox" type="CheckBox" parent="MainPanel/GameplayBlock" unique_id=969913324]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.81737375
-anchor_top = 0.27692303
-anchor_right = 0.9385858
-anchor_bottom = 0.47204494
-offset_right = -11.363617
-offset_bottom = -0.36585236
+anchor_left = 0.8779798
+anchor_top = 0.37448397
+anchor_right = 0.8779798
+anchor_bottom = 0.37448397
+offset_left = -11.0
+offset_top = -11.0
+offset_right = 11.0
+offset_bottom = 11.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("6_3f8ke")
 metadata/_edit_use_anchors_ = true

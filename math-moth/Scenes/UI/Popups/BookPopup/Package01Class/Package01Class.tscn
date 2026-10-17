@@ -7,6 +7,7 @@
 [ext_resource type="Theme" uid="uid://c4uq5orunn8rc" path="res://Assets/Themes/BookThemes/MinorPanel.tres" id="5_t71c6"]
 [ext_resource type="Theme" uid="uid://g4rrv0bthwnb" path="res://Assets/Themes/BookThemes/MinorGreenText.tres" id="6_kfyr5"]
 [ext_resource type="Theme" uid="uid://bnb55gq33g4o" path="res://Assets/Themes/BookThemes/CuriosityPanel.tres" id="7_5imng"]
+[ext_resource type="Theme" uid="uid://boxfjqnqnxi4n" path="res://Assets/Themes/BookThemes/CuriosityText.tres" id="8_cndjc"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2nbcm"]
 texture = ExtResource("1_x8osw")
@@ -785,8 +786,35 @@ metadata/_edit_use_anchors_ = true
 
 [node name="Panel" type="Panel" parent="Panel2" unique_id=331572111]
 layout_mode = 0
-offset_left = 335.0
-offset_top = 292.0
-offset_right = 551.0
-offset_bottom = 321.0
+offset_left = 337.0
+offset_top = 288.0
+offset_right = 494.0
+offset_bottom = 320.0
 theme = ExtResource("7_5imng")
+
+[node name="Label" type="Label" parent="Panel2/Panel" unique_id=1166746311]
+layout_mode = 0
+anchor_left = 0.03821656
+anchor_top = 0.10344828
+anchor_right = 0.28025478
+anchor_bottom = 0.37931034
+theme = ExtResource("2_ootw7")
+theme_override_font_sizes/font_size = 8
+text = "Curiosidade"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Panel2/Panel" unique_id=1624981912]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03821656
+anchor_top = 0.37931034
+anchor_right = 0.9871593
+anchor_bottom = 0.94209164
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("8_cndjc")
+theme_override_font_sizes/font_size = 5
+text = "Para representar números muito grandes, uma barra horizontal sobre um número é usada para multiplicar seu valor por 1.000. Por exemplo, V̅ representa 5.000 e X̅ representa 10.000."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true

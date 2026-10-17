@@ -290,6 +290,8 @@ func _levelCompleted() -> void:
 	enemySpawnManager.stopLevelActivity()
 	
 	## Start the ceiling and moth animation
+	if LevelService.isLastLevelInPackage(levelNumber):
+		backgroundCanvas.showLamp()
 	_animateLevelCompletion()
 	
 	## Save the level completion in the GameManager

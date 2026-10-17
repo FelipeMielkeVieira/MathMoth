@@ -1,5 +1,8 @@
 extends Control
 
+const COMBO_BOX_ARROW_CLOSED: Texture2D = preload("res://Assets/Sprites/UI/Botoes/ComboBox/arrow.png")
+const COMBO_BOX_ARROW_OPEN: Texture2D = preload("res://Assets/Sprites/UI/Botoes/ComboBox/arrowOpened.png")
+
 ## ComboBox used to select the current window mode (Fullscreen, Borderless, Windowed)
 @onready var _screenModeComboBox: OptionButton = $MainPanel/WindowBlock/ScreenModeComboBox
 
@@ -35,6 +38,40 @@ var _resolutionList: Dictionary[String, Vector2i] = {
 ## Configures the dynamic items and buttons, and gets the current player's Configuration
 func _ready() -> void:
 	_getPlayerConfiguration()
+	_configureComboBoxPopup(_screenModeComboBox)
+	_configureComboBoxPopup(_resolutionComboBox)
+
+func _configureComboBoxPopup(comboBox: OptionButton) -> void:
+	var popup: PopupMenu = comboBox.get_popup()
+	popup.about_to_popup.connect(_on_combo_box_popup_about_to_show.bind(comboBox))
+	popup.popup_hide.connect(_on_combo_box_popup_hidden.bind(comboBox))
+	popup.window_input.connect(_on_combo_box_popup_window_input)
+	popup.mouse_entered.connect(_on_combo_box_popup_mouse_entered)
+	popup.mouse_exited.connect(_on_combo_box_popup_mouse_exited)
+
+func _on_combo_box_popup_about_to_show(comboBox: OptionButton) -> void:
+	comboBox.add_theme_icon_override("arrow", COMBO_BOX_ARROW_OPEN)
+	var popup: PopupMenu = comboBox.get_popup()
+	for itemIndex in range(popup.get_item_count()):
+		popup.set_item_as_radio_checkable(itemIndex, false)
+		popup.set_item_as_checkable(itemIndex, false)
+
+func _on_combo_box_popup_hidden(comboBox: OptionButton) -> void:
+	DisplayServer.cursor_set_shape(DisplayServer.CURSOR_ARROW)
+	comboBox.add_theme_icon_override("arrow", COMBO_BOX_ARROW_CLOSED)
+
+func _on_combo_box_popup_mouse_exited() -> void:
+	DisplayServer.cursor_set_shape(DisplayServer.CURSOR_ARROW)
+
+func _on_combo_box_popup_mouse_entered() -> void:
+	call_deferred("_set_combo_box_popup_cursor")
+
+func _on_combo_box_popup_window_input(event: InputEvent) -> void:
+	if event is InputEventMouseMotion:
+		call_deferred("_set_combo_box_popup_cursor")
+
+func _set_combo_box_popup_cursor() -> void:
+	DisplayServer.cursor_set_shape(DisplayServer.CURSOR_POINTING_HAND)
 
 ## Gets the player's current configuration object in GameManager and loads its data on all inputs
 func _getPlayerConfiguration() -> void:

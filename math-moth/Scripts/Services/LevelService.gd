@@ -180,6 +180,16 @@ func _init() -> void:
 		}
 	]
 	levels.append(fifthLevel)
+	
+	var sixthLevel: Level = Level.new()
+	sixthLevel.number = 6
+	sixthLevel.packageNumber = 2
+	sixthLevel.order = 6
+	sixthLevel.contentList = [2]
+	sixthLevel.waves = [
+		
+	]
+	levels.append(sixthLevel)
 
 ## This method returns all the information of a determined level, receiving its number as a parameter
 ## Returns a Level object
@@ -187,6 +197,16 @@ func returnLevel(number: int) -> Level:
 	for level in levels:
 		if level.number == number: return level
 	return null
+
+func isLastLevelInPackage(number: int) -> bool:
+	var currentLevel: Level = returnLevel(number)
+	if currentLevel == null:
+		return false
+
+	for level in levels:
+		if level.packageNumber == currentLevel.packageNumber and level.order > currentLevel.order:
+			return false
+	return true
 
 ## This method return the complete String Path of a determined enemy Scene, with its name as a parameter
 func returnEnemyPath(enemyName: String) -> String:

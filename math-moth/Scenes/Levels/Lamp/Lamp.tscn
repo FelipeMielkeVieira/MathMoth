@@ -1,0 +1,79 @@
+[gd_scene format=4 uid="uid://c1ib4yq1svfdq"]
+
+[ext_resource type="Script" uid="uid://c613jgew82ubm" path="res://Scenes/Levels/Lamp/lamp.gd" id="1_7bf4i"]
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_7bf4i"]
+_data = PackedByteArray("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")
+size_override = Vector2(300, 270)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bcp71"]
+atlas = SubResource("PortableCompressedTexture2D_7bf4i")
+region = Rect2(0, 0, 100, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6yfsi"]
+atlas = SubResource("PortableCompressedTexture2D_7bf4i")
+region = Rect2(100, 0, 100, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i05si"]
+atlas = SubResource("PortableCompressedTexture2D_7bf4i")
+region = Rect2(200, 0, 100, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cdh17"]
+atlas = SubResource("PortableCompressedTexture2D_7bf4i")
+region = Rect2(0, 135, 100, 135)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bu24y"]
+atlas = SubResource("PortableCompressedTexture2D_7bf4i")
+region = Rect2(100, 135, 100, 135)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_27hfl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bcp71")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6yfsi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i05si")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cdh17")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bu24y")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 2.0
+}]
+
+[node name="Lamp" type="Node2D" unique_id=1405112381]
+script = ExtResource("1_7bf4i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=539807267]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_27hfl")
+frame_progress = 0.11607628
+metadata/_aseprite_wizard_interface_config_ = {
+"animation_section": false,
+"layer_section": true,
+"output_section": false,
+"pending_changes": {},
+"slice_section": false
+}
+metadata/_aseprite_wizard_config_ = {
+"embed_tex": true,
+"layers": ["Layer 7", "Layer 6", "Layer 8"],
+"o_ex_p": "",
+"o_folder": "",
+"o_name": "",
+"only_visible": false,
+"scale": "1.0",
+"should_round_fps": true,
+"slice": "",
+"source": "C:/Users/padrao/Documents/GitHub/MathMoth/Assets/Sprites/UI/Fundos/lampada.ase",
+"source_uid": -1
+}
+metadata/_aseprite_wizard_source_file_hash_ = "96fb677713d1ce54cb686106b3016543"

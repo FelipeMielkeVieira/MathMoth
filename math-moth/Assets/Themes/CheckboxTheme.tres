@@ -1,7 +1,7 @@
 [gd_resource type="Theme" format=4 uid="uid://bga3e4glya8hg"]
 
-[ext_resource type="Texture2D" uid="uid://c5nuleyxxpsdy" path="res://Assets/Sprites/UI/Botoes/Checkbox/checkbox-off.png" id="1_nik6q"]
-[ext_resource type="Texture2D" uid="uid://cq5sgsxuwpx22" path="res://Assets/Sprites/UI/Botoes/Checkbox/checkbox-on.png" id="2_a4exk"]
+[ext_resource type="Texture2D" uid="uid://ix411chlpb4i" path="res://Assets/Sprites/UI/Botoes/Checkbox/checkboxChecked.png" id="1_checked"]
+[ext_resource type="Texture2D" uid="uid://qnd810tckpaf" path="res://Assets/Sprites/UI/Botoes/Checkbox/checkboxBackgroundScaled.png" id="2_unchecked"]
 
 [sub_resource type="Image" id="Image_2jek6"]
 data = {
@@ -1114,19 +1114,11 @@ _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\">
 _source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#1a1a1a\" fill-opacity=\".25\"/></svg>
 "
 
-[sub_resource type="DPITexture" id="DPITexture_6posb"]
-_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" fill-opacity=\".5\" rx=\"2.333\"/></svg>
-"
-
-[sub_resource type="DPITexture" id="DPITexture_m0bcc"]
-_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><rect width=\"14\" height=\"14\" x=\"1\" y=\"1\" fill=\"#1a1a1a\" fill-opacity=\".25\" rx=\"2.333\"/></svg>
-"
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tf6lq"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lt1ka"]
 content_margin_left = 4.0
@@ -1149,18 +1141,6 @@ expand_margin_top = 2.0
 expand_margin_right = 2.0
 expand_margin_bottom = 2.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jt87o"]
-texture = ExtResource("1_nik6q")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h02ru"]
-texture = ExtResource("2_a4exk")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5wb7e"]
-texture = ExtResource("1_nik6q")
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4an0l"]
-texture = ExtResource("2_a4exk")
-
 [resource]
 CheckBox/colors/checkbox_checked_color = Color(1, 1, 1, 1)
 CheckBox/colors/checkbox_unchecked_color = Color(1, 1, 1, 1)
@@ -1176,17 +1156,17 @@ CheckBox/constants/h_separation = 4
 CheckBox/constants/outline_size = 0
 CheckBox/font_sizes/font_size = 16
 CheckBox/fonts/font = SubResource("FontFile_mems8")
-CheckBox/icons/checked = null
-CheckBox/icons/checked_disabled = null
+CheckBox/icons/checked = ExtResource("1_checked")
+CheckBox/icons/checked_disabled = ExtResource("1_checked")
 CheckBox/icons/radio_checked = null
 CheckBox/icons/radio_checked_disabled = null
 CheckBox/icons/radio_unchecked = SubResource("DPITexture_wjbjq")
 CheckBox/icons/radio_unchecked_disabled = SubResource("DPITexture_s2f0j")
-CheckBox/icons/unchecked = SubResource("DPITexture_6posb")
-CheckBox/icons/unchecked_disabled = SubResource("DPITexture_m0bcc")
+CheckBox/icons/unchecked = ExtResource("2_unchecked")
+CheckBox/icons/unchecked_disabled = ExtResource("2_unchecked")
 CheckBox/styles/disabled = SubResource("StyleBoxEmpty_tf6lq")
 CheckBox/styles/focus = SubResource("StyleBoxFlat_lt1ka")
-CheckBox/styles/hover = SubResource("StyleBoxTexture_jt87o")
-CheckBox/styles/hover_pressed = SubResource("StyleBoxTexture_h02ru")
-CheckBox/styles/normal = SubResource("StyleBoxTexture_5wb7e")
-CheckBox/styles/pressed = SubResource("StyleBoxTexture_4an0l")
+CheckBox/styles/hover = SubResource("StyleBoxEmpty_tf6lq")
+CheckBox/styles/hover_pressed = SubResource("StyleBoxEmpty_tf6lq")
+CheckBox/styles/normal = SubResource("StyleBoxEmpty_tf6lq")
+CheckBox/styles/pressed = SubResource("StyleBoxEmpty_tf6lq")
