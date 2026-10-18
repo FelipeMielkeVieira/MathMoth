@@ -8,6 +8,7 @@
 [ext_resource type="FontFile" uid="uid://c6e6d1k88nsx2" path="res://Assets/Fonts/PixelPurl.ttf" id="6_font"]
 [ext_resource type="Theme" uid="uid://d1x1d2qf3akev" path="res://Assets/Themes/BackModalTheme.tres" id="7_modal_theme"]
 [ext_resource type="Texture2D" uid="uid://5hbxichrvpid" path="res://Assets/Sprites/UI/Botoes/MenuPrincipal/Normal.png" id="8_normal_btn"]
+[ext_resource type="Texture2D" uid="uid://b1dw040rgbe0c" path="res://Assets/Sprites/UI/Botoes/ComboBox/combobox.png" id="9_combobox_box"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_top_banner"]
 texture = ExtResource("8_normal_btn")
@@ -19,15 +20,14 @@ region_rect = Rect2(252.868, 163.697, 134.163, 34.461)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_badge"]
 content_margin_left = 6.0
-content_margin_top = 1.0
+content_margin_top = 2.0
 content_margin_right = 6.0
 content_margin_bottom = 2.0
-texture = ExtResource("8_normal_btn")
-texture_margin_left = 4.0
-texture_margin_top = 4.0
-texture_margin_right = 4.0
-texture_margin_bottom = 6.0
-region_rect = Rect2(252.868, 163.697, 134.163, 34.461)
+texture = ExtResource("9_combobox_box")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_backdrop"]
 bg_color = Color(0.05, 0.05, 0.08, 0.55)
@@ -44,7 +44,7 @@ script = ExtResource("1_tut_script")
 [node name="GlobalPositions" type="Node2D" parent="."]
 
 [node name="ResolvedNumberPosition" type="Marker2D" parent="GlobalPositions"]
-position = Vector2(320, 120)
+position = Vector2(320, 195)
 
 [node name="WarningLabelPosition" type="Marker2D" parent="GlobalPositions"]
 position = Vector2(9, 76)
@@ -60,8 +60,8 @@ layer = 3
 [node name="TopInstructionPanel" type="PanelContainer" parent="TutorialUI"]
 offset_left = 8.0
 offset_top = 6.0
-offset_right = 376.0
-offset_bottom = 66.0
+offset_right = 384.0
+offset_bottom = 68.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_top_banner")
 
@@ -76,12 +76,13 @@ theme_override_constants/margin_bottom = 6
 [node name="VBoxContainer" type="VBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 2
+theme_override_constants/separation = 3
 
 [node name="HeaderHBox" type="HBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer"]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
+alignment = 1
 
 [node name="TitleLabel" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox"]
 layout_mode = 2
@@ -91,15 +92,17 @@ theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("6_font")
 theme_override_font_sizes/font_size = 15
 text = "TUTORIAL - ALGARISMOS:"
+vertical_alignment = 1
 
 [node name="BadgesHBox" type="HBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox"]
 layout_mode = 2
 mouse_filter = 2
-theme_override_constants/separation = 5
+theme_override_constants/separation = 6
 
 [node name="BadgeI" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox"]
+custom_minimum_size = Vector2(48, 22)
 layout_mode = 2
-pivot_offset = Vector2(22, 9)
+pivot_offset = Vector2(24, 11)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_badge")
 
@@ -109,14 +112,15 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_fonts/font = ExtResource("6_font")
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "I = 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BadgeV" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox"]
+custom_minimum_size = Vector2(48, 22)
 layout_mode = 2
-pivot_offset = Vector2(22, 9)
+pivot_offset = Vector2(24, 11)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_badge")
 
@@ -126,14 +130,15 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_fonts/font = ExtResource("6_font")
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "V = 5"
 horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="BadgeX" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox"]
+custom_minimum_size = Vector2(54, 22)
 layout_mode = 2
-pivot_offset = Vector2(26, 9)
+pivot_offset = Vector2(27, 11)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_badge")
 
@@ -143,7 +148,7 @@ theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 1
 theme_override_fonts/font = ExtResource("6_font")
-theme_override_font_sizes/font_size = 13
+theme_override_font_sizes/font_size = 12
 text = "X = 10"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -175,24 +180,15 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TopButtonsContainer" type="HBoxContainer" parent="TutorialUI"]
-offset_left = 486.0
+offset_left = 556.0
 offset_top = 10.0
 offset_right = 632.0
 offset_bottom = 42.0
 theme_override_constants/separation = 8
 alignment = 2
 
-[node name="ReplayDemoButton" type="Button" parent="TutorialUI/TopButtonsContainer"]
-custom_minimum_size = Vector2(72, 28)
-layout_mode = 2
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme = ExtResource("5_btn_theme")
-theme_override_font_sizes/font_size = 13
-text = "Exemplo"
-
 [node name="SkipButton" type="Button" parent="TutorialUI/TopButtonsContainer"]
-custom_minimum_size = Vector2(64, 28)
+custom_minimum_size = Vector2(68, 28)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
@@ -284,7 +280,6 @@ theme = ExtResource("5_btn_theme")
 theme_override_font_sizes/font_size = 14
 text = "Seleção de Níveis"
 
-[connection signal="pressed" from="TutorialUI/TopButtonsContainer/ReplayDemoButton" to="." method="_on_replay_demo_button_pressed"]
 [connection signal="pressed" from="TutorialUI/TopButtonsContainer/SkipButton" to="." method="_on_skip_button_pressed"]
 [connection signal="pressed" from="TutorialUI/VictoryOverlay/MainPanel/StartLevelButton" to="." method="_on_start_level_button_pressed"]
 [connection signal="pressed" from="TutorialUI/VictoryOverlay/MainPanel/BackToSelectionButton" to="." method="_on_back_to_selection_button_pressed"]

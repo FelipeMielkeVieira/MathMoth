@@ -1,7 +1,6 @@
 extends CanvasLayer
 
 @onready var drawingDemoContainer: Node2D = $DrawingDemoContainer
-@onready var ghostNumberLabel: Label = $DrawingDemoContainer/GhostNumberLabel
 @onready var drawingLine1: Line2D = $DrawingDemoContainer/DrawingLine1
 @onready var drawingLine2: Line2D = $DrawingDemoContainer/DrawingLine2
 @onready var handCursor: Node2D = $DrawingDemoContainer/HandCursor
@@ -29,8 +28,13 @@ const STROKES := {
 		[Vector2(14, -28), Vector2(-14, -28), Vector2(-14, -2), Vector2(10, -2), Vector2(16, 8), Vector2(10, 26), Vector2(-14, 26)]
 	],
 	10: [
-		[Vector2(-24, -22), Vector2(-18, -28), Vector2(-18, 28)],
-		[Vector2(16, -28), Vector2(4, -18), Vector2(4, 18), Vector2(16, 28), Vector2(28, 18), Vector2(28, -18), Vector2(16, -28)]
+		[Vector2(-24, -20), Vector2(-18, -26), Vector2(-18, 26)],
+		[
+			Vector2(16, -26), Vector2(8, -26), Vector2(4, -22),
+			Vector2(4, 22), Vector2(8, 26), Vector2(24, 26),
+			Vector2(28, 22), Vector2(28, -22), Vector2(24, -26),
+			Vector2(16, -26)
+		]
 	]
 }
 
@@ -84,7 +88,6 @@ func onUserInteracted(currentTypedText: String = "") -> void:
 		drawingLine1.clear_points()
 		drawingLine2.clear_points()
 		handCursor.visible = false
-		ghostNumberLabel.visible = false
 		demoStepLabel.text = ""
 		submitKeyLabel.text = "Aperte [ ESPAÇO ] ou [ ENTER ] para enviar!"
 		_pulseLabelContinuously(submitKeyLabel)
@@ -99,12 +102,10 @@ func _pulseLabelContinuously(label: Control) -> void:
 	if _submitPulseTween and _submitPulseTween.is_valid():
 		_submitPulseTween.kill()
 	label.scale = Vector2.ONE
-	label.modulate = Color(1, 1, 1, 0.45)
+	label.modulate = Color(1, 1, 1, 1)
 	_submitPulseTween = create_tween().set_loops()
-	_submitPulseTween.tween_property(label, "scale", Vector2(1.05, 1.05), 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_submitPulseTween.parallel().tween_property(label, "modulate", Color(0.75, 1.0, 0.75, 0.8), 0.4)
+	_submitPulseTween.tween_property(label, "scale", Vector2(1.06, 1.06), 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	_submitPulseTween.tween_property(label, "scale", Vector2.ONE, 0.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_submitPulseTween.parallel().tween_property(label, "modulate", Color(1.0, 1.0, 1.0, 0.45), 0.4)
 
 func _startDrawingLoop() -> void:
 	if not _isLooping:
@@ -113,12 +114,10 @@ func _startDrawingLoop() -> void:
 	_stopAllTweens()
 	drawingLine1.clear_points()
 	drawingLine2.clear_points()
-	ghostNumberLabel.text = str(_targetNumber)
-	ghostNumberLabel.visible = true
 	demoStepLabel.text = "Desenhe o número " + str(_targetNumber) + " aqui no centro"
 	submitKeyLabel.text = "[ ESPAÇO ]  ou  [ ENTER ]"
 	submitKeyLabel.scale = Vector2.ONE
-	submitKeyLabel.modulate = Color(1, 1, 1, 0.55)
+	submitKeyLabel.modulate = Color(1, 1, 1, 1)
 
 	var strokeList: Array = STROKES.get(_targetNumber, STROKES[1])
 	var firstStroke: Array = strokeList[0]
@@ -170,10 +169,8 @@ func _startDrawingLoop() -> void:
 		demoStepLabel.text = "Depois aperte [ESPAÇO] ou [ENTER]!"
 	)
 	_demoTween.tween_property(submitKeyLabel, "scale", Vector2(1.08, 1.08), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_demoTween.parallel().tween_property(submitKeyLabel, "modulate", Color(0.65, 1.0, 0.65, 0.85), 0.18)
 	_demoTween.tween_property(submitKeyLabel, "scale", Vector2(0.96, 0.96), 0.1)
 	_demoTween.tween_property(submitKeyLabel, "scale", Vector2.ONE, 0.15)
-	_demoTween.parallel().tween_property(submitKeyLabel, "modulate", Color(1, 1, 1, 0.55), 0.15)
 	_demoTween.tween_interval(0.55)
 	_demoTween.tween_callback(func():
 		if _isLooping:
@@ -191,7 +188,7 @@ func _startTypingLoop() -> void:
 	typingPreviewLabel.modulate = Color(0.88, 0.95, 0.88, 0.65)
 	typingHintLabel.text = "Digite " + targetStr + " aqui:"
 	typingEnterLabel.scale = Vector2.ONE
-	typingEnterLabel.modulate = Color(1, 1, 1, 0.55)
+	typingEnterLabel.modulate = Color(1, 1, 1, 1)
 
 	_demoTween = create_tween()
 	_demoTween.tween_interval(0.3)
@@ -211,10 +208,8 @@ func _startTypingLoop() -> void:
 		typingHintLabel.text = "E aperte [ENTER]!"
 	)
 	_demoTween.tween_property(typingEnterLabel, "scale", Vector2(1.08, 1.08), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	_demoTween.parallel().tween_property(typingEnterLabel, "modulate", Color(0.65, 1.0, 0.65, 0.85), 0.18)
 	_demoTween.tween_property(typingEnterLabel, "scale", Vector2(0.96, 0.96), 0.1)
 	_demoTween.tween_property(typingEnterLabel, "scale", Vector2.ONE, 0.15)
-	_demoTween.parallel().tween_property(typingEnterLabel, "modulate", Color(1, 1, 1, 0.55), 0.15)
 	_demoTween.tween_interval(0.6)
 	_demoTween.tween_callback(func():
 		if _isLooping:
@@ -223,10 +218,10 @@ func _startTypingLoop() -> void:
 
 func _addPointToLine1(pos: Vector2) -> void:
 	handCursor.position = pos
-	if drawingLine1.get_point_count() == 0 or drawingLine1.get_point_position(drawingLine1.get_point_count() - 1).distance_to(pos) >= 1.5:
+	if drawingLine1.get_point_count() == 0 or drawingLine1.get_point_count() > 0 and drawingLine1.get_point_position(drawingLine1.get_point_count() - 1).distance_to(pos) >= 1.5:
 		drawingLine1.add_point(pos)
 
 func _addPointToLine2(pos: Vector2) -> void:
 	handCursor.position = pos
-	if drawingLine2.get_point_count() == 0 or drawingLine2.get_point_position(drawingLine2.get_point_count() - 1).distance_to(pos) >= 1.5:
+	if drawingLine2.get_point_count() == 0 or drawingLine2.get_point_count() > 0 and drawingLine2.get_point_position(drawingLine2.get_point_count() - 1).distance_to(pos) >= 1.5:
 		drawingLine2.add_point(pos)

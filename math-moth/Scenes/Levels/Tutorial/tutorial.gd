@@ -33,7 +33,6 @@ const STEPS_DATA: Array[Dictionary] = [
 @onready var badgeV: PanelContainer = $TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeV
 @onready var badgeX: PanelContainer = $TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeX
 @onready var feedbackLabel: Label = $TutorialUI/FeedbackLabel
-@onready var replayDemoButton: Button = $TutorialUI/TopButtonsContainer/ReplayDemoButton
 @onready var skipButton: Button = $TutorialUI/TopButtonsContainer/SkipButton
 @onready var victoryOverlay: Control = $TutorialUI/VictoryOverlay
 
@@ -109,18 +108,25 @@ func _updateBadgesUI() -> void:
 	var badges: Array[PanelContainer] = [badgeI, badgeV, badgeX]
 	for i in range(badges.size()):
 		var b: PanelContainer = badges[i]
-		if i < _currentStepIndex:
-			# Already completed
-			b.modulate = Color(0.5, 1.0, 0.55, 0.9)
+		var lbl := b.get_node_or_null("Label") as Label
+		if i < _currentStepIndex or _tutorialFinished:
+			# Already completed: preserve pixel-art box, green label text
+			b.modulate = Color(0.95, 1.0, 0.95, 1.0)
 			b.scale = Vector2.ONE
+			if lbl:
+				lbl.add_theme_color_override("font_color", Color(0.45, 1.0, 0.55, 1.0))
 		elif i == _currentStepIndex:
-			# Active step
-			b.modulate = Color(1.0, 0.92, 0.35, 1.0)
-			b.scale = Vector2(1.06, 1.06)
+			# Active step: preserve pixel-art box, golden label text
+			b.modulate = Color(1.0, 1.0, 1.0, 1.0)
+			b.scale = Vector2(1.05, 1.05)
+			if lbl:
+				lbl.add_theme_color_override("font_color", Color(1.0, 0.92, 0.4, 1.0))
 		else:
-			# Upcoming step
-			b.modulate = Color(0.78, 0.78, 0.78, 0.75)
+			# Upcoming step: dimmed box and label
+			b.modulate = Color(0.75, 0.75, 0.75, 0.78)
 			b.scale = Vector2.ONE
+			if lbl:
+				lbl.add_theme_color_override("font_color", Color(0.85, 0.85, 0.85, 0.9))
 
 func _updateInstructionText(romanStr: String, targetValue: int) -> void:
 	var stepNum: int = _currentStepIndex + 1
@@ -266,7 +272,6 @@ func _fireProjectileAndAdvance() -> void:
 	else:
 		_tutorialFinished = true
 		_updateBadgesUI()
-		replayDemoButton.disabled = true
 		skipButton.disabled = true
 		victoryOverlay.visible = true
 		victoryOverlay.modulate.a = 0.0
@@ -282,18 +287,6 @@ func _numberAnimation(number: String, animationIndex: int) -> void:
 	animation.global_position = resolvedNumberPosition.global_position
 	add_child(animation)
 	_currentNumberAnimationLabel = animation.get_node("NumberLabel") as Label
-
-func _on_replay_demo_button_pressed() -> void:
-	if _tutorialFinished or _stepTransitioning:
-		return
-	if _equationCanvas and _equationCanvas.has_method("_clearImage"):
-		_equationCanvas.call_deferred("_clearImage")
-	if _equationCanvas and _equationCanvas.has_method("clear"):
-		_equationCanvas.call_deferred("clear")
-	if _equationCanvas and _equationCanvas.has_method("focus"):
-		_equationCanvas.call_deferred("focus")
-	var targetValue: int = STEPS_DATA[_currentStepIndex]["value"]
-	tutorialDrawingDemo.playDemo(_isTypingMode, targetValue)
 
 func _on_skip_button_pressed() -> void:
 	tutorialCompletedSignal.emit()

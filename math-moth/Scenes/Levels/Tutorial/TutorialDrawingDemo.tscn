@@ -10,20 +10,6 @@ script = ExtResource("1_demo_script")
 [node name="DrawingDemoContainer" type="Node2D" parent="."]
 position = Vector2(320, 195)
 
-[node name="GhostNumberLabel" type="Label" parent="DrawingDemoContainer"]
-offset_left = -60.0
-offset_top = -36.0
-offset_right = 60.0
-offset_bottom = 36.0
-pivot_offset = Vector2(60, 36)
-mouse_filter = 2
-theme_override_colors/font_color = Color(1, 1, 1, 0.22)
-theme_override_fonts/font = ExtResource("2_font")
-theme_override_font_sizes/font_size = 64
-text = "1"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="DrawingLine1" type="Line2D" parent="DrawingDemoContainer"]
 width = 6.0
 default_color = Color(0.96, 0.18, 0.18, 0.95)
@@ -60,8 +46,8 @@ offset_top = -54.0
 offset_right = 190.0
 offset_bottom = -34.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.55, 0.7)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_colors/font_color = Color(1, 0.92, 0.55, 0.85)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 14
@@ -70,15 +56,14 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="SubmitKeyLabel" type="Label" parent="."]
-modulate = Color(1, 1, 1, 0.55)
 offset_left = 140.0
 offset_top = 236.0
 offset_right = 500.0
 offset_bottom = 260.0
 pivot_offset = Vector2(180, 12)
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.95, 0.72, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_colors/font_color = Color(1, 0.92, 0.55, 0.85)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 14
@@ -119,8 +104,8 @@ offset_top = -48.0
 offset_right = 166.0
 offset_bottom = -28.0
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.92, 0.55, 0.7)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.7)
+theme_override_colors/font_color = Color(1, 0.92, 0.55, 0.85)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 13
@@ -129,7 +114,6 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TypingEnterLabel" type="Label" parent="TypingDemoOverlay"]
-modulate = Color(1, 1, 1, 0.55)
 layout_mode = 0
 offset_left = 0.0
 offset_top = -26.0
@@ -137,8 +121,8 @@ offset_right = 150.0
 offset_bottom = -4.0
 pivot_offset = Vector2(75, 11)
 mouse_filter = 2
-theme_override_colors/font_color = Color(1, 0.95, 0.72, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 0.75)
+theme_override_colors/font_color = Color(1, 0.92, 0.55, 0.85)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.85)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 14
