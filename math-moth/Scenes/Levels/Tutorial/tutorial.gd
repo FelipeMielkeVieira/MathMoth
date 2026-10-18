@@ -1,5 +1,6 @@
 extends Node2D
 
+signal goToMainMenu
 signal goToLevelSelection
 signal tutorialCompletedSignal
 
