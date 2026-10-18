@@ -29,6 +29,20 @@ theme = ExtResource("2_t880l")
 text = "Voltar"
 metadata/_edit_use_anchors_ = true
 
+[node name="TutorialButton" type="Button" parent="Panel" unique_id=1036039281]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.20625
+anchor_top = 0.055555556
+anchor_right = 0.26875
+anchor_bottom = 0.13888897
+tooltip_text = "Jogar Tutorial"
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 16
+text = "?"
+metadata/_edit_use_anchors_ = true
+
 [node name="Package01Group" type="Node" parent="Panel" unique_id=1348803434]
 
 [node name="Sprite2D" type="Sprite2D" parent="Panel/Package01Group" unique_id=634302339]
@@ -192,3 +206,4 @@ icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="Panel/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
+[connection signal="pressed" from="Panel/TutorialButton" to="." method="_on_tutorial_button_pressed"]
