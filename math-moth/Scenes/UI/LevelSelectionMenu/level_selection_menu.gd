@@ -2,6 +2,7 @@ extends Node2D
 
 signal changeToMainMenu
 signal selectLevel
+signal openTutorial
 
 var lockTexture: Texture2D = preload("res://Assets/Sprites/UI/Icons/Lock/Lock.png")
 
@@ -28,6 +29,9 @@ func _ready() -> void:
 
 func _on_main_menu_button_pressed() -> void:
 	changeToMainMenu.emit()
+
+func _on_tutorial_button_pressed() -> void:
+	openTutorial.emit()
 
 func _on_level_button_pressed(levelButton: Button) -> void:
 	var levelNumber: int = levelButton.text.to_int()

@@ -367,4 +367,5 @@ func createDefaultLevelSave() -> LevelSave:
 	var levelSave: LevelSave = LevelSave.new()
 	
 	levelSave.currentLevelNumber = 1
+	levelSave.tutorialCompleted = false
 	return levelSave
