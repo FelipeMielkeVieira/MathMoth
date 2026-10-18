@@ -7,6 +7,8 @@ extends Node2D
 @onready var backgroundCeiling: Sprite2D = $Ceiling
 
 const package02Roll = preload("res://Assets/Sprites/Background/Background02/Roll.png")
+const package02Base = preload("res://Assets/Sprites/Background/Background02/Base.png")
+const package02Top = preload("res://Assets/Sprites/Background/Background02/Top.png")
 const LAMP_SCENE: PackedScene = preload("res://Scenes/Levels/Lamp/Lamp.tscn")
 const MIN_WINDOW_INTERVAL: float = 25.0
 const MAX_WINDOW_INTERVAL: float = 40.0
@@ -50,6 +52,8 @@ func _loadBackgroundSprites() -> void:
 
 	if _packageNumber == 2:
 		backgroundRoll.texture = package02Roll
+		backgroundFloor.texture = package02Base
+		backgroundCeiling.texture = package02Top
 
 func startLevel() -> void:
 	levelStarted = true

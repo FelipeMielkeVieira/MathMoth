@@ -150,34 +150,34 @@ func _init() -> void:
 	fifthLevel.order = 5
 	fifthLevel.contentList = [1]
 	fifthLevel.waves = [
-		#{
-			#"order": 1,
-			#"interval": 5,
-			#"enemies": ["Beetle"],
-			#"enemyCount": 3,
-			#"contentDifficultyList": [[3]]
-		#},
-		#{
-			#"order": 2,
-			#"interval": 4,
-			#"enemies": ["Spider", "Gecko"],
-			#"enemyCount": 4,
-			#"contentDifficultyList": [[3]]
-		#},
-		#{
-			#"order": 3,
-			#"interval": 3,
-			#"enemies": ["Spider", "Gecko", "Beetle"],
-			#"enemyCount": 4,
-			#"contentDifficultyList": [[3, 4]]
-		#},
-		#{
-			#"order": 4,
-			#"interval": 2,
-			#"enemies": ["Spider", "Gecko", "Beetle"],
-			#"enemyCount": 4,
-			#"contentDifficultyList": [[4]]
-		#}
+		{
+			"order": 1,
+			"interval": 5,
+			"enemies": ["Beetle"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[3]]
+		},
+		{
+			"order": 2,
+			"interval": 4,
+			"enemies": ["Spider", "Gecko"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[3]]
+		},
+		{
+			"order": 3,
+			"interval": 3,
+			"enemies": ["Spider", "Gecko", "Beetle"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[3, 4]]
+		},
+		{
+			"order": 4,
+			"interval": 2,
+			"enemies": ["Spider", "Gecko", "Beetle"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[4]]
+		}
 	]
 	levels.append(fifthLevel)
 
