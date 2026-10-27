@@ -1,0 +1,66 @@
+{
+  "packageNumber": 4,
+  "content": 4,
+  "levels": [
+    {
+      "stage": 1,
+      "levelNumber": 16,
+      "content": 4,
+      "difficulty": 1,
+      "startNumber": 1,
+      "endNumber": 30,
+      "maxAnswer": 30,
+      "excludedNumbers": [],
+      "operators": ["^"],
+      "chanceUseOperators": 100
+    },
+    {
+      "stage": 2,
+      "levelNumber": 17,
+      "content": 4,
+      "difficulty": 2,
+      "startNumber": 2,
+      "endNumber": 50,
+      "maxAnswer": 50,
+      "excludedNumbers": [],
+      "operators": ["^", "sqrt()"],
+      "chanceUseOperators": 100
+    },
+    {
+      "stage": 3,
+      "levelNumber": 18,
+      "content": 4,
+      "difficulty": 3,
+      "startNumber": 2,
+      "endNumber": 100,
+      "maxAnswer": 100,
+      "excludedNumbers": [],
+      "operators": ["^", "sqrt()"],
+      "chanceUseOperators": 100
+    },
+    {
+      "stage": 4,
+      "levelNumber": 19,
+      "content": 4,
+      "difficulty": 4,
+      "startNumber": 3,
+      "endNumber": 150,
+      "maxAnswer": 150,
+      "excludedNumbers": [],
+      "operators": ["^", "sqrt()"],
+      "chanceUseOperators": 100
+    },
+    {
+      "stage": 5,
+      "levelNumber": 20,
+      "content": 4,
+      "difficulty": 4,
+      "startNumber": 4,
+      "endNumber": 250,
+      "maxAnswer": 250,
+      "excludedNumbers": [],
+      "operators": ["^", "sqrt()"],
+      "chanceUseOperators": 100
+    }
+  ]
+}

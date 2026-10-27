@@ -86,6 +86,8 @@ func _ready() -> void:
 		## Gets the current Level info through the LevelService
 		levelInfo = LevelService.returnLevel(levelNumber)
 
+	MathService.setCurrentLevel(levelInfo.number, levelInfo.packageNumber)
+
 	backgroundCanvas.setup(levelInfo.packageNumber)
 	if currentPlayingLevel != null:
 		_loadExistingLevel(currentPlayingLevel)
