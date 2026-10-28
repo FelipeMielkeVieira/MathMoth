@@ -40,3 +40,8 @@ func _on_level_button_pressed(levelButton: Button) -> void:
 	if LevelService.returnLevel(levelNumber) == null:
 		return
 	selectLevel.emit({"levelNumber": levelNumber})
+
+func _input(event: InputEvent) -> void:
+	## Pressing Esc to toggle pause
+	if event.is_action_pressed("ui_cancel"):
+		changeToMainMenu.emit()

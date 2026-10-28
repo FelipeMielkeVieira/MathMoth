@@ -22,10 +22,15 @@ size = Vector2(63, 64)
 script = ExtResource("2_5em22")
 
 [node name="Sprite2D" parent="." index="0" unique_id=925524656]
-rotation = 3.1415927
 sprite_frames = SubResource("SpriteFrames_o8hby")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1905882984) index="0" unique_id=1538079913]
 position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_bhunq")
+
+[node name="JumpTimer" type="Timer" parent="." index="3" unique_id=362694383]
+wait_time = 3.0
+one_shot = true
+
+[connection signal="timeout" from="JumpTimer" to="." method="_on_jump_timer_timeout"]
