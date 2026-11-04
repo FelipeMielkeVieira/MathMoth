@@ -16,8 +16,6 @@ var _enemyPaths: Dictionary[String, String]
 var _enemyObjectDict: Dictionary[String, PackedScene]
 ## Enemies to spawn in the current wave
 var _enemiesToSpawn: Array[PackedScene]
-## Enemies currently spawned in the level
-var _currentEnemies: Array[Enemy]
 var _existingEnemyStates: Array[Dictionary] = []
 var _hasExistingLevelState: bool = false
 var _isPrepared: bool = false
@@ -196,7 +194,6 @@ func _spawnEnemy() -> void:
 	enemy.global_position = spawnPoint.global_position
 	enemy.initializeMovementCurve()
 	_enemiesToSpawn.remove_at(0)
-	_currentEnemies.append(enemy)
 
 func _on_spawn_timer_timeout() -> void:
 	if not _spawningStarted:

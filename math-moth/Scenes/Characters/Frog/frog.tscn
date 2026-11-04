@@ -30,7 +30,18 @@ position = Vector2(0.5, -1)
 shape = SubResource("RectangleShape2D_bhunq")
 
 [node name="JumpTimer" type="Timer" parent="." index="3" unique_id=362694383]
-wait_time = 3.0
+wait_time = 1.0
 one_shot = true
+
+[node name="JumpDurationTimer" type="Timer" parent="." index="4"]
+wait_time = 1.4
+one_shot = true
+
+[node name="Tongue" type="Line2D" parent="." index="5"]
+z_index = 2
+visible = false
+points = PackedVector2Array(0, 0, 0, 0)
+width = 3.0
+default_color = Color(1, 0.35, 0.55, 1)
 
 [connection signal="timeout" from="JumpTimer" to="." method="_on_jump_timer_timeout"]

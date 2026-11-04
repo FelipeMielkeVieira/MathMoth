@@ -39,6 +39,7 @@ var _curveStartPosition: Vector2
 var _curveDirection: float = 1.0
 var _curveInitialized: bool = false
 var _isDying: bool = false
+var _moth: Node2D
 
 ## Assigning the global variables before the enemy is created
 func setup(equationContent: int, equationContentDifficulties: Array, equationState: Dictionary = {}, movementCurve: Dictionary = {}) -> void:
@@ -54,6 +55,11 @@ func _ready() -> void:
 	horizontalSpeed *= movementSpeedMultiplier
 	horizontalAcceleration *= movementSpeedMultiplier
 	_createEquation()
+
+func _get_moth() -> Node2D:
+	if not is_instance_valid(_moth):
+		_moth = get_tree().get_first_node_in_group("Moth") as Node2D
+	return _moth
 
 func _physics_process(delta: float) -> void:
 	if _isDying:
@@ -123,7 +129,7 @@ func _move(delta: float) -> void:
 	if not _curveInitialized:
 		initializeMovementCurve()
 
-	var moth := get_tree().get_first_node_in_group("Moth")
+	var moth := _get_moth()
 	
 	if moth == null:
 		velocity = Vector2.DOWN * speed

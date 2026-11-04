@@ -154,17 +154,17 @@ func _tryStartLevel() -> void:
 ## Based on the configuration, enables painting or typing
 func _createEquationCanvas() -> void:
 	var configuration: Configuration = GameManager.getConfiguration()
-	var canvas: Node2D = null
+	var canvas: Node = null
 	
 	if configuration.enableEquationTyping:
 		canvas = typingCanvas.instantiate()
-		canvas.answerSubmitted.connect(onTypingSubmit)
+		canvas.connect("answerSubmitted", onTypingSubmit)
 	else: 
 		var backendPID: int = GameManager.getBackendPID()
 		## If the API is not running properly, forces the Typing canvas
 		if backendPID == -1:
 			canvas = typingCanvas.instantiate()
-			canvas.answerSubmitted.connect(onTypingSubmit)
+			canvas.connect("answerSubmitted", onTypingSubmit)
 			_apiErrorWarning()
 		else:
 			canvas = painterCanvas.instantiate()
