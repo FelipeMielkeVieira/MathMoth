@@ -7,6 +7,7 @@ extends Node
 var _loadingScreenPath: String = "Scenes/UI/LoadingScreen/LoadingScreen.tscn"
 var _mainMenuPath: String = "Scenes/UI/MainMenu/MainMenu.tscn"
 var _optionsMenuPath: String = "res://Scenes/UI/ConfigurationMenu/ConfigurationMenu.tscn"
+var _packageSelectionMenuPath: String = "res://Scenes/UI/PackageSelectionMenu/PackageSelectionMenu.tscn"
 var _levelSelectionMenuPath: String = "res://Scenes/UI/LevelSelectionMenu/LevelSelectionMenu.tscn"
 var _levelPath: String = "res://Scenes/Levels/Level.tscn"
 var _tutorialPath: String = "res://Scenes/Levels/Tutorial/Tutorial.tscn"
@@ -117,22 +118,27 @@ func changeMainScene(newScenePath: String, loadingScreenEnabled: bool = false, p
 func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 	if newScenePath == _mainMenuPath:
 		newScene.changeToConfiguration.connect(_optionsMenuScene)
-		newScene.changeToLevelSelectionMenu.connect(_levelSelectionMenuScene)
+		newScene.changeToLevelSelectionMenu.connect(_packageSelectionMenuScene)
 	if newScenePath == _optionsMenuPath:
 		newScene.changeToMainMenu.connect(_mainMenuScene)
-	if newScenePath == _levelSelectionMenuPath:
+	if newScenePath == _packageSelectionMenuPath:
 		newScene.changeToMainMenu.connect(_mainMenuScene)
+		newScene.selectPackage.connect(_onPackageSelected)
+	if newScenePath == _levelSelectionMenuPath:
+		if newScene.has_signal("changeToPackageSelection"):
+			newScene.changeToPackageSelection.connect(_packageSelectionMenuScene)
+		newScene.changeToMainMenu.connect(_packageSelectionMenuScene)
 		newScene.selectLevel.connect(_selectLevel)
 		newScene.openTutorial.connect(_openTutorial)
 	if newScenePath == _levelPath:
 		newScene.goToMainMenu.connect(_mainMenuScene)
-		newScene.goToLevelSelection.connect(_levelSelectionMenuScene)
+		newScene.goToLevelSelection.connect(_onLevelExitedToSelection)
 		newScene.restartLevelRequested.connect(_restartLevel)
 		newScene.nextLevelRequested.connect(_nextLevelScene)
 		newScene.goToOptions.connect(_optionsMenuScene)
 	if newScenePath == _tutorialPath:
 		newScene.goToMainMenu.connect(_mainMenuScene)
-		newScene.goToLevelSelection.connect(_levelSelectionMenuScene)
+		newScene.goToLevelSelection.connect(_onTutorialExitedToSelection)
 		newScene.tutorialCompletedSignal.connect(_onTutorialCompleted)
 
 func _verifyBackingScene() -> bool:
@@ -147,8 +153,24 @@ func _verifyBackingScene() -> bool:
 func _optionsMenuScene() -> void:
 	changeMainScene(_optionsMenuPath)
 
-func _levelSelectionMenuScene() -> void:
-	changeMainScene(_levelSelectionMenuPath)
+func _packageSelectionMenuScene() -> void:
+	changeMainScene(_packageSelectionMenuPath)
+
+func _levelSelectionMenuScene(parameters: Dictionary = {}) -> void:
+	changeMainScene(_levelSelectionMenuPath, false, parameters)
+
+func _onPackageSelected(packageNumber: int) -> void:
+	_levelSelectionMenuScene({"packageNumber": packageNumber})
+
+func _onLevelExitedToSelection() -> void:
+	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
+	var packageNumber: int = 1
+	if currentPlayingLevel != null and currentPlayingLevel.levelInfo != null:
+		packageNumber = currentPlayingLevel.levelInfo.packageNumber
+	_levelSelectionMenuScene({"packageNumber": packageNumber})
+
+func _onTutorialExitedToSelection() -> void:
+	_levelSelectionMenuScene({"packageNumber": 1})
 
 func _mainMenuScene() -> void:
 	if _verifyBackingScene(): return
@@ -176,6 +198,6 @@ func _restartLevel(levelNumber: int) -> void:
 
 func _nextLevelScene(levelNumber: int) -> void:
 	if LevelService.returnLevel(levelNumber) == null:
-		changeMainScene(_levelSelectionMenuPath)
+		_packageSelectionMenuScene()
 		return
 	changeMainScene(_levelPath, true, {"levelNumber": levelNumber})

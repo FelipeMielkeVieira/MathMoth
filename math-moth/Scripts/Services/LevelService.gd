@@ -7,6 +7,44 @@ extends Node
 # Array to store all levels' information
 static var levels: Array[Level] = []
 
+const PACKAGES: Array[Dictionary] = [
+	{
+		"number": 1,
+		"name": "Números Romanos",
+		"description": "Aprenda e pratique a numeração romana.",
+		"firstLevel": 1,
+		"lastLevel": 5
+	},
+	{
+		"number": 2,
+		"name": "Multiplicação",
+		"description": "Pratique operações de multiplicação.",
+		"firstLevel": 6,
+		"lastLevel": 10
+	},
+	{
+		"number": 3,
+		"name": "Raiz Quadrada",
+		"description": "Em breve...",
+		"firstLevel": 11,
+		"lastLevel": 15
+	},
+	{
+		"number": 4,
+		"name": "Divisão",
+		"description": "Em breve...",
+		"firstLevel": 16,
+		"lastLevel": 20
+	},
+	{
+		"number": 5,
+		"name": "Área e Perímetro",
+		"description": "Em breve...",
+		"firstLevel": 21,
+		"lastLevel": 25
+	}
+]
+
 ## Called on Game initialization, setting all the levels
 func _init() -> void:
 	
@@ -369,3 +407,36 @@ func createDefaultLevelSave() -> LevelSave:
 	levelSave.currentLevelNumber = 1
 	levelSave.tutorialCompleted = false
 	return levelSave
+
+func getPackages() -> Array[Dictionary]:
+	return PACKAGES
+
+func getPackage(packageNumber: int) -> Dictionary:
+	for pkg in PACKAGES:
+		if pkg["number"] == packageNumber:
+			return pkg
+	return {}
+
+func getLevelsForPackage(packageNumber: int) -> Array[Level]:
+	var result: Array[Level] = []
+	for lvl in levels:
+		if lvl.packageNumber == packageNumber:
+			result.append(lvl)
+	return result
+
+func getPackageForLevel(levelNumber: int) -> int:
+	var lvl: Level = returnLevel(levelNumber)
+	if lvl != null:
+		return lvl.packageNumber
+	for pkg in PACKAGES:
+		if levelNumber >= pkg["firstLevel"] and levelNumber <= pkg["lastLevel"]:
+			return pkg["number"]
+	return 1
+
+func isPackageUnlocked(packageNumber: int, currentLevelNumber: int) -> bool:
+	if packageNumber == 1:
+		return true
+	var pkg: Dictionary = getPackage(packageNumber)
+	if pkg.is_empty():
+		return false
+	return currentLevelNumber >= pkg["firstLevel"] and returnLevel(pkg["firstLevel"]) != null
