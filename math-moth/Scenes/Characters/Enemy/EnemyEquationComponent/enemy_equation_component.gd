@@ -1,5 +1,21 @@
 extends Control
 
+const EQUATION_FONT_SIZE: int = 16
+const LABEL_GAP: float = 4.0
+const LAYOUT_UPDATE_INTERVAL: float = 0.1
+const LAYOUT_GROUP: StringName = &"EnemyEquationComponents"
+const LAYOUT_DISTANCES: Array = [1.0, 1.5, 2.0, 2.5, 3.0]
+const LAYOUT_DIRECTIONS: Array[Vector2] = [
+	Vector2.UP,
+	Vector2.DOWN,
+	Vector2.LEFT,
+	Vector2.RIGHT,
+	Vector2(-0.70710678, -0.70710678),
+	Vector2(0.70710678, -0.70710678),
+	Vector2(-0.70710678, 0.70710678),
+	Vector2(0.70710678, 0.70710678)
+]
+
 @export var _contentLevel: int = 1
 @export var _contentPossibleDifficulties: Array = []
 var _equationState: Dictionary = {}
@@ -7,6 +23,7 @@ var _equationState: Dictionary = {}
 @onready var equationLabel: Label = $EquationLabel
 
 var equation: Equation
+var _layoutUpdateTimer: float = 0.0
 
 func setup(contentLevel: int, contentPossibleDifficulties, equationState: Dictionary = {}) -> void:
 	_contentLevel = contentLevel
@@ -14,6 +31,8 @@ func setup(contentLevel: int, contentPossibleDifficulties, equationState: Dictio
 	_equationState = equationState
 
 func _ready() -> void:
+	add_to_group(LAYOUT_GROUP)
+	_layoutUpdateTimer = randf() * LAYOUT_UPDATE_INTERVAL
 	if _equationState.is_empty():
 		## Gets a random question in the current content
 		equation = MathService.returnRandomQuestion(_contentLevel, _contentPossibleDifficulties)
@@ -25,4 +44,67 @@ func _ready() -> void:
 			_equationState["contentLevel"],
 			_equationState["difficultyLevel"]
 		)
+	_fit_label_to_equation()
+
+func _fit_label_to_equation() -> void:
+	var font: Font = equationLabel.get_theme_font("font")
+	equationLabel.add_theme_font_size_override("font_size", EQUATION_FONT_SIZE)
+	equationLabel.add_theme_color_override("font_outline_color", Color.BLACK)
+	equationLabel.add_theme_constant_override("outline_size", 1)
 	equationLabel.text = equation.text
+	equationLabel.autowrap_mode = TextServer.AUTOWRAP_OFF
+	equationLabel.size = Vector2(
+		font.get_string_size(equation.text, EQUATION_FONT_SIZE).x,
+		font.get_height(EQUATION_FONT_SIZE)
+	)
+	equationLabel.position = -equationLabel.size / 2.0
+
+func _process(delta: float) -> void:
+	_layoutUpdateTimer -= delta
+	if _layoutUpdateTimer > 0.0:
+		return
+	_layoutUpdateTimer = LAYOUT_UPDATE_INTERVAL
+	_position_label_without_overlap()
+
+func _position_label_without_overlap() -> void:
+	var labelSize: Vector2 = equationLabel.size
+	var sprite := get_parent().get_node("Sprite2D") as AnimatedSprite2D
+	var spriteSize: Vector2 = sprite.sprite_frames.get_frame_texture(
+		sprite.animation,
+		sprite.frame
+	).get_size() * sprite.scale.abs()
+	var halfSize: Vector2 = spriteSize / 2.0
+	var otherLabels: Array[Control] = []
+	for component in get_tree().get_nodes_in_group(LAYOUT_GROUP):
+		if component != self and is_instance_valid(component):
+			otherLabels.append(component.get_node("EquationLabel") as Control)
+
+	var candidatePositions: Array[Vector2] = [-labelSize / 2.0]
+	for distanceMultiplier in LAYOUT_DISTANCES:
+		for direction in LAYOUT_DIRECTIONS:
+			var spriteSupport: float = absf(direction.x) * halfSize.x + absf(direction.y) * halfSize.y
+			var labelSupport: float = (
+				absf(direction.x) * labelSize.x / 2.0
+				+ absf(direction.y) * labelSize.y / 2.0
+			)
+			var candidateCenter: Vector2 = direction * (
+				spriteSupport + labelSupport + LABEL_GAP
+			) * distanceMultiplier
+			candidatePositions.append(candidateCenter - labelSize / 2.0)
+
+	for candidatePosition in candidatePositions:
+		var candidateRect := Rect2(
+			get_parent().to_global(candidatePosition),
+			labelSize * get_parent().global_scale.abs()
+		)
+		var overlapsAnotherLabel: bool = false
+		for otherLabel in otherLabels:
+			var otherRect: Rect2 = otherLabel.get_global_rect().grow(LABEL_GAP / 2.0)
+			if candidateRect.intersects(otherRect):
+				overlapsAnotherLabel = true
+				break
+		if not overlapsAnotherLabel:
+			equationLabel.position = candidatePosition
+			return
+
+	equationLabel.position = candidatePositions[0]

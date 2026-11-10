@@ -1,0 +1,9 @@
+[gd_resource type="Theme" format=3 uid="uid://djek4qdy7fimc"]
+
+[ext_resource type="Texture2D" uid="uid://cmy1c1vu5f7wd" path="res://Assets/Sprites/UI/BackPopup.png" id="1_0251f"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_b1yyb"]
+texture = ExtResource("1_0251f")
+
+[resource]
+Panel/styles/panel = SubResource("StyleBoxTexture_b1yyb")

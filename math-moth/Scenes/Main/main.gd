@@ -9,6 +9,7 @@ var _mainMenuPath: String = "Scenes/UI/MainMenu/MainMenu.tscn"
 var _optionsMenuPath: String = "res://Scenes/UI/ConfigurationMenu/ConfigurationMenu.tscn"
 var _levelSelectionMenuPath: String = "res://Scenes/UI/LevelSelectionMenu/LevelSelectionMenu.tscn"
 var _levelPath: String = "res://Scenes/Levels/Level.tscn"
+var _tutorialPath: String = "res://Scenes/Levels/Tutorial/Tutorial.tscn"
 
 var _currentLoadingScene: String = ""
 var _currentLoadingSceneParameters = {}
@@ -122,12 +123,17 @@ func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 	if newScenePath == _levelSelectionMenuPath:
 		newScene.changeToMainMenu.connect(_mainMenuScene)
 		newScene.selectLevel.connect(_selectLevel)
+		newScene.openTutorial.connect(_openTutorial)
 	if newScenePath == _levelPath:
 		newScene.goToMainMenu.connect(_mainMenuScene)
 		newScene.goToLevelSelection.connect(_levelSelectionMenuScene)
 		newScene.restartLevelRequested.connect(_restartLevel)
 		newScene.nextLevelRequested.connect(_nextLevelScene)
 		newScene.goToOptions.connect(_optionsMenuScene)
+	if newScenePath == _tutorialPath:
+		newScene.goToMainMenu.connect(_mainMenuScene)
+		newScene.goToLevelSelection.connect(_levelSelectionMenuScene)
+		newScene.tutorialCompletedSignal.connect(_onTutorialCompleted)
 
 func _verifyBackingScene() -> bool:
 	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
@@ -149,7 +155,21 @@ func _mainMenuScene() -> void:
 	changeMainScene(_mainMenuPath)
 
 func _selectLevel(parameters: Dictionary) -> void:
-	changeMainScene(_levelPath, true, parameters)
+	var levelNumber: int = parameters.get("levelNumber", 1)
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	if levelNumber == 1 and not levelSave.tutorialCompleted and levelSave.currentLevelNumber <= 1:
+		changeMainScene(_tutorialPath, true, parameters)
+	else:
+		changeMainScene(_levelPath, true, parameters)
+
+func _openTutorial() -> void:
+	changeMainScene(_tutorialPath, true, {"levelNumber": 1})
+
+func _onTutorialCompleted() -> void:
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	levelSave.tutorialCompleted = true
+	GameManager.setLevelInfo(levelSave)
+	changeMainScene(_levelPath, true, {"levelNumber": 1})
 
 func _restartLevel(levelNumber: int) -> void:
 	changeMainScene(_levelPath, true, {"levelNumber": levelNumber})

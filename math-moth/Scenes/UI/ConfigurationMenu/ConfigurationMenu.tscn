@@ -74,12 +74,9 @@ anchor_left = 0.59090906
 anchor_top = 0.4796748
 anchor_right = 0.9449496
 anchor_bottom = 0.6422764
-offset_left = 0.0
-offset_right = 0.0
 grow_horizontal = 0
-theme = ExtResource("4_6loya")
-fit_to_longest_item = true
 mouse_default_cursor_shape = 2
+theme = ExtResource("4_6loya")
 metadata/_edit_use_anchors_ = true
 
 [node name="ResolutionLabel" type="Label" parent="MainPanel/WindowBlock" unique_id=1714115393]
@@ -117,13 +114,10 @@ anchor_left = 0.59090906
 anchor_top = 0.26829267
 anchor_right = 0.9449496
 anchor_bottom = 0.4308943
-offset_left = 0.0
-offset_right = 0.0
 grow_horizontal = 0
 grow_vertical = 2
 mouse_default_cursor_shape = 2
 theme = ExtResource("4_6loya")
-fit_to_longest_item = true
 metadata/_edit_use_anchors_ = true
 
 [node name="VSyncLabel" type="Label" parent="MainPanel/WindowBlock" unique_id=124541725]

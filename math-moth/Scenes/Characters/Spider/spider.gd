@@ -55,7 +55,7 @@ func _move(_delta: float) -> void:
 		move_and_slide()
 		return
 	
-	var moth := get_tree().get_first_node_in_group("Moth") as Node2D
+	var moth := _get_moth()
 	if moth != null and absf(moth.global_position.y - global_position.y) <= ATTACK_ALIGNMENT_TOLERANCE:
 		_start_attack(moth)
 		return

@@ -154,6 +154,11 @@ func _selectResolutionComboBox(resolution: Vector2i = Vector2i.ZERO):
 func _on_button_pressed() -> void:
 	changeToMainMenu.emit()
 
+func _input(event: InputEvent) -> void:
+	## Pressing Esc to toggle pause
+	if event.is_action_pressed("ui_cancel"):
+		changeToMainMenu.emit()
+
 ## Changes the game resolution when the ComboBox changes its selection
 func _on_resolution_combo_box_item_selected(index: int) -> void:
 	_changeResolution(index)

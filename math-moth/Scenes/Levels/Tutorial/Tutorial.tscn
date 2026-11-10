@@ -1,0 +1,285 @@
+[gd_scene format=3 uid="uid://d3tutscn01mth"]
+
+[ext_resource type="Script" path="res://Scenes/Levels/Tutorial/tutorial.gd" id="1_tut_script"]
+[ext_resource type="PackedScene" uid="uid://bhjrf4cf4rax" path="res://Scenes/Levels/BackgroundCanvas/BackgroundCanvas.tscn" id="2_bg_canvas"]
+[ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Characters/Moth/Moth.tscn" id="3_moth"]
+[ext_resource type="PackedScene" uid="uid://c8tutdem01mth" path="res://Scenes/Levels/Tutorial/TutorialDrawingDemo.tscn" id="4_demo"]
+[ext_resource type="Theme" uid="uid://cwuix6k8mu3c2" path="res://Assets/Themes/MainMenuButtons.tres" id="5_btn_theme"]
+[ext_resource type="FontFile" uid="uid://c6e6d1k88nsx2" path="res://Assets/Fonts/PixelPurl.ttf" id="6_font"]
+[ext_resource type="Theme" uid="uid://d1x1d2qf3akev" path="res://Assets/Themes/BackModalTheme.tres" id="7_modal_theme"]
+[ext_resource type="Texture2D" uid="uid://5hbxichrvpid" path="res://Assets/Sprites/UI/Botoes/MenuPrincipal/Normal.png" id="8_normal_btn"]
+[ext_resource type="Texture2D" uid="uid://b1dw040rgbe0c" path="res://Assets/Sprites/UI/Botoes/ComboBox/combobox.png" id="9_combobox_box"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_top_banner"]
+texture = ExtResource("8_normal_btn")
+texture_margin_left = 6.0
+texture_margin_top = 6.0
+texture_margin_right = 6.0
+texture_margin_bottom = 8.0
+region_rect = Rect2(252.868, 163.697, 134.163, 34.461)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_badge"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("9_combobox_box")
+texture_margin_left = 5.0
+texture_margin_top = 5.0
+texture_margin_right = 5.0
+texture_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_backdrop"]
+bg_color = Color(0.05, 0.05, 0.08, 0.55)
+
+[node name="Tutorial" type="Node2D"]
+script = ExtResource("1_tut_script")
+
+[node name="BackgroundCanvas" parent="." instance=ExtResource("2_bg_canvas")]
+
+[node name="SpiderContainer" type="Node2D" parent="."]
+
+[node name="EquationResolve" type="Node2D" parent="."]
+
+[node name="GlobalPositions" type="Node2D" parent="."]
+
+[node name="ResolvedNumberPosition" type="Marker2D" parent="GlobalPositions"]
+position = Vector2(320, 195)
+
+[node name="WarningLabelPosition" type="Marker2D" parent="GlobalPositions"]
+position = Vector2(9, 76)
+
+[node name="Moth" parent="." instance=ExtResource("3_moth")]
+position = Vector2(320, 288)
+
+[node name="TutorialDrawingDemo" parent="." instance=ExtResource("4_demo")]
+
+[node name="TutorialUI" type="CanvasLayer" parent="."]
+layer = 3
+
+[node name="TopInstructionPanel" type="PanelContainer" parent="TutorialUI"]
+offset_left = 8.0
+offset_top = 6.0
+offset_right = 384.0
+offset_bottom = 68.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_top_banner")
+
+[node name="MarginContainer" type="MarginContainer" parent="TutorialUI/TopInstructionPanel"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 6
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="HeaderHBox" type="HBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="TitleLabel" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 15
+text = "TUTORIAL - ALGARISMOS:"
+vertical_alignment = 1
+
+[node name="BadgesHBox" type="HBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="BadgeI" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox"]
+custom_minimum_size = Vector2(48, 22)
+layout_mode = 2
+pivot_offset = Vector2(24, 11)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_badge")
+
+[node name="Label" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeI"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 12
+text = "I = 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BadgeV" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox"]
+custom_minimum_size = Vector2(48, 22)
+layout_mode = 2
+pivot_offset = Vector2(24, 11)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_badge")
+
+[node name="Label" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeV"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 12
+text = "V = 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BadgeX" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox"]
+custom_minimum_size = Vector2(54, 22)
+layout_mode = 2
+pivot_offset = Vector2(27, 11)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_badge")
+
+[node name="Label" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeX"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 12
+text = "X = 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InstructionLabel" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 13
+text = "Passo 1/3: A Aranha traz o algarismo romano 'I' (que vale 1).
+Desenhe o número 1 na tela e aperte [ESPAÇO] ou [ENTER]!"
+autowrap_mode = 2
+
+[node name="FeedbackLabel" type="Label" parent="TutorialUI"]
+offset_left = 0.0
+offset_top = 332.0
+offset_right = 640.0
+offset_bottom = 356.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.95, 0.65, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 13
+text = "Desenhe o número 1 no centro da tela e aperte [ESPAÇO] ou [ENTER]."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TopButtonsContainer" type="HBoxContainer" parent="TutorialUI"]
+offset_left = 556.0
+offset_top = 10.0
+offset_right = 632.0
+offset_bottom = 42.0
+theme_override_constants/separation = 8
+alignment = 2
+
+[node name="SkipButton" type="Button" parent="TutorialUI/TopButtonsContainer"]
+custom_minimum_size = Vector2(68, 28)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_btn_theme")
+theme_override_font_sizes/font_size = 13
+text = "Pular"
+
+[node name="VictoryOverlay" type="Control" parent="TutorialUI"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="Panel" parent="TutorialUI/VictoryOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_backdrop")
+
+[node name="MainPanel" type="Panel" parent="TutorialUI/VictoryOverlay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.28
+anchor_top = 0.22
+anchor_right = 0.72
+anchor_bottom = 0.74
+theme = ExtResource("7_modal_theme")
+
+[node name="TitleLabel" type="Label" parent="TutorialUI/VictoryOverlay/MainPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.08
+anchor_right = 0.92
+anchor_bottom = 0.24
+theme_override_colors/font_color = Color(0.45, 1, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 18
+text = "Tutorial Concluído!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="TutorialUI/VictoryOverlay/MainPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08
+anchor_top = 0.25
+anchor_right = 0.92
+anchor_bottom = 0.52
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 13
+text = "Muito bem! Você dominou os algarismos I (1), V (5) e X (10) e derrotou as aranhas!"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="StartLevelButton" type="Button" parent="TutorialUI/VictoryOverlay/MainPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18
+anchor_top = 0.55
+anchor_right = 0.82
+anchor_bottom = 0.72
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_btn_theme")
+theme_override_font_sizes/font_size = 14
+text = "Iniciar Nível 01"
+
+[node name="BackToSelectionButton" type="Button" parent="TutorialUI/VictoryOverlay/MainPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18
+anchor_top = 0.76
+anchor_right = 0.82
+anchor_bottom = 0.92
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_btn_theme")
+theme_override_font_sizes/font_size = 14
+text = "Seleção de Níveis"
+
+[connection signal="pressed" from="TutorialUI/TopButtonsContainer/SkipButton" to="." method="_on_skip_button_pressed"]
+[connection signal="pressed" from="TutorialUI/VictoryOverlay/MainPanel/StartLevelButton" to="." method="_on_start_level_button_pressed"]
+[connection signal="pressed" from="TutorialUI/VictoryOverlay/MainPanel/BackToSelectionButton" to="." method="_on_back_to_selection_button_pressed"]

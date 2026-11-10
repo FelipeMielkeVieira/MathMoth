@@ -4,7 +4,8 @@
 [ext_resource type="Theme" uid="uid://cd4m6g34pobb" path="res://Assets/Themes/NumberTypingEdit.tres" id="2_4yw67"]
 [ext_resource type="Theme" uid="uid://cb2k4vwayehtp" path="res://Assets/Themes/TypingModal.tres" id="2_pgyhw"]
 
-[node name="TypingCanvas" type="Node2D" unique_id=1136312708]
+[node name="TypingCanvas" type="CanvasLayer" unique_id=1136312708]
+layer = 10
 script = ExtResource("1_4yw67")
 
 [node name="Panel" type="Panel" parent="." unique_id=743919705]

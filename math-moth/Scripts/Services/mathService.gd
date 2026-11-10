@@ -1,190 +1,589 @@
 extends Node
 
-var _questionBank: Array[Equation] = []
+## MathService handles question generation for each package and level
+## using JSON configuration files located in res://Data/Levels/
 
-## Used to initialize the class when the game loads
-## Creates all equations and saves them in the questionBank
+const LEVELS_DATA_DIR: String = "res://Data/Levels/"
+
+## All level configurations loaded from JSON packages
+var _configs: Array[Dictionary] = []
+
+## Current active level and package numbers (set by level scene)
+var _currentLevelNumber: int = 1
+var _currentPackageNumber: int = 1
+
+## Recent questions history to prevent immediate consecutive duplicates
+var _recentQuestionTexts: Array[String] = []
+const MAX_RECENT_QUESTIONS: int = 10
+
+## Roman numerals symbol table
+const ROMAN_SYMBOLS: Array[Dictionary] = [
+	{"val": 1000, "sym": "M"},
+	{"val": 900, "sym": "CM"},
+	{"val": 500, "sym": "D"},
+	{"val": 400, "sym": "CD"},
+	{"val": 100, "sym": "C"},
+	{"val": 90, "sym": "XC"},
+	{"val": 50, "sym": "L"},
+	{"val": 40, "sym": "XL"},
+	{"val": 10, "sym": "X"},
+	{"val": 9, "sym": "IX"},
+	{"val": 5, "sym": "V"},
+	{"val": 4, "sym": "IV"},
+	{"val": 1, "sym": "I"}
+]
+
 func _init() -> void:
-	## --- 1. Roman numerals ---
-	## Very Easy
-	_questionBank.append(Equation.new("I", 1, 1, 1))
-	_questionBank.append(Equation.new("II", 2, 1, 1))
-	_questionBank.append(Equation.new("III", 3, 1, 1))
-	_questionBank.append(Equation.new("V", 5, 1, 1))
-	_questionBank.append(Equation.new("X", 10, 1, 1))
-	_questionBank.append(Equation.new("XX", 20, 1, 1))
-	_questionBank.append(Equation.new("XXX", 30, 1, 1))
+	loadAllPackageConfigs()
 
-	## Easy
-	_questionBank.append(Equation.new("IV", 4, 1, 2))
-	_questionBank.append(Equation.new("VI", 6, 1, 2))
-	_questionBank.append(Equation.new("VII", 7, 1, 2))
-	_questionBank.append(Equation.new("VIII", 8, 1, 2))
-	_questionBank.append(Equation.new("IX", 9, 1, 2))
-	_questionBank.append(Equation.new("XI", 11, 1, 2))
-	_questionBank.append(Equation.new("XII", 12, 1, 2))
-	_questionBank.append(Equation.new("XIII", 13, 1, 2))
-	_questionBank.append(Equation.new("XV", 15, 1, 2))
-	_questionBank.append(Equation.new("XXI", 21, 1, 2))
-	_questionBank.append(Equation.new("XXII", 22, 1, 2))
-	_questionBank.append(Equation.new("XXIII", 23, 1, 2))
-	_questionBank.append(Equation.new("XXV", 25, 1, 2))
-	_questionBank.append(Equation.new("XXXI", 31, 1, 2))
-	_questionBank.append(Equation.new("XXXII", 32, 1, 2))
-	_questionBank.append(Equation.new("XXXIII", 33, 1, 2))
-	_questionBank.append(Equation.new("XXXV", 35, 1, 2))
+## Loads all package_*.json files in res://Data/Levels/
+func loadAllPackageConfigs() -> void:
+	_configs.clear()
+	var dir := DirAccess.open(LEVELS_DATA_DIR)
+	if dir:
+		dir.list_dir_begin()
+		var fileName := dir.get_next()
+		while fileName != "":
+			if not dir.current_is_dir() and fileName.ends_with(".json"):
+				_loadPackageFile(LEVELS_DATA_DIR + fileName)
+			fileName = dir.get_next()
+		dir.list_dir_end()
+	else:
+		push_warning("MathService: Could not open directory %s" % LEVELS_DATA_DIR)
 
-	## Medium
-	_questionBank.append(Equation.new("L", 50, 1, 3))
-	_questionBank.append(Equation.new("XIV", 14, 1, 3))
-	_questionBank.append(Equation.new("XVI", 16, 1, 3))
-	_questionBank.append(Equation.new("XVII", 17, 1, 3))
-	_questionBank.append(Equation.new("XVIII", 18, 1, 3))
-	_questionBank.append(Equation.new("XIX", 19, 1, 3))
-	_questionBank.append(Equation.new("XXIV", 24, 1, 3))
-	_questionBank.append(Equation.new("XXVI", 26, 1, 3))
-	_questionBank.append(Equation.new("XXVII", 27, 1, 3))
-	_questionBank.append(Equation.new("XXVIII", 28, 1, 3))
-	_questionBank.append(Equation.new("XXIX", 29, 1, 3))
-	_questionBank.append(Equation.new("XXXIV", 34, 1, 3))
-	_questionBank.append(Equation.new("XXXVI", 36, 1, 3))
-	_questionBank.append(Equation.new("XXXVII", 37, 1, 3))
-	_questionBank.append(Equation.new("XXXVIII", 38, 1, 3))
-	_questionBank.append(Equation.new("XXXIX", 39, 1, 3))
-	_questionBank.append(Equation.new("XL", 40, 1, 3))
-	_questionBank.append(Equation.new("LX", 60, 1, 3))
-	_questionBank.append(Equation.new("LXX", 70, 1, 3))
-	_questionBank.append(Equation.new("LXXX", 80, 1, 3))
+	## Fallback: if no configs loaded, attempt loading package 1 to 5 directly
+	if _configs.is_empty():
+		for p in range(1, 6):
+			var directPath := "%spackage_%02d.json" % [LEVELS_DATA_DIR, p]
+			if FileAccess.file_exists(directPath):
+				_loadPackageFile(directPath)
 
-	## Hard
-	_questionBank.append(Equation.new("C", 100, 1, 4))
-	_questionBank.append(Equation.new("D", 500, 1, 4))
-	_questionBank.append(Equation.new("M", 1000, 1, 4))
-	_questionBank.append(Equation.new("XCIX", 99, 1, 4))
-	_questionBank.append(Equation.new("LXXXIII", 83, 1, 4))
-	_questionBank.append(Equation.new("LXXVI", 76, 1, 4))
-	_questionBank.append(Equation.new("XLI", 41, 1, 4))
-	_questionBank.append(Equation.new("XLIX", 49, 1, 4))
-	_questionBank.append(Equation.new("XCVII", 97, 1, 4))
-	_questionBank.append(Equation.new("LI + XIV", 65, 1, 4))
-	_questionBank.append(Equation.new("LXVIII", 68, 1, 4))
-	_questionBank.append(Equation.new("LIX", 59, 1, 4))
-	_questionBank.append(Equation.new("LXXV", 75, 1, 4))
-	_questionBank.append(Equation.new("XLV", 45, 1, 4))
-	_questionBank.append(Equation.new("XCI", 91, 1, 4))
-	_questionBank.append(Equation.new("IX + V", 14, 1, 4))
-	_questionBank.append(Equation.new("LVI", 56, 1, 4))
-	_questionBank.append(Equation.new("LXVI", 66, 1, 4))
-	_questionBank.append(Equation.new("LXXXIX", 89, 1, 4))
-	_questionBank.append(Equation.new("X + XXXI", 41, 1, 4))
+## Parses a single package JSON file and populates _configs
+func _loadPackageFile(filePath: String) -> void:
+	var file := FileAccess.open(filePath, FileAccess.READ)
+	if not file:
+		push_warning("MathService: Failed to open %s" % filePath)
+		return
 
-	## --- 2. Multiplication and division ---
-	## Very Easy: basic facts with small numbers
-	_questionBank.append(Equation.new("2 × 3", 6, 2, 1))
-	_questionBank.append(Equation.new("2 × 4", 8, 2, 1))
-	_questionBank.append(Equation.new("2 × 6", 12, 2, 1))
-	_questionBank.append(Equation.new("3 × 3", 9, 2, 1))
-	_questionBank.append(Equation.new("3 × 5", 15, 2, 1))
-	_questionBank.append(Equation.new("4 × 4", 16, 2, 1))
-	_questionBank.append(Equation.new("4 × 7", 28, 2, 1))
-	_questionBank.append(Equation.new("5 × 6", 30, 2, 1))
-	_questionBank.append(Equation.new("6 × 8", 48, 2, 1))
-	_questionBank.append(Equation.new("7 × 9", 63, 2, 1))
-	_questionBank.append(Equation.new("12 ÷ 2", 6, 2, 1))
-	_questionBank.append(Equation.new("15 ÷ 3", 5, 2, 1))
-	_questionBank.append(Equation.new("24 ÷ 4", 6, 2, 1))
-	_questionBank.append(Equation.new("28 ÷ 7", 4, 2, 1))
-	_questionBank.append(Equation.new("32 ÷ 8", 4, 2, 1))
-	_questionBank.append(Equation.new("36 ÷ 6", 6, 2, 1))
-	_questionBank.append(Equation.new("45 ÷ 5", 9, 2, 1))
-	_questionBank.append(Equation.new("56 ÷ 7", 8, 2, 1))
-	_questionBank.append(Equation.new("63 ÷ 9", 7, 2, 1))
-	_questionBank.append(Equation.new("72 ÷ 8", 9, 2, 1))
+	var jsonText := file.get_as_text()
+	var json := JSON.new()
+	var parseError := json.parse(jsonText)
+	if parseError != OK:
+		push_warning("MathService: Error parsing JSON in %s: line %d: %s" % [filePath, json.get_error_line(), json.get_error_message()])
+		return
 
-	## Easy: somewhat larger numbers and a few mixed operations
-	_questionBank.append(Equation.new("12 × 3", 36, 2, 2))
-	_questionBank.append(Equation.new("15 × 4", 60, 2, 2))
-	_questionBank.append(Equation.new("18 × 5", 90, 2, 2))
-	_questionBank.append(Equation.new("24 × 3", 72, 2, 2))
-	_questionBank.append(Equation.new("32 × 2", 64, 2, 2))
-	_questionBank.append(Equation.new("25 × 4", 100, 2, 2))
-	_questionBank.append(Equation.new("36 ÷ 6 × 2", 12, 2, 2))
-	_questionBank.append(Equation.new("48 ÷ 8 × 5", 30, 2, 2))
-	_questionBank.append(Equation.new("7 × 8 ÷ 4", 14, 2, 2))
-	_questionBank.append(Equation.new("9 × 6 ÷ 3", 18, 2, 2))
-	_questionBank.append(Equation.new("12 × 5 ÷ 2", 30, 2, 2))
-	_questionBank.append(Equation.new("40 ÷ 5 × 3", 24, 2, 2))
-	_questionBank.append(Equation.new("6 × 7 ÷ 2", 21, 2, 2))
-	_questionBank.append(Equation.new("8 × 9 ÷ 4", 18, 2, 2))
-	_questionBank.append(Equation.new("72 ÷ 8 × 6", 54, 2, 2))
-	_questionBank.append(Equation.new("5 × 12 ÷ 3", 20, 2, 2))
-	_questionBank.append(Equation.new("16 × 3 ÷ 4", 12, 2, 2))
-	_questionBank.append(Equation.new("84 ÷ 7 × 2", 24, 2, 2))
-	_questionBank.append(Equation.new("10 × 9 ÷ 5", 18, 2, 2))
-	_questionBank.append(Equation.new("56 ÷ 7 × 4", 32, 2, 2))
+	var data = json.data
+	if data is Dictionary:
+		var packageNum: int = int(data.get("packageNumber", 1))
+		var defaultContent: int = int(data.get("content", data.get("conteudo", packageNum)))
+		if data.has("levels") and data["levels"] is Array:
+			for item in data["levels"]:
+				if item is Dictionary:
+					_registerLevelConfig(item, packageNum, defaultContent)
+		else:
+			_registerLevelConfig(data, packageNum, defaultContent)
+	elif data is Array:
+		for item in data:
+			if item is Dictionary:
+				var pkg: int = int(item.get("packageNumber", 1))
+				var defaultContent: int = int(item.get("content", item.get("conteudo", pkg)))
+				_registerLevelConfig(item, pkg, defaultContent)
 
-	## Medium: more varied combinations of familiar facts
-	_questionBank.append(Equation.new("14 × 6", 84, 2, 3))
-	_questionBank.append(Equation.new("45 ÷ 5 × 6", 54, 2, 3))
-	_questionBank.append(Equation.new("16 × 5 ÷ 4", 20, 2, 3))
-	_questionBank.append(Equation.new("7 × 12 × 2", 168, 2, 3))
-	_questionBank.append(Equation.new("96 ÷ 8 × 7", 84, 2, 3))
-	_questionBank.append(Equation.new("18 × 4 ÷ 6", 12, 2, 3))
-	_questionBank.append(Equation.new("9 × 8 × 3", 216, 2, 3))
-	_questionBank.append(Equation.new("120 ÷ 6 ÷ 4 × 3", 15, 2, 3))
-	_questionBank.append(Equation.new("25 × 4 ÷ 5 × 3", 60, 2, 3))
-	_questionBank.append(Equation.new("15 × 6 ÷ 3 × 4", 120, 2, 3))
-	_questionBank.append(Equation.new("144 ÷ 12 × 5 ÷ 3", 20, 2, 3))
-	_questionBank.append(Equation.new("8 × 7 × 5 ÷ 4", 70, 2, 3))
-	_questionBank.append(Equation.new("11 × 6 ÷ 3", 22, 2, 3))
-	_questionBank.append(Equation.new("84 ÷ 7 × 5 ÷ 3", 20, 2, 3))
-	_questionBank.append(Equation.new("12 × 9 ÷ 6 × 5", 90, 2, 3))
-	_questionBank.append(Equation.new("20 × 8 ÷ 4 × 3", 120, 2, 3))
-	_questionBank.append(Equation.new("108 ÷ 9 × 8 ÷ 4", 24, 2, 3))
-	_questionBank.append(Equation.new("6 × 15 ÷ 5 × 4", 72, 2, 3))
-	_questionBank.append(Equation.new("13 × 4 ÷ 2 × 3", 78, 2, 3))
-	_questionBank.append(Equation.new("180 ÷ 5 ÷ 6 × 4", 24, 2, 3))
+func _registerLevelConfig(raw: Dictionary, defaultPackage: int, defaultContent: int) -> void:
+	var stageVal: int = int(raw.get("stage", raw.get("fase", 1)))
+	var endNumVal: int = int(raw.get("endNumber", raw.get("numFim", 10)))
+	var maxAnsVal: int = int(raw.get("maxAnswer", raw.get("maxResult", raw.get("limiteResposta", endNumVal))))
+	if maxAnsVal <= 0:
+		maxAnsVal = endNumVal
 
-	## Hard: a small step up, combining familiar facts in less obvious ways
-	_questionBank.append(Equation.new("12 × 8 ÷ 4 × 3", 72, 2, 4))
-	_questionBank.append(Equation.new("15 × 8 ÷ 6 × 4", 80, 2, 4))
-	_questionBank.append(Equation.new("18 × 5 ÷ 3 × 4", 120, 2, 4))
-	_questionBank.append(Equation.new("24 × 5 ÷ 8 × 6", 90, 2, 4))
-	_questionBank.append(Equation.new("14 × 6 ÷ 7 × 5", 60, 2, 4))
-	_questionBank.append(Equation.new("16 × 9 ÷ 8 × 5", 90, 2, 4))
-	_questionBank.append(Equation.new("21 × 4 ÷ 6 × 5", 70, 2, 4))
-	_questionBank.append(Equation.new("32 × 6 ÷ 8 × 5", 120, 2, 4))
-	_questionBank.append(Equation.new("25 × 8 ÷ 10 × 6", 120, 2, 4))
-	_questionBank.append(Equation.new("36 × 5 ÷ 9 × 4", 80, 2, 4))
-	_questionBank.append(Equation.new("240 ÷ 8 × 3 ÷ 5", 18, 2, 4))
-	_questionBank.append(Equation.new("360 ÷ 6 ÷ 5 × 4", 48, 2, 4))
-	_questionBank.append(Equation.new("420 ÷ 7 × 3 ÷ 6", 30, 2, 4))
-	_questionBank.append(Equation.new("560 ÷ 8 ÷ 7 × 6", 60, 2, 4))
-	_questionBank.append(Equation.new("720 ÷ 9 ÷ 4 × 3", 60, 2, 4))
-	_questionBank.append(Equation.new("840 ÷ 7 ÷ 5 × 2", 48, 2, 4))
-	_questionBank.append(Equation.new("960 ÷ 8 ÷ 6 × 3", 60, 2, 4))
-	_questionBank.append(Equation.new("630 ÷ 9 × 4 ÷ 7", 40, 2, 4))
-	_questionBank.append(Equation.new("480 ÷ 6 × 5 ÷ 8", 50, 2, 4))
-	_questionBank.append(Equation.new("540 ÷ 9 ÷ 3 × 4", 80, 2, 4))
-	
+	var cfg: Dictionary = {
+		"packageNumber": int(raw.get("packageNumber", defaultPackage)),
+		"conteudo": int(raw.get("content", raw.get("conteudo", defaultContent))),
+		"dificuldade": int(raw.get("difficulty", raw.get("dificuldade", 1))),
+		"fase": stageVal,
+		"levelNumber": int(raw.get("levelNumber", stageVal)),
+		"numComeco": maxi(1, int(raw.get("startNumber", raw.get("numComeco", 1)))),
+		"numFim": endNumVal,
+		"maxAnswer": maxAnsVal,
+		"numsExcluir": [],
+		"operadores": [],
+		"chanceUsarOperadores": int(raw.get("chanceUseOperators", raw.get("operatorChance", raw.get("chanceUsarOperadores", 0))))
+	}
 
-## Returns a random Math equation inside a determined content
-## The difficulty parameter can receive an array with the difficulty levels accepted
-func returnRandomQuestion(content: int, difficulty: Array = []) -> Equation:
-	var randomItem = _questionBank.filter(
-		func(equation): 
-			if len(difficulty) == 0: return equation.contentLevel == content
-			else: return equation.contentLevel == content and equation.difficultyLevel in difficulty
-	).pick_random()
-	
-	if randomItem: return randomItem
-	else: return null
+	var excludedArray = raw.get("excludedNumbers", raw.get("numsExcluir", []))
+	if excludedArray is Array:
+		for n in excludedArray:
+			cfg["numsExcluir"].append(int(n))
 
-## Returns whether an equation exists for the given content and difficulty levels
+	var opsArray = raw.get("operators", raw.get("operadores", []))
+	if opsArray is Array:
+		for op in opsArray:
+			cfg["operadores"].append(str(op))
+
+	_configs.append(cfg)
+
+## Sets the currently active level and package
+func setCurrentLevel(levelNumber: int, packageNumber: int = -1) -> void:
+	_currentLevelNumber = levelNumber
+	if packageNumber > 0:
+		_currentPackageNumber = packageNumber
+
+## Checks if questions can be generated for the given content and difficulty
 func hasQuestion(content: int, difficulty: Array = []) -> bool:
-	for equation: Equation in _questionBank:
-		if equation.contentLevel != content:
+	for cfg in _configs:
+		if cfg["conteudo"] != content:
 			continue
-		if difficulty.is_empty() or equation.difficultyLevel in difficulty:
+		if difficulty.is_empty() or (cfg["dificuldade"] in difficulty):
 			return true
 	return false
+
+## Returns a random Math equation for the given content and difficulty levels
+func returnRandomQuestion(content: int, difficulty: Array = [], levelNumber: int = -1) -> Equation:
+	var targetLevel := levelNumber if levelNumber > 0 else _currentLevelNumber
+	var matchedConfig: Dictionary = _findBestConfig(content, difficulty, targetLevel)
+
+	if matchedConfig.is_empty():
+		push_warning("MathService: No config found for content %d, difficulties %s. Using default." % [content, str(difficulty)])
+		matchedConfig = _createDefaultConfig(content, difficulty)
+
+	var maxLimit: int = matchedConfig.get("maxAnswer", matchedConfig.get("numFim", 50))
+
+	## Generate equation with duplicate prevention retry
+	var equation: Equation = null
+	for attempt in range(5):
+		equation = _generateEquationForContent(matchedConfig)
+		if equation != null and equation.answer >= 0 and equation.answer <= maxLimit:
+			if not _recentQuestionTexts.has(equation.text):
+				break
+
+	if equation == null or equation.answer < 0 or equation.answer > maxLimit:
+		equation = _getFallbackEquation(content, matchedConfig.get("dificuldade", 1), maxLimit)
+
+	_recordRecentQuestion(equation.text)
+	return equation
+
+func _recordRecentQuestion(qText: String) -> void:
+	_recentQuestionTexts.append(qText)
+	if _recentQuestionTexts.size() > MAX_RECENT_QUESTIONS:
+		_recentQuestionTexts.pop_front()
+
+## Finds the best matching configuration for the request
+func _findBestConfig(content: int, difficulty: Array, targetLevel: int) -> Dictionary:
+	var candidatesLevelDiff: Array[Dictionary] = []
+	var candidatesLevelOnly: Array[Dictionary] = []
+	var candidatesDiffOnly: Array[Dictionary] = []
+	var candidatesContentOnly: Array[Dictionary] = []
+
+	for cfg in _configs:
+		if cfg["conteudo"] != content:
+			continue
+
+		var matchesDiff: bool = difficulty.is_empty() or (cfg["dificuldade"] in difficulty)
+		var matchesLevel: bool = (cfg["levelNumber"] == targetLevel) or (cfg["fase"] == targetLevel)
+
+		if matchesLevel and matchesDiff:
+			candidatesLevelDiff.append(cfg)
+		elif matchesLevel:
+			candidatesLevelOnly.append(cfg)
+		elif matchesDiff:
+			candidatesDiffOnly.append(cfg)
+		else:
+			candidatesContentOnly.append(cfg)
+
+	if not candidatesLevelDiff.is_empty():
+		return candidatesLevelDiff.pick_random()
+	if not candidatesLevelOnly.is_empty():
+		return candidatesLevelOnly.pick_random()
+	if not candidatesDiffOnly.is_empty():
+		return candidatesDiffOnly.pick_random()
+	if not candidatesContentOnly.is_empty():
+		return candidatesContentOnly.pick_random()
+
+	return {}
+
+func _createDefaultConfig(content: int, difficulty: Array) -> Dictionary:
+	var diff: int = 1 if difficulty.is_empty() else int(difficulty[0])
+	return {
+		"conteudo": content,
+		"dificuldade": diff,
+		"numComeco": 1,
+		"numFim": 20,
+		"maxAnswer": 50,
+		"numsExcluir": [],
+		"operadores": ["+", "-"],
+		"chanceUsarOperadores": 20
+	}
+
+## Dispatches generation to the specific content algorithm
+func _generateEquationForContent(config: Dictionary) -> Equation:
+	var content: int = config.get("conteudo", 1)
+	match content:
+		1:
+			return _generateRomanQuestion(config)
+		2:
+			return _generateMultDivQuestion(config)
+		3:
+			return _generatePercentageQuestion(config)
+		4:
+			return _generatePowerRootQuestion(config)
+		5:
+			return _generateLinearFunctionQuestion(config)
+		_:
+			return _generateMultDivQuestion(config)
+
+# ==============================================================================
+# 1. ROMAN NUMERALS (CONTEÚDO 1)
+# ==============================================================================
+
+func _toRoman(n: int) -> String:
+	if n <= 0:
+		return "I"
+	var remaining := n
+	var result := ""
+	for item in ROMAN_SYMBOLS:
+		while remaining >= item["val"]:
+			result += item["sym"]
+			remaining -= item["val"]
+	return result
+
+func _generateRomanQuestion(config: Dictionary) -> Equation:
+	var numComeco: int = maxi(1, config.get("numComeco", 1))
+	var numFim: int = config.get("numFim", 20)
+	var maxAnswer: int = config.get("maxAnswer", numFim)
+	var effectiveMax: int = mini(numFim, maxAnswer)
+	if effectiveMax < numComeco:
+		effectiveMax = maxAnswer
+
+	var numsExcluir: Array = config.get("numsExcluir", [])
+	var operadores: Array = config.get("operadores", ["+", "-"])
+	var chanceUsarOperadores: int = config.get("chanceUsarOperadores", 0)
+	var dificuldade: int = config.get("dificuldade", 1)
+
+	var useOperator: bool = (not operadores.is_empty()) and (randi_range(1, 100) <= chanceUsarOperadores)
+
+	if not useOperator:
+		var answer := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
+		return Equation.new(_toRoman(answer), answer, 1, dificuldade)
+
+	var op: String = str(operadores.pick_random())
+	if op == "+":
+		var minAns := maxi(2, numComeco)
+		var answer := _pickRandomNumber(minAns, effectiveMax, numsExcluir)
+		var a := randi_range(1, answer - 1)
+		var b := answer - a
+		var text := "%s + %s" % [_toRoman(a), _toRoman(b)]
+		return Equation.new(text, answer, 1, dificuldade)
+	else:
+		var answer := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
+		var maxB := maxi(1, mini(10, int(effectiveMax * 0.3)))
+		var b := randi_range(1, maxB)
+		var a := answer + b
+		var text := "%s - %s" % [_toRoman(a), _toRoman(b)]
+		return Equation.new(text, answer, 1, dificuldade)
+
+# ==============================================================================
+# 2. MULTIPLICAÇÃO E DIVISÃO (CONTEÚDO 2)
+# ==============================================================================
+
+func _generateMultDivQuestion(config: Dictionary) -> Equation:
+	var numComeco: int = maxi(1, config.get("numComeco", 1))
+	var numFim: int = config.get("numFim", 20)
+	var maxAnswer: int = config.get("maxAnswer", numFim)
+	var effectiveMax: int = mini(numFim, maxAnswer)
+	if effectiveMax < numComeco:
+		effectiveMax = maxAnswer
+
+	var numsExcluir: Array = config.get("numsExcluir", [])
+	var operadores: Array = config.get("operadores", ["*", "/"])
+	var dificuldade: int = config.get("dificuldade", 1)
+
+	if operadores.is_empty():
+		operadores = ["*", "/"]
+
+	var op: String = str(operadores.pick_random())
+
+	# GERAÇÃO DE MULTIPLICAÇÃO (A × B = ans): Estritamente 1 operador e 2 números (A >= 2, B >= 2)
+	if op == "*":
+		for _attempt in range(30):
+			var ans := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
+			var factors := _findFactorPair(ans)
+			if factors[0] >= 2 and factors[1] >= 2:
+				return Equation.new("%d × %d" % [factors[0], factors[1]], ans, 2, dificuldade)
+
+		# Sorteio direto de fatores para evitar falhas com números primos
+		var maxFactorA := maxi(3, int(sqrt(effectiveMax)) + 2)
+		for _attempt in range(30):
+			var a := randi_range(2, maxFactorA)
+			var maxB := maxi(2, int(effectiveMax / a))
+			var minB := maxi(2, int(ceil(float(numComeco) / float(a))))
+			if minB <= maxB:
+				var b := randi_range(minB, maxB)
+				var ans := a * b
+				if ans >= numComeco and ans <= effectiveMax and not numsExcluir.has(ans):
+					return Equation.new("%d × %d" % [a, b], ans, 2, dificuldade)
+
+		# Fallback seguro para divisão se só houver primos
+		if operadores.has("/"):
+			var ans := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
+			var div := randi_range(2, 6)
+			return Equation.new("%d ÷ %d" % [ans * div, div], ans, 2, dificuldade)
+		else:
+			var a := 2
+			var b := maxi(2, int(numComeco / 2))
+			var ans := a * b
+			return Equation.new("%d × %d" % [a, b], ans, 2, dificuldade)
+
+	# GERAÇÃO DE DIVISÃO (A ÷ B = ans): Estritamente 1 operador e 2 números (B >= 2)
+	else:
+		var ans := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
+		var minDiv := 2
+		var maxDiv := 6
+		if dificuldade == 2:
+			maxDiv = 9
+		elif dificuldade == 3:
+			maxDiv = 12
+		elif dificuldade >= 4:
+			maxDiv = 15
+
+		var b := randi_range(minDiv, maxDiv)
+		var a := ans * b
+		return Equation.new("%d ÷ %d" % [a, b], ans, 2, dificuldade)
+
+func _getDivisors(val: int) -> Array[int]:
+	var res: Array[int] = []
+	for d in range(2, mini(12, val + 1)):
+		if val % d == 0:
+			res.append(d)
+	return res
+
+func _findFactorPair(n: int) -> Array[int]:
+	var pairs: Array = []
+	for i in range(2, int(sqrt(n)) + 1):
+		if n % i == 0:
+			pairs.append([i, int(n / i)])
+	if pairs.is_empty():
+		return [n, 1]
+	var chosen: Array = pairs.pick_random()
+	return [int(chosen[0]), int(chosen[1])]
+
+# ==============================================================================
+# 3. PORCENTAGEM (CONTEÚDO 3)
+# ==============================================================================
+
+func _generatePercentageQuestion(config: Dictionary) -> Equation:
+	var numComeco: int = maxi(1, config.get("numComeco", 1))
+	var numFim: int = config.get("numFim", 30)
+	var maxAnswer: int = config.get("maxAnswer", numFim)
+	var effectiveMax: int = mini(numFim, maxAnswer)
+	if effectiveMax < numComeco:
+		effectiveMax = maxAnswer
+
+	var numsExcluir: Array = config.get("numsExcluir", [])
+	var dificuldade: int = config.get("dificuldade", 1)
+
+	var percentPool: Array[int]
+	match dificuldade:
+		1:
+			percentPool = [10, 20, 50, 100]
+		2:
+			percentPool = [10, 20, 25, 30, 40, 50, 75, 100]
+		3:
+			percentPool = [5, 15, 25, 35, 45, 50, 60, 75, 80]
+		_:
+			percentPool = [5, 12, 15, 16, 25, 35, 45, 60, 70, 75, 80, 90]
+
+	for _i in range(35):
+		var p: int = percentPool.pick_random()
+		var g := _gcd(p, 100)
+		var step := int(100 / g)
+
+		# V must be a multiple of step so (P * V) % 100 == 0
+		var minK := 1
+		var maxK := maxi(2, int(effectiveMax * 100 / (p * step)))
+		var k := randi_range(minK, maxK)
+		var v := k * step
+		var ans := int((p * v) / 100)
+
+		if ans >= numComeco and ans <= effectiveMax and not numsExcluir.has(ans):
+			var text := "%d%% de %d" % [p, v]
+			return Equation.new(text, ans, 3, dificuldade)
+
+	# Safe fallback
+	var safeAns := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
+	var safeV := safeAns * 2
+	return Equation.new("50%% de %d" % safeV, safeAns, 3, dificuldade)
+
+func _gcd(a: int, b: int) -> int:
+	while b != 0:
+		var temp := b
+		b = a % b
+		a = temp
+	return a
+
+# ==============================================================================
+# 4. POTENCIAÇÃO E RAIZ QUADRADA (CONTEÚDO 4)
+# ==============================================================================
+
+func _generatePowerRootQuestion(config: Dictionary) -> Equation:
+	var numComeco: int = maxi(1, config.get("numComeco", 1))
+	var numFim: int = config.get("numFim", 30)
+	var maxAnswer: int = config.get("maxAnswer", numFim)
+	var effectiveMax: int = mini(numFim, maxAnswer)
+	if effectiveMax < numComeco:
+		effectiveMax = maxAnswer
+
+	var numsExcluir: Array = config.get("numsExcluir", [])
+	var operadores: Array = config.get("operadores", ["^"])
+	var dificuldade: int = config.get("dificuldade", 1)
+
+	var canUseSqrt: bool = operadores.has("sqrt()") and (dificuldade >= 2)
+	var chosenOp: String = "sqrt()" if (canUseSqrt and randf() < 0.5) else "^"
+
+	if chosenOp == "sqrt()":
+		for _i in range(30):
+			var maxRoot := mini(effectiveMax, 30)
+			var root := _pickRandomNumber(maxi(1, numComeco), maxRoot, numsExcluir)
+			var square := root * root
+			if root >= numComeco and root <= effectiveMax and not numsExcluir.has(root):
+				return Equation.new("sqrt(%d)" % square, root, 4, dificuldade)
+
+	# Exponentiation (^)
+	for _i in range(35):
+		var base: int
+		var expVal: int
+		if dificuldade <= 1:
+			base = randi_range(2, mini(6, int(sqrt(effectiveMax)) + 1))
+			expVal = 2 if base >= 4 else randi_range(2, 3)
+		elif dificuldade == 2:
+			base = randi_range(2, mini(8, int(sqrt(effectiveMax)) + 1))
+			expVal = 2 if base >= 5 else randi_range(2, 3)
+		else:
+			base = randi_range(2, mini(10, int(sqrt(effectiveMax)) + 1))
+			expVal = randi_range(2, 4) if base <= 3 else 2
+
+		var ans: int = int(pow(base, expVal))
+		if ans >= numComeco and ans <= effectiveMax and not numsExcluir.has(ans):
+			return Equation.new("%d^%d" % [base, expVal], ans, 4, dificuldade)
+
+	# Safe fallback
+	var safeBase := 2
+	var safeExp := 2 if 4 <= effectiveMax else 1
+	var safeAns := int(pow(safeBase, safeExp))
+	return Equation.new("%d^%d" % [safeBase, safeExp], safeAns, 4, dificuldade)
+
+# ==============================================================================
+# 5. FUNÇÃO DE 1º GRAU (CONTEÚDO 5)
+# ==============================================================================
+
+func _generateLinearFunctionQuestion(config: Dictionary) -> Equation:
+	var numComeco: int = maxi(1, config.get("numComeco", 1))
+	var numFim: int = config.get("numFim", 15)
+	var maxAnswer: int = config.get("maxAnswer", numFim)
+	var effectiveMax: int = mini(numFim, maxAnswer)
+	if effectiveMax < numComeco:
+		effectiveMax = maxAnswer
+
+	var numsExcluir: Array = config.get("numsExcluir", [])
+	var dificuldade: int = config.get("dificuldade", 1)
+
+	# Pick x strictly positive and <= effectiveMax
+	var x := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
+
+	# Difficulty 1: 1-step equations (x + a = c, x - a = c, ax = c)
+	if dificuldade <= 1:
+		var type := randi_range(1, 3)
+		if type == 1:
+			var a := randi_range(1, 9)
+			var c := x + a
+			return Equation.new("x + %d = %d" % [a, c], x, 5, dificuldade)
+		elif type == 2 and x > 1:
+			var a := randi_range(1, x - 1)
+			var c := x - a
+			return Equation.new("x - %d = %d" % [a, c], x, 5, dificuldade)
+		else:
+			var a := randi_range(2, 5)
+			var c := a * x
+			return Equation.new("%dx = %d" % [a, c], x, 5, dificuldade)
+
+	# Difficulty 2: 2-step equations (ax + b = c, ax - b = c)
+	if dificuldade == 2:
+		var a := randi_range(2, 4)
+		var maxB := maxi(1, a * x - 1)
+		var b := randi_range(1, mini(10, maxB))
+		if randf() < 0.5:
+			var c := a * x + b
+			return Equation.new("%dx + %d = %d" % [a, b, c], x, 5, dificuldade)
+		else:
+			var c := a * x - b
+			if c > 0:
+				return Equation.new("%dx - %d = %d" % [a, b, c], x, 5, dificuldade)
+			else:
+				var cPos := a * x + b
+				return Equation.new("%dx + %d = %d" % [a, b, cPos], x, 5, dificuldade)
+
+	# Difficulty 3: Larger coefficients and terms
+	if dificuldade == 3:
+		var a := randi_range(3, 8)
+		if randf() < 0.4:
+			# b + ax = c
+			var b := randi_range(2, 15)
+			var c := b + a * x
+			return Equation.new("%d + %dx = %d" % [b, a, c], x, 5, dificuldade)
+		elif randf() < 0.7 and a * x > 2:
+			# ax - b = c where b < a*x so c > 0
+			var b := randi_range(1, a * x - 1)
+			var c := a * x - b
+			return Equation.new("%dx - %d = %d" % [a, b, c], x, 5, dificuldade)
+		var b := randi_range(2, 15)
+		var c := a * x + b
+		return Equation.new("%dx + %d = %d" % [a, b, c], x, 5, dificuldade)
+
+	# Difficulty 4+: Both sides or parentheses (ax + b = cx + d, a(x + b) = c)
+	if randf() < 0.5:
+		var cCoeff := randi_range(1, 3)
+		var diffA := randi_range(1, 3)
+		var aCoeff := cCoeff + diffA
+		var bConst := randi_range(1, 10)
+		var dConst := bConst + diffA * x
+		return Equation.new("%dx + %d = %dx + %d" % [aCoeff, bConst, cCoeff, dConst], x, 5, dificuldade)
+
+	var aP := randi_range(2, 4)
+	var bP := randi_range(1, 6)
+	var cTotal := aP * (x + bP)
+	return Equation.new("%d(x + %d) = %d" % [aP, bP, cTotal], x, 5, dificuldade)
+
+# ==============================================================================
+# HELPERS & FALLBACKS
+# ==============================================================================
+
+func _pickRandomNumber(numComeco: int, numFim: int, numsExcluir: Array) -> int:
+	var safeStart := maxi(1, numComeco)
+	var safeEnd := maxi(safeStart, numFim)
+	var pool: Array[int] = []
+	for n in range(safeStart, safeEnd + 1):
+		if not numsExcluir.has(n):
+			pool.append(n)
+	if pool.is_empty():
+		return randi_range(safeStart, safeEnd)
+	return pool.pick_random()
+
+func _getFallbackEquation(content: int, difficulty: int, maxLimit: int = 50) -> Equation:
+	match content:
+		1:
+			var ans := mini(10, maxLimit)
+			return Equation.new(_toRoman(ans), ans, 1, difficulty)
+		2:
+			var ans := mini(6, maxLimit)
+			return Equation.new("%d × 1" % ans, ans, 2, difficulty)
+		3:
+			var ans := mini(10, maxLimit)
+			return Equation.new("50%% de %d" % (ans * 2), ans, 3, difficulty)
+		4:
+			var ans := mini(8, maxLimit)
+			return Equation.new("2^3", 8 if maxLimit >= 8 else 4, 4, difficulty)
+		5:
+			var ans := mini(4, maxLimit)
+			return Equation.new("x + 1 = %d" % (ans + 1), ans, 5, difficulty)
+		_:
+			var ans := mini(4, maxLimit)
+			return Equation.new("x = %d" % ans, ans, content, difficulty)

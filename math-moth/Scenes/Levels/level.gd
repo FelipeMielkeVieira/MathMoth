@@ -8,8 +8,10 @@ const pausePopup: PackedScene = preload("res://Scenes/UI/Popups/PausePopup/Pause
 const completeLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/CompleteLevelPopup/CompleteLevelPopup.tscn")
 const defeatLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/DefeatLevelPopup/DefeatLevelPopup.tscn")
 const bookPopup = preload("res://Scenes/UI/Popups/BookPopup/BookPopup.tscn")
+const confirmationPopup: PackedScene = preload("res://Scenes/UI/Popups/ConfirmationPopup/ConfirmationPopup.tscn")
 var _currentOpenedPopup: Node2D
 var _currentOpenedPopupName: String = ""
+var _confirmationPopup: Node2D
 var _bookPopup: Node2D
 var _currentNumberAnimationLabel: Label
 
@@ -84,6 +86,8 @@ func _ready() -> void:
 		## Gets the current Level info through the LevelService
 		levelInfo = LevelService.returnLevel(levelNumber)
 
+	MathService.setCurrentLevel(levelInfo.number, levelInfo.packageNumber)
+
 	backgroundCanvas.setup(levelInfo.packageNumber)
 	if currentPlayingLevel != null:
 		_loadExistingLevel(currentPlayingLevel)
@@ -109,7 +113,9 @@ func _ready() -> void:
 func _input(event: InputEvent) -> void:
 	## Pressing Esc to toggle pause
 	if event.is_action_pressed("ui_cancel"):
-		if is_instance_valid(_bookPopup):
+		if is_instance_valid(_confirmationPopup):
+			_onConfirmationPopupCancelled()
+		elif is_instance_valid(_bookPopup):
 			_closeBookPopup()
 		else:
 			_togglePopup("Pause")
@@ -150,17 +156,17 @@ func _tryStartLevel() -> void:
 ## Based on the configuration, enables painting or typing
 func _createEquationCanvas() -> void:
 	var configuration: Configuration = GameManager.getConfiguration()
-	var canvas: Node2D = null
+	var canvas: Node = null
 	
 	if configuration.enableEquationTyping:
 		canvas = typingCanvas.instantiate()
-		canvas.answerSubmitted.connect(onTypingSubmit)
+		canvas.connect("answerSubmitted", onTypingSubmit)
 	else: 
 		var backendPID: int = GameManager.getBackendPID()
 		## If the API is not running properly, forces the Typing canvas
 		if backendPID == -1:
 			canvas = typingCanvas.instantiate()
-			canvas.answerSubmitted.connect(onTypingSubmit)
+			canvas.connect("answerSubmitted", onTypingSubmit)
 			_apiErrorWarning()
 		else:
 			canvas = painterCanvas.instantiate()
@@ -385,7 +391,7 @@ func _togglePopup(popupName: String):
 		popup = pausePopup.instantiate()
 		popup.continueGame.connect(_pauseMenuContinueGame)
 		popup.goToOptions.connect(_goToOptions)
-		popup.goToMainMenu.connect(_goToMainMenuMethod)
+		popup.goToMainMenu.connect(_onPauseMenuGoToMainMenu)
 		
 	if popupName == "Complete": 
 		popup = completeLevelPopup.instantiate()
@@ -469,8 +475,53 @@ func _goToLevelSelection() -> void:
 	get_tree().paused = false
 	goToLevelSelection.emit()
 
+func _onPauseMenuGoToMainMenu() -> void:
+	if not _endingAnimationStarted:
+		_openConfirmationPopup(
+			"Deseja voltar ao menu principal?",
+			"Seu progresso será perdido."
+		)
+	else:
+		_goToMainMenuMethod()
+
+func _openConfirmationPopup(title: String, message: String) -> void:
+	if is_instance_valid(_confirmationPopup):
+		return
+	
+	_confirmationPopup = confirmationPopup.instantiate()
+	_confirmationPopup.setup(title, message)
+	_confirmationPopup.confirmed.connect(_onConfirmationPopupConfirmed)
+	_confirmationPopup.cancelled.connect(_onConfirmationPopupCancelled)
+	
+	if is_instance_valid(_currentOpenedPopup):
+		_currentOpenedPopup.visible = false
+	
+	popupCanvas.add_child(_confirmationPopup)
+
+func _onConfirmationPopupCancelled() -> void:
+	if is_instance_valid(_confirmationPopup):
+		_confirmationPopup.queue_free()
+		_confirmationPopup = null
+	
+	if is_instance_valid(_currentOpenedPopup):
+		_currentOpenedPopup.visible = true
+
+func _onConfirmationPopupConfirmed() -> void:
+	if is_instance_valid(_confirmationPopup):
+		_confirmationPopup.queue_free()
+		_confirmationPopup = null
+	
+	if is_instance_valid(_currentOpenedPopup):
+		_currentOpenedPopup.queue_free()
+		_currentOpenedPopup = null
+		_currentOpenedPopupName = ""
+		pauseButtonCanvas.layer = 0
+	
+	_goToMainMenuMethod()
+
 ## Popups' signal to return to the main menu
 func _goToMainMenuMethod() -> void:
+	GameManager.setCurrentPlayingLevel(null)
 	get_tree().paused = false
 	goToMainMenu.emit()
 
@@ -480,6 +531,9 @@ func _goToOptions() -> void:
 	goToOptions.emit()
 
 func _on_pause_button_pressed() -> void:
+	if is_instance_valid(_confirmationPopup):
+		_onConfirmationPopupCancelled()
+		return
 	_togglePopup("Pause")
 
 #endregion

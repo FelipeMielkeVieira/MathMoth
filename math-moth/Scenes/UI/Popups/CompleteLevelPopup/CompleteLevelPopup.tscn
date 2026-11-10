@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://dkjoxrgsjqyjh"]
 
 [ext_resource type="Script" uid="uid://bjc8ewnm8gdb6" path="res://Scenes/UI/Popups/CompleteLevelPopup/completeLevelPopup.gd" id="1_v5x7h"]
+[ext_resource type="Theme" uid="uid://djek4qdy7fimc" path="res://Assets/Themes/BackPopupTheme.tres" id="2_bhskk"]
 [ext_resource type="Theme" uid="uid://cwuix6k8mu3c2" path="res://Assets/Themes/MainMenuButtons.tres" id="2_u3chn"]
+[ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="3_wixdv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52ti6"]
 bg_color = Color(0.47843137, 0.47843137, 0.47843137, 0.14509805)
@@ -22,6 +24,7 @@ anchor_left = 0.334375
 anchor_top = 0.24444444
 anchor_right = 0.675
 anchor_bottom = 0.675
+theme = ExtResource("2_bhskk")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="BackgroundPanel/MainPanel" unique_id=759513604]
@@ -31,7 +34,8 @@ anchor_left = 0.15596332
 anchor_top = 0.051612902
 anchor_right = 0.8165138
 anchor_bottom = 0.2
-theme_override_font_sizes/font_size = 14
+theme = ExtResource("3_wixdv")
+theme_override_font_sizes/font_size = 18
 text = "Nível Concluído!"
 horizontal_alignment = 1
 vertical_alignment = 1

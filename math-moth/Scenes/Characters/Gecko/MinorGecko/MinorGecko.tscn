@@ -1,18 +1,92 @@
-[gd_scene format=3 uid="uid://dsuhoduqmo81e"]
+[gd_scene format=4 uid="uid://dsuhoduqmo81e"]
 
 [ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_v8ux6"]
 [ext_resource type="Script" uid="uid://j7315u8s3v1i" path="res://Scenes/Characters/Gecko/MinorGecko/minorGecko.gd" id="2_ivvi2"]
-[ext_resource type="Texture2D" uid="uid://d4fg5w24ataee" path="res://Assets/Sprites/Personagens/Gecko/Normal.png" id="2_yms3f"]
+
+[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_54ffj"]
+_data = PackedByteArray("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")
+size_override = Vector2(192, 300)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wo0g7"]
+atlas = SubResource("PortableCompressedTexture2D_54ffj")
+region = Rect2(0, 0, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_124mr"]
+atlas = SubResource("PortableCompressedTexture2D_54ffj")
+region = Rect2(64, 0, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v23s2"]
+atlas = SubResource("PortableCompressedTexture2D_54ffj")
+region = Rect2(128, 0, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kgfqk"]
+atlas = SubResource("PortableCompressedTexture2D_54ffj")
+region = Rect2(0, 100, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dkwnu"]
+atlas = SubResource("PortableCompressedTexture2D_54ffj")
+region = Rect2(64, 100, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ht13n"]
+atlas = SubResource("PortableCompressedTexture2D_54ffj")
+region = Rect2(128, 100, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rhuax"]
+atlas = SubResource("PortableCompressedTexture2D_54ffj")
+region = Rect2(0, 200, 64, 100)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n6wta"]
+atlas = SubResource("PortableCompressedTexture2D_54ffj")
+region = Rect2(64, 200, 64, 100)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_jdbgc"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_yms3f")
+"texture": SubResource("AtlasTexture_wo0g7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_124mr")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v23s2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgfqk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkwnu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ht13n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhuax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n6wta")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rhuax")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ht13n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dkwnu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kgfqk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v23s2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_124mr")
 }],
 "loop": 1,
 "name": &"idle",
-"speed": 5.0
+"speed": 15.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
@@ -25,6 +99,7 @@ script = ExtResource("2_ivvi2")
 scale = Vector2(0.5, 0.5)
 sprite_frames = SubResource("SpriteFrames_jdbgc")
 animation = &"idle"
+autoplay = "idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1905882984) index="0" unique_id=1007438248]
 position = Vector2(-2.5, 3.5)
