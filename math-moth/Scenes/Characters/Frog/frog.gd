@@ -1,6 +1,6 @@
 extends Enemy
 
-const ATTACK_RADIUS: float = 150.0
+const ATTACK_RADIUS: float = 100.0
 const ATTACK_JUMPS_REQUIRED: int = 2
 const FIRST_ATTACK_JUMPS_REQUIRED: int = 3
 const ADJUSTMENT_JUMP_SPEED: float = 120.0
@@ -175,11 +175,11 @@ func _constrain_outside_attack_radius(previousPosition: Vector2) -> void:
 	var intersectionOffset: Vector2 = Vector2.ZERO
 	if startOffset.length() >= ATTACK_RADIUS and movement.length_squared() > 0.0:
 		var a: float = movement.length_squared()
-		var b: float = 2.0 * startOffset.dot(movement)
-		var c: float = startOffset.length_squared() - ATTACK_RADIUS * ATTACK_RADIUS
-		var discriminant: float = b * b - 4.0 * a * c
+		var quadraticB: float = 2.0 * startOffset.dot(movement)
+		var quadraticC: float = startOffset.length_squared() - ATTACK_RADIUS * ATTACK_RADIUS
+		var discriminant: float = quadraticB * quadraticB - 4.0 * a * quadraticC
 		if discriminant >= 0.0:
-			var t: float = (-b - sqrt(discriminant)) / (2.0 * a)
+			var t: float = (-quadraticB - sqrt(discriminant)) / (2.0 * a)
 			if t >= 0.0 and t <= 1.0:
 				intersectionOffset = startOffset + movement * t
 
@@ -307,7 +307,7 @@ func _set_tongue_extension(extension: float) -> void:
 func _face_direction(direction: Vector2) -> void:
 	sprite.rotation = direction.angle() + PI / 2.0
 
-func _start_attack(_moth: Node2D) -> void:
+func _start_attack(_targetMoth: Node2D) -> void:
 	pass
 
 func _on_jump_timer_timeout() -> void:

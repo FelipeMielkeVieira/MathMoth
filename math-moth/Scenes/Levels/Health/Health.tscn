@@ -1,68 +1,52 @@
-[gd_scene format=4 uid="uid://cylottglomqys"]
+[gd_scene format=3 uid="uid://cylottglomqys"]
 
 [ext_resource type="Script" uid="uid://b2wfwxl7ajvpy" path="res://Scenes/Levels/Health/health.gd" id="1_5qwgo"]
 [ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="2_6eu44"]
-
-[sub_resource type="PortableCompressedTexture2D" id="PortableCompressedTexture2D_1iwl2"]
-_data = PackedByteArray("AAADAAUAAAABAAAAIAAAACAAAACyAAAAUklGRqoAAABXRUJQVlA4TJ4AAAAvH8AHECcgkE2+/J3TEAgk+QOsu4Akkf5/bv4D0GwVOIgkSYpmHDyBgel1gAT8q4LeHrgzENF/hW3bNupeaaszLNIs3URqeKAEAVTjctGeCwAOBSYgyHxYOwG4rgLXgPXBgQAOFE4b9UlulAZqhna/Uze65Tt/k9Ish8s8wDpooVGNeuJVl/LF8fxmbYhwP4I9Ct/KY1DLHiff4f/0bQ==")
-size_override = Vector2(32, 32)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_6eu44"]
-atlas = SubResource("PortableCompressedTexture2D_1iwl2")
-region = Rect2(16, 0, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_3sk5m"]
-atlas = SubResource("PortableCompressedTexture2D_1iwl2")
-region = Rect2(0, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_bwns0"]
-atlas = SubResource("PortableCompressedTexture2D_1iwl2")
-region = Rect2(16, 16, 16, 16)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_5qwgo"]
-atlas = SubResource("PortableCompressedTexture2D_1iwl2")
-region = Rect2(0, 0, 16, 16)
+[ext_resource type="Texture2D" uid="uid://damu0laq6vj7y" path="res://Assets/Sprites/UI/Icons/Heart/Heart01.png" id="3_0n2e5"]
+[ext_resource type="Texture2D" uid="uid://dmh7ahqsoq34m" path="res://Assets/Sprites/UI/Icons/Heart/Heart02.png" id="4_r7rqm"]
+[ext_resource type="Texture2D" uid="uid://bfxc1kcw8cblv" path="res://Assets/Sprites/UI/Icons/Heart/Heart03.png" id="5_akli4"]
+[ext_resource type="Texture2D" uid="uid://cvwab7j70a3ra" path="res://Assets/Sprites/UI/Icons/Heart/HeartFull.png" id="6_lm72t"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ap5ph"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_6eu44")
+"texture": ExtResource("3_0n2e5")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_3sk5m")
+"texture": ExtResource("4_r7rqm")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_bwns0")
+"texture": ExtResource("5_akli4")
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5qwgo")
+"texture": ExtResource("6_lm72t")
 }],
 "loop": 0,
 "name": &"creation",
-"speed": 6.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5qwgo")
+"texture": ExtResource("6_lm72t")
 }, {
 "duration": 1.0,
 "texture": null
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5qwgo")
+"texture": ExtResource("6_lm72t")
 }, {
 "duration": 1.0,
 "texture": null
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5qwgo")
+"texture": ExtResource("6_lm72t")
 }, {
 "duration": 1.0,
 "texture": null
 }, {
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5qwgo")
+"texture": ExtResource("6_lm72t")
 }, {
 "duration": 1.0,
 "texture": null
@@ -73,7 +57,7 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": SubResource("AtlasTexture_5qwgo")
+"texture": ExtResource("6_lm72t")
 }],
 "loop": 1,
 "name": &"idle",
@@ -105,7 +89,7 @@ one_shot = true
 
 [node name="Heart01" type="AnimatedSprite2D" parent="." unique_id=928869393]
 texture_filter = 1
-scale = Vector2(1.5, 1.5)
+scale = Vector2(1.1, 1.1)
 sprite_frames = SubResource("SpriteFrames_ap5ph")
 animation = &"creation"
 metadata/_aseprite_wizard_interface_config_ = {
@@ -123,7 +107,7 @@ metadata/_aseprite_wizard_config_ = {
 "scale": "1.0",
 "should_round_fps": true,
 "slice": "",
-"source": "C:/Users/padrao/Documents/GitHub/MathMoth/Assets/Sprites/UI/Icons/Health.aseprite",
+"source": "/home/felipe/Documentos/GitHub/MathMoth/Assets/Sprites/UI/Icons/coracao-icon.ase",
 "source_uid": -1
 }
 metadata/_aseprite_wizard_source_file_hash_ = "f09766ed13bcad5d90eec4c0c78a3499"
@@ -131,7 +115,7 @@ metadata/_aseprite_wizard_source_file_hash_ = "f09766ed13bcad5d90eec4c0c78a3499"
 [node name="Heart02" type="AnimatedSprite2D" parent="." unique_id=201159768]
 texture_filter = 1
 position = Vector2(30, 0)
-scale = Vector2(1.5, 1.5)
+scale = Vector2(1.1, 1.1)
 sprite_frames = SubResource("SpriteFrames_ap5ph")
 animation = &"creation"
 metadata/_aseprite_wizard_interface_config_ = {
@@ -157,7 +141,7 @@ metadata/_aseprite_wizard_source_file_hash_ = "f09766ed13bcad5d90eec4c0c78a3499"
 [node name="Heart03" type="AnimatedSprite2D" parent="." unique_id=169654971]
 texture_filter = 1
 position = Vector2(60.000004, 0)
-scale = Vector2(1.5, 1.5)
+scale = Vector2(1.1, 1.1)
 sprite_frames = SubResource("SpriteFrames_ap5ph")
 animation = &"creation"
 metadata/_aseprite_wizard_interface_config_ = {

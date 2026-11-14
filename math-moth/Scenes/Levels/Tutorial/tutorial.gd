@@ -44,7 +44,7 @@ var _tutorialFinished: bool = false
 var _isTypingMode: bool = false
 var _warningLabelShown: bool = false
 var _currentNumberAnimationLabel: Label
-var _equationCanvas: Node2D
+var _equationCanvas: Node
 
 func setup(_parameters: Dictionary) -> void:
 	pass
@@ -166,13 +166,13 @@ func _createEquationCanvas() -> void:
 	if configuration.enableEquationTyping:
 		_isTypingMode = true
 		_equationCanvas = typingCanvasScene.instantiate()
-		_equationCanvas.answerSubmitted.connect(onTypingSubmit)
+		_equationCanvas.connect("answerSubmitted", onTypingSubmit)
 	else:
 		var backendPID: int = GameManager.getBackendPID()
 		if backendPID == -1:
 			_isTypingMode = true
 			_equationCanvas = typingCanvasScene.instantiate()
-			_equationCanvas.answerSubmitted.connect(onTypingSubmit)
+			_equationCanvas.connect("answerSubmitted", onTypingSubmit)
 			_apiErrorWarning()
 		else:
 			_isTypingMode = false

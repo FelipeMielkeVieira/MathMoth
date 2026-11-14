@@ -54,7 +54,7 @@ func _fit_label_to_equation() -> void:
 	equationLabel.text = equation.text
 	equationLabel.autowrap_mode = TextServer.AUTOWRAP_OFF
 	equationLabel.size = Vector2(
-		font.get_string_size(equation.text, EQUATION_FONT_SIZE).x,
+		font.get_string_size(equation.text, HORIZONTAL_ALIGNMENT_LEFT, -1, EQUATION_FONT_SIZE).x,
 		font.get_height(EQUATION_FONT_SIZE)
 	)
 	equationLabel.position = -equationLabel.size / 2.0
