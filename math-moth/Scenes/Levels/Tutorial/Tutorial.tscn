@@ -9,6 +9,8 @@
 [ext_resource type="Theme" uid="uid://d1x1d2qf3akev" path="res://Assets/Themes/BackModalTheme.tres" id="7_modal_theme"]
 [ext_resource type="Texture2D" uid="uid://5hbxichrvpid" path="res://Assets/Sprites/UI/Botoes/MenuPrincipal/Normal.png" id="8_normal_btn"]
 [ext_resource type="Texture2D" uid="uid://b1dw040rgbe0c" path="res://Assets/Sprites/UI/Botoes/ComboBox/combobox.png" id="9_combobox_box"]
+[ext_resource type="PackedScene" uid="uid://cylottglomqys" path="res://Scenes/Levels/Health/Health.tscn" id="10_health"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/Icons/Book/Book.png" id="11_book_icon"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_top_banner"]
 texture = ExtResource("8_normal_btn")
@@ -32,6 +34,24 @@ texture_margin_bottom = 5.0
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_backdrop"]
 bg_color = Color(0.05, 0.05, 0.08, 0.55)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mechanic_highlight"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.2, 0.2, 0.9)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_book_normal"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_book_pressed"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_book_hover"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_book_disabled"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_book_focus"]
+
 [node name="Tutorial" type="Node2D"]
 script = ExtResource("1_tut_script")
 
@@ -52,16 +72,39 @@ position = Vector2(9, 76)
 [node name="Moth" parent="." instance=ExtResource("3_moth")]
 position = Vector2(320, 288)
 
+[node name="Health" parent="." instance=ExtResource("10_health")]
+position = Vector2(24, 112)
+
 [node name="TutorialDrawingDemo" parent="." instance=ExtResource("4_demo")]
 
 [node name="TutorialUI" type="CanvasLayer" parent="."]
 layer = 3
 
+[node name="BookButtonCanvas" type="CanvasLayer" parent="."]
+layer = 13
+
+[node name="BookButton" type="Button" parent="BookButtonCanvas"]
+visible = false
+process_mode = 3
+offset_left = 611.0
+offset_top = 45.0
+offset_right = 635.0
+offset_bottom = 77.0
+scale = Vector2(0.8, 0.8)
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_book_normal")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_book_pressed")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_book_hover")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_book_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_book_focus")
+icon = ExtResource("11_book_icon")
+tooltip_text = "Abrir livro de conteúdos"
+
 [node name="TopInstructionPanel" type="PanelContainer" parent="TutorialUI"]
 offset_left = 8.0
 offset_top = 6.0
-offset_right = 384.0
-offset_bottom = 68.0
+offset_right = 454.0
+offset_bottom = 100.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_top_banner")
 
@@ -91,7 +134,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("6_font")
 theme_override_font_sizes/font_size = 15
-text = "TUTORIAL - ALGARISMOS:"
+text = "TUTORIAL"
 vertical_alignment = 1
 
 [node name="BadgesHBox" type="HBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox"]
@@ -180,11 +223,11 @@ horizontal_alignment = 1
 vertical_alignment = 1
 
 [node name="TopButtonsContainer" type="HBoxContainer" parent="TutorialUI"]
-offset_left = 556.0
+offset_left = 462.0
 offset_top = 10.0
 offset_right = 632.0
 offset_bottom = 42.0
-theme_override_constants/separation = 8
+theme_override_constants/separation = 5
 alignment = 2
 
 [node name="SkipButton" type="Button" parent="TutorialUI/TopButtonsContainer"]
@@ -195,6 +238,27 @@ mouse_default_cursor_shape = 2
 theme = ExtResource("5_btn_theme")
 theme_override_font_sizes/font_size = 13
 text = "Pular"
+
+[node name="ContinueButton" type="Button" parent="TutorialUI/TopButtonsContainer"]
+custom_minimum_size = Vector2(92, 28)
+layout_mode = 2
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_btn_theme")
+theme_override_font_sizes/font_size = 13
+text = "Continuar"
+
+[node name="BackButton" type="Button" parent="TutorialUI"]
+visible = false
+offset_left = 10.0
+offset_top = 324.0
+offset_right = 82.0
+offset_bottom = 352.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_btn_theme")
+theme_override_font_sizes/font_size = 13
+text = "Voltar"
 
 [node name="VictoryOverlay" type="Control" parent="TutorialUI"]
 visible = false
@@ -280,6 +344,20 @@ theme = ExtResource("5_btn_theme")
 theme_override_font_sizes/font_size = 14
 text = "Seleção de Níveis"
 
+[node name="PopupCanvas" type="CanvasLayer" parent="."]
+layer = 11
+
+[node name="MechanicHighlightCanvas" type="CanvasLayer" parent="."]
+layer = 12
+
+[node name="MechanicHighlight" type="Panel" parent="MechanicHighlightCanvas"]
+visible = false
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_mechanic_highlight")
+
 [connection signal="pressed" from="TutorialUI/TopButtonsContainer/SkipButton" to="." method="_on_skip_button_pressed"]
+[connection signal="pressed" from="TutorialUI/TopButtonsContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="TutorialUI/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="BookButtonCanvas/BookButton" to="." method="_on_book_button_pressed"]
 [connection signal="pressed" from="TutorialUI/VictoryOverlay/MainPanel/StartLevelButton" to="." method="_on_start_level_button_pressed"]
 [connection signal="pressed" from="TutorialUI/VictoryOverlay/MainPanel/BackToSelectionButton" to="." method="_on_back_to_selection_button_pressed"]

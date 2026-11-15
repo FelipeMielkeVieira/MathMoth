@@ -20,6 +20,9 @@ var _initialLoadingFinished: bool = false
 var _initialLoadingSkipped: bool = false
 
 const INITIAL_MAIN_MENU_FADE_DURATION: float = 4.0
+const SCENE_LOAD_TIMEOUT_SECONDS: float = 60.0
+
+var _sceneLoadElapsed: float = 0.0
 
 func _ready() -> void:
 	set_process(false)
@@ -64,24 +67,42 @@ func _process(_delta: float) -> void:
 	## After calling the [method changeMainScene], the _currentLoadingScene is saved and the ResourceLoader loads the scene
 	## When the loader finishes loading the scene, creates it and adds to the SceneContainer
 	if _currentLoadingScene != "":
+		_sceneLoadElapsed += _delta
 		var currentSceneProgress: Array = [0]
-		ResourceLoader.load_threaded_get_status(_currentLoadingScene, currentSceneProgress)
+		var loadStatus: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(
+			_currentLoadingScene,
+			currentSceneProgress
+		)
 		if _loadingScreen: _loadingScreen.updateProgress(currentSceneProgress[0])
+
+		if _sceneLoadElapsed >= SCENE_LOAD_TIMEOUT_SECONDS:
+			_handleSceneLoadFailure(
+				"Loading timed out after %.0f seconds." % SCENE_LOAD_TIMEOUT_SECONDS
+			)
+			return
 		
-		## Progress is determined between 0 and 1
-		if currentSceneProgress[0] >= 1:
-			_currentScene = ResourceLoader.load_threaded_get(_currentLoadingScene).instantiate()
-			_configureSceneSignals(_currentScene, _currentLoadingScene)
-			
-			if len(_currentLoadingSceneParameters) > 0: _currentScene.setup(_currentLoadingSceneParameters)
-			_sceneContainer.add_child(_currentScene)
-			
-			if _loadingScreen: 
-				_loadingScreen.queue_free()
-				_loadingScreen = null
-			_currentLoadingScene = ""
-			_currentLoadingSceneParameters.clear()
-			set_process(false)
+		if loadStatus == ResourceLoader.THREAD_LOAD_FAILED:
+			_handleSceneLoadFailure("The asynchronous resource load failed.")
+			return
+		if loadStatus == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			_handleSceneLoadFailure("The scene resource is invalid.")
+			return
+		if loadStatus != ResourceLoader.THREAD_LOAD_LOADED:
+			return
+
+		_currentScene = ResourceLoader.load_threaded_get(_currentLoadingScene).instantiate()
+		_configureSceneSignals(_currentScene, _currentLoadingScene)
+
+		if len(_currentLoadingSceneParameters) > 0: _currentScene.setup(_currentLoadingSceneParameters)
+		_sceneContainer.add_child(_currentScene)
+
+		if _loadingScreen:
+			_loadingScreen.queue_free()
+			_loadingScreen = null
+		_currentLoadingScene = ""
+		_currentLoadingSceneParameters.clear()
+		_sceneLoadElapsed = 0.0
+		set_process(false)
 
 ## Function used to change the main scene of the game, inside the SceneContainer
 ## Loads the scene asynchronously through the ResourceLoader, using the _process method after loading
@@ -97,9 +118,15 @@ func changeMainScene(newScenePath: String, loadingScreenEnabled: bool = false, p
 		if _currentScene:
 			_currentScene.queue_free()
 		
-		ResourceLoader.load_threaded_request(newScenePath)
+		var requestError: Error = ResourceLoader.load_threaded_request(newScenePath)
+		if requestError != OK:
+			_handleSceneLoadFailure(
+				"Could not start loading the scene (error %d)." % requestError
+			)
+			return
 		_currentLoadingScene = newScenePath
 		_currentLoadingSceneParameters = parameters
+		_sceneLoadElapsed = 0.0
 		set_process(true)
 	else:
 		var newScene: Node = ResourceLoader.load(newScenePath).instantiate()
@@ -113,11 +140,22 @@ func changeMainScene(newScenePath: String, loadingScreenEnabled: bool = false, p
 			_currentScene.queue_free()
 		_currentScene = newScene
 
+func _handleSceneLoadFailure(reason: String) -> void:
+	push_error("Failed to load scene '%s': %s" % [_currentLoadingScene, reason])
+	if is_instance_valid(_loadingScreen):
+		_loadingScreen.queue_free()
+		_loadingScreen = null
+	_currentLoadingScene = ""
+	_currentLoadingSceneParameters.clear()
+	_sceneLoadElapsed = 0.0
+	set_process(false)
+	changeMainScene(_mainMenuPath)
+
 ## Configures the signals used to change between scenes when a new scene is created
 func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 	if newScenePath == _mainMenuPath:
 		newScene.changeToConfiguration.connect(_optionsMenuScene)
-		newScene.changeToLevelSelectionMenu.connect(_levelSelectionMenuScene)
+		newScene.changeToLevelSelectionMenu.connect(_onPlayPressed)
 	if newScenePath == _optionsMenuPath:
 		newScene.changeToMainMenu.connect(_mainMenuScene)
 	if newScenePath == _levelSelectionMenuPath:
@@ -131,7 +169,6 @@ func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 		newScene.nextLevelRequested.connect(_nextLevelScene)
 		newScene.goToOptions.connect(_optionsMenuScene)
 	if newScenePath == _tutorialPath:
-		newScene.goToMainMenu.connect(_mainMenuScene)
 		newScene.goToLevelSelection.connect(_levelSelectionMenuScene)
 		newScene.tutorialCompletedSignal.connect(_onTutorialCompleted)
 
@@ -150,6 +187,17 @@ func _optionsMenuScene() -> void:
 func _levelSelectionMenuScene() -> void:
 	changeMainScene(_levelSelectionMenuPath)
 
+func _onPlayPressed() -> void:
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	if levelSave != null and not levelSave.tutorialCompleted:
+		changeMainScene(
+			_tutorialPath,
+			true,
+			{"launchLevelAfterCompletion": true}
+		)
+		return
+	_levelSelectionMenuScene()
+
 func _mainMenuScene() -> void:
 	if _verifyBackingScene(): return
 	changeMainScene(_mainMenuPath)
@@ -157,19 +205,36 @@ func _mainMenuScene() -> void:
 func _selectLevel(parameters: Dictionary) -> void:
 	var levelNumber: int = parameters.get("levelNumber", 1)
 	var levelSave: LevelSave = GameManager.getLevelInfo()
-	if levelNumber == 1 and not levelSave.tutorialCompleted and levelSave.currentLevelNumber <= 1:
-		changeMainScene(_tutorialPath, true, parameters)
+	if (
+		levelNumber == 1
+		and levelSave != null
+		and not levelSave.tutorialCompleted
+		and levelSave.currentLevelNumber <= 1
+	):
+		changeMainScene(
+			_tutorialPath,
+			true,
+			{"launchLevelAfterCompletion": true}
+		)
 	else:
 		changeMainScene(_levelPath, true, parameters)
 
 func _openTutorial() -> void:
-	changeMainScene(_tutorialPath, true, {"levelNumber": 1})
+	changeMainScene(
+		_tutorialPath,
+		true,
+		{"launchLevelAfterCompletion": false}
+	)
 
-func _onTutorialCompleted() -> void:
+func _onTutorialCompleted(launchLevelAfterCompletion: bool) -> void:
 	var levelSave: LevelSave = GameManager.getLevelInfo()
-	levelSave.tutorialCompleted = true
-	GameManager.setLevelInfo(levelSave)
-	changeMainScene(_levelPath, true, {"levelNumber": 1})
+	if levelSave != null:
+		levelSave.tutorialCompleted = true
+		GameManager.setLevelInfo(levelSave)
+	if launchLevelAfterCompletion:
+		changeMainScene(_levelPath, true, {"levelNumber": 1})
+	else:
+		_levelSelectionMenuScene()
 
 func _restartLevel(levelNumber: int) -> void:
 	changeMainScene(_levelPath, true, {"levelNumber": levelNumber})

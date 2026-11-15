@@ -5,8 +5,10 @@ signal selectLevel
 signal openTutorial
 
 var lockTexture: Texture2D = preload("res://Assets/Sprites/UI/Icons/Lock/Lock.png")
+const tooltipFont: FontFile = preload("res://Assets/Fonts/PixelPurl.ttf")
 
 func _ready() -> void:
+	_styleTutorialTooltip()
 	var levelInfo: LevelSave = GameManager.getLevelInfo()
 	for levelButton: Button in get_tree().get_nodes_in_group("LevelButton"):
 		
@@ -26,6 +28,28 @@ func _ready() -> void:
 		var pressedCallback := _on_level_button_pressed.bind(levelButton)
 		if not levelButton.pressed.is_connected(pressedCallback):
 			levelButton.pressed.connect(pressedCallback)
+
+func _styleTutorialTooltip() -> void:
+	var tutorialButton := $Panel/TutorialButton as Button
+	if tutorialButton == null or tutorialButton.theme == null:
+		push_error("The level selection tutorial button requires a theme.")
+		return
+
+	var tooltipTheme := tutorialButton.theme.duplicate() as Theme
+	if tooltipTheme == null:
+		push_error("Could not duplicate the level selection button theme.")
+		return
+
+	var tooltipPanel := StyleBoxFlat.new()
+	tooltipPanel.bg_color = Color(0.16, 0.13, 0.25, 0.98)
+	tooltipPanel.border_color = Color(0.92, 0.78, 0.43, 1.0)
+	tooltipPanel.set_border_width_all(2)
+	tooltipPanel.set_content_margin_all(6.0)
+	tooltipTheme.set_stylebox("panel", "TooltipPanel", tooltipPanel)
+	tooltipTheme.set_font("font", "TooltipLabel", tooltipFont)
+	tooltipTheme.set_font_size("font_size", "TooltipLabel", 12)
+	tooltipTheme.set_color("font_color", "TooltipLabel", Color(1.0, 0.94, 0.72, 1.0))
+	tutorialButton.theme = tooltipTheme
 
 func _on_main_menu_button_pressed() -> void:
 	changeToMainMenu.emit()

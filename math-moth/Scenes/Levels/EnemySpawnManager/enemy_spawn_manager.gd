@@ -28,6 +28,9 @@ var _lastSpawnUsed: int = 0
 
 signal finishLevelSignal
 signal preparationCompleted
+signal preparationFailed(errorMessage: String)
+
+var _enemyLoadFailureReported: bool = false
 
 func _ready() -> void:
 	enemies.process_mode = Node.PROCESS_MODE_DISABLED
@@ -36,6 +39,8 @@ func _ready() -> void:
 func startup() -> void:
 	if levelInfo:
 		_startLoadEnemies()
+		if _enemyLoadFailureReported:
+			return
 		_finishEnemiesLoading()
 	else:
 		_isPrepared = true
@@ -74,12 +79,23 @@ func _startLoadEnemies() -> void:
 
 	for enemyName in totalEnemies:
 		var enemyPath: String = LevelService.returnEnemyPath(enemyName)
+		if enemyPath.is_empty():
+			_failEnemyLoading("No scene is registered for enemy '%s'." % enemyName)
+			return
 		_enemyPaths[enemyName] = enemyPath
 		
-		var error := ResourceLoader.load_threaded_request(enemyPath)
-		if error != OK: print("Error during enemy loading: ", enemyName, ", ", enemyPath)
+		var requestError: Error = ResourceLoader.load_threaded_request(enemyPath)
+		if requestError != OK and requestError != ERR_BUSY:
+			_failEnemyLoading(
+				"Could not request enemy '%s' at '%s' (error %d)." % [
+					enemyName,
+					enemyPath,
+					requestError
+				]
+			)
+			return
 
-## Verifies if all enemies in the current level were fully loaded
+## Verifies if all enemies in the current Level were fully loaded
 ## If not loaded, retries the status check periodically
 ## If loaded, calls the _loadEnemies method to store all Enemy Scenes into the variable Dictionary
 func _finishEnemiesLoading() -> void:
@@ -88,10 +104,19 @@ func _finishEnemiesLoading() -> void:
 
 	for enemyName in _enemyPaths:
 		var path: String = _enemyPaths[enemyName]
-		var currentEnemyProgress: Array = [0]
-		ResourceLoader.load_threaded_get_status(path, currentEnemyProgress)
-		
-		if currentEnemyProgress[0] < 1: finished = false
+		var loadProgress: Array = []
+		var loadStatus: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(
+			path,
+			loadProgress
+		)
+		if loadStatus == ResourceLoader.THREAD_LOAD_FAILED:
+			_failEnemyLoading("Loading enemy '%s' from '%s' failed." % [enemyName, path])
+			return
+		if loadStatus == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			_failEnemyLoading("Enemy '%s' has an invalid scene at '%s'." % [enemyName, path])
+			return
+		if loadStatus != ResourceLoader.THREAD_LOAD_LOADED:
+			finished = false
 
 	if finished: _loadEnemies()
 	else: get_tree().create_timer(0.1).timeout.connect(_finishEnemiesLoading)
@@ -101,7 +126,10 @@ func _finishEnemiesLoading() -> void:
 func _loadEnemies() -> void:
 	for enemyName in _enemyPaths:
 		var path: String = _enemyPaths[enemyName]
-		var currentEnemyScene: PackedScene = ResourceLoader.load_threaded_get(path)
+		var currentEnemyScene: PackedScene = ResourceLoader.load_threaded_get(path) as PackedScene
+		if currentEnemyScene == null:
+			_failEnemyLoading("Loaded enemy resource '%s' is not a PackedScene." % path)
+			return
 		_enemyObjectDict[enemyName] = currentEnemyScene
 
 	if _hasExistingLevelState:
@@ -111,6 +139,13 @@ func _loadEnemies() -> void:
 	if _spawningStarted:
 		_startCurrentWave()
 	preparationCompleted.emit()
+
+func _failEnemyLoading(errorMessage: String) -> void:
+	if _enemyLoadFailureReported:
+		return
+	_enemyLoadFailureReported = true
+	push_error("EnemySpawnManager: " + errorMessage)
+	preparationFailed.emit(errorMessage)
 
 func _startCurrentWave() -> void:
 	if currentWave == 0:

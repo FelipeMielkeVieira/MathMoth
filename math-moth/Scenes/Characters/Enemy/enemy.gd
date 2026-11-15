@@ -50,6 +50,7 @@ func setup(equationContent: int, equationContentDifficulties: Array, equationSta
 	_savedMovementCurve = movementCurve
 
 func _ready() -> void:
+	add_to_group("Enemies")
 	speed *= movementSpeedMultiplier
 	attackSpeed *= movementSpeedMultiplier
 	horizontalSpeed *= movementSpeedMultiplier

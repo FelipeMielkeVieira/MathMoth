@@ -14,13 +14,20 @@ const savePath = "user://level.tres"
 @export var levelSave: LevelSave
 
 ## Saves the current LevelSave object
-func save() -> void:
-	ResourceSaver.save(self, savePath)
+func save() -> Error:
+	var saveError: Error = ResourceSaver.save(self, savePath)
+	if saveError != OK:
+		push_error("Could not save level progress to '%s' (error %d)." % [savePath, saveError])
+	return saveError
 
 ## Returns a Boolean value indicating if there is an existent LevelSave save
 static func saveExists() -> bool:
 	return ResourceLoader.exists(savePath)
 
 ## Loads and returns a SaveLevel object saved on the SavePath
-static func loadSave() -> Resource:
-	return ResourceLoader.load(savePath, "", ResourceLoader.CacheMode.CACHE_MODE_IGNORE)
+static func loadSave() -> SaveLevel:
+	return ResourceLoader.load(
+		savePath,
+		"",
+		ResourceLoader.CacheMode.CACHE_MODE_IGNORE
+	) as SaveLevel
