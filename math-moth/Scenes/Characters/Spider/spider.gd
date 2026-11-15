@@ -24,6 +24,7 @@ var _attackPhase: AttackPhase = AttackPhase.APPROACH
 var _attackTarget: Node2D
 var _deathAnimationSpeed: float = 100.0
 var _spiderIsDying: bool = false
+var _stopAnimationLoopAfterCurrent: bool = false
 
 func _ready() -> void:
 	speed = 25.0
@@ -46,7 +47,18 @@ func _on_animation_finished() -> void:
 	if spiderAnimationState == AnimationState.IDLE:
 		return
 	_set_animation_state(AnimationState.IDLE)
-	_reset_animation_timer()
+	if _stopAnimationLoopAfterCurrent:
+		set_process(false)
+	else:
+		_reset_animation_timer()
+
+func stopAnimationLoopAfterCurrent() -> void:
+	_stopAnimationLoopAfterCurrent = true
+
+func stopAnimations() -> void:
+	set_process(false)
+	if spiderAnimationState != AnimationState.IDLE:
+		_set_animation_state(AnimationState.IDLE)
 
 func _move(_delta: float) -> void:
 	## If death is enabled, the spider falls

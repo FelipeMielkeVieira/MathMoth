@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d3tutscn01mth"]
 
-[ext_resource type="Script" path="res://Scenes/Levels/Tutorial/tutorial.gd" id="1_tut_script"]
+[ext_resource type="Script" uid="uid://b1ioy1s4lebgx" path="res://Scenes/Levels/Tutorial/tutorial.gd" id="1_tut_script"]
 [ext_resource type="PackedScene" uid="uid://bhjrf4cf4rax" path="res://Scenes/Levels/BackgroundCanvas/BackgroundCanvas.tscn" id="2_bg_canvas"]
 [ext_resource type="PackedScene" uid="uid://lvd8wyochyle" path="res://Scenes/Characters/Moth/Moth.tscn" id="3_moth"]
 [ext_resource type="PackedScene" uid="uid://c8tutdem01mth" path="res://Scenes/Levels/Tutorial/TutorialDrawingDemo.tscn" id="4_demo"]
@@ -10,7 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://5hbxichrvpid" path="res://Assets/Sprites/UI/Botoes/MenuPrincipal/Normal.png" id="8_normal_btn"]
 [ext_resource type="Texture2D" uid="uid://b1dw040rgbe0c" path="res://Assets/Sprites/UI/Botoes/ComboBox/combobox.png" id="9_combobox_box"]
 [ext_resource type="PackedScene" uid="uid://cylottglomqys" path="res://Scenes/Levels/Health/Health.tscn" id="10_health"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/Icons/Book/Book.png" id="11_book_icon"]
+[ext_resource type="Texture2D" uid="uid://c72e2l8ykexm5" path="res://Assets/Sprites/UI/Icons/Book/Book.png" id="11_book_icon"]
+[ext_resource type="Theme" uid="uid://cb2k4vwayehtp" path="res://Assets/Themes/TypingModal.tres" id="12_typing_theme"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_top_banner"]
 texture = ExtResource("8_normal_btn")
@@ -34,14 +35,6 @@ texture_margin_bottom = 5.0
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_backdrop"]
 bg_color = Color(0.05, 0.05, 0.08, 0.55)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mechanic_highlight"]
-bg_color = Color(0, 0, 0, 0)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.95, 0.2, 0.2, 0.9)
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_book_normal"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_book_pressed"]
@@ -52,55 +45,68 @@ border_color = Color(0.95, 0.2, 0.2, 0.9)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_book_focus"]
 
-[node name="Tutorial" type="Node2D"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mechanic_highlight"]
+bg_color = Color(0, 0, 0, 0)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.95, 0.2, 0.2, 0.9)
+
+[node name="Tutorial" type="Node2D" unique_id=1169397199]
 script = ExtResource("1_tut_script")
 
-[node name="BackgroundCanvas" parent="." instance=ExtResource("2_bg_canvas")]
+[node name="BackgroundCanvas" parent="." unique_id=722063095 instance=ExtResource("2_bg_canvas")]
 
-[node name="SpiderContainer" type="Node2D" parent="."]
+[node name="SpiderContainer" type="Node2D" parent="." unique_id=467606342]
 
-[node name="EquationResolve" type="Node2D" parent="."]
+[node name="EquationResolve" type="Node2D" parent="." unique_id=1602006949]
 
-[node name="GlobalPositions" type="Node2D" parent="."]
+[node name="GlobalPositions" type="Node2D" parent="." unique_id=47797093]
 
-[node name="ResolvedNumberPosition" type="Marker2D" parent="GlobalPositions"]
+[node name="ResolvedNumberPosition" type="Marker2D" parent="GlobalPositions" unique_id=272349016]
 position = Vector2(320, 195)
 
-[node name="WarningLabelPosition" type="Marker2D" parent="GlobalPositions"]
+[node name="WarningLabelPosition" type="Marker2D" parent="GlobalPositions" unique_id=1005323477]
 position = Vector2(9, 76)
 
-[node name="Moth" parent="." instance=ExtResource("3_moth")]
+[node name="Moth" parent="." unique_id=138006367 instance=ExtResource("3_moth")]
 position = Vector2(320, 288)
 
-[node name="Health" parent="." instance=ExtResource("10_health")]
+[node name="Health" parent="." unique_id=341708679 instance=ExtResource("10_health")]
 position = Vector2(24, 112)
 
-[node name="TutorialDrawingDemo" parent="." instance=ExtResource("4_demo")]
+[node name="TutorialDrawingDemo" parent="." unique_id=1042091140 instance=ExtResource("4_demo")]
 
-[node name="TutorialUI" type="CanvasLayer" parent="."]
+[node name="TutorialUI" type="CanvasLayer" parent="." unique_id=1760098965]
 layer = 3
 
-[node name="BookButtonCanvas" type="CanvasLayer" parent="."]
-layer = 13
-
-[node name="BookButton" type="Button" parent="BookButtonCanvas"]
+[node name="RomanHintPanel" type="Panel" parent="TutorialUI" unique_id=703807410]
 visible = false
-process_mode = 3
-offset_left = 611.0
-offset_top = 45.0
-offset_right = 635.0
-offset_bottom = 77.0
-scale = Vector2(0.8, 0.8)
-mouse_default_cursor_shape = 2
-theme_override_styles/normal = SubResource("StyleBoxEmpty_book_normal")
-theme_override_styles/pressed = SubResource("StyleBoxEmpty_book_pressed")
-theme_override_styles/hover = SubResource("StyleBoxEmpty_book_hover")
-theme_override_styles/disabled = SubResource("StyleBoxEmpty_book_disabled")
-theme_override_styles/focus = SubResource("StyleBoxEmpty_book_focus")
-icon = ExtResource("11_book_icon")
-tooltip_text = "Abrir livro de conteúdos"
+offset_left = 502.0
+offset_top = 210.0
+offset_right = 592.0
+offset_bottom = 240.0
+mouse_filter = 2
+theme = ExtResource("12_typing_theme")
 
-[node name="TopInstructionPanel" type="PanelContainer" parent="TutorialUI"]
+[node name="RomanHintLabel" type="Label" parent="TutorialUI/RomanHintPanel" unique_id=1849384853]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.55, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("6_font")
+theme_override_font_sizes/font_size = 14
+text = "V = 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TopInstructionPanel" type="PanelContainer" parent="TutorialUI" unique_id=1529725511]
 offset_left = 8.0
 offset_top = 6.0
 offset_right = 454.0
@@ -108,7 +114,7 @@ offset_bottom = 100.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_top_banner")
 
-[node name="MarginContainer" type="MarginContainer" parent="TutorialUI/TopInstructionPanel"]
+[node name="MarginContainer" type="MarginContainer" parent="TutorialUI/TopInstructionPanel" unique_id=1337957396]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/margin_left = 8
@@ -116,18 +122,18 @@ theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 6
 
-[node name="VBoxContainer" type="VBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer" unique_id=2109202672]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 3
 
-[node name="HeaderHBox" type="HBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer"]
+[node name="HeaderHBox" type="HBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer" unique_id=1006337770]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 8
 alignment = 1
 
-[node name="TitleLabel" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox"]
+[node name="TitleLabel" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox" unique_id=482730111]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.9, 0.4, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -137,19 +143,18 @@ theme_override_font_sizes/font_size = 15
 text = "TUTORIAL"
 vertical_alignment = 1
 
-[node name="BadgesHBox" type="HBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox"]
+[node name="BadgesHBox" type="HBoxContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox" unique_id=2095697501]
 layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 6
 
-[node name="BadgeI" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox"]
+[node name="BadgeI" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox" unique_id=932470229]
 custom_minimum_size = Vector2(48, 22)
 layout_mode = 2
-pivot_offset = Vector2(24, 11)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_badge")
 
-[node name="Label" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeI"]
+[node name="Label" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeI" unique_id=1954039925]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -160,14 +165,13 @@ text = "I = 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BadgeV" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox"]
+[node name="BadgeV" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox" unique_id=369523808]
 custom_minimum_size = Vector2(48, 22)
 layout_mode = 2
-pivot_offset = Vector2(24, 11)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_badge")
 
-[node name="Label" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeV"]
+[node name="Label" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeV" unique_id=432793475]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -178,14 +182,13 @@ text = "V = 5"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="BadgeX" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox"]
+[node name="BadgeX" type="PanelContainer" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox" unique_id=1694262486]
 custom_minimum_size = Vector2(54, 22)
 layout_mode = 2
-pivot_offset = Vector2(27, 11)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_badge")
 
-[node name="Label" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeX"]
+[node name="Label" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeX" unique_id=1119166130]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -196,7 +199,7 @@ text = "X = 10"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="InstructionLabel" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer"]
+[node name="InstructionLabel" type="Label" parent="TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer" unique_id=1640018126]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.96, 0.96, 0.96, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
@@ -207,12 +210,10 @@ text = "Passo 1/3: A Aranha traz o algarismo romano 'I' (que vale 1).
 Desenhe o número 1 na tela e aperte [ESPAÇO] ou [ENTER]!"
 autowrap_mode = 2
 
-[node name="FeedbackLabel" type="Label" parent="TutorialUI"]
-offset_left = 0.0
+[node name="FeedbackLabel" type="Label" parent="TutorialUI" unique_id=1805610750]
 offset_top = 332.0
 offset_right = 640.0
 offset_bottom = 356.0
-mouse_filter = 2
 theme_override_colors/font_color = Color(1, 0.95, 0.65, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
@@ -222,7 +223,7 @@ text = "Desenhe o número 1 no centro da tela e aperte [ESPAÇO] ou [ENTER]."
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TopButtonsContainer" type="HBoxContainer" parent="TutorialUI"]
+[node name="TopButtonsContainer" type="HBoxContainer" parent="TutorialUI" unique_id=519091598]
 offset_left = 462.0
 offset_top = 10.0
 offset_right = 632.0
@@ -230,16 +231,17 @@ offset_bottom = 42.0
 theme_override_constants/separation = 5
 alignment = 2
 
-[node name="SkipButton" type="Button" parent="TutorialUI/TopButtonsContainer"]
-custom_minimum_size = Vector2(68, 28)
+[node name="BackButton" type="Button" parent="TutorialUI/TopButtonsContainer" unique_id=740826092]
+visible = false
+custom_minimum_size = Vector2(72, 28)
 layout_mode = 2
 focus_mode = 0
 mouse_default_cursor_shape = 2
 theme = ExtResource("5_btn_theme")
 theme_override_font_sizes/font_size = 13
-text = "Pular"
+text = "Voltar"
 
-[node name="ContinueButton" type="Button" parent="TutorialUI/TopButtonsContainer"]
+[node name="ContinueButton" type="Button" parent="TutorialUI/TopButtonsContainer" unique_id=710741214]
 custom_minimum_size = Vector2(92, 28)
 layout_mode = 2
 focus_mode = 0
@@ -248,19 +250,7 @@ theme = ExtResource("5_btn_theme")
 theme_override_font_sizes/font_size = 13
 text = "Continuar"
 
-[node name="BackButton" type="Button" parent="TutorialUI"]
-visible = false
-offset_left = 10.0
-offset_top = 324.0
-offset_right = 82.0
-offset_bottom = 352.0
-focus_mode = 0
-mouse_default_cursor_shape = 2
-theme = ExtResource("5_btn_theme")
-theme_override_font_sizes/font_size = 13
-text = "Voltar"
-
-[node name="VictoryOverlay" type="Control" parent="TutorialUI"]
+[node name="VictoryOverlay" type="Control" parent="TutorialUI" unique_id=1519032239]
 visible = false
 layout_mode = 3
 anchors_preset = 15
@@ -269,7 +259,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Backdrop" type="Panel" parent="TutorialUI/VictoryOverlay"]
+[node name="Backdrop" type="Panel" parent="TutorialUI/VictoryOverlay" unique_id=1523256764]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -278,7 +268,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_backdrop")
 
-[node name="MainPanel" type="Panel" parent="TutorialUI/VictoryOverlay"]
+[node name="MainPanel" type="Panel" parent="TutorialUI/VictoryOverlay" unique_id=592518627]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.28
@@ -287,7 +277,7 @@ anchor_right = 0.72
 anchor_bottom = 0.74
 theme = ExtResource("7_modal_theme")
 
-[node name="TitleLabel" type="Label" parent="TutorialUI/VictoryOverlay/MainPanel"]
+[node name="TitleLabel" type="Label" parent="TutorialUI/VictoryOverlay/MainPanel" unique_id=169055731]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.08
@@ -303,7 +293,7 @@ text = "Tutorial Concluído!"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DescriptionLabel" type="Label" parent="TutorialUI/VictoryOverlay/MainPanel"]
+[node name="DescriptionLabel" type="Label" parent="TutorialUI/VictoryOverlay/MainPanel" unique_id=410656495]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.08
@@ -320,7 +310,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="StartLevelButton" type="Button" parent="TutorialUI/VictoryOverlay/MainPanel"]
+[node name="StartLevelButton" type="Button" parent="TutorialUI/VictoryOverlay/MainPanel" unique_id=1409569121]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.18
@@ -332,7 +322,7 @@ theme = ExtResource("5_btn_theme")
 theme_override_font_sizes/font_size = 14
 text = "Iniciar Nível 01"
 
-[node name="BackToSelectionButton" type="Button" parent="TutorialUI/VictoryOverlay/MainPanel"]
+[node name="BackToSelectionButton" type="Button" parent="TutorialUI/VictoryOverlay/MainPanel" unique_id=291901223]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.18
@@ -344,20 +334,53 @@ theme = ExtResource("5_btn_theme")
 theme_override_font_sizes/font_size = 14
 text = "Seleção de Níveis"
 
-[node name="PopupCanvas" type="CanvasLayer" parent="."]
+[node name="BookButtonCanvas" type="CanvasLayer" parent="." unique_id=192504742]
+layer = 13
+
+[node name="BookButton" type="Button" parent="BookButtonCanvas" unique_id=896587954]
+process_mode = 3
+visible = false
+offset_left = 611.0
+offset_top = 45.0
+offset_right = 635.0
+offset_bottom = 77.0
+scale = Vector2(0.8, 0.8)
+mouse_default_cursor_shape = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_book_normal")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_book_pressed")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_book_hover")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_book_disabled")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_book_focus")
+icon = ExtResource("11_book_icon")
+
+[node name="SkipButtonCanvas" type="CanvasLayer" parent="." unique_id=1452779152]
+layer = 14
+
+[node name="SkipButton" type="Button" parent="SkipButtonCanvas" unique_id=685794928]
+offset_left = 496.0
+offset_top = 324.0
+offset_right = 632.0
+offset_bottom = 352.0
+focus_mode = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("5_btn_theme")
+theme_override_font_sizes/font_size = 13
+text = "Pular Tutorial"
+
+[node name="PopupCanvas" type="CanvasLayer" parent="." unique_id=1810769992]
 layer = 11
 
-[node name="MechanicHighlightCanvas" type="CanvasLayer" parent="."]
+[node name="MechanicHighlightCanvas" type="CanvasLayer" parent="." unique_id=1605647894]
 layer = 12
 
-[node name="MechanicHighlight" type="Panel" parent="MechanicHighlightCanvas"]
+[node name="MechanicHighlight" type="Panel" parent="MechanicHighlightCanvas" unique_id=1653888880]
 visible = false
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_mechanic_highlight")
 
-[connection signal="pressed" from="TutorialUI/TopButtonsContainer/SkipButton" to="." method="_on_skip_button_pressed"]
+[connection signal="pressed" from="TutorialUI/TopButtonsContainer/BackButton" to="." method="_on_back_button_pressed"]
 [connection signal="pressed" from="TutorialUI/TopButtonsContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
-[connection signal="pressed" from="TutorialUI/BackButton" to="." method="_on_back_button_pressed"]
-[connection signal="pressed" from="BookButtonCanvas/BookButton" to="." method="_on_book_button_pressed"]
 [connection signal="pressed" from="TutorialUI/VictoryOverlay/MainPanel/StartLevelButton" to="." method="_on_start_level_button_pressed"]
 [connection signal="pressed" from="TutorialUI/VictoryOverlay/MainPanel/BackToSelectionButton" to="." method="_on_back_to_selection_button_pressed"]
+[connection signal="pressed" from="BookButtonCanvas/BookButton" to="." method="_on_book_button_pressed"]
+[connection signal="pressed" from="SkipButtonCanvas/SkipButton" to="." method="_on_skip_button_pressed"]

@@ -13,11 +13,12 @@ const bookPopupScene: PackedScene = preload("res://Scenes/UI/Popups/BookPopup/Bo
 
 const SPIDER_SPAWN_POS := Vector2(320, 74)
 const SPIDER_STOP_Y: float = 200.0
+const STATIC_SPIDER_OFFSET: float = 72.0
 const SPIDER_LOOP_PAUSE_SECONDS: float = 0.8
 const PROJECTILE_LOOP_PAUSE_SECONDS: float = 1.5
 const INTRO_STEPS: Array[Dictionary] = [
 	{
-		"title": "Inimigos à vista",
+		"title": "Inimigos",
 		"text": "Inimigos aparecem em ondas e descem pela tela em direção à Mariposa. Se muitos chegarem perto, ela corre perigo!"
 	},
 	{
@@ -69,14 +70,15 @@ const STEPS_DATA: Array[Dictionary] = [
 @onready var badgeV: PanelContainer = $TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeV
 @onready var badgeX: PanelContainer = $TutorialUI/TopInstructionPanel/MarginContainer/VBoxContainer/HeaderHBox/BadgesHBox/BadgeX
 @onready var feedbackLabel: Label = $TutorialUI/FeedbackLabel
-@onready var skipButton: Button = $TutorialUI/TopButtonsContainer/SkipButton
+@onready var skipButton: Button = $SkipButtonCanvas/SkipButton
 @onready var continueButton: Button = $TutorialUI/TopButtonsContainer/ContinueButton
-@onready var backButton: Button = $TutorialUI/BackButton
+@onready var backButton: Button = $TutorialUI/TopButtonsContainer/BackButton
 @onready var victoryOverlay: Control = $TutorialUI/VictoryOverlay
 @onready var startLevelButton: Button = $TutorialUI/VictoryOverlay/MainPanel/StartLevelButton
 @onready var backToSelectionButton: Button = $TutorialUI/VictoryOverlay/MainPanel/BackToSelectionButton
 @onready var bookButton: Button = $BookButtonCanvas/BookButton
 @onready var mechanicHighlight: Panel = $MechanicHighlightCanvas/MechanicHighlight
+@onready var romanHintPanel: Control = $TutorialUI/RomanHintPanel
 
 var _spider: Enemy
 var _bookPopup: Node2D
@@ -105,11 +107,11 @@ func _ready() -> void:
 	_introAnimationTimer.one_shot = true
 	_introAnimationTimer.timeout.connect(_on_intro_animation_timer_timeout)
 	add_child(_introAnimationTimer)
-	skipButton.text = "Pular"
+	skipButton.text = "Pular Tutorial"
 	bookButton.hide()
 	mechanicHighlight.hide()
 	feedbackLabel.offset_left = 90.0
-	feedbackLabel.offset_right = 632.0
+	feedbackLabel.offset_right = 480.0
 	_showIntroStep()
 
 func _exit_tree() -> void:
@@ -125,7 +127,7 @@ func _physics_process(_delta: float) -> void:
 		var stopPositionY: float = (
 			SPIDER_STOP_Y
 			if _introStepIndex == 0
-			else SPIDER_SPAWN_POS.y + 38.0
+			else SPIDER_SPAWN_POS.y + STATIC_SPIDER_OFFSET
 		)
 		if _spider.global_position.y >= stopPositionY:
 			_spider.speed = 0.0
@@ -164,7 +166,7 @@ func _showIntroStep() -> void:
 	]
 	instructionLabel.text = INTRO_STEPS[_introStepIndex]["text"]
 	feedbackLabel.modulate = Color(1, 0.95, 0.65, 1)
-	feedbackLabel.text = "Leia esta etapa e pressione Continuar."
+	feedbackLabel.text = ""
 	continueButton.visible = true
 	backButton.visible = _introStepIndex > 0
 	skipButton.visible = true
@@ -177,8 +179,7 @@ func _showIntroStep() -> void:
 	tutorialDrawingDemo.layer = 2
 	tutorialDrawingDemo.stopAll()
 	_introAnimationTimer.stop()
-	var romanHintPanel := tutorialDrawingDemo.get_node("RomanHintPanel") as Control
-	romanHintPanel.visible = _introStepIndex == 3 or _introStepIndex == 4
+	romanHintPanel.visible = _introStepIndex == 2
 
 	match _introStepIndex:
 		0:
@@ -190,6 +191,7 @@ func _showIntroStep() -> void:
 			_showHealthHighlight()
 		2:
 			_spawnTutorialSpider("V", 5)
+			_spider.call("stopAnimationLoopAfterCurrent")
 			_setTutorialEquationVisible(true)
 		3:
 			tutorialDrawingDemo.playDemo(false, 5)
@@ -274,14 +276,20 @@ func _showHealthHighlight() -> void:
 
 func _spawnProjectileExampleSpider() -> void:
 	_spawnTutorialSpider("V", 5)
-	_spider.global_position = Vector2(SPIDER_SPAWN_POS.x, SPIDER_SPAWN_POS.y + 38.0)
+	_spider.global_position = Vector2(
+		SPIDER_SPAWN_POS.x,
+		SPIDER_SPAWN_POS.y + STATIC_SPIDER_OFFSET
+	)
 	_spider.speed = 0.0
 	_spiderPaused = true
 	var spiderWeb := _spider.get_node_or_null("SpiderWeb")
 	if spiderWeb != null and spiderWeb.has_method("restore_start_position"):
 		spiderWeb.call(
 			"restore_start_position",
-			Vector2(SPIDER_SPAWN_POS.x, SPIDER_SPAWN_POS.y + 24.0)
+			Vector2(
+				SPIDER_SPAWN_POS.x,
+				SPIDER_SPAWN_POS.y + STATIC_SPIDER_OFFSET - 14.0
+			)
 		)
 	_setTutorialEquationVisible(true)
 
@@ -351,13 +359,12 @@ func _beginPractice() -> void:
 	bookButton.hide()
 	backButton.hide()
 	feedbackLabel.offset_left = 0.0
-	feedbackLabel.offset_right = 640.0
-	var romanHintPanel := tutorialDrawingDemo.get_node("RomanHintPanel") as Control
+	feedbackLabel.offset_right = 480.0
 	romanHintPanel.hide()
 	_createEquationCanvas()
 	_configureImageRecognition()
 	continueButton.hide()
-	skipButton.text = "Pular"
+	skipButton.text = "Pular Tutorial"
 	badges.show()
 	_currentStepIndex = 0
 	_startCurrentStep()
@@ -433,6 +440,8 @@ func _spawnTutorialSpider(romanStr: String, targetValue: int) -> void:
 	_spider.position = SPIDER_SPAWN_POS
 	spiderContainer.add_child(_spider)
 	_spider.speed = 38.0
+	if _introStepIndex > 2 or _practiceStarted:
+		_spider.call("stopAnimations")
 
 	var spiderWeb := _spider.get_node_or_null("SpiderWeb")
 	if spiderWeb != null and spiderWeb.has_method("restore_start_position"):
@@ -559,6 +568,7 @@ func _fireProjectileAndAdvance() -> void:
 		_tutorialFinished = true
 		_updateBadgesUI()
 		skipButton.disabled = true
+		skipButton.hide()
 		continueButton.hide()
 		victoryOverlay.visible = true
 		victoryOverlay.modulate.a = 0.0
