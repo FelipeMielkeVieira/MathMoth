@@ -9,6 +9,9 @@ extends Node2D
 const package02Roll = preload("res://Assets/Sprites/Background/Background02/Roll.png")
 const package02Base = preload("res://Assets/Sprites/Background/Background02/Base.png")
 const package02Top = preload("res://Assets/Sprites/Background/Background02/Top.png")
+const package03Roll = preload("res://Assets/Sprites/Background/Background03/Roll.png")
+const package03Base = preload("res://Assets/Sprites/Background/Background03/Base.png")
+const package03Top = preload("res://Assets/Sprites/Background/Background03/Top.png")
 const LAMP_SCENE: PackedScene = preload("res://Scenes/Levels/Lamp/Lamp.tscn")
 const MIN_WINDOW_INTERVAL: float = 25.0
 const MAX_WINDOW_INTERVAL: float = 40.0
@@ -54,6 +57,10 @@ func _loadBackgroundSprites() -> void:
 		backgroundRoll.texture = package02Roll
 		backgroundFloor.texture = package02Base
 		backgroundCeiling.texture = package02Top
+	if _packageNumber == 3:
+		backgroundRoll.texture = package03Roll
+		backgroundFloor.texture = package03Base
+		backgroundCeiling.texture = package03Top
 
 func startLevel() -> void:
 	levelStarted = true

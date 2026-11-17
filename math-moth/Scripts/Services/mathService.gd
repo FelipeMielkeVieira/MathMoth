@@ -314,13 +314,13 @@ func _generateMultDivQuestion(config: Dictionary) -> Equation:
 		var maxFactorA := maxi(3, int(sqrt(effectiveMax)) + 2)
 		for _attempt in range(30):
 			var a := randi_range(2, maxFactorA)
-			var maxB := maxi(2, int(effectiveMax / a))
+			var maxB := maxi(2, floori(float(effectiveMax) / float(a)))
 			var minB := maxi(2, int(ceil(float(numComeco) / float(a))))
 			if minB <= maxB:
-				var b := randi_range(minB, maxB)
-				var ans := a * b
+				var factorB := randi_range(minB, maxB)
+				var ans := a * factorB
 				if ans >= numComeco and ans <= effectiveMax and not numsExcluir.has(ans):
-					return Equation.new("%d × %d" % [a, b], ans, 2, dificuldade)
+					return Equation.new("%d × %d" % [a, factorB], ans, 2, dificuldade)
 
 		# Fallback seguro para divisão se só houver primos
 		if operadores.has("/"):
@@ -329,9 +329,9 @@ func _generateMultDivQuestion(config: Dictionary) -> Equation:
 			return Equation.new("%d ÷ %d" % [ans * div, div], ans, 2, dificuldade)
 		else:
 			var a := 2
-			var b := maxi(2, int(numComeco / 2))
-			var ans := a * b
-			return Equation.new("%d × %d" % [a, b], ans, 2, dificuldade)
+			var fallbackFactorB := maxi(2, floori(float(numComeco) / 2.0))
+			var ans := a * fallbackFactorB
+			return Equation.new("%d × %d" % [a, fallbackFactorB], ans, 2, dificuldade)
 
 	# GERAÇÃO DE DIVISÃO (A ÷ B = ans): Estritamente 1 operador e 2 números (B >= 2)
 	else:
@@ -345,9 +345,9 @@ func _generateMultDivQuestion(config: Dictionary) -> Equation:
 		elif dificuldade >= 4:
 			maxDiv = 15
 
-		var b := randi_range(minDiv, maxDiv)
-		var a := ans * b
-		return Equation.new("%d ÷ %d" % [a, b], ans, 2, dificuldade)
+		var divisor := randi_range(minDiv, maxDiv)
+		var dividend := ans * divisor
+		return Equation.new("%d ÷ %d" % [dividend, divisor], ans, 2, dificuldade)
 
 func _getDivisors(val: int) -> Array[int]:
 	var res: Array[int] = []
@@ -360,7 +360,7 @@ func _findFactorPair(n: int) -> Array[int]:
 	var pairs: Array = []
 	for i in range(2, int(sqrt(n)) + 1):
 		if n % i == 0:
-			pairs.append([i, int(n / i)])
+			pairs.append([i, floori(float(n) / float(i))])
 	if pairs.is_empty():
 		return [n, 1]
 	var chosen: Array = pairs.pick_random()
@@ -395,14 +395,14 @@ func _generatePercentageQuestion(config: Dictionary) -> Equation:
 	for _i in range(35):
 		var p: int = percentPool.pick_random()
 		var g := _gcd(p, 100)
-		var step := int(100 / g)
+		var step := floori(100.0 / float(g))
 
 		# V must be a multiple of step so (P * V) % 100 == 0
 		var minK := 1
-		var maxK := maxi(2, int(effectiveMax * 100 / (p * step)))
+		var maxK := maxi(2, floori(float(effectiveMax * 100) / float(p * step)))
 		var k := randi_range(minK, maxK)
 		var v := k * step
-		var ans := int((p * v) / 100)
+		var ans := floori(float(p * v) / 100.0)
 
 		if ans >= numComeco and ans <= effectiveMax and not numsExcluir.has(ans):
 			var text := "%d%% de %d" % [p, v]
@@ -494,49 +494,49 @@ func _generateLinearFunctionQuestion(config: Dictionary) -> Equation:
 		var type := randi_range(1, 3)
 		if type == 1:
 			var a := randi_range(1, 9)
-			var c := x + a
-			return Equation.new("x + %d = %d" % [a, c], x, 5, dificuldade)
+			var additionResult := x + a
+			return Equation.new("x + %d = %d" % [a, additionResult], x, 5, dificuldade)
 		elif type == 2 and x > 1:
 			var a := randi_range(1, x - 1)
-			var c := x - a
-			return Equation.new("x - %d = %d" % [a, c], x, 5, dificuldade)
+			var subtractionResult := x - a
+			return Equation.new("x - %d = %d" % [a, subtractionResult], x, 5, dificuldade)
 		else:
 			var a := randi_range(2, 5)
-			var c := a * x
-			return Equation.new("%dx = %d" % [a, c], x, 5, dificuldade)
+			var multiplicationResult := a * x
+			return Equation.new("%dx = %d" % [a, multiplicationResult], x, 5, dificuldade)
 
 	# Difficulty 2: 2-step equations (ax + b = c, ax - b = c)
 	if dificuldade == 2:
 		var a := randi_range(2, 4)
 		var maxB := maxi(1, a * x - 1)
-		var b := randi_range(1, mini(10, maxB))
+		var termB := randi_range(1, mini(10, maxB))
 		if randf() < 0.5:
-			var c := a * x + b
-			return Equation.new("%dx + %d = %d" % [a, b, c], x, 5, dificuldade)
+			var additionResult := a * x + termB
+			return Equation.new("%dx + %d = %d" % [a, termB, additionResult], x, 5, dificuldade)
 		else:
-			var c := a * x - b
-			if c > 0:
-				return Equation.new("%dx - %d = %d" % [a, b, c], x, 5, dificuldade)
+			var subtractionResult := a * x - termB
+			if subtractionResult > 0:
+				return Equation.new("%dx - %d = %d" % [a, termB, subtractionResult], x, 5, dificuldade)
 			else:
-				var cPos := a * x + b
-				return Equation.new("%dx + %d = %d" % [a, b, cPos], x, 5, dificuldade)
+				var positiveResult := a * x + termB
+				return Equation.new("%dx + %d = %d" % [a, termB, positiveResult], x, 5, dificuldade)
 
 	# Difficulty 3: Larger coefficients and terms
 	if dificuldade == 3:
 		var a := randi_range(3, 8)
 		if randf() < 0.4:
 			# b + ax = c
-			var b := randi_range(2, 15)
-			var c := b + a * x
-			return Equation.new("%d + %dx = %d" % [b, a, c], x, 5, dificuldade)
+			var leadingTerm := randi_range(2, 15)
+			var leadingEquationResult := leadingTerm + a * x
+			return Equation.new("%d + %dx = %d" % [leadingTerm, a, leadingEquationResult], x, 5, dificuldade)
 		elif randf() < 0.7 and a * x > 2:
 			# ax - b = c where b < a*x so c > 0
-			var b := randi_range(1, a * x - 1)
-			var c := a * x - b
-			return Equation.new("%dx - %d = %d" % [a, b, c], x, 5, dificuldade)
-		var b := randi_range(2, 15)
-		var c := a * x + b
-		return Equation.new("%dx + %d = %d" % [a, b, c], x, 5, dificuldade)
+			var subtrahend := randi_range(1, a * x - 1)
+			var subtractionEquationResult := a * x - subtrahend
+			return Equation.new("%dx - %d = %d" % [a, subtrahend, subtractionEquationResult], x, 5, dificuldade)
+		var constantTerm := randi_range(2, 15)
+		var additionEquationResult := a * x + constantTerm
+		return Equation.new("%dx + %d = %d" % [a, constantTerm, additionEquationResult], x, 5, dificuldade)
 
 	# Difficulty 4+: Both sides or parentheses (ax + b = cx + d, a(x + b) = c)
 	if randf() < 0.5:
@@ -579,8 +579,8 @@ func _getFallbackEquation(content: int, difficulty: int, maxLimit: int = 50) -> 
 			var ans := mini(10, maxLimit)
 			return Equation.new("50%% de %d" % (ans * 2), ans, 3, difficulty)
 		4:
-			var ans := mini(8, maxLimit)
-			return Equation.new("2^3", 8 if maxLimit >= 8 else 4, 4, difficulty)
+			var ans := 8 if maxLimit >= 8 else 4
+			return Equation.new("2^3", ans, 4, difficulty)
 		5:
 			var ans := mini(4, maxLimit)
 			return Equation.new("x + 1 = %d" % (ans + 1), ans, 5, difficulty)

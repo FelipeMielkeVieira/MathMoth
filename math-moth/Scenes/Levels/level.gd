@@ -40,6 +40,8 @@ const projectileScene: PackedScene = preload("res://Scenes/Characters/Moth/Proje
 
 const START_TIMER_DURATION: float = 3.0
 const PAINTER_CANVAS_ENEMY_SPEED_MULTIPLIER: float = 0.4
+const MOTH_DEFEAT_Z_INDEX: int = 5
+const ENEMY_EQUATION_GROUP: StringName = &"EnemyEquationComponents"
 
 ## True while the normal gameplay is running
 var levelStarted: bool = false
@@ -98,6 +100,7 @@ func _ready() -> void:
 	## Connects the signal emitted when the level is completed
 	enemySpawnManager.finishLevelSignal.connect(_levelCompleted)
 	enemySpawnManager.preparationCompleted.connect(_onEnemySpawnerPrepared)
+	enemySpawnManager.preparationFailed.connect(_onEnemySpawnerPreparationFailed)
 	
 	## Connects the Moth's damage signal to the Health component
 	moth.takeDamage.connect(health.takeDamage)
@@ -144,6 +147,12 @@ func _startLevelTimeout() -> void:
 func _onEnemySpawnerPrepared() -> void:
 	_enemySpawnerPrepared = true
 	_tryStartLevel()
+
+func _onEnemySpawnerPreparationFailed(errorMessage: String) -> void:
+	levelStarted = false
+	enemySpawnManager.stopLevelActivity()
+	push_error("Could not prepare level %d: %s" % [levelNumber, errorMessage])
+	goToLevelSelection.emit()
 
 func _tryStartLevel() -> void:
 	if not _startTimerFinished or not _enemySpawnerPrepared:
@@ -333,6 +342,7 @@ func _levelDefeat() -> void:
 	if _endingAnimationStarted:
 		return
 	_endingAnimationStarted = true
+	moth.z_index = MOTH_DEFEAT_Z_INDEX
 	levelStarted = false
 	enemySpawnManager.stopLevelActivity()
 	backgroundCanvas.stopLevel()
@@ -383,12 +393,14 @@ func _togglePopup(popupName: String):
 		if popupName == "Pause":
 			pauseButtonCanvas.layer = 0
 		if wasPausePopup:
+			_setEnemyEquationsVisible(true)
 			_restoreEquationCanvasFocus()
 		return
 	
 	var popup: Node2D
 	if popupName == "Pause": 
 		popup = pausePopup.instantiate()
+		popup.call("setPackageNumber", levelInfo.packageNumber)
 		popup.continueGame.connect(_pauseMenuContinueGame)
 		popup.goToOptions.connect(_goToOptions)
 		popup.goToMainMenu.connect(_onPauseMenuGoToMainMenu)
@@ -410,9 +422,14 @@ func _togglePopup(popupName: String):
 	_currentOpenedPopup = popup
 	_currentOpenedPopupName = popupName
 	if popupName == "Pause":
+		_setEnemyEquationsVisible(false)
 		pauseButtonCanvas.layer = popupCanvas.layer + 1
 	
 	get_tree().paused = true
+
+func _setEnemyEquationsVisible(shouldBeVisible: bool) -> void:
+	for equationComponent in get_tree().get_nodes_in_group(ENEMY_EQUATION_GROUP):
+		equationComponent.visible = shouldBeVisible
 
 ## PauseMenu signal to continue the current level
 func _pauseMenuContinueGame() -> void:
