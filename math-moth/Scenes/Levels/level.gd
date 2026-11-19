@@ -65,6 +65,7 @@ signal goToLevelSelection
 signal goToOptions
 signal restartLevelRequested(levelNumber: int)
 signal nextLevelRequested(levelNumber: int)
+signal _bookPopupClosed
 
 ## Sets parameters before starting the Level
 func setup(parameters: Dictionary) -> void:
@@ -109,6 +110,8 @@ func _ready() -> void:
 	
 	_configureImageRecongition()
 	enemySpawnManager.startup()
+	if _shouldShowPackageIntro():
+		await _showPackageIntro()
 	levelStartAnimation.play(START_TIMER_DURATION)
 	## Timer to start the level after the countdown
 	get_tree().create_timer(START_TIMER_DURATION, false).timeout.connect(_startLevelTimeout)
@@ -557,6 +560,27 @@ func _on_pause_button_pressed() -> void:
 
 #region Book Handling
 
+func _shouldShowPackageIntro() -> bool:
+	if not LevelService.isFirstLevelInPackage(levelNumber):
+		return false
+
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	return (
+		levelSave != null
+		and not levelSave.introducedPackageNumbers.has(levelInfo.packageNumber)
+	)
+
+func _showPackageIntro() -> void:
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	if levelSave == null:
+		return
+
+	levelSave.introducedPackageNumbers.append(levelInfo.packageNumber)
+	GameManager.setLevelInfo(levelSave)
+
+	_openBookPopup()
+	await _bookPopupClosed
+
 func _on_book_button_pressed() -> void:
 	if is_instance_valid(_bookPopup):
 		_closeBookPopup()
@@ -565,6 +589,8 @@ func _on_book_button_pressed() -> void:
 
 func _openBookPopup() -> void:
 	_bookPopup = bookPopup.instantiate()
+	_bookPopup.position = Vector2(0.0, -8.0)
+	_bookPopup.modulate.a = 0.0
 
 	_bookPopup.call("setPackageNumber", levelInfo.packageNumber)
 	_bookPopup.exit.connect(_closeBookPopup)
@@ -572,6 +598,14 @@ func _openBookPopup() -> void:
 	bookButtonCanvas.layer = popupCanvas.layer + 1
 
 	get_tree().paused = true
+	var openTween: Tween = _bookPopup.create_tween()
+	openTween.tween_property(
+		_bookPopup,
+		"position",
+		Vector2.ZERO,
+		0.24
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	openTween.parallel().tween_property(_bookPopup, "modulate:a", 1.0, 0.2)
 
 func _closeBookPopup() -> void:
 	get_tree().paused = false
@@ -579,6 +613,7 @@ func _closeBookPopup() -> void:
 		_bookPopup.queue_free()
 	_bookPopup = null
 	bookButtonCanvas.layer = 0
+	_bookPopupClosed.emit()
 
 	_restoreEquationCanvasFocus()
 

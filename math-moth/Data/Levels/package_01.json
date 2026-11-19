@@ -14,11 +14,51 @@
       "operators": ["+", "-"],
       "chanceUseOperators": 0
     },
+
+
+    {
+      "stage": 2,
+      "levelNumber": 2,
+      "content": 1,
+      "difficulty": 1,
+      "startNumber": 1,
+      "endNumber": 15,
+      "maxAnswer": 10,
+      "excludedNumbers": [4, 9, 14],
+      "operators": ["+", "-"],
+      "chanceUseOperators": 0
+    },
     {
       "stage": 2,
       "levelNumber": 2,
       "content": 1,
       "difficulty": 2,
+      "startNumber": 1,
+      "endNumber": 30,
+      "maxAnswer": 30,
+      "excludedNumbers": [19, 24, 29],
+      "operators": ["+", "-"],
+      "chanceUseOperators": 0
+    },
+
+
+    {
+      "stage": 3,
+      "levelNumber": 3,
+      "difficulty": 1,
+      "content": 1,
+      "startNumber": 1,
+      "endNumber": 15,
+      "maxAnswer": 10,
+      "excludedNumbers": [4, 9, 14],
+      "operators": ["+", "-"],
+      "chanceUseOperators": 0
+    },
+    {
+      "stage": 3,
+      "levelNumber": 3,
+      "difficulty": 2,
+      "content": 1,
       "startNumber": 1,
       "endNumber": 30,
       "maxAnswer": 30,
@@ -38,17 +78,45 @@
       "operators": ["+", "-"],
       "chanceUseOperators": 0
     },
+
+
     {
       "stage": 4,
       "levelNumber": 4,
       "content": 1,
-      "difficulty": 4,
+      "difficulty": 2,
+      "startNumber": 1,
+      "endNumber": 50,
+      "maxAnswer": 50,
+      "excludedNumbers": [49],
+      "operators": ["+", "-"],
+      "chanceUseOperators": 30
+    },
+    {
+      "stage": 4,
+      "levelNumber": 4,
+      "content": 1,
+      "difficulty": 3,
       "startNumber": 20,
       "endNumber": 100,
       "maxAnswer": 100,
       "excludedNumbers": [],
       "operators": ["+", "-"],
-      "chanceUseOperators": 45
+      "chanceUseOperators": 0
+    },
+
+
+    {
+      "stage": 5,
+      "levelNumber": 5,
+      "content": 1,
+      "difficulty": 3,
+      "startNumber": 20,
+      "endNumber": 100,
+      "maxAnswer": 100,
+      "excludedNumbers": [],
+      "operators": ["+", "-"],
+      "chanceUseOperators": 0
     },
     {
       "stage": 5,
@@ -56,11 +124,11 @@
       "content": 1,
       "difficulty": 4,
       "startNumber": 50,
-      "endNumber": 1000,
-      "maxAnswer": 1000,
+      "endNumber": 200,
+      "maxAnswer": 200,
       "excludedNumbers": [],
       "operators": ["+", "-"],
-      "chanceUseOperators": 60
+      "chanceUseOperators": 0
     }
   ]
 }

@@ -8,10 +8,24 @@
       "content": 2,
       "difficulty": 1,
       "startNumber": 1,
-      "endNumber": 10,
-      "maxAnswer": 10,
+      "endNumber": 5,
+      "maxAnswer": 100,
+      "excludedNumbers": [8, 12, 16],
+      "operators": ["*"],
+      "chanceUseOperators": 100
+    },
+
+
+    {
+      "stage": 2,
+      "levelNumber": 7,
+      "content": 2,
+      "difficulty": 1,
+      "startNumber": 1,
+      "endNumber": 5,
+      "maxAnswer": 25,
       "excludedNumbers": [],
-      "operators": ["*", "/"],
+      "operators": ["*"],
       "chanceUseOperators": 100
     },
     {
@@ -20,9 +34,35 @@
       "content": 2,
       "difficulty": 2,
       "startNumber": 1,
-      "endNumber": 20,
-      "maxAnswer": 20,
-      "excludedNumbers": [9, 14, 4],
+      "endNumber": 10,
+      "maxAnswer": 60,
+      "excludedNumbers": [7, 14, 21, 28, 35, 42, 49, 56, 16, 24, 32, 40, 48, 18, 27, 36, 45, 54],
+      "operators": ["*"],
+      "chanceUseOperators": 100
+    },
+
+
+    {
+      "stage": 3,
+      "levelNumber": 8,
+      "content": 2,
+      "difficulty": 1,
+      "startNumber": 1,
+      "endNumber": 5,
+      "maxAnswer": 50,
+      "excludedNumbers": [],
+      "operators": ["*", "/"],
+      "chanceUseOperators": 100
+    },
+    {
+      "stage": 3,
+      "levelNumber": 8,
+      "content": 2,
+      "difficulty": 2,
+      "startNumber": 2,
+      "endNumber": 10,
+      "maxAnswer": 50,
+      "excludedNumbers": [],
       "operators": ["*", "/"],
       "chanceUseOperators": 100
     },
@@ -31,9 +71,36 @@
       "levelNumber": 8,
       "content": 2,
       "difficulty": 3,
-      "startNumber": 10,
+      "startNumber": 2,
+      "endNumber": 10,
+      "maxAnswer": 60,
+      "excludedNumbers": [],
+      "operators": ["*", "/"],
+      "chanceUseOperators": 100
+    },
+
+
+    {
+      "stage": 4,
+      "levelNumber": 9,
+      "content": 2,
+      "difficulty": 1,
+      "startNumber": 2,
       "endNumber": 50,
       "maxAnswer": 50,
+      "excludedNumbers": [],
+      "operators": ["*", "/"],
+      "chanceUseOperators": 100,
+      "chainedOperationChance": 20
+    },
+    {
+      "stage": 4,
+      "levelNumber": 9,
+      "content": 2,
+      "difficulty": 2,
+      "startNumber": 2,
+      "endNumber": 50,
+      "maxAnswer": 100,
       "excludedNumbers": [],
       "operators": ["*", "/"],
       "chanceUseOperators": 100
@@ -43,9 +110,24 @@
       "levelNumber": 9,
       "content": 2,
       "difficulty": 3,
-      "startNumber": 10,
-      "endNumber": 80,
-      "maxAnswer": 80,
+      "startNumber": 2,
+      "endNumber": 100,
+      "maxAnswer": 100,
+      "excludedNumbers": [],
+      "operators": ["*", "/"],
+      "chanceUseOperators": 100,
+      "chainedOperationChance": 20
+    },
+
+
+    {
+      "stage": 5,
+      "levelNumber": 10,
+      "content": 2,
+      "difficulty": 2,
+      "startNumber": 2,
+      "endNumber": 50,
+      "maxAnswer": 100,
       "excludedNumbers": [],
       "operators": ["*", "/"],
       "chanceUseOperators": 100
@@ -54,13 +136,27 @@
       "stage": 5,
       "levelNumber": 10,
       "content": 2,
+      "difficulty": 3,
+      "startNumber": 2,
+      "endNumber": 100,
+      "maxAnswer": 100,
+      "excludedNumbers": [],
+      "operators": ["*", "/"],
+      "chanceUseOperators": 100,
+      "chainedOperationChance": 50
+    },
+    {
+      "stage": 5,
+      "levelNumber": 10,
+      "content": 2,
       "difficulty": 4,
-      "startNumber": 20,
-      "endNumber": 120,
+      "startNumber": 2,
+      "endNumber": 100,
       "maxAnswer": 120,
       "excludedNumbers": [],
       "operators": ["*", "/"],
-      "chanceUseOperators": 100
+      "chanceUseOperators": 100,
+      "chainedOperationChance": 30
     }
   ]
 }

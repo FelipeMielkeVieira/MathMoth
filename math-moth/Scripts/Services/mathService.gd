@@ -91,8 +91,12 @@ func _loadPackageFile(filePath: String) -> void:
 
 func _registerLevelConfig(raw: Dictionary, defaultPackage: int, defaultContent: int) -> void:
 	var stageVal: int = int(raw.get("stage", raw.get("fase", 1)))
+	# startNumber/endNumber bound equation operands; maxNumber (or legacy maxAnswer) bounds results.
 	var endNumVal: int = int(raw.get("endNumber", raw.get("numFim", 10)))
-	var maxAnsVal: int = int(raw.get("maxAnswer", raw.get("maxResult", raw.get("limiteResposta", endNumVal))))
+	var maxAnsVal: int = int(raw.get(
+		"maxNumber",
+		raw.get("maxAnswer", raw.get("maxResult", raw.get("limiteResposta", endNumVal)))
+	))
 	if maxAnsVal <= 0:
 		maxAnsVal = endNumVal
 
@@ -107,6 +111,7 @@ func _registerLevelConfig(raw: Dictionary, defaultPackage: int, defaultContent: 
 		"maxAnswer": maxAnsVal,
 		"numsExcluir": [],
 		"operadores": [],
+		"chainedOperationChance": clampi(int(raw.get("chainedOperationChance", 0)), 0, 100),
 		"chanceUsarOperadores": int(raw.get("chanceUseOperators", raw.get("operatorChance", raw.get("chanceUsarOperadores", 0))))
 	}
 
@@ -157,7 +162,11 @@ func returnRandomQuestion(content: int, difficulty: Array = [], levelNumber: int
 				break
 
 	if equation == null or equation.answer < 0 or equation.answer > maxLimit:
-		equation = _getFallbackEquation(content, matchedConfig.get("dificuldade", 1), maxLimit)
+		push_error(
+			"MathService: Could not generate a valid equation for content %d, level %d, within max answer %d."
+			% [content, targetLevel, maxLimit]
+		)
+		return null
 
 	_recordRecentQuestion(equation.text)
 	return equation
@@ -247,13 +256,11 @@ func _toRoman(n: int) -> String:
 	return result
 
 func _generateRomanQuestion(config: Dictionary) -> Equation:
-	var numComeco: int = maxi(1, config.get("numComeco", 1))
-	var numFim: int = config.get("numFim", 20)
-	var maxAnswer: int = config.get("maxAnswer", numFim)
-	var effectiveMax: int = mini(numFim, maxAnswer)
-	if effectiveMax < numComeco:
-		effectiveMax = maxAnswer
-
+	var minOperand: int = maxi(1, config.get("numComeco", 1))
+	var maxOperand: int = config.get("numFim", 20)
+	if minOperand > maxOperand:
+		return null
+	var maxAnswer: int = maxi(1, config.get("maxAnswer", maxOperand))
 	var numsExcluir: Array = config.get("numsExcluir", [])
 	var operadores: Array = config.get("operadores", ["+", "-"])
 	var chanceUsarOperadores: int = config.get("chanceUsarOperadores", 0)
@@ -262,37 +269,42 @@ func _generateRomanQuestion(config: Dictionary) -> Equation:
 	var useOperator: bool = (not operadores.is_empty()) and (randi_range(1, 100) <= chanceUsarOperadores)
 
 	if not useOperator:
-		var answer := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
+		var standaloneMax: int = mini(maxOperand, maxAnswer)
+		if standaloneMax < minOperand:
+			return null
+		var answer := _pickRandomNumber(minOperand, standaloneMax, numsExcluir)
 		return Equation.new(_toRoman(answer), answer, 1, dificuldade)
 
-	var op: String = str(operadores.pick_random())
-	if op == "+":
-		var minAns := maxi(2, numComeco)
-		var answer := _pickRandomNumber(minAns, effectiveMax, numsExcluir)
-		var a := randi_range(1, answer - 1)
-		var b := answer - a
-		var text := "%s + %s" % [_toRoman(a), _toRoman(b)]
+	for _attempt in range(60):
+		var op: String = str(operadores.pick_random())
+		if op not in ["+", "-"]:
+			continue
+
+		var a: int = randi_range(minOperand, maxOperand)
+		var b: int = randi_range(minOperand, maxOperand)
+		var answer: int = a + b if op == "+" else a - b
+		if answer < 1 or answer > maxAnswer or numsExcluir.has(answer):
+			continue
+
+		var text: String = "%s %s %s" % [
+			_toRoman(a),
+			op,
+			_toRoman(b)
+		]
 		return Equation.new(text, answer, 1, dificuldade)
-	else:
-		var answer := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
-		var maxB := maxi(1, mini(10, int(effectiveMax * 0.3)))
-		var b := randi_range(1, maxB)
-		var a := answer + b
-		var text := "%s - %s" % [_toRoman(a), _toRoman(b)]
-		return Equation.new(text, answer, 1, dificuldade)
+
+	return null
 
 # ==============================================================================
 # 2. MULTIPLICAÇÃO E DIVISÃO (CONTEÚDO 2)
 # ==============================================================================
 
 func _generateMultDivQuestion(config: Dictionary) -> Equation:
-	var numComeco: int = maxi(1, config.get("numComeco", 1))
-	var numFim: int = config.get("numFim", 20)
-	var maxAnswer: int = config.get("maxAnswer", numFim)
-	var effectiveMax: int = mini(numFim, maxAnswer)
-	if effectiveMax < numComeco:
-		effectiveMax = maxAnswer
-
+	var minOperand: int = maxi(2, config.get("numComeco", 1))
+	var maxOperand: int = config.get("numFim", 20)
+	if minOperand > maxOperand:
+		return null
+	var maxAnswer: int = maxi(1, config.get("maxAnswer", maxOperand))
 	var numsExcluir: Array = config.get("numsExcluir", [])
 	var operadores: Array = config.get("operadores", ["*", "/"])
 	var dificuldade: int = config.get("dificuldade", 1)
@@ -300,84 +312,119 @@ func _generateMultDivQuestion(config: Dictionary) -> Equation:
 	if operadores.is_empty():
 		operadores = ["*", "/"]
 
-	var op: String = str(operadores.pick_random())
+	var chainedOperationChance: int = config.get("chainedOperationChance", 0)
+	if chainedOperationChance > 0 and randi_range(1, 100) <= chainedOperationChance:
+		var chainedEquation: Equation = _generateChainedMultDivQuestion(
+			operadores,
+			minOperand,
+			maxOperand,
+			maxAnswer,
+			numsExcluir,
+			dificuldade
+		)
+		if chainedEquation != null:
+			return chainedEquation
 
-	# GERAÇÃO DE MULTIPLICAÇÃO (A × B = ans): Estritamente 1 operador e 2 números (A >= 2, B >= 2)
-	if op == "*":
-		for _attempt in range(30):
-			var ans := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
-			var factors := _findFactorPair(ans)
-			if factors[0] >= 2 and factors[1] >= 2:
-				return Equation.new("%d × %d" % [factors[0], factors[1]], ans, 2, dificuldade)
+	for _attempt in range(100):
+		var op: String = str(operadores.pick_random())
+		var firstOperand: int = randi_range(minOperand, maxOperand)
+		var secondOperand: int = randi_range(minOperand, maxOperand)
+		var answer: int
+		var symbol: String
 
-		# Sorteio direto de fatores para evitar falhas com números primos
-		var maxFactorA := maxi(3, int(sqrt(effectiveMax)) + 2)
-		for _attempt in range(30):
-			var a := randi_range(2, maxFactorA)
-			var maxB := maxi(2, floori(float(effectiveMax) / float(a)))
-			var minB := maxi(2, int(ceil(float(numComeco) / float(a))))
-			if minB <= maxB:
-				var factorB := randi_range(minB, maxB)
-				var ans := a * factorB
-				if ans >= numComeco and ans <= effectiveMax and not numsExcluir.has(ans):
-					return Equation.new("%d × %d" % [a, factorB], ans, 2, dificuldade)
-
-		# Fallback seguro para divisão se só houver primos
-		if operadores.has("/"):
-			var ans := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
-			var div := randi_range(2, 6)
-			return Equation.new("%d ÷ %d" % [ans * div, div], ans, 2, dificuldade)
+		if op == "*":
+			answer = firstOperand * secondOperand
+			symbol = "×"
+		elif op == "/":
+			if firstOperand % secondOperand != 0:
+				continue
+			answer = floori(float(firstOperand) / float(secondOperand))
+			symbol = "÷"
 		else:
-			var a := 2
-			var fallbackFactorB := maxi(2, floori(float(numComeco) / 2.0))
-			var ans := a * fallbackFactorB
-			return Equation.new("%d × %d" % [a, fallbackFactorB], ans, 2, dificuldade)
+			continue
 
-	# GERAÇÃO DE DIVISÃO (A ÷ B = ans): Estritamente 1 operador e 2 números (B >= 2)
-	else:
-		var ans := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
-		var minDiv := 2
-		var maxDiv := 6
-		if dificuldade == 2:
-			maxDiv = 9
-		elif dificuldade == 3:
-			maxDiv = 12
-		elif dificuldade >= 4:
-			maxDiv = 15
+		if answer < 1 or answer > maxAnswer or numsExcluir.has(answer):
+			continue
+		return Equation.new(
+			"%d %s %d" % [firstOperand, symbol, secondOperand],
+			answer,
+			2,
+			dificuldade
+		)
 
-		var divisor := randi_range(minDiv, maxDiv)
-		var dividend := ans * divisor
-		return Equation.new("%d ÷ %d" % [dividend, divisor], ans, 2, dificuldade)
+	return null
 
-func _getDivisors(val: int) -> Array[int]:
-	var res: Array[int] = []
-	for d in range(2, mini(12, val + 1)):
-		if val % d == 0:
-			res.append(d)
-	return res
+func _generateChainedMultDivQuestion(
+	operadores: Array,
+	minOperand: int,
+	maxOperand: int,
+	maxAnswer: int,
+	numsExcluir: Array,
+	dificuldade: int
+) -> Equation:
+	var validOperators: Array[String] = []
+	for operator in operadores:
+		var operatorText: String = str(operator)
+		if operatorText in ["*", "/"]:
+			validOperators.append(operatorText)
 
-func _findFactorPair(n: int) -> Array[int]:
-	var pairs: Array = []
-	for i in range(2, int(sqrt(n)) + 1):
-		if n % i == 0:
-			pairs.append([i, floori(float(n) / float(i))])
-	if pairs.is_empty():
-		return [n, 1]
-	var chosen: Array = pairs.pick_random()
-	return [int(chosen[0]), int(chosen[1])]
+	if validOperators.is_empty():
+		return null
+
+	var factorMin: int = maxi(2, minOperand)
+	var factorMax: int = mini(maxOperand, maxi(12, factorMin))
+	if factorMin > factorMax:
+		return null
+
+	for _attempt in range(60):
+		var answer: int = randi_range(1, maxAnswer)
+		var firstOperator: String = validOperators.pick_random()
+		var secondOperator: String = validOperators.pick_random()
+		var secondNumber: int = randi_range(factorMin, factorMax)
+		var thirdNumber: int = randi_range(factorMin, factorMax)
+		var intermediate: int
+
+		if secondOperator == "*":
+			if answer % thirdNumber != 0:
+				continue
+			intermediate = floori(float(answer) / float(thirdNumber))
+		else:
+			intermediate = answer * thirdNumber
+
+		var firstNumber: int
+		if firstOperator == "*":
+			if intermediate % secondNumber != 0:
+				continue
+			firstNumber = floori(float(intermediate) / float(secondNumber))
+		else:
+			firstNumber = intermediate * secondNumber
+
+		if firstNumber < minOperand or firstNumber > maxOperand or numsExcluir.has(answer):
+			continue
+
+		var firstSymbol: String = "×" if firstOperator == "*" else "÷"
+		var secondSymbol: String = "×" if secondOperator == "*" else "÷"
+		var equationText: String = "%d %s %d %s %d" % [
+			firstNumber,
+			firstSymbol,
+			secondNumber,
+			secondSymbol,
+			thirdNumber
+		]
+		return Equation.new(equationText, answer, 2, dificuldade)
+
+	return null
 
 # ==============================================================================
 # 3. PORCENTAGEM (CONTEÚDO 3)
 # ==============================================================================
 
 func _generatePercentageQuestion(config: Dictionary) -> Equation:
-	var numComeco: int = maxi(1, config.get("numComeco", 1))
-	var numFim: int = config.get("numFim", 30)
-	var maxAnswer: int = config.get("maxAnswer", numFim)
-	var effectiveMax: int = mini(numFim, maxAnswer)
-	if effectiveMax < numComeco:
-		effectiveMax = maxAnswer
-
+	var minOperand: int = maxi(1, config.get("numComeco", 1))
+	var maxOperand: int = config.get("numFim", 30)
+	if minOperand > maxOperand:
+		return null
+	var maxAnswer: int = maxi(1, config.get("maxAnswer", maxOperand))
 	var numsExcluir: Array = config.get("numsExcluir", [])
 	var dificuldade: int = config.get("dificuldade", 1)
 
@@ -392,46 +439,36 @@ func _generatePercentageQuestion(config: Dictionary) -> Equation:
 		_:
 			percentPool = [5, 12, 15, 16, 25, 35, 45, 60, 70, 75, 80, 90]
 
-	for _i in range(35):
-		var p: int = percentPool.pick_random()
-		var g := _gcd(p, 100)
-		var step := floori(100.0 / float(g))
+	var validPercentages: Array[int] = []
+	for percentage in percentPool:
+		if percentage >= minOperand and percentage <= maxOperand:
+			validPercentages.append(percentage)
+	if validPercentages.is_empty():
+		return null
 
-		# V must be a multiple of step so (P * V) % 100 == 0
-		var minK := 1
-		var maxK := maxi(2, floori(float(effectiveMax * 100) / float(p * step)))
-		var k := randi_range(minK, maxK)
-		var v := k * step
-		var ans := floori(float(p * v) / 100.0)
+	for _i in range(100):
+		var p: int = validPercentages.pick_random()
+		var v: int = randi_range(minOperand, maxOperand)
+		if (p * v) % 100 != 0:
+			continue
+		var ans: int = floori(float(p * v) / 100.0)
 
-		if ans >= numComeco and ans <= effectiveMax and not numsExcluir.has(ans):
+		if ans >= 1 and ans <= maxAnswer and not numsExcluir.has(ans):
 			var text := "%d%% de %d" % [p, v]
 			return Equation.new(text, ans, 3, dificuldade)
 
-	# Safe fallback
-	var safeAns := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
-	var safeV := safeAns * 2
-	return Equation.new("50%% de %d" % safeV, safeAns, 3, dificuldade)
-
-func _gcd(a: int, b: int) -> int:
-	while b != 0:
-		var temp := b
-		b = a % b
-		a = temp
-	return a
+	return null
 
 # ==============================================================================
 # 4. POTENCIAÇÃO E RAIZ QUADRADA (CONTEÚDO 4)
 # ==============================================================================
 
 func _generatePowerRootQuestion(config: Dictionary) -> Equation:
-	var numComeco: int = maxi(1, config.get("numComeco", 1))
-	var numFim: int = config.get("numFim", 30)
-	var maxAnswer: int = config.get("maxAnswer", numFim)
-	var effectiveMax: int = mini(numFim, maxAnswer)
-	if effectiveMax < numComeco:
-		effectiveMax = maxAnswer
-
+	var minOperand: int = maxi(1, config.get("numComeco", 1))
+	var maxOperand: int = config.get("numFim", 30)
+	if minOperand > maxOperand:
+		return null
+	var maxAnswer: int = maxi(1, config.get("maxAnswer", maxOperand))
 	var numsExcluir: Array = config.get("numsExcluir", [])
 	var operadores: Array = config.get("operadores", ["^"])
 	var dificuldade: int = config.get("dificuldade", 1)
@@ -441,116 +478,167 @@ func _generatePowerRootQuestion(config: Dictionary) -> Equation:
 
 	if chosenOp == "sqrt()":
 		for _i in range(30):
-			var maxRoot := mini(effectiveMax, 30)
-			var root := _pickRandomNumber(maxi(1, numComeco), maxRoot, numsExcluir)
-			var square := root * root
-			if root >= numComeco and root <= effectiveMax and not numsExcluir.has(root):
+			var root: int = randi_range(1, mini(maxAnswer, int(sqrt(maxOperand))))
+			var square: int = root * root
+			if square >= minOperand and square <= maxOperand and not numsExcluir.has(root):
 				return Equation.new("sqrt(%d)" % square, root, 4, dificuldade)
 
-	# Exponentiation (^)
-	for _i in range(35):
-		var base: int
-		var expVal: int
-		if dificuldade <= 1:
-			base = randi_range(2, mini(6, int(sqrt(effectiveMax)) + 1))
-			expVal = 2 if base >= 4 else randi_range(2, 3)
-		elif dificuldade == 2:
-			base = randi_range(2, mini(8, int(sqrt(effectiveMax)) + 1))
-			expVal = 2 if base >= 5 else randi_range(2, 3)
-		else:
-			base = randi_range(2, mini(10, int(sqrt(effectiveMax)) + 1))
-			expVal = randi_range(2, 4) if base <= 3 else 2
+	var baseLimit: int = 6 if dificuldade <= 1 else (8 if dificuldade == 2 else 10)
+	var exponentLimit: int = 3 if dificuldade <= 2 else 4
+	var minBase: int = maxi(2, minOperand)
+	var minExponent: int = maxi(2, minOperand)
+	var maxBase: int = mini(maxOperand, baseLimit)
+	var maxExponent: int = mini(maxOperand, exponentLimit)
 
-		var ans: int = int(pow(base, expVal))
-		if ans >= numComeco and ans <= effectiveMax and not numsExcluir.has(ans):
-			return Equation.new("%d^%d" % [base, expVal], ans, 4, dificuldade)
+	if minBase > maxBase or minExponent > maxExponent:
+		return null
 
-	# Safe fallback
-	var safeBase := 2
-	var safeExp := 2 if 4 <= effectiveMax else 1
-	var safeAns := int(pow(safeBase, safeExp))
-	return Equation.new("%d^%d" % [safeBase, safeExp], safeAns, 4, dificuldade)
+	for _i in range(100):
+		var base: int = randi_range(minBase, maxBase)
+		var exponent: int = randi_range(minExponent, maxExponent)
+		var answer: int = int(pow(base, exponent))
+		if answer <= maxAnswer and not numsExcluir.has(answer):
+			return Equation.new("%d^%d" % [base, exponent], answer, 4, dificuldade)
+
+	if canUseSqrt and chosenOp != "sqrt()":
+		for _i in range(30):
+			var root: int = randi_range(1, mini(maxAnswer, int(sqrt(maxOperand))))
+			var square: int = root * root
+			if square >= minOperand and square <= maxOperand and not numsExcluir.has(root):
+				return Equation.new("sqrt(%d)" % square, root, 4, dificuldade)
+
+	return null
 
 # ==============================================================================
 # 5. FUNÇÃO DE 1º GRAU (CONTEÚDO 5)
 # ==============================================================================
 
 func _generateLinearFunctionQuestion(config: Dictionary) -> Equation:
-	var numComeco: int = maxi(1, config.get("numComeco", 1))
-	var numFim: int = config.get("numFim", 15)
-	var maxAnswer: int = config.get("maxAnswer", numFim)
-	var effectiveMax: int = mini(numFim, maxAnswer)
-	if effectiveMax < numComeco:
-		effectiveMax = maxAnswer
-
+	var minOperand: int = maxi(1, config.get("numComeco", 1))
+	var maxOperand: int = config.get("numFim", 15)
+	if minOperand > maxOperand:
+		return null
+	var maxAnswer: int = maxi(1, config.get("maxAnswer", maxOperand))
 	var numsExcluir: Array = config.get("numsExcluir", [])
 	var dificuldade: int = config.get("dificuldade", 1)
 
-	# Pick x strictly positive and <= effectiveMax
-	var x := _pickRandomNumber(numComeco, effectiveMax, numsExcluir)
+	var constantLimit: int = 9 if dificuldade <= 1 else (10 if dificuldade == 2 or dificuldade >= 4 else 15)
+	var maxConstant: int = maxi(minOperand, mini(maxOperand, constantLimit))
+	for _attempt in range(100):
+		var x: int = _pickRandomNumber(1, maxAnswer, numsExcluir)
+		var firstOperand: int = randi_range(minOperand, maxConstant)
 
-	# Difficulty 1: 1-step equations (x + a = c, x - a = c, ax = c)
-	if dificuldade <= 1:
-		var type := randi_range(1, 3)
-		if type == 1:
-			var a := randi_range(1, 9)
-			var additionResult := x + a
-			return Equation.new("x + %d = %d" % [a, additionResult], x, 5, dificuldade)
-		elif type == 2 and x > 1:
-			var a := randi_range(1, x - 1)
-			var subtractionResult := x - a
-			return Equation.new("x - %d = %d" % [a, subtractionResult], x, 5, dificuldade)
-		else:
-			var a := randi_range(2, 5)
-			var multiplicationResult := a * x
-			return Equation.new("%dx = %d" % [a, multiplicationResult], x, 5, dificuldade)
-
-	# Difficulty 2: 2-step equations (ax + b = c, ax - b = c)
-	if dificuldade == 2:
-		var a := randi_range(2, 4)
-		var maxB := maxi(1, a * x - 1)
-		var termB := randi_range(1, mini(10, maxB))
-		if randf() < 0.5:
-			var additionResult := a * x + termB
-			return Equation.new("%dx + %d = %d" % [a, termB, additionResult], x, 5, dificuldade)
-		else:
-			var subtractionResult := a * x - termB
-			if subtractionResult > 0:
-				return Equation.new("%dx - %d = %d" % [a, termB, subtractionResult], x, 5, dificuldade)
+		if dificuldade <= 1:
+			var operationType: int = randi_range(1, 3)
+			if operationType == 1:
+				var result: int = x + firstOperand
+				if result <= maxAnswer:
+					return Equation.new("x + %d = %d" % [firstOperand, result], x, 5, dificuldade)
+			elif operationType == 2:
+				var result: int = x - firstOperand
+				if result > 0 and result <= maxAnswer:
+					return Equation.new("x - %d = %d" % [firstOperand, result], x, 5, dificuldade)
 			else:
-				var positiveResult := a * x + termB
-				return Equation.new("%dx + %d = %d" % [a, termB, positiveResult], x, 5, dificuldade)
+				var coefficientMin: int = maxi(2, minOperand)
+				var coefficientMax: int = mini(5, maxOperand)
+				if coefficientMin <= coefficientMax:
+					var coefficient: int = randi_range(coefficientMin, coefficientMax)
+					var result: int = coefficient * x
+					if result <= maxAnswer:
+						return Equation.new("%dx = %d" % [coefficient, result], x, 5, dificuldade)
+			continue
 
-	# Difficulty 3: Larger coefficients and terms
-	if dificuldade == 3:
-		var a := randi_range(3, 8)
-		if randf() < 0.4:
-			# b + ax = c
-			var leadingTerm := randi_range(2, 15)
-			var leadingEquationResult := leadingTerm + a * x
-			return Equation.new("%d + %dx = %d" % [leadingTerm, a, leadingEquationResult], x, 5, dificuldade)
-		elif randf() < 0.7 and a * x > 2:
-			# ax - b = c where b < a*x so c > 0
-			var subtrahend := randi_range(1, a * x - 1)
-			var subtractionEquationResult := a * x - subtrahend
-			return Equation.new("%dx - %d = %d" % [a, subtrahend, subtractionEquationResult], x, 5, dificuldade)
-		var constantTerm := randi_range(2, 15)
-		var additionEquationResult := a * x + constantTerm
-		return Equation.new("%dx + %d = %d" % [a, constantTerm, additionEquationResult], x, 5, dificuldade)
+		if dificuldade == 2:
+			var coefficientMin: int = maxi(2, minOperand)
+			var coefficientMax: int = mini(4, maxOperand)
+			if coefficientMin > coefficientMax:
+				continue
+			var coefficient: int = randi_range(coefficientMin, coefficientMax)
+			var result: int = coefficient * x
+			if randf() < 0.5:
+				result += firstOperand
+				if result <= maxAnswer:
+					return Equation.new(
+						"%dx + %d = %d" % [coefficient, firstOperand, result],
+						x,
+						5,
+						dificuldade
+					)
+			else:
+				result -= firstOperand
+				if result > 0 and result <= maxAnswer:
+					return Equation.new(
+						"%dx - %d = %d" % [coefficient, firstOperand, result],
+						x,
+						5,
+						dificuldade
+					)
+			continue
 
-	# Difficulty 4+: Both sides or parentheses (ax + b = cx + d, a(x + b) = c)
-	if randf() < 0.5:
-		var cCoeff := randi_range(1, 3)
-		var diffA := randi_range(1, 3)
-		var aCoeff := cCoeff + diffA
-		var bConst := randi_range(1, 10)
-		var dConst := bConst + diffA * x
-		return Equation.new("%dx + %d = %dx + %d" % [aCoeff, bConst, cCoeff, dConst], x, 5, dificuldade)
+		if dificuldade == 3:
+			var coefficientMin: int = maxi(3, minOperand)
+			var coefficientMax: int = mini(8, maxOperand)
+			if coefficientMin > coefficientMax:
+				continue
+			var coefficient: int = randi_range(coefficientMin, coefficientMax)
+			var result: int = coefficient * x
+			if randf() < 0.5:
+				result += firstOperand
+				if result <= maxAnswer:
+					return Equation.new(
+						"%d + %dx = %d" % [firstOperand, coefficient, result],
+						x,
+						5,
+						dificuldade
+					)
+			else:
+				result -= firstOperand
+				if result > 0 and result <= maxAnswer:
+					return Equation.new(
+						"%dx - %d = %d" % [coefficient, firstOperand, result],
+						x,
+						5,
+						dificuldade
+					)
+			continue
 
-	var aP := randi_range(2, 4)
-	var bP := randi_range(1, 6)
-	var cTotal := aP * (x + bP)
-	return Equation.new("%d(x + %d) = %d" % [aP, bP, cTotal], x, 5, dificuldade)
+		if randf() < 0.5 and maxOperand > minOperand:
+			var difference: int = randi_range(1, maxOperand - minOperand)
+			var rightCoefficientMax: int = mini(3, maxOperand - difference)
+			var rightCoefficientMin: int = maxi(1, minOperand)
+			if rightCoefficientMin > rightCoefficientMax:
+				continue
+			var rightCoefficient: int = randi_range(rightCoefficientMin, rightCoefficientMax)
+			var leftCoefficient: int = rightCoefficient + difference
+			var leftConstant: int = firstOperand
+			var rightConstant: int = leftConstant + difference * x
+			var result: int = leftCoefficient * x + leftConstant
+			if rightConstant <= maxOperand and result <= maxAnswer:
+				return Equation.new(
+					"%dx + %d = %dx + %d"
+					% [leftCoefficient, leftConstant, rightCoefficient, rightConstant],
+					x,
+					5,
+					dificuldade
+				)
+		else:
+			var coefficientMin: int = maxi(2, minOperand)
+			var coefficientMax: int = mini(4, maxOperand)
+			if coefficientMin > coefficientMax:
+				continue
+			var coefficient: int = randi_range(coefficientMin, coefficientMax)
+			var parentheticalMax: int = maxi(minOperand, mini(maxOperand, 6))
+			var parentheticalOperand: int = randi_range(minOperand, parentheticalMax)
+			var result: int = coefficient * (x + parentheticalOperand)
+			if result <= maxAnswer:
+				return Equation.new(
+					"%d(x + %d) = %d" % [coefficient, parentheticalOperand, result],
+					x,
+					5,
+					dificuldade
+				)
+
+	return null
 
 # ==============================================================================
 # HELPERS & FALLBACKS
@@ -566,24 +654,3 @@ func _pickRandomNumber(numComeco: int, numFim: int, numsExcluir: Array) -> int:
 	if pool.is_empty():
 		return randi_range(safeStart, safeEnd)
 	return pool.pick_random()
-
-func _getFallbackEquation(content: int, difficulty: int, maxLimit: int = 50) -> Equation:
-	match content:
-		1:
-			var ans := mini(10, maxLimit)
-			return Equation.new(_toRoman(ans), ans, 1, difficulty)
-		2:
-			var ans := mini(6, maxLimit)
-			return Equation.new("%d × 1" % ans, ans, 2, difficulty)
-		3:
-			var ans := mini(10, maxLimit)
-			return Equation.new("50%% de %d" % (ans * 2), ans, 3, difficulty)
-		4:
-			var ans := 8 if maxLimit >= 8 else 4
-			return Equation.new("2^3", ans, 4, difficulty)
-		5:
-			var ans := mini(4, maxLimit)
-			return Equation.new("x + 1 = %d" % (ans + 1), ans, 5, difficulty)
-		_:
-			var ans := mini(4, maxLimit)
-			return Equation.new("x = %d" % ans, ans, content, difficulty)

@@ -44,6 +44,8 @@ func _ready() -> void:
 			_equationState["contentLevel"],
 			_equationState["difficultyLevel"]
 		)
+	if equation == null:
+		return
 	_fit_label_to_equation()
 
 func _fit_label_to_equation() -> void:

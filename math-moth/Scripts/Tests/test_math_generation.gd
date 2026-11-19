@@ -1,7 +1,7 @@
 extends SceneTree
 
 func _init() -> void:
-	print("--- INICIANDO TESTES DO MATH SERVICE (maxAnswer & Não-Negativos) ---")
+	print("--- INICIANDO TESTES DO MATH SERVICE (operandos & resultados) ---")
 
 	var mathServiceScript = load("res://Scripts/Services/mathService.gd")
 	var mathService: Node = mathServiceScript.new()
@@ -80,7 +80,50 @@ func _init() -> void:
 
 	print("Limite maxAnswer = 50 respeitado em 50 sorteios consecutivos.")
 
-	# 4. Testar exclusão de números (numsExcluir) no Conteúdo 2
+	# 4. Verify startNumber/endNumber bound operands independently of maxNumber.
+	var operandRangeConfig: Dictionary = {
+		"levelNumber": 99,
+		"content": 2,
+		"difficulty": 1,
+		"startNumber": 2,
+		"endNumber": 5,
+		"maxNumber": 100,
+		"operators": ["*"]
+	}
+	mathService._registerLevelConfig(operandRangeConfig, 99, 2)
+	var parsedOperandRangeConfig: Dictionary = mathService._findBestConfig(2, [1], 99)
+	if parsedOperandRangeConfig.get("maxAnswer") != 100:
+		push_error("ERRO: maxNumber não foi carregado como limite do resultado.")
+		quit(1)
+		return
+
+	var resultAboveOperandLimitFound: bool = false
+	for sample in range(100):
+		var eq: Equation = mathService.returnRandomQuestion(2, [1], 99)
+		var tokens := eq.text.split(" ")
+		if tokens.size() != 3:
+			push_error("ERRO: Equação de multiplicação inválida: %s" % eq.text)
+			quit(1)
+			return
+		for operandIndex in [0, 2]:
+			var operand: int = tokens[operandIndex].to_int()
+			if operand < 2 or operand > 5:
+				push_error("ERRO: Operando fora de [2, 5]: %s" % eq.text)
+				quit(1)
+				return
+		if eq.answer > 100:
+			push_error("ERRO: Resultado excedeu maxNumber: %d" % eq.answer)
+			quit(1)
+			return
+		if eq.answer > 5:
+			resultAboveOperandLimitFound = true
+
+	if not resultAboveOperandLimitFound:
+		push_error("ERRO: O resultado não ultrapassou endNumber apesar do maxNumber maior.")
+		quit(1)
+		return
+
+	# 5. Testar exclusão de números (numsExcluir) no Conteúdo 2
 	print("\n--- Testando numsExcluir = [9, 14, 4] no Conteúdo 2 ---")
 	mathService.setCurrentLevel(7, 2)
 	for testCount in range(50):
@@ -92,16 +135,20 @@ func _init() -> void:
 
 	print("Exclusão de números verificada com sucesso em 50 sorteios.")
 
-	# 5. Testar Nível 3 especificamente (startNumber: 10, endNumber: 50, chanceUseOperators: 90)
-	print("\n--- Testando Nível 3 (Romanos 10 a 50 com 90% operadores) ---")
+	# 6. Testar Nível 3 e o limite máximo do resultado
+	print("\n--- Testando Nível 3 (limite de resultado) ---")
 	mathService.setCurrentLevel(3, 1)
 	for waveDiff in [[1], [2], [3]]:
 		print("  Onda com diff %s:" % str(waveDiff))
 		for sample in range(3):
 			var eq: Equation = mathService.returnRandomQuestion(1, waveDiff, 3)
 			print("    Questão: %s = %d" % [eq.text, eq.answer])
-			if eq.answer < 10 or eq.answer > 50:
-				push_error("ERRO: Resposta fora da faixa 10 a 50 no Nível 3: %d" % eq.answer)
+			if eq.answer < 1 or eq.answer > 50:
+				push_error("ERRO: Resposta fora do limite maxNumber no Nível 3: %d" % eq.answer)
+				quit(1)
+				return
+			if waveDiff[0] == 3 and eq.answer < 10:
+				push_error("ERRO: Operando romano ficou abaixo de startNumber no Nível 3: %d" % eq.answer)
 				quit(1)
 				return
 			if eq.answer == 49:
@@ -109,32 +156,109 @@ func _init() -> void:
 				quit(1)
 				return
 
-	# 6. Testar Nível 10 especificamente (Multiplicação e Divisão: estritamente 1 operador e 2 números)
-	print("\n--- Testando Nível 10 (Multiplicação e Divisão: estritamente 1 operador e 2 números) ---")
+	# 7. Testar as chances configuradas de operações encadeadas nos Níveis 9 e 10
+	print("\n--- Testando chances de operações encadeadas nos Níveis 9 e 10 ---")
+	var level9Config: Dictionary = mathService._findBestConfig(2, [3], 9)
+	var level10Config: Dictionary = mathService._findBestConfig(2, [4], 10)
+	if level9Config.get("chainedOperationChance", -1) != 20:
+		push_error("ERRO: Nível 9 deveria ter 20% de chance de operações encadeadas.")
+		quit(1)
+		return
+	if level10Config.get("chainedOperationChance", -1) != 30:
+		push_error("ERRO: Nível 10, dificuldade 4, deveria ter 30% de chance de operações encadeadas.")
+		quit(1)
+		return
+	var level10Difficulty3Config: Dictionary = mathService._findBestConfig(2, [3], 10)
+	if level10Difficulty3Config.get("chainedOperationChance", -1) != 50:
+		push_error("ERRO: Nível 10, dificuldade 3, deveria ter 50% de chance de operações encadeadas.")
+		quit(1)
+		return
+
+	var sampleCount: int = 1000
+	var level9ChainedCount: int = 0
+	mathService.setCurrentLevel(9, 2)
+	for sample in range(sampleCount):
+		var eq: Equation = mathService.returnRandomQuestion(2, [3], 9)
+		var tokens := eq.text.split(" ")
+		if eq.answer > 100:
+			push_error("ERRO: Resposta excedeu maxNumber no Nível 9: %d" % eq.answer)
+			quit(1)
+			return
+		if tokens.size() == 5:
+			level9ChainedCount += 1
+			if not _isValidChainedEquation(eq, 2, 100):
+				push_error("ERRO: Equação encadeada inválida no Nível 9: %s" % eq.text)
+				quit(1)
+				return
+		elif tokens.size() != 3 or not _areEquationOperandsInRange(tokens, 2, 100):
+			push_error("ERRO: Formato de equação inválido no Nível 9: %s" % eq.text)
+			quit(1)
+			return
+
+	var level9ObservedChance: float = float(level9ChainedCount) / float(sampleCount) * 100.0
+	if absf(level9ObservedChance - 20.0) > 5.0:
+		push_error("ERRO: Chance observada no Nível 9 fora da tolerância: %.1f%%" % level9ObservedChance)
+		quit(1)
+		return
+
+	# 8. Testar Nível 10 com operações encadeadas e resultados válidos
+	print("\n--- Testando Nível 10 (chances de operações encadeadas por dificuldade) ---")
 	mathService.setCurrentLevel(10, 2)
+	var level10ChainedCount: int = 0
+	var level10SampleCount: int = 0
 	for waveDiff in [[2], [3], [4]]:
 		print("  Onda com diff %s:" % str(waveDiff))
-		for sample in range(10):
+		var maxOperand: int = 50 if waveDiff[0] == 2 else 100
+		for sample in range(334):
+			level10SampleCount += 1
 			var eq: Equation = mathService.returnRandomQuestion(2, waveDiff, 10)
-			print("    Questão: %s = %d" % [eq.text, eq.answer])
 			var tokens := eq.text.split(" ")
-			if tokens.size() != 3:
-				push_error("ERRO: Questão não possui exatamente 2 números e 1 operador (esperado 3 tokens, obteve %d): %s" % [tokens.size(), eq.text])
-				quit(1)
-				return
-			if not (tokens[1] in ["×", "÷"]):
-				push_error("ERRO: Operador inválido em: %s" % eq.text)
-				quit(1)
-				return
-			if tokens[1] == "×" and (tokens[0] == "1" or tokens[2] == "1"):
-				push_error("ERRO: Multiplicação por 1 detectada em: %s" % eq.text)
-				quit(1)
-				return
-			if eq.answer < 20 or eq.answer > 120:
-				push_error("ERRO: Resposta fora da faixa 20 a 120 no Nível 10: %d" % eq.answer)
+			if tokens.size() == 5:
+				level10ChainedCount += 1
+				if not _isValidChainedEquation(eq, 2, maxOperand):
+					push_error("ERRO: Equação encadeada inválida no Nível 10: %s" % eq.text)
+					quit(1)
+					return
+			elif tokens.size() != 3 or not (tokens[1] in ["×", "÷"]) or not _areEquationOperandsInRange(tokens, 2, maxOperand):
+				push_error("ERRO: Formato de equação inválido no Nível 10: %s" % eq.text)
 				quit(1)
 				return
 
-	print("\nTODOS OS TESTES (maxAnswer & Não-Negativos) PASSARAM COM SUCESSO!")
+			if eq.answer < 1 or eq.answer > 120:
+				push_error("ERRO: Resposta excedeu maxNumber no Nível 10: %d" % eq.answer)
+				quit(1)
+				return
+
+	var level10ObservedChance: float = float(level10ChainedCount) / float(level10SampleCount) * 100.0
+	if absf(level10ObservedChance - (50.0 + 30.0) / 3.0) > 5.0:
+		push_error("ERRO: Chance observada no Nível 10 fora da tolerância: %.1f%%" % level10ObservedChance)
+		quit(1)
+		return
+
+	print("\nTODOS OS TESTES (operandos, resultados e conteúdo) PASSARAM COM SUCESSO!")
 	mathService.queue_free()
 	quit(0)
+
+func _areEquationOperandsInRange(tokens: PackedStringArray, minOperand: int, maxOperand: int) -> bool:
+	for operandIndex in range(0, tokens.size(), 2):
+		var operand: int = tokens[operandIndex].to_int()
+		if operand < minOperand or operand > maxOperand:
+			return false
+	return true
+
+func _isValidChainedEquation(equation: Equation, minOperand: int, maxOperand: int) -> bool:
+	var tokens := equation.text.split(" ")
+	if tokens.size() != 5 or not _areEquationOperandsInRange(tokens, minOperand, maxOperand):
+		return false
+
+	var calculatedAnswer: int = tokens[0].to_int()
+	for operatorIndex in [1, 3]:
+		var nextNumber: int = tokens[operatorIndex + 1].to_int()
+		if tokens[operatorIndex] == "×":
+			calculatedAnswer *= nextNumber
+		elif tokens[operatorIndex] == "÷" and calculatedAnswer % nextNumber == 0:
+			calculatedAnswer = floori(float(calculatedAnswer) / float(nextNumber))
+		else:
+			return false
+
+	return calculatedAnswer == equation.answer
