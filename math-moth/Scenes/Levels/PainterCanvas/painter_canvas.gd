@@ -9,6 +9,7 @@ extends Node2D
 var img: Image
 var _imageTexture: ImageTexture
 var _textureNeedsUpdate: bool = false
+var _wasOverPainterInputBlocker: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -20,7 +21,7 @@ func _process(_delta: float) -> void:
 	_imageTexture.update(img)
 	_textureNeedsUpdate = false
 
-## Called on any keyboard or mouse input
+## Process canvas input while leaving the level's UI buttons clear for painting.
 func _input(event: InputEvent) -> void:
 	## When clicking on MouseLeft, paints the position clicked
 	if event is InputEventMouseButton:
@@ -29,6 +30,11 @@ func _input(event: InputEvent) -> void:
 			and not event.is_echo()
 			and event.button_index == MOUSE_BUTTON_LEFT
 		):
+			if _isOverPainterInputBlocker(event.position):
+				_wasOverPainterInputBlocker = true
+				return
+
+			_wasOverPainterInputBlocker = false
 			var localPosition = to_local(event.position)
 			
 			var imgPosition = (
@@ -42,6 +48,10 @@ func _input(event: InputEvent) -> void:
 	## When dragging the MouseLeft, also paints
 	## the whole area dragged
 	if event is InputEventMouseMotion:
+		if _isOverPainterInputBlocker(event.position):
+			_wasOverPainterInputBlocker = true
+			return
+
 		if event.button_mask == MOUSE_BUTTON_LEFT:
 			var localPosition = to_local(event.position)
 			
@@ -51,13 +61,22 @@ func _input(event: InputEvent) -> void:
 				+ painterImage.get_rect().size / 2.0
 			)
 			
-			if event.relative.length_squared() > 0:
+			if _wasOverPainterInputBlocker:
+				_wasOverPainterInputBlocker = false
+				_paint(Vector2i(imgPosition))
+			elif event.relative.length_squared() > 0:
 				var previousPosition: Vector2i = Vector2i(imgPosition - event.relative)
 				_paint_segment(previousPosition, Vector2i(imgPosition))
 	
 	## When pressing enter, submits the Image to recognition
 	if event.is_action_pressed("Submit"):
 		_sendImageToRecognize()
+
+func _isOverPainterInputBlocker(screenPosition: Vector2) -> bool:
+	for blocker in get_tree().get_nodes_in_group(&"PainterInputBlockers"):
+		if blocker is Control and blocker.get_global_rect().has_point(screenPosition):
+			return true
+	return false
 
 ## Creates the painter Image Canvas
 func _createImage() -> void:
@@ -111,7 +130,26 @@ func _paint_segment(start: Vector2i, end: Vector2i) -> void:
 	_textureNeedsUpdate = true
 
 func _sendImageToRecognize() -> void:
+	var recognitionImage: Image = Image.create_empty(
+		imgSize.x,
+		imgSize.y,
+		false,
+		Image.FORMAT_RGB8
+	)
+	recognitionImage.fill(Color.WHITE)
+	var hasDrawing: bool = false
+
+	for y in range(imgSize.y):
+		for x in range(imgSize.x):
+			if img.get_pixel(x, y).a > 0.0:
+				recognitionImage.set_pixel(x, y, Color.BLACK)
+				hasDrawing = true
+
+	if not hasDrawing:
+		push_warning("No drawing to recognize.")
+		return
+
 	ImageRecognitionService.recognize(
-			img.duplicate()
-		)
+		recognitionImage
+	)
 	_clearImage()

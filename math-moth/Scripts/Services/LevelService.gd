@@ -168,7 +168,7 @@ func _init() -> void:
 	sixthLevel.waves = [
 		{
 			"order": 1,
-			"interval": 7,
+			"interval": 8,
 			"enemies": ["Gecko"],
 			"enemyCount": 10,
 			"contentDifficultyList": [[1]]

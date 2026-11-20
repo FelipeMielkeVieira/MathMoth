@@ -36,7 +36,7 @@ var _tongueDirection: Vector2 = Vector2.ZERO
 var _tongueTween: Tween
 
 func _ready() -> void:
-	speed = 60.0
+	speed = 80.0
 	curveAmplitude = 12.0
 	horizontalSpeed = 60.0
 	horizontalAcceleration = 75.0

@@ -3,6 +3,8 @@ extends Node2D
 @onready var popupCanvas: CanvasLayer = $UIPopupCanvas
 @onready var bookButtonCanvas: CanvasLayer = $BookButtonCanvas
 @onready var pauseButtonCanvas: CanvasLayer = $PauseButtonCanvas
+@onready var bookButton: Button = $BookButtonCanvas/BookButton
+@onready var pauseButton: Button = $PauseButtonCanvas/PauseButton
 
 const pausePopup: PackedScene = preload("res://Scenes/UI/Popups/PausePopup/PausePopup.tscn")
 const completeLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/CompleteLevelPopup/CompleteLevelPopup.tscn")
@@ -39,9 +41,11 @@ const projectileScene: PackedScene = preload("res://Scenes/Characters/Moth/Proje
 @export var levelEndAnimationDuration: float = 8.0
 
 const START_TIMER_DURATION: float = 3.0
+const PACKAGE_INTRO_DELAY: float = 0.4
 const PAINTER_CANVAS_ENEMY_SPEED_MULTIPLIER: float = 0.4
 const MOTH_DEFEAT_Z_INDEX: int = 5
 const ENEMY_EQUATION_GROUP: StringName = &"EnemyEquationComponents"
+const PAINTER_INPUT_BLOCKER_GROUP: StringName = &"PainterInputBlockers"
 
 ## True while the normal gameplay is running
 var levelStarted: bool = false
@@ -75,6 +79,8 @@ func setup(parameters: Dictionary) -> void:
 ## Called on Scene's instantiation
 func _ready() -> void:
 	_mothFloorSpawnPosition = moth.global_position
+	bookButton.add_to_group(PAINTER_INPUT_BLOCKER_GROUP)
+	pauseButton.add_to_group(PAINTER_INPUT_BLOCKER_GROUP)
 	
 	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
 	if currentPlayingLevel != null:
@@ -115,6 +121,25 @@ func _ready() -> void:
 	levelStartAnimation.play(START_TIMER_DURATION)
 	## Timer to start the level after the countdown
 	get_tree().create_timer(START_TIMER_DURATION, false).timeout.connect(_startLevelTimeout)
+
+func _notification(what: int) -> void:
+	if (
+		what == NOTIFICATION_WM_WINDOW_FOCUS_OUT
+		or what == NOTIFICATION_APPLICATION_FOCUS_OUT
+	):
+		_pauseForWindowFocusLoss()
+
+func _pauseForWindowFocusLoss() -> void:
+	if (
+		not is_node_ready()
+		or levelInfo == null
+		or _endingAnimationStarted
+		or is_instance_valid(_currentOpenedPopup)
+		or is_instance_valid(_bookPopup)
+	):
+		return
+
+	_togglePopup("Pause")
 
 func _input(event: InputEvent) -> void:
 	## Pressing Esc to toggle pause
@@ -219,7 +244,11 @@ func onTypingSubmit(number: int) -> void:
 func onRecognitionCompleted(number: String) -> void:
 	print(number)
 	if number.is_valid_int():
-		_resolveEquation(int(number))
+		var recognizedNumber: int = int(number)
+		if recognizedNumber > 0:
+			_resolveEquation(recognizedNumber)
+		else:
+			push_warning("Image recognition returned a non-positive answer: %s" % number)
 
 ## Image recognition returned an error
 func onRecognitionFailed(number: String) -> void:
@@ -578,6 +607,7 @@ func _showPackageIntro() -> void:
 	levelSave.introducedPackageNumbers.append(levelInfo.packageNumber)
 	GameManager.setLevelInfo(levelSave)
 
+	await get_tree().create_timer(PACKAGE_INTRO_DELAY).timeout
 	_openBookPopup()
 	await _bookPopupClosed
 
