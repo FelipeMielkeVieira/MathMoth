@@ -2,31 +2,138 @@
 
 [ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_8ywum"]
 [ext_resource type="Script" uid="uid://4l1ocqkmk2p7" path="res://Scenes/Characters/Frog/frog.gd" id="2_5em22"]
-[ext_resource type="Texture2D" uid="uid://civsgynelrnks" path="res://Assets/Sprites/Personagens/Frog/Normal.png" id="2_abha4"]
+[ext_resource type="Texture2D" uid="uid://cbubuspr8pgjl" path="res://Assets/Sprites/Personagens/Frog/animation01.png" id="3_h5n00"]
+[ext_resource type="Texture2D" uid="uid://epul8y7lq34f" path="res://Assets/Sprites/Personagens/Frog/animation04.png" id="4_um4rp"]
+[ext_resource type="Texture2D" uid="uid://2o4t56385cpu" path="res://Assets/Sprites/Personagens/Frog/animation05.png" id="5_i60yc"]
+[ext_resource type="Texture2D" uid="uid://cpvh3nw4e87wv" path="res://Assets/Sprites/Personagens/Frog/animation06.png" id="6_7l8qf"]
+[ext_resource type="Texture2D" uid="uid://bavgp2gt1mucj" path="res://Assets/Sprites/Personagens/Frog/animation02.png" id="7_3i7d6"]
+[ext_resource type="Texture2D" uid="uid://xaf46ojjgojj" path="res://Assets/Sprites/Personagens/Frog/animation03.png" id="8_lrwql"]
+[ext_resource type="Texture2D" uid="uid://bqt2jqv6jcscy" path="res://Assets/Sprites/Personagens/Frog/tongue01.png" id="9_tongue01"]
+[ext_resource type="Texture2D" uid="uid://dfi0v5dcq0kov" path="res://Assets/Sprites/Personagens/Frog/tongue02.png" id="10_tongue02"]
+[ext_resource type="Texture2D" uid="uid://dkjy1k7t6wiyp" path="res://Assets/Sprites/Personagens/Frog/tongue03.png" id="11_tongue03"]
+[ext_resource type="Texture2D" uid="uid://dg24kmc4044os" path="res://Assets/Sprites/Personagens/Frog/tongue04.png" id="12_tongue04"]
+[ext_resource type="Texture2D" uid="uid://c6md7n7danswc" path="res://Assets/Sprites/Personagens/Frog/tongue05.png" id="13_tongue05"]
+[ext_resource type="Texture2D" uid="uid://ctjxftk1tdlnm" path="res://Assets/Sprites/Personagens/Frog/tongue06.png" id="14_tongue06"]
+[ext_resource type="Texture2D" uid="uid://de1ipcu8v1cbc" path="res://Assets/Sprites/Personagens/Frog/tongue07.png" id="15_tongue07"]
+[ext_resource type="Texture2D" uid="uid://j78brmjg0gja" path="res://Assets/Sprites/Personagens/Frog/tongue08.png" id="16_tongue08"]
+[ext_resource type="Texture2D" uid="uid://6kdmj7tkiun3" path="res://Assets/Sprites/Personagens/Frog/tongue09.png" id="17_tongue09"]
+[ext_resource type="Texture2D" uid="uid://b86o1f8vttjfx" path="res://Assets/Sprites/Personagens/Frog/tongue10.png" id="18_tongue10"]
+[ext_resource type="Texture2D" uid="uid://y8v8xcwq5xry" path="res://Assets/Sprites/Personagens/Frog/tongue11.png" id="19_tongue11"]
+[ext_resource type="Texture2D" uid="uid://ip4auwy744mw" path="res://Assets/Sprites/Personagens/Frog/tongue12.png" id="20_tongue12"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_o8hby"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_abha4")
+"texture": ExtResource("3_h5n00")
 }],
 "loop": 1,
 "name": &"idle",
 "speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_um4rp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_i60yc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_7l8qf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_h5n00")
+}],
+"loop": 0,
+"name": &"jump_end",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_h5n00")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_3i7d6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_lrwql")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_um4rp")
+}],
+"loop": 0,
+"name": &"jump_start",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_um4rp")
+}],
+"loop": 1,
+"name": &"jumping",
+"speed": 5.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bhunq"]
-size = Vector2(63, 64)
+size = Vector2(55.5, 57)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tongue"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_tongue01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_tongue02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_tongue03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_tongue04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_tongue05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_tongue06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_tongue07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_tongue08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_tongue09")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_tongue10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_tongue11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_tongue12")
+}],
+"loop": 0,
+"name": &"tongue",
+"speed": 30.0
+}]
 
 [node name="Frog" unique_id=930838569 instance=ExtResource("1_8ywum")]
 script = ExtResource("2_5em22")
 
 [node name="Sprite2D" parent="." index="0" unique_id=925524656]
+position = Vector2(0, 8)
 sprite_frames = SubResource("SpriteFrames_o8hby")
 animation = &"idle"
 
+[node name="TongueOrigin" type="Marker2D" parent="Sprite2D" index="0" unique_id=585652209]
+position = Vector2(0, -35)
+
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1905882984) index="0" unique_id=1538079913]
-position = Vector2(0.5, -1)
+position = Vector2(0, -2)
 shape = SubResource("RectangleShape2D_bhunq")
 
 [node name="JumpTimer" type="Timer" parent="." index="3" unique_id=362694383]
@@ -36,11 +143,12 @@ one_shot = true
 wait_time = 1.4
 one_shot = true
 
-[node name="Tongue" type="Line2D" parent="." index="5" unique_id=929425978]
+[node name="Tongue" type="AnimatedSprite2D" parent="." index="5" unique_id=432982685]
 visible = false
 z_index = 2
-points = PackedVector2Array(0, 0, 0, 0)
-width = 3.0
-default_color = Color(1, 0.35, 0.55, 1)
+sprite_frames = SubResource("SpriteFrames_tongue")
+animation = &"tongue"
 
+[connection signal="animation_finished" from="Sprite2D" to="." method="_on_sprite_animation_finished"]
 [connection signal="timeout" from="JumpTimer" to="." method="_on_jump_timer_timeout"]
+[connection signal="animation_finished" from="Tongue" to="." method="_on_tongue_animation_finished"]

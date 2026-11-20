@@ -8,8 +8,12 @@ func _ready() -> void:
 	super._ready()
 
 func destroy() -> void:
-	
+	if _isDying:
+		return
+	_isDying = true
+	_disable_hit_area()
 	_createChildren()
+	death_started.emit(self)
 	queue_free()
 
 func _createChildren() -> void:
@@ -36,6 +40,9 @@ func _getMinorGeckoDifficulties() -> Array:
 		return _equationContentDifficulties.duplicate()
 
 	var lowerDifficulty: int = parentEquation.difficultyLevel - 1
-	if lowerDifficulty > 0 and MathService.hasQuestion(_equationContent, [lowerDifficulty]):
+	if (
+		lowerDifficulty > 0
+		and MathService.hasQuestionForCurrentLevel(_equationContent, [lowerDifficulty])
+	):
 		return [lowerDifficulty]
 	return [parentEquation.difficultyLevel]

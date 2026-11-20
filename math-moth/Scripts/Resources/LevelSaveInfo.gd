@@ -10,3 +10,6 @@ class_name LevelSave
 ## Package numbers whose introductory book has already been shown
 @export var introducedPackageNumbers: Array[int] = []
 
+## Book page introductions already shown
+@export var introducedBookPageKeys: Array[String] = []
+

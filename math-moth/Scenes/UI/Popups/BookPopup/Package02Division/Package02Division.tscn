@@ -1,0 +1,1071 @@
+[gd_scene format=3 uid="uid://pdyflqkaims"]
+
+[ext_resource type="Texture2D" uid="uid://dmr1nuywwkkyy" path="res://Assets/Sprites/UI/BookBackground.png" id="1_qv5p1"]
+[ext_resource type="Theme" uid="uid://cl3a1xbscdp2a" path="res://Assets/Themes/BookThemes/TitleText.tres" id="1_title"]
+[ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="2_equation"]
+[ext_resource type="Theme" uid="uid://c4uq5orunn8rc" path="res://Assets/Themes/BookThemes/MinorPanel.tres" id="3_example"]
+[ext_resource type="Theme" uid="uid://g4rrv0bthwnb" path="res://Assets/Themes/BookThemes/MinorGreenText.tres" id="4_note"]
+[ext_resource type="Theme" uid="uid://bnb55gq33g4o" path="res://Assets/Themes/BookThemes/CuriosityPanel.tres" id="5_curiosity_panel"]
+[ext_resource type="Theme" uid="uid://boxfjqnqnxi4n" path="res://Assets/Themes/BookThemes/CuriosityText.tres" id="6_curiosity_text"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sd60b"]
+texture = ExtResource("1_qv5p1")
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ug6no"]
+
+[node name="Package02Division" type="Control" unique_id=335388521]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="Panel" parent="." unique_id=1956884210]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 359.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_sd60b")
+
+[node name="Page01" type="Panel" parent="." unique_id=502235263]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ug6no")
+
+[node name="TitleLabel" type="Label" parent="Page01" unique_id=1134695286]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.134375
+anchor_top = 0.11388889
+anchor_right = 0.4765625
+anchor_bottom = 0.19166666
+theme = ExtResource("1_title")
+text = "Divisão"
+metadata/_edit_use_anchors_ = true
+
+[node name="Subtitle01" type="Label" parent="Page01/TitleLabel" unique_id=626596037]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 1.25
+anchor_right = 1.0502284
+anchor_bottom = 2.0
+theme_override_font_sizes/font_size = 10
+text = "A divisão é utilizada para repartir uma quantidade em partes iguais ou descobrir quantas vezes um número cabe em outro."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Subtitle02" type="Label" parent="Page01/TitleLabel" unique_id=692400811]
+layout_mode = 1
+anchors_preset = -1
+anchor_top = 2.1428573
+anchor_right = 1.0228311
+anchor_bottom = 2.5
+theme_override_font_sizes/font_size = 10
+text = "É a operação inversa da multiplicação."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel01" type="Panel" parent="Page01" unique_id=207079295]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 116.0
+offset_right = 142.0
+offset_bottom = 140.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel01" unique_id=1548800968]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 20
+text = "12 ÷ 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel01" unique_id=153210230]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0793651
+anchor_top = -0.041666668
+anchor_right = 1.7793652
+anchor_bottom = 0.9166667
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "= 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel01" unique_id=993894903]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.053571403
+anchor_top = 1.0416666
+anchor_right = 3.9285715
+anchor_bottom = 1.5833334
+theme = ExtResource("4_note")
+theme_override_font_sizes/font_size = 10
+text = "12 objetos divididos em 3 grupos resultam em 4 objetos por grupo."
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel03" type="Panel" parent="Page01" unique_id=67231898]
+layout_mode = 0
+offset_left = 86.0
+offset_top = 158.0
+offset_right = 142.0
+offset_bottom = 182.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel03" unique_id=1018258145]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 20
+text = "20 ÷ 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel03" unique_id=438184720]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0793651
+anchor_top = -0.041666668
+anchor_right = 1.7793652
+anchor_bottom = 0.9166667
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "= 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel03" unique_id=1681203903]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.053571403
+anchor_top = 1.0416666
+anchor_right = 3.9464285
+anchor_bottom = 1.5833334
+theme = ExtResource("4_note")
+theme_override_font_sizes/font_size = 10
+text = "20 objetos divididos em 4 grupos resultam em 5 objetos por grupo."
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel4" type="Panel" parent="Page01" unique_id=1778766184]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3515625
+anchor_top = 0.33055556
+anchor_right = 0.4203125
+anchor_bottom = 0.37777779
+theme = ExtResource("5_curiosity_panel")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/Panel4" unique_id=875605539]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.24390239
+anchor_top = 0.47058824
+anchor_right = 0.9634146
+anchor_bottom = 0.88235295
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_curiosity_text")
+theme_override_font_sizes/font_size = 7
+text = "4 x 3 = 12"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label3" type="Label" parent="Page01/Panel4" unique_id=727676807]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.073170915
+anchor_top = 0.058823753
+anchor_right = 0.43863437
+anchor_bottom = 0.4711179
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("6_curiosity_text")
+theme_override_font_sizes/font_size = 7
+text = "Nota:"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel5" type="Panel" parent="Page01" unique_id=304457731]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3515625
+anchor_top = 0.44722223
+anchor_right = 0.4203125
+anchor_bottom = 0.49444443
+theme = ExtResource("5_curiosity_panel")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/Panel5" unique_id=867923981]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.24390239
+anchor_top = 0.47058824
+anchor_right = 0.9634146
+anchor_bottom = 0.88235295
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_curiosity_text")
+theme_override_font_sizes/font_size = 7
+text = "5 x 4 = 20"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label3" type="Label" parent="Page01/Panel5" unique_id=2023210688]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.073170915
+anchor_top = 0.058823753
+anchor_right = 0.43863437
+anchor_bottom = 0.4711179
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("6_curiosity_text")
+theme_override_font_sizes/font_size = 7
+text = "Nota:"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="DescriptionLabel01" type="Label" parent="Page01" unique_id=856197095]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.1359375
+anchor_top = 0.57222223
+anchor_right = 0.484375
+anchor_bottom = 0.63055557
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 10
+text = "Uma divisão pode ser exata (resto 0) ou não exata (resto > 0)."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel05" type="Panel" parent="Page01" unique_id=993769696]
+layout_mode = 0
+offset_left = 88.0
+offset_top = 235.0
+offset_right = 144.0
+offset_bottom = 259.0
+theme = ExtResource("3_example")
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel05" unique_id=2018356207]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.01785721
+anchor_top = -0.5416667
+anchor_right = 0.982143
+anchor_bottom = -0.041666668
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 12
+text = "Divisão exata"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel05" unique_id=1800419672]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 20
+text = "14 ÷ 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel05" unique_id=1949313003]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0793651
+anchor_top = -0.041666668
+anchor_right = 1.7793652
+anchor_bottom = 0.9166667
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "= 7"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel06" type="Panel" parent="Page01" unique_id=1985053348]
+layout_mode = 0
+offset_left = 207.0
+offset_top = 234.0
+offset_right = 263.0
+offset_bottom = 258.0
+theme = ExtResource("3_example")
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel06" unique_id=685040635]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.01785721
+anchor_top = -0.5416667
+anchor_right = 0.982143
+anchor_bottom = -0.041666668
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 12
+text = "Divisão não exata"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel06" unique_id=1197917647]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 20
+text = "15 ÷ 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel06" unique_id=1785837718]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0793651
+anchor_top = -0.041666668
+anchor_right = 1.7793652
+anchor_bottom = 0.9166667
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "= 7"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label4" type="Label" parent="Page01/MinorNumberPanel06" unique_id=1468491738]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017857168
+anchor_top = 1.0416666
+anchor_right = 0.91071427
+anchor_bottom = 1.5833334
+theme = ExtResource("4_note")
+theme_override_font_sizes/font_size = 10
+text = "Sobra = 1"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel6" type="Panel" parent="Page01" unique_id=1255820201]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3578125
+anchor_top = 0.76666665
+anchor_right = 0.48125
+anchor_bottom = 0.9027778
+theme = ExtResource("5_curiosity_panel")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/Panel6" unique_id=175301138]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.29113933
+anchor_top = 0.24489765
+anchor_right = 0.74683553
+anchor_bottom = 0.40816295
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_curiosity_text")
+theme_override_font_sizes/font_size = 9
+text = "24 ÷ 4 = 6"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label3" type="Label" parent="Page01/Panel6" unique_id=633451641]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.073170915
+anchor_top = 0.05882375
+anchor_right = 0.72131646
+anchor_bottom = 0.20426552
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("6_curiosity_text")
+theme_override_font_sizes/font_size = 7
+text = "Termos da divisão:"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label4" type="Label" parent="Page01/Panel6" unique_id=9837474]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07594936
+anchor_top = 0.46938795
+anchor_right = 0.7240949
+anchor_bottom = 0.6148297
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("6_curiosity_text")
+theme_override_font_sizes/font_size = 7
+text = "24 = Dividendo"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label5" type="Label" parent="Page01/Panel6" unique_id=675106572]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07594936
+anchor_top = 0.63265324
+anchor_right = 0.7240949
+anchor_bottom = 0.778095
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("6_curiosity_text")
+theme_override_font_sizes/font_size = 7
+text = "4 = Divisor"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label6" type="Label" parent="Page01/Panel6" unique_id=1586185231]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07594936
+anchor_top = 0.7959185
+anchor_right = 0.7240949
+anchor_bottom = 0.9413603
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("6_curiosity_text")
+theme_override_font_sizes/font_size = 7
+text = "6 = Quociente"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="DescriptionLabel05" type="Label" parent="Page01" unique_id=882533705]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5203125
+anchor_top = 0.11666667
+anchor_right = 0.8875
+anchor_bottom = 0.24166666
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 10
+text = "Na divisão armada, dividimos os algarismos da esquerda para a direita. Multiplicamos o resultado pelo divisor, subtraímos e abaixamos o próximo algarismo até terminar a operação."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel10" type="Panel" parent="Page01" unique_id=2019824727]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 83.0
+offset_right = 405.0
+offset_bottom = 133.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel10" unique_id=947890448]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = -1.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = " 84 | 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="Page01/MinorNumberPanel10" unique_id=1596808028]
+position = Vector2(4, 28)
+points = PackedVector2Array(0, -1, 53, -1)
+width = 1.0
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel10" unique_id=2043868095]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 29.0
+offset_right = -32.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "-8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel10" unique_id=240886665]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.016949032
+anchor_top = 1.0000001
+anchor_right = 1.5084745
+anchor_bottom = 1.4
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "2 x 4 = 8
+Dividendo - 8"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label4" type="Label" parent="Page01/MinorNumberPanel10" unique_id=1323569906]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7118643
+anchor_top = 0.36
+anchor_right = 0.8135592
+anchor_bottom = 0.52000004
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel3" type="Panel" parent="Page01" unique_id=420439287]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.515625
+anchor_top = 0.76944447
+anchor_right = 0.778125
+anchor_bottom = 0.8972222
+theme = ExtResource("5_curiosity_panel")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/Panel3" unique_id=246253026]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.047619093
+anchor_top = 0.13043451
+anchor_right = 0.96419054
+anchor_bottom = 0.8807159
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("6_curiosity_text")
+theme_override_constants/line_spacing = 2
+theme_override_font_sizes/font_size = 7
+text = "Regras Adicionais:
+- Dividir por 1 mantém o número.
+- Zero dividido por qualquer número diferente de zero é zero.
+- Não existe divisão por zero."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel11" type="Panel" parent="Page01" unique_id=1087154642]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 83.0
+offset_right = 476.0
+offset_bottom = 136.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel11" unique_id=1560804069]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = " 84 | 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="Page01/MinorNumberPanel11" unique_id=1478380690]
+position = Vector2(3, 35)
+points = PackedVector2Array(0, -1, 53, -1)
+width = 1.0
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel11" unique_id=1007838876]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 15.0
+offset_right = -32.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "-8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel11" unique_id=491448859]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06779649
+anchor_top = 1.018868
+anchor_right = 0.86440665
+anchor_bottom = 1.3207548
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "8 - 8 = 0
+Abaixamos o 4"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label4" type="Label" parent="Page01/MinorNumberPanel11" unique_id=2069726362]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 33.0
+offset_right = -26.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "04"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="Page01/MinorNumberPanel11" unique_id=923327313]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7118643
+anchor_top = 0.36
+anchor_right = 0.8135592
+anchor_bottom = 0.52000004
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel12" type="Panel" parent="Page01" unique_id=1928159401]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 84.0
+offset_right = 548.0
+offset_bottom = 137.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel12" unique_id=2013200504]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = " 04 | 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="Page01/MinorNumberPanel12" unique_id=1015430398]
+position = Vector2(3, 35)
+points = PackedVector2Array(0, -1, 53, -1)
+width = 1.0
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel12" unique_id=1189212179]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 15.0
+offset_right = -25.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "-4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel12" unique_id=129750549]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06779649
+anchor_top = 1.018868
+anchor_right = 0.86440665
+anchor_bottom = 1.3207548
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "1 x 4 = 4
+Resto = 0"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label4" type="Label" parent="Page01/MinorNumberPanel12" unique_id=1113219350]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 13.0
+offset_top = 33.0
+offset_right = -22.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="Page01/MinorNumberPanel12" unique_id=1768503397]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7118643
+anchor_top = 0.36
+anchor_right = 0.8135592
+anchor_bottom = 0.52000004
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "21"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01" unique_id=937498268]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.540625
+anchor_top = 0.43611112
+anchor_right = 0.7375
+anchor_bottom = 0.47777778
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 16
+text = "Resultado = 21"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel13" type="Panel" parent="Page01" unique_id=1745142767]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 181.0
+offset_right = 405.0
+offset_bottom = 231.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel13" unique_id=1481671287]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 4.0
+offset_right = -1.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "75 | 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="Page01/MinorNumberPanel13" unique_id=1659309104]
+position = Vector2(4, 28)
+points = PackedVector2Array(0, -1, 53, -1)
+width = 1.0
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel13" unique_id=1842349831]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 29.0
+offset_right = -32.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "-6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel13" unique_id=1524135746]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.016949032
+anchor_top = 1.0000001
+anchor_right = 1.5084745
+anchor_bottom = 1.4
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "3 x 2 = 6
+Dividendo - 6"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label4" type="Label" parent="Page01/MinorNumberPanel13" unique_id=682926103]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7118643
+anchor_top = 0.36
+anchor_right = 0.8135592
+anchor_bottom = 0.52000004
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel14" type="Panel" parent="Page01" unique_id=629487547]
+layout_mode = 0
+offset_left = 417.0
+offset_top = 181.0
+offset_right = 476.0
+offset_bottom = 234.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel14" unique_id=1020315400]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "75 | 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="Page01/MinorNumberPanel14" unique_id=1232021854]
+position = Vector2(3, 35)
+points = PackedVector2Array(0, -1, 53, -1)
+width = 1.0
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel14" unique_id=1480495215]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 15.0
+offset_right = -34.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "-6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel14" unique_id=1137408998]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06779649
+anchor_top = 1.018868
+anchor_right = 0.86440665
+anchor_bottom = 1.3207548
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "7 - 6 = 1
+Abaixamos o 5"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label4" type="Label" parent="Page01/MinorNumberPanel14" unique_id=1365345922]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 33.0
+offset_right = -26.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="Page01/MinorNumberPanel14" unique_id=2100131555]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7118643
+anchor_top = 0.36
+anchor_right = 0.8135592
+anchor_bottom = 0.52000004
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "2"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel15" type="Panel" parent="Page01" unique_id=1574338141]
+layout_mode = 0
+offset_left = 489.0
+offset_top = 182.0
+offset_right = 548.0
+offset_bottom = 235.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel15" unique_id=322726574]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 1.0
+offset_right = -1.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "15 | 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="Page01/MinorNumberPanel15" unique_id=611913024]
+position = Vector2(3, 35)
+points = PackedVector2Array(0, -1, 53, -1)
+width = 1.0
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel15" unique_id=922363496]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 15.0
+offset_right = -30.0
+offset_bottom = -16.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "-15"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel15" unique_id=878409105]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06779649
+anchor_top = 1.018868
+anchor_right = 0.86440665
+anchor_bottom = 1.3207548
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "3 x 5 = 15
+Resto = 0"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label4" type="Label" parent="Page01/MinorNumberPanel15" unique_id=634350861]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = 33.0
+offset_right = -25.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="Page01/MinorNumberPanel15" unique_id=1077194927]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.7118643
+anchor_top = 0.36
+anchor_right = 0.8135592
+anchor_bottom = 0.52000004
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "25"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label3" type="Label" parent="Page01" unique_id=1673993522]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.540625
+anchor_top = 0.43611112
+anchor_right = 0.7375
+anchor_bottom = 0.47777778
+offset_top = 98.0
+offset_bottom = 98.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 16
+text = "Resultado = 25"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true

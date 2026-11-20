@@ -1,4 +1,4 @@
-extends Node
+extends RefCounted
 class_name Equation
 
 ## Complete text of the equation/question

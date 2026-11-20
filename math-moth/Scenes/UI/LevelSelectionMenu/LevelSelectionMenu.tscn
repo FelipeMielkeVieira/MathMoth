@@ -205,5 +205,251 @@ text = "10"
 icon_alignment = 1
 metadata/_edit_use_anchors_ = true
 
+[node name="Package03Group" type="Node" parent="Panel" unique_id=200000001]
+
+[node name="Sprite2D3" type="Sprite2D" parent="Panel/Package03Group" unique_id=200000002]
+position = Vector2(352, 202)
+scale = Vector2(1, 1.25)
+texture = ExtResource("4_ithn6")
+
+[node name="Level11Button" type="Button" parent="Panel/Package03Group" unique_id=200000003 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.29375
+anchor_top = 0.4722222
+anchor_right = 0.35625
+anchor_bottom = 0.55
+offset_top = 18.0
+offset_bottom = 18.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "11"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level12Button" type="Button" parent="Panel/Package03Group" unique_id=200000004 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.41875
+anchor_top = 0.4722222
+anchor_right = 0.48125
+anchor_bottom = 0.55
+offset_top = 18.0
+offset_bottom = 18.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "12"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level13Button" type="Button" parent="Panel/Package03Group" unique_id=200000005 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.54375
+anchor_top = 0.4722222
+anchor_right = 0.60625
+anchor_bottom = 0.55
+offset_top = 18.0
+offset_bottom = 18.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "13"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level14Button" type="Button" parent="Panel/Package03Group" unique_id=200000006 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.66875
+anchor_top = 0.4722222
+anchor_right = 0.73125
+anchor_bottom = 0.55
+offset_top = 18.0
+offset_bottom = 18.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "14"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level15Button" type="Button" parent="Panel/Package03Group" unique_id=200000007 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.79375
+anchor_top = 0.4722222
+anchor_right = 0.85625
+anchor_bottom = 0.55
+offset_top = 18.0
+offset_bottom = 18.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "15"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Package04Group" type="Node" parent="Panel" unique_id=200000008]
+
+[node name="Sprite2D4" type="Sprite2D" parent="Panel/Package04Group" unique_id=200000009]
+position = Vector2(352, 261)
+scale = Vector2(1, 1.25)
+texture = ExtResource("4_ithn6")
+
+[node name="Level16Button" type="Button" parent="Panel/Package04Group" unique_id=200000010 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.29375
+anchor_top = 0.4722222
+anchor_right = 0.35625
+anchor_bottom = 0.55
+offset_top = 77.0
+offset_bottom = 77.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "16"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level17Button" type="Button" parent="Panel/Package04Group" unique_id=200000011 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.41875
+anchor_top = 0.4722222
+anchor_right = 0.48125
+anchor_bottom = 0.55
+offset_top = 77.0
+offset_bottom = 77.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "17"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level18Button" type="Button" parent="Panel/Package04Group" unique_id=200000012 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.54375
+anchor_top = 0.4722222
+anchor_right = 0.60625
+anchor_bottom = 0.55
+offset_top = 77.0
+offset_bottom = 77.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "18"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level19Button" type="Button" parent="Panel/Package04Group" unique_id=200000013 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.66875
+anchor_top = 0.4722222
+anchor_right = 0.73125
+anchor_bottom = 0.55
+offset_top = 77.0
+offset_bottom = 77.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "19"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level20Button" type="Button" parent="Panel/Package04Group" unique_id=200000014 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.79375
+anchor_top = 0.4722222
+anchor_right = 0.85625
+anchor_bottom = 0.55
+offset_top = 77.0
+offset_bottom = 77.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "20"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Package05Group" type="Node" parent="Panel" unique_id=200000015]
+
+[node name="Sprite2D5" type="Sprite2D" parent="Panel/Package05Group" unique_id=200000016]
+position = Vector2(352, 320)
+scale = Vector2(1, 1.25)
+texture = ExtResource("4_ithn6")
+
+[node name="Level21Button" type="Button" parent="Panel/Package05Group" unique_id=200000017 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.29375
+anchor_top = 0.4722222
+anchor_right = 0.35625
+anchor_bottom = 0.55
+offset_top = 136.0
+offset_bottom = 136.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "21"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level22Button" type="Button" parent="Panel/Package05Group" unique_id=200000018 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.41875
+anchor_top = 0.4722222
+anchor_right = 0.48125
+anchor_bottom = 0.55
+offset_top = 136.0
+offset_bottom = 136.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "22"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level23Button" type="Button" parent="Panel/Package05Group" unique_id=200000019 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.54375
+anchor_top = 0.4722222
+anchor_right = 0.60625
+anchor_bottom = 0.55
+offset_top = 136.0
+offset_bottom = 136.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "23"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level24Button" type="Button" parent="Panel/Package05Group" unique_id=200000020 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.66875
+anchor_top = 0.4722222
+anchor_right = 0.73125
+anchor_bottom = 0.55
+offset_top = 136.0
+offset_bottom = 136.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "24"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Level25Button" type="Button" parent="Panel/Package05Group" unique_id=200000021 groups=["LevelButton"]]
+anchors_preset = -1
+anchor_left = 0.79375
+anchor_top = 0.4722222
+anchor_right = 0.85625
+anchor_bottom = 0.55
+offset_top = 136.0
+offset_bottom = 136.0
+mouse_default_cursor_shape = 2
+theme = ExtResource("2_t880l")
+theme_override_font_sizes/font_size = 14
+text = "25"
+icon_alignment = 1
+metadata/_edit_use_anchors_ = true
+
 [connection signal="pressed" from="Panel/MainMenuButton" to="." method="_on_main_menu_button_pressed"]
 [connection signal="pressed" from="Panel/TutorialButton" to="." method="_on_tutorial_button_pressed"]

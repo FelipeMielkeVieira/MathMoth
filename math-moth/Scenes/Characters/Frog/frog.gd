@@ -6,17 +6,14 @@ const FIRST_ATTACK_JUMPS_REQUIRED: int = 3
 const ADJUSTMENT_JUMP_SPEED: float = 120.0
 const ADJUSTMENT_ANGLE_OFFSET: float = 0.45
 const SCREEN_EDGE_MARGIN: float = 12.0
-const TONGUE_EXTEND_DURATION: float = 0.12
-const TONGUE_RETRACT_DURATION: float = 0.12
-const TONGUE_HOLD_DURATION: float = 0.18
-const TONGUE_ORIGIN_DISTANCE: float = 14.0
-const NORMAL_JUMP_DURATION: float = 1.4
+const NORMAL_JUMP_DURATION: float = 1.8
 const INITIAL_JUMP_DELAY: float = 1.0
-const JUMP_COOLDOWN: float = 3.5
+const JUMP_COOLDOWN: float = 3.7
 
 @onready var jumpTimer: Timer = $JumpTimer
 @onready var jumpDurationTimer: Timer = $JumpDurationTimer
-@onready var tongue: Line2D = $Tongue
+@onready var tongueOriginMarker: Marker2D = $Sprite2D/TongueOrigin
+@onready var tongue: AnimatedSprite2D = $Tongue
 
 var _isJumping: bool = false
 var _isAdjustmentJump: bool = false
@@ -31,16 +28,19 @@ var _adjustmentSide: float = 1.0
 var _hasAttacked: bool = false
 var _adjustmentSequenceActive: bool = false
 var _tongueCooldownRemaining: float = 0.0
-var _tongueOrigin: Vector2 = Vector2.ZERO
-var _tongueDirection: Vector2 = Vector2.ZERO
-var _tongueTween: Tween
 
 func _ready() -> void:
-	speed = 80.0
+	speed = 90.0
 	curveAmplitude = 12.0
 	horizontalSpeed = 60.0
 	horizontalAcceleration = 75.0
 	super._ready()
+	var equationComponent: Control = _equationComponent as Control
+	equationComponent.position = sprite.position
+	equationComponent.position.y = equationComponent.position.y + 5
+	equationComponent.set_process(false)
+	var equationLabel: Label = equationComponent.get_node("EquationLabel") as Label
+	equationLabel.position = -equationLabel.size / 2.0
 	_hasAttacked = false
 	_adjustmentSequenceActive = false
 	_adjustmentJumpsRemaining = 0
@@ -63,6 +63,7 @@ func _physics_process(delta: float) -> void:
 			_move_to_adjustment_target(delta)
 		else:
 			_move(delta)
+		_update_jump_animation()
 	else:
 		_constrain_outside_attack_radius(global_position)
 	_try_tongue_attack()
@@ -118,13 +119,15 @@ func _startJump() -> void:
 		attackDirection = (moth.global_position - global_position).normalized()
 		_face_direction(attackDirection)
 	_currentJumpDuration = jumpDuration
+	sprite.play("jump_start")
 	jumpDurationTimer.start(jumpDuration)
 
 func _stopJump() -> void:
-	if not _isJumping:
+	if _isDying or not _isJumping:
 		return
 
 	_isJumping = false
+	sprite.play("idle")
 	if _isAdjustmentJump:
 		_adjustmentJumpsRemaining -= 1
 		if _adjustmentJumpsRemaining == 0:
@@ -244,7 +247,8 @@ func _get_sprite_size() -> Vector2:
 
 func _try_tongue_attack() -> void:
 	if (
-		_adjustmentSequenceActive
+		_isDying
+		or _adjustmentSequenceActive
 		or _adjustmentJumpsRemaining > 0
 		or _completedJumps < FIRST_ATTACK_JUMPS_REQUIRED
 		or _tongueCooldownRemaining > 0.0
@@ -261,11 +265,12 @@ func _try_tongue_attack() -> void:
 		jumpDurationTimer.stop()
 		jumpTimer.wait_time = JUMP_COOLDOWN
 		jumpTimer.start()
+		sprite.play("idle")
 
-	_tongueDirection = (moth.global_position - global_position).normalized()
-	if _tongueDirection == Vector2.ZERO:
-		_tongueDirection = Vector2.UP
-	_face_direction(_tongueDirection)
+	var tongueDirection: Vector2 = (moth.global_position - global_position).normalized()
+	if tongueDirection == Vector2.ZERO:
+		tongueDirection = Vector2.UP
+	_face_direction(tongueDirection)
 	_adjustmentReturnAngle = (global_position - moth.global_position).angle()
 	_adjustmentPathRadius = maxf(
 		global_position.distance_to(moth.global_position),
@@ -279,36 +284,66 @@ func _try_tongue_attack() -> void:
 	_tongueCooldownRemaining = JUMP_COOLDOWN
 	_show_tongue(moth)
 
-func _show_tongue(moth: Node2D) -> void:
-	if _tongueTween != null and _tongueTween.is_running():
-		_tongueTween.kill()
+func _update_jump_animation() -> void:
+	if sprite.animation == "jump_end":
+		return
 
+	if (
+		jumpDurationTimer.time_left
+		<= _get_animation_duration("jump_end") + get_physics_process_delta_time()
+	):
+		sprite.play("jump_end")
+
+func _get_animation_duration(animationName: StringName) -> float:
+	var spriteFrames: SpriteFrames = sprite.sprite_frames
+	var animationSpeed: float = spriteFrames.get_animation_speed(animationName)
+	if animationSpeed <= 0.0:
+		return 0.0
+
+	var duration: float = 0.0
+	for frameIndex in spriteFrames.get_frame_count(animationName):
+		duration += spriteFrames.get_frame_duration(animationName, frameIndex) / animationSpeed
+	return duration
+
+func _on_sprite_animation_finished() -> void:
+	if _isJumping and sprite.animation == "jump_start":
+		sprite.play("jumping")
+
+func _show_tongue(moth: Node2D) -> void:
 	var target: Vector2 = to_local(moth.global_position)
-	_tongueDirection = target.normalized()
-	if _tongueDirection == Vector2.ZERO:
-		_tongueDirection = Vector2.UP
-	_tongueOrigin = _tongueDirection * TONGUE_ORIGIN_DISTANCE
-	var tongueLength: float = _tongueOrigin.distance_to(target)
-	tongue.points = PackedVector2Array([_tongueOrigin, _tongueOrigin])
+	var tongueOrigin: Vector2 = to_local(tongueOriginMarker.global_position)
+	var tongueDirection: Vector2 = (target - tongueOrigin).normalized()
+	if tongueDirection == Vector2.ZERO:
+		tongueDirection = Vector2.UP
+	var tongueLength: float = maxf(tongueOrigin.distance_to(target), 1.0)
+	var tongueTexture: Texture2D = tongue.sprite_frames.get_frame_texture("tongue", 0)
+	tongue.position = tongueOrigin + tongueDirection * (tongueLength / 2.0)
+	tongue.rotation = tongueDirection.angle() + PI / 2.0
+	tongue.scale = Vector2(1.0, tongueLength / tongueTexture.get_height())
+	tongue.play("tongue")
 	tongue.show()
 
-	_tongueTween = create_tween()
-	_tongueTween.tween_method(_set_tongue_extension, 0.0, tongueLength, TONGUE_EXTEND_DURATION)
-	_tongueTween.tween_interval(TONGUE_HOLD_DURATION)
-	_tongueTween.tween_method(_set_tongue_extension, tongueLength, 0.0, TONGUE_RETRACT_DURATION)
-	_tongueTween.tween_callback(tongue.hide)
-
-func _set_tongue_extension(extension: float) -> void:
-	tongue.points = PackedVector2Array([
-		_tongueOrigin,
-		_tongueOrigin + _tongueDirection * extension
-	])
+func _on_tongue_animation_finished() -> void:
+	tongue.hide()
 
 func _face_direction(direction: Vector2) -> void:
 	sprite.rotation = direction.angle() + PI / 2.0
 
 func _start_attack(_targetMoth: Node2D) -> void:
 	pass
+
+func destroy() -> void:
+	if _isDying:
+		return
+	if is_instance_valid(jumpTimer):
+		jumpTimer.stop()
+	if is_instance_valid(jumpDurationTimer):
+		jumpDurationTimer.stop()
+	if is_instance_valid(tongue):
+		tongue.hide()
+	_isJumping = false
+	_adjustmentSequenceActive = false
+	super.destroy()
 
 func _on_jump_timer_timeout() -> void:
 	_startJump()

@@ -1,6 +1,8 @@
 class_name Enemy
 extends CharacterBody2D
 
+signal death_started(enemy: Enemy)
+
 const enemyEquationComponent = preload("res://Scenes/Characters/Enemy/EnemyEquationComponent/EnemyEquationComponent.tscn")
 const DEATH_RISE_DISTANCE: float = 55.0
 const DEATH_RISE_DURATION: float = 0.25
@@ -165,7 +167,7 @@ func _attack_move() -> void:
 
 ## Called whenever the Moth enters its HitArea collision, triggering an Attack
 func _on_hit_area_body_entered(body: Node2D) -> void:
-	if state == State.ATTACK:
+	if _isDying or state == State.ATTACK:
 		return
 	
 	if body.is_in_group("Moth"):
@@ -173,6 +175,9 @@ func _on_hit_area_body_entered(body: Node2D) -> void:
 
 ## Starts the Attack state in the Moth's direction
 func _start_attack(moth: Node2D) -> void:
+	if _isDying or state == State.ATTACK:
+		return
+
 	state = State.ATTACK
 	
 	attackDirection = (
@@ -181,6 +186,12 @@ func _start_attack(moth: Node2D) -> void:
 	sprite.rotation = attackDirection.angle() - PI / 2 + _getAttackSpriteRotationOffset()
 	
 	moth.takeDamageFunction()
+
+func _disable_hit_area() -> void:
+	var hitArea := get_node_or_null("HitArea") as Area2D
+	if hitArea != null:
+		hitArea.set_deferred("monitoring", false)
+		hitArea.set_deferred("monitorable", false)
 
 func _getAttackSpriteRotationOffset() -> float:
 	return 0.0
@@ -192,12 +203,9 @@ func destroy() -> void:
 	if _isDying:
 		return
 	_isDying = true
+	death_started.emit(self)
 	velocity = Vector2.ZERO
-
-	var hitArea := get_node_or_null("HitArea") as Area2D
-	if hitArea != null:
-		hitArea.set_deferred("monitoring", false)
-		hitArea.set_deferred("monitorable", false)
+	_disable_hit_area()
 
 	if is_instance_valid(_equationComponent):
 		remove_child(_equationComponent)

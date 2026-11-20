@@ -1,5 +1,7 @@
 extends Node2D
 
+const WAVE_TRANSITION_DELAY: float = 1.5
+
 @onready var spawnPoints: Node2D = $SpawnPoints
 @onready var spawnTimer: Timer = $SpawnTimer
 
@@ -17,10 +19,12 @@ var _enemyObjectDict: Dictionary[String, PackedScene]
 ## Enemies to spawn in the current wave
 var _enemiesToSpawn: Array[PackedScene]
 var _existingEnemyStates: Array[Dictionary] = []
+var _activeEnemies: Dictionary[int, Enemy] = {}
 var _hasExistingLevelState: bool = false
 var _isPrepared: bool = false
 var _spawningStarted: bool = false
 var _levelFinished: bool = false
+var _waveTransitionPending: bool = false
 ## Last Spawn point number to be used. Used to not repeat the same spawn twice
 var _lastSpawnUsed: int = 0
 
@@ -34,6 +38,7 @@ var _enemyLoadFailureReported: bool = false
 
 func _ready() -> void:
 	enemies.process_mode = Node.PROCESS_MODE_DISABLED
+	enemies.child_entered_tree.connect(_on_enemy_child_entered_tree)
 
 ## Starts the Spawner
 func startup() -> void:
@@ -58,6 +63,7 @@ func startSpawning() -> void:
 
 func stopLevelActivity() -> void:
 	_spawningStarted = false
+	_waveTransitionPending = false
 	spawnTimer.stop()
 	enemies.process_mode = Node.PROCESS_MODE_DISABLED
 	for enemy: Enemy in enemies.get_children():
@@ -150,6 +156,8 @@ func _failEnemyLoading(errorMessage: String) -> void:
 func _startCurrentWave() -> void:
 	if currentWave == 0:
 		_startWave(1)
+	elif _enemiesToSpawn.is_empty() and _activeEnemies.is_empty():
+		_try_schedule_next_wave()
 	else:
 		spawnTimer.wait_time = _getWaveInterval(currentWave)
 		spawnTimer.one_shot = false
@@ -203,10 +211,13 @@ func _startWave(number: int) -> void:
 				_enemiesToSpawn.append(waveEnemyPool[randi_range(0, waveEnemyPool.size() - 1)])
 			
 			spawnTimer.wait_time = wave["interval"]
-			spawnTimer.start()
 			spawnTimer.one_shot = false
+			spawnTimer.start()
 
-	if not waveFound: _finishLevel()
+	if not waveFound:
+		_finishLevel()
+	else:
+		_try_schedule_next_wave()
 
 func _spawnEnemy() -> void:
 	var spawnPointNumber = randi_range(1, 5)
@@ -229,15 +240,62 @@ func _spawnEnemy() -> void:
 	enemy.global_position = spawnPoint.global_position
 	enemy.initializeMovementCurve()
 	_enemiesToSpawn.remove_at(0)
+	_try_schedule_next_wave()
 
 func _on_spawn_timer_timeout() -> void:
 	if not _spawningStarted:
 		return
-	if len(_enemiesToSpawn) > 0:
-		_spawnEnemy()
-	elif enemies.get_child_count() == 0:
+
+	if _waveTransitionPending:
+		_waveTransitionPending = false
+		if not _enemiesToSpawn.is_empty() or not _activeEnemies.is_empty():
+			_startCurrentWave()
+			return
 		currentWave += 1
 		_startWave(currentWave)
+		return
+
+	if len(_enemiesToSpawn) > 0:
+		_spawnEnemy()
+	else:
+		_try_schedule_next_wave()
+
+func _on_enemy_child_entered_tree(child: Node) -> void:
+	var enemy: Enemy = child as Enemy
+	if enemy == null:
+		return
+
+	var enemyInstanceId: int = enemy.get_instance_id()
+	_activeEnemies[enemyInstanceId] = enemy
+	enemy.death_started.connect(_on_enemy_death_started)
+	enemy.tree_exited.connect(_on_enemy_tree_exited.bind(enemyInstanceId))
+
+func _on_enemy_death_started(enemy: Enemy) -> void:
+	_activeEnemies.erase(enemy.get_instance_id())
+	_try_schedule_next_wave()
+
+func _on_enemy_tree_exited(enemyInstanceId: int) -> void:
+	_activeEnemies.erase(enemyInstanceId)
+	_try_schedule_next_wave()
+
+func _try_schedule_next_wave() -> void:
+	if (
+		not is_inside_tree()
+		or not is_instance_valid(spawnTimer)
+		or not spawnTimer.is_inside_tree()
+		or not _spawningStarted
+		or _levelFinished
+		or _waveTransitionPending
+		or not _enemiesToSpawn.is_empty()
+		or not _activeEnemies.is_empty()
+	):
+		return
+
+	_waveTransitionPending = true
+	spawnTimer.stop()
+	spawnTimer.wait_time = WAVE_TRANSITION_DELAY
+	spawnTimer.one_shot = true
+	spawnTimer.start()
 
 func returnEnemies() -> Array[Node]:
 	return enemies.get_children()

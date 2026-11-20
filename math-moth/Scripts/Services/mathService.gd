@@ -109,6 +109,9 @@ func _registerLevelConfig(raw: Dictionary, defaultPackage: int, defaultContent: 
 		"numComeco": maxi(1, int(raw.get("startNumber", raw.get("numComeco", 1)))),
 		"numFim": endNumVal,
 		"maxAnswer": maxAnsVal,
+		"multiplicationMaxOperand": int(raw.get("multiplicationMaxOperand", endNumVal)),
+		"divisionMaxDividend": int(raw.get("divisionMaxDividend", endNumVal)),
+		"divisionMaxDivisor": int(raw.get("divisionMaxDivisor", endNumVal)),
 		"numsExcluir": [],
 		"operadores": [],
 		"chainedOperationChance": clampi(int(raw.get("chainedOperationChance", 0)), 0, 100),
@@ -139,6 +142,19 @@ func hasQuestion(content: int, difficulty: Array = []) -> bool:
 		if cfg["conteudo"] != content:
 			continue
 		if difficulty.is_empty() or (cfg["dificuldade"] in difficulty):
+			return true
+	return false
+
+## Checks if questions can be generated for the given content and difficulty in the active level
+func hasQuestionForCurrentLevel(content: int, difficulty: Array = []) -> bool:
+	for cfg in _configs:
+		if cfg["conteudo"] != content:
+			continue
+		if cfg["packageNumber"] != _currentPackageNumber:
+			continue
+		if not difficulty.is_empty() and cfg["dificuldade"] not in difficulty:
+			continue
+		if cfg["levelNumber"] == _currentLevelNumber or cfg["fase"] == _currentLevelNumber:
 			return true
 	return false
 
@@ -304,6 +320,12 @@ func _generateMultDivQuestion(config: Dictionary) -> Equation:
 	var maxOperand: int = config.get("numFim", 20)
 	if minOperand > maxOperand:
 		return null
+	var multiplicationMaxOperand: int = mini(
+		maxOperand,
+		int(config.get("multiplicationMaxOperand", maxOperand))
+	)
+	var divisionMaxDividend: int = int(config.get("divisionMaxDividend", maxOperand))
+	var divisionMaxDivisor: int = int(config.get("divisionMaxDivisor", maxOperand))
 	var maxAnswer: int = maxi(1, config.get("maxAnswer", maxOperand))
 	var numsExcluir: Array = config.get("numsExcluir", [])
 	var operadores: Array = config.get("operadores", ["*", "/"])
@@ -317,18 +339,33 @@ func _generateMultDivQuestion(config: Dictionary) -> Equation:
 		var chainedEquation: Equation = _generateChainedMultDivQuestion(
 			operadores,
 			minOperand,
-			maxOperand,
 			maxAnswer,
 			numsExcluir,
-			dificuldade
+			dificuldade,
+			multiplicationMaxOperand,
+			divisionMaxDividend,
+			divisionMaxDivisor
 		)
 		if chainedEquation != null:
 			return chainedEquation
 
 	for _attempt in range(100):
 		var op: String = str(operadores.pick_random())
-		var firstOperand: int = randi_range(minOperand, maxOperand)
-		var secondOperand: int = randi_range(minOperand, maxOperand)
+		var firstOperandMax: int
+		var secondOperandMax: int
+		if op == "*":
+			firstOperandMax = multiplicationMaxOperand
+			secondOperandMax = multiplicationMaxOperand
+		elif op == "/":
+			firstOperandMax = divisionMaxDividend
+			secondOperandMax = divisionMaxDivisor
+		else:
+			continue
+		if firstOperandMax < minOperand or secondOperandMax < minOperand:
+			continue
+
+		var firstOperand: int = randi_range(minOperand, firstOperandMax)
+		var secondOperand: int = randi_range(minOperand, secondOperandMax)
 		var answer: int
 		var symbol: String
 
@@ -357,10 +394,12 @@ func _generateMultDivQuestion(config: Dictionary) -> Equation:
 func _generateChainedMultDivQuestion(
 	operadores: Array,
 	minOperand: int,
-	maxOperand: int,
 	maxAnswer: int,
 	numsExcluir: Array,
-	dificuldade: int
+	dificuldade: int,
+	multiplicationMaxOperand: int,
+	divisionMaxDividend: int,
+	divisionMaxDivisor: int
 ) -> Equation:
 	var validOperators: Array[String] = []
 	for operator in operadores:
@@ -371,17 +410,25 @@ func _generateChainedMultDivQuestion(
 	if validOperators.is_empty():
 		return null
 
-	var factorMin: int = maxi(2, minOperand)
-	var factorMax: int = mini(maxOperand, maxi(12, factorMin))
-	if factorMin > factorMax:
+	if (
+		multiplicationMaxOperand < minOperand
+		or divisionMaxDividend < minOperand
+		or divisionMaxDivisor < minOperand
+	):
 		return null
 
 	for _attempt in range(60):
 		var answer: int = randi_range(1, maxAnswer)
 		var firstOperator: String = validOperators.pick_random()
 		var secondOperator: String = validOperators.pick_random()
-		var secondNumber: int = randi_range(factorMin, factorMax)
-		var thirdNumber: int = randi_range(factorMin, factorMax)
+		var secondNumberMax: int = (
+			multiplicationMaxOperand if firstOperator == "*" else divisionMaxDivisor
+		)
+		var thirdNumberMax: int = (
+			multiplicationMaxOperand if secondOperator == "*" else divisionMaxDivisor
+		)
+		var secondNumber: int = randi_range(minOperand, secondNumberMax)
+		var thirdNumber: int = randi_range(minOperand, thirdNumberMax)
 		var intermediate: int
 
 		if secondOperator == "*":
@@ -399,7 +446,22 @@ func _generateChainedMultDivQuestion(
 		else:
 			firstNumber = intermediate * secondNumber
 
-		if firstNumber < minOperand or firstNumber > maxOperand or numsExcluir.has(answer):
+		var intermediateMax: int = (
+			multiplicationMaxOperand
+			if secondOperator == "*"
+			else divisionMaxDividend
+		)
+		if intermediate < minOperand or intermediate > intermediateMax:
+			continue
+
+		var firstNumberMax: int = (
+			multiplicationMaxOperand if firstOperator == "*" else divisionMaxDividend
+		)
+		if (
+			firstNumber < minOperand
+			or firstNumber > firstNumberMax
+			or numsExcluir.has(answer)
+		):
 			continue
 
 		var firstSymbol: String = "×" if firstOperator == "*" else "÷"

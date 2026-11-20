@@ -42,6 +42,7 @@ const projectileScene: PackedScene = preload("res://Scenes/Characters/Moth/Proje
 
 const START_TIMER_DURATION: float = 3.0
 const PACKAGE_INTRO_DELAY: float = 0.4
+const DIVISION_BOOK_PAGE_KEY: String = "division"
 const PAINTER_CANVAS_ENEMY_SPEED_MULTIPLIER: float = 0.4
 const MOTH_DEFEAT_Z_INDEX: int = 5
 const ENEMY_EQUATION_GROUP: StringName = &"EnemyEquationComponents"
@@ -118,6 +119,8 @@ func _ready() -> void:
 	enemySpawnManager.startup()
 	if _shouldShowPackageIntro():
 		await _showPackageIntro()
+	elif _shouldShowDivisionIntro():
+		await _showDivisionIntro()
 	levelStartAnimation.play(START_TIMER_DURATION)
 	## Timer to start the level after the countdown
 	get_tree().create_timer(START_TIMER_DURATION, false).timeout.connect(_startLevelTimeout)
@@ -242,7 +245,6 @@ func onTypingSubmit(number: int) -> void:
 
 ## Image recognition has completed successfully
 func onRecognitionCompleted(number: String) -> void:
-	print(number)
 	if number.is_valid_int():
 		var recognizedNumber: int = int(number)
 		if recognizedNumber > 0:
@@ -251,8 +253,8 @@ func onRecognitionCompleted(number: String) -> void:
 			push_warning("Image recognition returned a non-positive answer: %s" % number)
 
 ## Image recognition returned an error
-func onRecognitionFailed(number: String) -> void:
-	print(number)
+func onRecognitionFailed(error: String) -> void:
+	print(error)
 
 ## Creates the number animation in the middle screen when a number is submitted
 func _numberAnimation(number: String, animationIndex: int) -> void:
@@ -599,6 +601,16 @@ func _shouldShowPackageIntro() -> bool:
 		and not levelSave.introducedPackageNumbers.has(levelInfo.packageNumber)
 	)
 
+func _shouldShowDivisionIntro() -> bool:
+	if levelNumber != 8 or levelInfo.packageNumber != 2:
+		return false
+
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	return (
+		levelSave != null
+		and not levelSave.introducedBookPageKeys.has(DIVISION_BOOK_PAGE_KEY)
+	)
+
 func _showPackageIntro() -> void:
 	var levelSave: LevelSave = GameManager.getLevelInfo()
 	if levelSave == null:
@@ -611,18 +623,32 @@ func _showPackageIntro() -> void:
 	_openBookPopup()
 	await _bookPopupClosed
 
+func _showDivisionIntro() -> void:
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	if levelSave == null:
+		return
+
+	levelSave.introducedBookPageKeys.append(DIVISION_BOOK_PAGE_KEY)
+	GameManager.setLevelInfo(levelSave)
+
+	await get_tree().create_timer(PACKAGE_INTRO_DELAY).timeout
+	_openBookPopup(DIVISION_BOOK_PAGE_KEY)
+	await _bookPopupClosed
+
 func _on_book_button_pressed() -> void:
 	if is_instance_valid(_bookPopup):
 		_closeBookPopup()
 	else:
 		_openBookPopup()
 
-func _openBookPopup() -> void:
+func _openBookPopup(initialPageKey: String = "") -> void:
 	_bookPopup = bookPopup.instantiate()
 	_bookPopup.position = Vector2(0.0, -8.0)
 	_bookPopup.modulate.a = 0.0
 
 	_bookPopup.call("setPackageNumber", levelInfo.packageNumber)
+	if not initialPageKey.is_empty():
+		_bookPopup.call("setPageKey", initialPageKey)
 	_bookPopup.exit.connect(_closeBookPopup)
 	popupCanvas.add_child(_bookPopup)
 	bookButtonCanvas.layer = popupCanvas.layer + 1
