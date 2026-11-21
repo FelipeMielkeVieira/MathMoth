@@ -3,42 +3,58 @@ extends Node2D
 signal exit
 signal pageChanged(packageNumber: int, pageIndex: int, pageCount: int)
 
+const BOOK_ARROW_TEXTURE: Texture2D = preload("res://Assets/Sprites/UI/Icons/BookArrow.png")
 const BOOK_TITLE_THEME: Theme = preload("res://Assets/Themes/BookThemes/TitleText.tres")
+const BOOK_MARKER_RECTS: Array[Rect2] = [
+	Rect2(79.0, 0.0, 20.0, 28.0),
+	Rect2(109.0, 0.0, 20.0, 27.0),
+	Rect2(138.0, 0.0, 20.0, 26.0),
+	Rect2(167.0, 0.0, 20.0, 25.0),
+	Rect2(195.0, 0.0, 20.0, 25.0),
+	Rect2(221.0, 0.0, 20.0, 25.0),
+	Rect2(250.0, 0.0, 20.0, 26.0)
+]
 const BOOK_PAGES: Array[Dictionary] = [
 	{
 		"key": "roman",
 		"packageNumber": 1,
-		"marker": "IV",
+		"markerText": "IV",
 		"scene": preload("res://Scenes/UI/Popups/BookPopup/Package01Class/Package01Class.tscn")
 	},
 	{
 		"key": "multiplication",
 		"packageNumber": 2,
-		"marker": "X",
+		"markerText": "X",
 		"scene": preload("res://Scenes/UI/Popups/BookPopup/Package02Class/Package02Class.tscn")
 	},
 	{
 		"key": "division",
 		"packageNumber": 2,
-		"marker": "÷",
+		"markerText": "÷",
 		"scene": preload("res://Scenes/UI/Popups/BookPopup/Package02Division/Package02Division.tscn")
 	},
 	{
 		"key": "percentages",
 		"packageNumber": 3,
-		"marker": "%",
+		"markerText": "%",
 		"scene": preload("res://Scenes/UI/Popups/BookPopup/Package03Class/Package03Class.tscn")
 	},
 	{
-		"key": "powers_roots",
+		"key": "potentiation",
 		"packageNumber": 4,
-		"marker": "x²",
+		"markerText": "x²",
 		"scene": preload("res://Scenes/UI/Popups/BookPopup/Package04Class/Package04Class.tscn")
+	},
+	{
+		"key": "square_roots",
+		"packageNumber": 4,
+		"markerText": "√",
+		"scene": preload("res://Scenes/UI/Popups/BookPopup/Package04SquareRoot/Package04SquareRoot.tscn")
 	},
 	{
 		"key": "linear_functions",
 		"packageNumber": 5,
-		"marker": "f(x)",
+		"markerText": "f(x)",
 		"scene": preload("res://Scenes/UI/Popups/BookPopup/Package05Class/Package05Class.tscn")
 	}
 ]
@@ -47,9 +63,8 @@ const BOOK_PAGES: Array[Dictionary] = [
 
 var _currentPageIndex: int = 0
 var _currentPage: Control
-var _previousButton: Button
-var _nextButton: Button
-var _markerButtons: Array[Button] = []
+var _previousButton: TextureButton
+var _nextButton: TextureButton
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_WHEN_PAUSED
@@ -88,90 +103,77 @@ func showPreviousPage() -> bool:
 	return showPage(_currentPageIndex - 1)
 
 func _createNavigationControls() -> void:
-	_previousButton = _createNavigationButton("‹", Vector2(59.0, 301.0), Vector2(34.0, 32.0), false)
-	_previousButton.add_theme_font_size_override("font_size", 22)
+	if BOOK_MARKER_RECTS.size() != BOOK_PAGES.size():
+		push_error("Book marker regions must match the configured page count.")
+		return
+
+	_previousButton = _createArrowButton(Vector2(70.0, 291.0), true)
 	_previousButton.pressed.connect(showPreviousPage)
 
-	_nextButton = _createNavigationButton("›", Vector2(547.0, 301.0), Vector2(34.0, 32.0), false)
-	_nextButton.add_theme_font_size_override("font_size", 22)
+	_nextButton = _createArrowButton(Vector2(535.0, 291.0), false)
 	_nextButton.pressed.connect(showNextPage)
 
 	for pageIndex in range(BOOK_PAGES.size()):
-		var markerButton: Button = _createNavigationButton(
-			str(BOOK_PAGES[pageIndex]["marker"]),
-			Vector2(70.0 + pageIndex * 38.0, 9.0),
-			Vector2(35.0, 22.0),
-			true
-		)
-		markerButton.add_theme_font_size_override("font_size", 9)
+		var markerRect: Rect2 = BOOK_MARKER_RECTS[pageIndex]
+		var markerButton: Button = _createMarkerButton(markerRect)
 		markerButton.pressed.connect(_onMarkerPressed.bind(pageIndex))
-		_markerButtons.append(markerButton)
+		_createMarkerLabel(str(BOOK_PAGES[pageIndex]["markerText"]), markerRect)
 
-func _createNavigationButton(
-	buttonText: String,
-	buttonPosition: Vector2,
-	buttonSize: Vector2,
-	isBookmark: bool
-) -> Button:
-	var button := Button.new()
-	button.text = buttonText
+func _createArrowButton(buttonPosition: Vector2, flipHorizontally: bool) -> TextureButton:
+	var arrowTexture: Texture2D = BOOK_ARROW_TEXTURE
+	if flipHorizontally:
+		var arrowImage: Image = BOOK_ARROW_TEXTURE.get_image()
+		arrowImage.flip_x()
+		arrowTexture = ImageTexture.create_from_image(arrowImage)
+
+	var button := TextureButton.new()
+	button.texture_normal = arrowTexture
+	button.texture_hover = arrowTexture
+	button.texture_pressed = arrowTexture
 	button.position = buttonPosition
-	button.size = buttonSize
+	button.size = Vector2(34.0, 32.0)
+	button.stretch_mode = TextureButton.STRETCH_KEEP_CENTERED
 	button.focus_mode = Control.FOCUS_NONE
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	button.theme = BOOK_TITLE_THEME
-	button.add_theme_color_override(
-		"font_color",
-		Color(0.95, 0.88, 0.74, 1.0) if isBookmark else Color(0.29, 0.16, 0.11, 1.0)
-	)
-	button.add_theme_color_override(
-		"font_hover_color",
-		Color(1.0, 0.94, 0.82, 1.0) if isBookmark else Color(0.18, 0.1, 0.07, 1.0)
-	)
-	button.add_theme_color_override(
-		"font_pressed_color",
-		Color(1.0, 0.94, 0.82, 1.0) if isBookmark else Color(0.18, 0.1, 0.07, 1.0)
-	)
-	button.add_theme_stylebox_override(
-		"normal",
-		_createNavigationStyle(
-			Color(0.58, 0.13, 0.13, 0.96) if isBookmark else Color(0.82, 0.69, 0.43, 0.92),
-			isBookmark
-		)
-	)
-	button.add_theme_stylebox_override(
-		"hover",
-		_createNavigationStyle(
-			Color(0.66, 0.18, 0.17, 1.0) if isBookmark else Color(0.93, 0.81, 0.55, 1.0),
-			isBookmark
-		)
-	)
-	button.add_theme_stylebox_override(
-		"pressed",
-		_createNavigationStyle(
-			Color(0.5, 0.1, 0.1, 1.0) if isBookmark else Color(0.98, 0.9, 0.67, 1.0),
-			isBookmark
-		)
-	)
+	add_child(button)
+	return button
+
+func _createMarkerButton(markerRect: Rect2) -> Button:
+	var button := Button.new()
+	button.position = markerRect.position
+	button.size = markerRect.size
+	button.focus_mode = Control.FOCUS_NONE
+	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	button.add_theme_stylebox_override("normal", StyleBoxEmpty.new())
+	button.add_theme_stylebox_override("hover", StyleBoxEmpty.new())
+	button.add_theme_stylebox_override("pressed", StyleBoxEmpty.new())
 	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	add_child(button)
 	return button
 
-func _createNavigationStyle(backgroundColor: Color, isBookmark: bool = false) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = backgroundColor
-	style.border_color = Color(0.29, 0.16, 0.11, 0.88)
-	style.set_border_width_all(1)
-	if isBookmark:
-		style.corner_radius_top_left = 4
-		style.corner_radius_top_right = 4
-	else:
-		style.set_corner_radius_all(3)
-	style.content_margin_left = 1.0
-	style.content_margin_top = 0.0
-	style.content_margin_right = 1.0
-	style.content_margin_bottom = 0.0
-	return style
+func _createMarkerLabel(markerText: String, markerRect: Rect2) -> void:
+	var label := Label.new()
+	label.text = markerText
+	label.position = markerRect.position
+	label.size = markerRect.size
+	label.theme = BOOK_TITLE_THEME
+	label.add_theme_font_size_override("font_size", 12)
+	label.add_theme_color_override("font_color", Color(0.95, 0.88, 0.74, 1.0))
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	if markerText == "IV" or markerText == "X":
+		label.position.x += 1.0
+
+	if markerText == "÷" or markerText == "%" or markerText == "x²" or markerText == "√":
+		label.add_theme_font_override("font", ThemeDB.fallback_font)
+		label.add_theme_font_size_override("font_size", 14 if markerText == "÷" else 12)
+
+	if markerText == "f(x)":
+		label.add_theme_font_size_override("font_size", 11)
+
+	add_child(label)
 
 func _onMarkerPressed(pageIndex: int) -> void:
 	showPage(pageIndex)
@@ -207,26 +209,6 @@ func _updateNavigationControls() -> void:
 
 	_previousButton.visible = _currentPageIndex > 0
 	_nextButton.visible = _currentPageIndex < BOOK_PAGES.size() - 1
-	for pageIndex in range(_markerButtons.size()):
-		var markerButton: Button = _markerButtons[pageIndex]
-		var isCurrentPage: bool = pageIndex == _currentPageIndex
-		var backgroundColor: Color = (
-			Color(0.66, 0.18, 0.17, 1.0)
-			if isCurrentPage
-			else Color(0.58, 0.13, 0.13, 0.96)
-		)
-		markerButton.add_theme_stylebox_override(
-			"normal",
-			_createNavigationStyle(backgroundColor, true)
-		)
-		markerButton.add_theme_stylebox_override(
-			"hover",
-			_createNavigationStyle(Color(0.7, 0.22, 0.2, 1.0), true)
-		)
-		markerButton.add_theme_stylebox_override(
-			"pressed",
-			_createNavigationStyle(Color(0.5, 0.1, 0.1, 1.0), true)
-		)
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_cancel"):

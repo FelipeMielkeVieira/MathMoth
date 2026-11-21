@@ -2,17 +2,77 @@
 
 [ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_enemy"]
 [ext_resource type="Script" path="res://Scenes/Characters/Chameleon/chameleon.gd" id="2_chameleon"]
-[ext_resource type="Texture2D" uid="uid://b1mv7ilnbh4ry" path="res://Assets/Sprites/Personagens/camaleao.png" id="3_chameleon"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal01.png" id="3_normal01"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal02.png" id="3_normal02"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal03.png" id="3_normal03"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal04.png" id="3_normal04"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal05.png" id="3_normal05"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal06.png" id="3_normal06"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal07.png" id="3_normal07"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal08.png" id="3_normal08"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal09.png" id="3_normal09"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal10.png" id="3_normal10"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal11.png" id="3_normal11"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal12.png" id="3_normal12"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal13.png" id="3_normal13"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal14.png" id="3_normal14"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal15.png" id="3_normal15"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal16.png" id="3_normal16"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_chameleon"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_chameleon")
+"texture": ExtResource("3_normal01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal09")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal12")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal13")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal14")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal15")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal16")
 }],
 "loop": true,
 "name": &"default",
-"speed": 5.0
+"speed": 8.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chameleon"]

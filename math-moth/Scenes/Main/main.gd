@@ -10,16 +10,19 @@ var _optionsMenuPath: String = "res://Scenes/UI/ConfigurationMenu/ConfigurationM
 var _levelSelectionMenuPath: String = "res://Scenes/UI/LevelSelectionMenu/LevelSelectionMenu.tscn"
 var _levelPath: String = "res://Scenes/Levels/Level.tscn"
 var _tutorialPath: String = "res://Scenes/Levels/Tutorial/Tutorial.tscn"
+var _storyIntroductionPath: String = "res://Scenes/UI/StoryIntroduction/StoryIntroduction.tscn"
 
 var _currentLoadingScene: String = ""
 var _currentLoadingSceneParameters = {}
 var _currentScene: Node
+var _mainMenuFadeTween: Tween
 
 var _gameInitialized: bool = false
 var _initialLoadingFinished: bool = false
 var _initialLoadingSkipped: bool = false
 
 const INITIAL_MAIN_MENU_FADE_DURATION: float = 4.0
+const MENU_TO_STORY_FADE_DURATION: float = 1.0
 const SCENE_LOAD_TIMEOUT_SECONDS: float = 60.0
 
 var _sceneLoadElapsed: float = 0.0
@@ -53,8 +56,8 @@ func _tryStartMainMenu() -> void:
 
 	var mainMenu := _currentScene as CanvasItem
 	mainMenu.modulate.a = 0.0
-	var fadeInTween := create_tween()
-	fadeInTween.tween_property(
+	_mainMenuFadeTween = create_tween()
+	_mainMenuFadeTween.tween_property(
 		mainMenu,
 		"modulate:a",
 		1.0,
@@ -171,6 +174,8 @@ func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 	if newScenePath == _tutorialPath:
 		newScene.goToLevelSelection.connect(_levelSelectionMenuScene)
 		newScene.tutorialCompletedSignal.connect(_onTutorialCompleted)
+	if newScenePath == _storyIntroductionPath:
+		newScene.storyCompleted.connect(_onStoryCompleted)
 
 func _verifyBackingScene() -> bool:
 	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
@@ -189,6 +194,28 @@ func _levelSelectionMenuScene() -> void:
 
 func _onPlayPressed() -> void:
 	var levelSave: LevelSave = GameManager.getLevelInfo()
+	if levelSave != null and not levelSave.storyIntroductionSeen:
+		levelSave.storyIntroductionSeen = true
+		GameManager.setLevelInfo(levelSave)
+		if _mainMenuFadeTween != null:
+			_mainMenuFadeTween.kill()
+		_initialLoadingScene.hide()
+		var mainMenu := _currentScene as CanvasItem
+
+		var fadeOutTween := create_tween()
+		fadeOutTween.tween_property(
+			mainMenu,
+			"modulate:a",
+			0.0,
+			MENU_TO_STORY_FADE_DURATION
+		).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		await fadeOutTween.finished
+		if _currentScene != mainMenu:
+			return
+
+		changeMainScene(_storyIntroductionPath)
+		return
+
 	if levelSave != null and not levelSave.tutorialCompleted:
 		changeMainScene(
 			_tutorialPath,
@@ -196,7 +223,15 @@ func _onPlayPressed() -> void:
 			{"launchLevelAfterCompletion": true}
 		)
 		return
+
 	_levelSelectionMenuScene()
+
+func _onStoryCompleted() -> void:
+	changeMainScene(
+		_tutorialPath,
+		false,
+		{"launchLevelAfterCompletion": true}
+	)
 
 func _mainMenuScene() -> void:
 	if _verifyBackingScene(): return

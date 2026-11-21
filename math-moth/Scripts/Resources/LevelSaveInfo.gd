@@ -7,6 +7,9 @@ class_name LevelSave
 ## Indicates whether the player has completed the initial tutorial
 @export var tutorialCompleted: bool = false
 
+## Indicates whether the story introduction has already been shown
+@export var storyIntroductionSeen: bool = false
+
 ## Package numbers whose introductory book has already been shown
 @export var introducedPackageNumbers: Array[int] = []
 

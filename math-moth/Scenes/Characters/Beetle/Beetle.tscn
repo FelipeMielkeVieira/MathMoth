@@ -2,14 +2,29 @@
 
 [ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_03qe0"]
 [ext_resource type="Script" uid="uid://b137rcmekrbui" path="res://Scenes/Characters/Beetle/beetle.gd" id="2_fi0rh"]
-[ext_resource type="Texture2D" uid="uid://c7plu60bd7wfp" path="res://Assets/Sprites/Personagens/Beetle/BrokenNormal.png" id="3_fs7pp"]
-[ext_resource type="Texture2D" uid="uid://co480lt3lwon7" path="res://Assets/Sprites/Personagens/Beetle/Normal.png" id="3_o8hby"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Broken01.png" id="3_broken01"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Broken02.png" id="3_broken02"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Broken03.png" id="3_broken03"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Broken04.png" id="3_broken04"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Normal01.png" id="3_normal01"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Normal02.png" id="3_normal02"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Normal03.png" id="3_normal03"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Normal04.png" id="3_normal04"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fi0rh"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_fs7pp")
+"texture": ExtResource("3_broken01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_broken02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_broken03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_broken04")
 }],
 "loop": 1,
 "name": &"brokenIdle",
@@ -17,7 +32,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_o8hby")
+"texture": ExtResource("3_normal01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_normal04")
 }],
 "loop": 1,
 "name": &"idle",

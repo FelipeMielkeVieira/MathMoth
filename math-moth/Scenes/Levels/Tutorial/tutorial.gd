@@ -19,11 +19,11 @@ const PROJECTILE_LOOP_PAUSE_SECONDS: float = 1.5
 const INTRO_STEPS: Array[Dictionary] = [
 	{
 		"title": "Inimigos",
-		"text": "Inimigos aparecem em ondas e descem pela tela em direção à Mariposa. Se muitos chegarem perto, ela corre perigo!"
+		"text": "Inimigos aparecem em ondas e descem pela tela em direção a Ned. Se muitos chegarem perto, ele corre perigo!"
 	},
 	{
 		"title": "Vidas e ataques",
-		"text": "A Mariposa tem três vidas. Quando um inimigo chega perto o bastante, ele ataca e tira uma vida. Depois você encontrará inimigos com mecânicas diferentes!"
+		"text": "Ned tem três vidas. Quando um inimigo chega perto o bastante, ele ataca e tira uma vida. Ao decorrer dos níveis novos inimigos aparecerão."
 	},
 	{
 		"title": "Equações dos inimigos",
@@ -31,19 +31,19 @@ const INTRO_STEPS: Array[Dictionary] = [
 	},
 	{
 		"title": "Desenhando a resposta",
-		"text": "Com o PainterCanvas, desenhe a resposta na área central e pressione ESPAÇO ou ENTER. A demonstração mostra um exemplo."
+		"text": "Com o modo de Desenho, desenhe a resposta na área central e pressione Espaço ou Enter. A demonstração mostra um exemplo."
 	},
 	{
 		"title": "Digitando a resposta",
-		"text": "O TypingCanvas é uma alternativa: digite a resposta na caixa e pressione ENTER. Você pode escolher digitação nas Opções; esta alternativa sempre será explicada aqui."
+		"text": "Quando habilitado o modo de digitação, digite a resposta na caixa e pressione Enter. Você pode escolher digitação nas Opções."
 	},
 	{
 		"title": "Derrote os inimigos",
-		"text": "Quando sua resposta corresponder à equação de um inimigo, um projétil o acerta e o elimina. Respostas erradas não tiram vidas."
+		"text": "Quando sua resposta corresponder à equação de um inimigo, ele será eliminado. Respostas erradas não tiram vidas."
 	},
 	{
 		"title": "Conteúdos e livro",
-		"text": "As fases ensinam conteúdos matemáticos diferentes. Durante uma fase, abra o livro pelo ícone de livro para consultar o conteúdo do pacote."
+		"text": "As fases são separadas em 5 pacotes, que ensinam conteúdos matemáticos diferentes. Durante uma fase, abra o livro pelo ícone de livro para consultar o conteúdo do pacote."
 	}
 ]
 
