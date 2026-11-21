@@ -528,7 +528,36 @@ func _init() -> void:
 	sixteenthLevel.packageNumber = 4
 	sixteenthLevel.order = 16
 	sixteenthLevel.contentList = [4]
-	sixteenthLevel.waves = []
+	sixteenthLevel.waves = [
+		{
+			"order": 1,
+			"interval": 4,
+			"enemies": ["Beetle", "Spider"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[1]]
+		},
+		{
+			"order": 2,
+			"interval": 5,
+			"enemies": ["Gecko", "Frog"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[1]]
+		},
+		{
+			"order": 3,
+			"interval": 5,
+			"enemies": ["Beetle", "Gecko"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[1]]
+		},
+		{
+			"order": 4,
+			"interval": 6,
+			"enemies": ["Beetle", "Frog", "Gecko"],
+			"enemyCount": 5,
+			"contentDifficultyList": [[1]]
+		}
+	]
 	levels.append(sixteenthLevel)
 
 	var seventeenthLevel: Level = Level.new()
@@ -536,7 +565,36 @@ func _init() -> void:
 	seventeenthLevel.packageNumber = 4
 	seventeenthLevel.order = 17
 	seventeenthLevel.contentList = [4]
-	seventeenthLevel.waves = []
+	seventeenthLevel.waves = [
+		{
+			"order": 1,
+			"interval": 7,
+			"enemies": ["Chameleon"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[1]]
+		},
+		{
+			"order": 2,
+			"interval": 6,
+			"enemies": ["Spider", "Chameleon"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[1, 2]]
+		},
+		{
+			"order": 3,
+			"interval": 5,
+			"enemies": ["Beetle", "Chameleon"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[1, 2]]
+		},
+		{
+			"order": 4,
+			"interval": 6,
+			"enemies": ["Chameleon"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[2]]
+		}
+	]
 	levels.append(seventeenthLevel)
 
 	var eighteenthLevel: Level = Level.new()
@@ -544,7 +602,43 @@ func _init() -> void:
 	eighteenthLevel.packageNumber = 4
 	eighteenthLevel.order = 18
 	eighteenthLevel.contentList = [4]
-	eighteenthLevel.waves = []
+	eighteenthLevel.waves = [
+		{
+			"order": 1,
+			"interval": 6,
+			"enemies": ["Spider", "Gecko"],
+			"enemyCount": 5,
+			"contentDifficultyList": [[1, 2]]
+		},
+		{
+			"order": 2,
+			"interval": 5,
+			"enemies": ["Chameleon", "Beetle"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[2]]
+		},
+		{
+			"order": 3,
+			"interval": 6,
+			"enemies": ["Chameleon", "Spider"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[2, 3]]
+		},
+		{
+			"order": 4,
+			"interval": 3,
+			"enemies": ["Gecko", "Beetle"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[2]]
+		},
+		{
+			"order": 5,
+			"interval": 6,
+			"enemies": ["Chameleon", "Spider"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[3]]
+		}
+	]
 	levels.append(eighteenthLevel)
 
 	var nineteenthLevel: Level = Level.new()
@@ -552,7 +646,43 @@ func _init() -> void:
 	nineteenthLevel.packageNumber = 4
 	nineteenthLevel.order = 19
 	nineteenthLevel.contentList = [4]
-	nineteenthLevel.waves = []
+	nineteenthLevel.waves = [
+		{
+			"order": 1,
+			"interval": 4,
+			"enemies": ["Spider"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[2, 3]]
+		},
+		{
+			"order": 2,
+			"interval": 6,
+			"enemies": ["Gecko"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[2]]
+		},
+		{
+			"order": 3,
+			"interval": 8,
+			"enemies": ["Beetle"],
+			"enemyCount": 5,
+			"contentDifficultyList": [[2, 3, 4]]
+		},
+		{
+			"order": 4,
+			"interval": 6,
+			"enemies": ["Frog"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[3, 4]]
+		},
+		{
+			"order": 5,
+			"interval": 5,
+			"enemies": ["Spider", "Gecko", "Frog", "Beetle"],
+			"enemyCount": 6,
+			"contentDifficultyList": [[2, 3, 4]]
+		}
+	]
 	levels.append(nineteenthLevel)
 
 	var twentiethLevel: Level = Level.new()
@@ -560,7 +690,50 @@ func _init() -> void:
 	twentiethLevel.packageNumber = 4
 	twentiethLevel.order = 20
 	twentiethLevel.contentList = [4]
-	twentiethLevel.waves = []
+	twentiethLevel.waves = [
+		{
+			"order": 1,
+			"interval": 8,
+			"enemies": ["Chameleon"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[2, 3]]
+		},
+		{
+			"order": 2,
+			"interval": 7,
+			"enemies": ["Chameleon"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[2, 3]]
+		},
+		{
+			"order": 3,
+			"interval": 6,
+			"enemies": ["Chameleon"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[2, 3, 4]]
+		},
+		{
+			"order": 4,
+			"interval": 5,
+			"enemies": ["Chameleon"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[3, 4]]
+		},
+		{
+			"order": 5,
+			"interval": 4,
+			"enemies": ["Chameleon"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[3, 4]]
+		},
+		{
+			"order": 1,
+			"interval": 3,
+			"enemies": ["Chameleon"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[4]]
+		}
+	]
 	levels.append(twentiethLevel)
 
 ## This method returns all the information of a determined level, receiving its number as a parameter

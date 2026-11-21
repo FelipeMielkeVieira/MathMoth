@@ -140,7 +140,7 @@ shape = SubResource("RectangleShape2D_bhunq")
 one_shot = true
 
 [node name="JumpDurationTimer" type="Timer" parent="." index="4" unique_id=714327032]
-wait_time = 1.4
+wait_time = 1.8
 one_shot = true
 
 [node name="Tongue" type="AnimatedSprite2D" parent="." index="5" unique_id=432982685]
