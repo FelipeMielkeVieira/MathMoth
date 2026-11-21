@@ -20,6 +20,68 @@ func _init() -> void:
 			return
 		print("hasQuestion(conteudo: %d, [1]) = OK" % content)
 
+	# 1.1 Verify package 3 uses the configured percentage list
+	mathService.setCurrentLevel(11, 3)
+	var level11Config: Dictionary = mathService._findBestConfig(3, [1], 11)
+	if level11Config.get("percentages") != [10, 20, 50, 100]:
+		push_error("ERRO: Lista de porcentagens do nível 11 não foi carregada.")
+		quit(1)
+		return
+	for sample in range(100):
+		var percentageEquation: Equation = mathService.returnRandomQuestion(3, [1], 11)
+		var percentageText: String = percentageEquation.text.split("%")[0]
+		var percentageValue: int = percentageText.to_int()
+		if percentageValue not in [10, 20, 50, 100]:
+			push_error(
+				"ERRO: Porcentagem fora da configuração no nível 11: %s"
+				% percentageEquation.text
+			)
+			quit(1)
+			return
+
+	mathService.setCurrentLevel(12, 3)
+	var level12ExcludedNumbers: Array = [32, 34, 35, 36, 38]
+	for sample in range(200):
+		var percentageEquation: Equation = mathService.returnRandomQuestion(3, [2], 12)
+		if percentageEquation == null:
+			push_error("ERRO: Equação nula retornada no nível 12 de porcentagem.")
+			quit(1)
+			return
+		for excludedNumber in level12ExcludedNumbers:
+			if (
+				percentageEquation.text.ends_with(" de " + str(excludedNumber))
+				or percentageEquation.answer == excludedNumber
+			):
+				push_error(
+					"ERRO: Número excluído %d apareceu na porcentagem: %s"
+					% [excludedNumber, percentageEquation.text]
+				)
+				quit(1)
+				return
+
+	mathService.setCurrentLevel(14, 3)
+	var level14Config: Dictionary = mathService._findBestConfig(3, [4], 14)
+	if (
+		not level14Config.get("numsExcluir", []).has(35)
+		or not level14Config.get("percentages", []).has(40)
+	):
+		push_error("ERRO: Configuração do nível 14 não contém 35 excluído e 40%.")
+		quit(1)
+		return
+	for sample in range(200):
+		var percentageEquation: Equation = mathService.returnRandomQuestion(3, [4], 14)
+		if percentageEquation == null:
+			push_error("ERRO: Equação nula retornada no nível 14 de porcentagem.")
+			quit(1)
+			return
+		if percentageEquation.text.ends_with(" de 35"):
+			push_error(
+				"ERRO: Valor-base excluído 35 apareceu no nível 14: %s"
+				% percentageEquation.text
+			)
+			quit(1)
+			return
+
 	# 2. Testar geração, limites de maxAnswer e não-negatividade em todos os 5 conteúdos
 	for content in range(1, 6):
 		print("\n--- Testando Conteúdo %d ---" % content)

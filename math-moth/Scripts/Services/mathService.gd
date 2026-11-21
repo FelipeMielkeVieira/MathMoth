@@ -109,6 +109,7 @@ func _registerLevelConfig(raw: Dictionary, defaultPackage: int, defaultContent: 
 		"numComeco": maxi(1, int(raw.get("startNumber", raw.get("numComeco", 1)))),
 		"numFim": endNumVal,
 		"maxAnswer": maxAnsVal,
+		"percentages": [],
 		"multiplicationMaxOperand": int(raw.get("multiplicationMaxOperand", endNumVal)),
 		"divisionMaxDividend": int(raw.get("divisionMaxDividend", endNumVal)),
 		"divisionMaxDivisor": int(raw.get("divisionMaxDivisor", endNumVal)),
@@ -117,6 +118,11 @@ func _registerLevelConfig(raw: Dictionary, defaultPackage: int, defaultContent: 
 		"chainedOperationChance": clampi(int(raw.get("chainedOperationChance", 0)), 0, 100),
 		"chanceUsarOperadores": int(raw.get("chanceUseOperators", raw.get("operatorChance", raw.get("chanceUsarOperadores", 0))))
 	}
+
+	var percentagesArray = raw.get("percentages", raw.get("porcentagens", []))
+	if percentagesArray is Array:
+		for percentage in percentagesArray:
+			cfg["percentages"].append(int(percentage))
 
 	var excludedArray = raw.get("excludedNumbers", raw.get("numsExcluir", []))
 	if excludedArray is Array:
@@ -490,16 +496,22 @@ func _generatePercentageQuestion(config: Dictionary) -> Equation:
 	var numsExcluir: Array = config.get("numsExcluir", [])
 	var dificuldade: int = config.get("dificuldade", 1)
 
-	var percentPool: Array[int]
-	match dificuldade:
-		1:
-			percentPool = [10, 20, 50, 100]
-		2:
-			percentPool = [10, 20, 25, 30, 40, 50, 75, 100]
-		3:
-			percentPool = [5, 15, 25, 35, 45, 50, 60, 75, 80]
-		_:
-			percentPool = [5, 12, 15, 16, 25, 35, 45, 60, 70, 75, 80, 90]
+	var percentPool: Array[int] = []
+	for percentage in config.get("percentages", []):
+		var parsedPercentage: int = int(percentage)
+		if parsedPercentage > 0 and not percentPool.has(parsedPercentage):
+			percentPool.append(parsedPercentage)
+
+	if percentPool.is_empty():
+		match dificuldade:
+			1:
+				percentPool = [10, 20, 50, 100]
+			2:
+				percentPool = [10, 20, 25, 30, 40, 50, 75, 100]
+			3:
+				percentPool = [5, 15, 25, 35, 45, 50, 60, 75, 80]
+			_:
+				percentPool = [5, 12, 15, 16, 25, 35, 45, 60, 70, 75, 80, 90]
 
 	var validPercentages: Array[int] = []
 	for percentage in percentPool:
@@ -508,14 +520,25 @@ func _generatePercentageQuestion(config: Dictionary) -> Equation:
 	if validPercentages.is_empty():
 		return null
 
+	var validOperandValues: Array[int] = []
+	for value in range(minOperand, maxOperand + 1):
+		if not numsExcluir.has(value):
+			validOperandValues.append(value)
+	if validOperandValues.is_empty():
+		return null
+
 	for _i in range(100):
 		var p: int = validPercentages.pick_random()
-		var v: int = randi_range(minOperand, maxOperand)
+		var v: int = validOperandValues.pick_random()
 		if (p * v) % 100 != 0:
 			continue
 		var ans: int = floori(float(p * v) / 100.0)
 
-		if ans >= 1 and ans <= maxAnswer and not numsExcluir.has(ans):
+		if (
+			ans >= 1
+			and ans <= maxAnswer
+			and not numsExcluir.has(ans)
+		):
 			var text := "%d%% de %d" % [p, v]
 			return Equation.new(text, ans, 3, dificuldade)
 

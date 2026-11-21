@@ -8,57 +8,70 @@
       "content": 3,
       "difficulty": 1,
       "startNumber": 1,
-      "endNumber": 30,
-      "maxAnswer": 30,
-      "excludedNumbers": [],
+      "endNumber": 25,
+      "maxAnswer": 25,
+      "percentages": [10, 20, 50, 100],
+      "excludedNumbers": [16, 18, 22, 24],
       "operators": [],
       "chanceUseOperators": 0
     },
+
+
     {
       "stage": 2,
       "levelNumber": 12,
       "content": 3,
       "difficulty": 2,
-      "startNumber": 5,
-      "endNumber": 50,
-      "maxAnswer": 50,
-      "excludedNumbers": [],
+      "startNumber": 1,
+      "endNumber": 40,
+      "maxAnswer": 40,
+      "percentages": [10, 20, 25, 50, 100],
+      "excludedNumbers": [32, 34, 35, 36, 38],
       "operators": [],
       "chanceUseOperators": 0
     },
+
+
     {
       "stage": 3,
       "levelNumber": 13,
       "content": 3,
       "difficulty": 3,
-      "startNumber": 5,
-      "endNumber": 80,
-      "maxAnswer": 80,
-      "excludedNumbers": [],
+      "startNumber": 1,
+      "endNumber": 50,
+      "maxAnswer": 50,
+      "percentages": [5, 15, 25, 50, 75, 80, 90],
+      "excludedNumbers": [32, 33, 34, 35, 36, 38, 39, 42, 44, 45, 46, 49],
       "operators": [],
       "chanceUseOperators": 0
     },
+
+
     {
       "stage": 4,
       "levelNumber": 14,
       "content": 3,
       "difficulty": 4,
-      "startNumber": 10,
-      "endNumber": 100,
-      "maxAnswer": 100,
-      "excludedNumbers": [],
+      "startNumber": 1,
+      "endNumber": 50,
+      "maxAnswer": 50,
+      "percentages": [5, 10, 15, 20, 25, 40, 50, 75, 80, 90],
+      "excludedNumbers": [33, 34, 35, 38, 39, 42, 44, 45, 46, 49],
       "operators": [],
       "chanceUseOperators": 0
     },
+
+
     {
       "stage": 5,
       "levelNumber": 15,
       "content": 3,
       "difficulty": 4,
-      "startNumber": 10,
-      "endNumber": 150,
-      "maxAnswer": 150,
-      "excludedNumbers": [],
+      "startNumber": 1,
+      "endNumber": 50,
+      "maxAnswer": 50,
+      "percentages": [5, 10, 15, 20, 25, 30, 40, 50, 60, 70, 75, 80, 90, 95],
+      "excludedNumbers": [33, 34, 35, 38, 39, 42, 44, 45, 46, 49],
       "operators": [],
       "chanceUseOperators": 0
     }

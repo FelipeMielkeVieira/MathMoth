@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://b0qxm1xvuc4js"]
+
+[ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_enemy"]
+[ext_resource type="Script" path="res://Scenes/Characters/Chameleon/chameleon.gd" id="2_chameleon"]
+[ext_resource type="Texture2D" uid="uid://b1mv7ilnbh4ry" path="res://Assets/Sprites/Personagens/camaleao.png" id="3_chameleon"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_chameleon"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_chameleon")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_chameleon"]
+size = Vector2(42, 42)
+
+[node name="Chameleon" unique_id=200000022 instance=ExtResource("1_enemy")]
+script = ExtResource("2_chameleon")
+
+[node name="Sprite2D" parent="." index="0" unique_id=925524656]
+sprite_frames = SubResource("SpriteFrames_chameleon")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1905882984) index="0" unique_id=200000023]
+shape = SubResource("RectangleShape2D_chameleon")

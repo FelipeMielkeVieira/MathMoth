@@ -11,7 +11,11 @@ func destroy() -> void:
 	_health -= 1
 	if _health > 0: 
 		_play_hit_shake()
-		replaceEquation()
+		var previousText: String = ""
+		var previousEquation: Equation = returnEquationObject()
+		if previousEquation != null:
+			previousText = previousEquation.text
+		replaceEquation(previousText)
 		sprite.play("brokenIdle")
 	else: super.destroy()
 
@@ -27,7 +31,12 @@ func _createEquation() -> void:
 			selectedDifficulty = maxi(selectedDifficulty, difficulty)
 		else:
 			selectedDifficulty = mini(selectedDifficulty, difficulty)
-	_equationComponent.setup(_equationContent, [selectedDifficulty], _equationState)
+	_equationComponent.setup(
+		_equationContent,
+		[selectedDifficulty],
+		_equationState,
+		_excludedEquationTexts
+	)
 	add_child(_equationComponent)
 
 func _getAttackSpriteRotationOffset() -> float:

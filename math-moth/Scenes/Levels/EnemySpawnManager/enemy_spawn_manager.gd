@@ -25,6 +25,7 @@ var _isPrepared: bool = false
 var _spawningStarted: bool = false
 var _levelFinished: bool = false
 var _waveTransitionPending: bool = false
+var _entryBoostUsedThisWave: bool = false
 ## Last Spawn point number to be used. Used to not repeat the same spawn twice
 var _lastSpawnUsed: int = 0
 
@@ -195,6 +196,7 @@ func _getWaveInterval(waveNumber: int) -> float:
 
 func _startWave(number: int) -> void:
 	currentWave = number
+	_entryBoostUsedThisWave = false
 	var waveFound: bool = false
 
 	for wave in levelInfo.waves:
@@ -239,6 +241,9 @@ func _spawnEnemy() -> void:
 
 	enemy.global_position = spawnPoint.global_position
 	enemy.initializeMovementCurve()
+	if not _entryBoostUsedThisWave:
+		enemy.activateEntrySpeedBoost()
+		_entryBoostUsedThisWave = true
 	_enemiesToSpawn.remove_at(0)
 	_try_schedule_next_wave()
 
@@ -338,6 +343,11 @@ func setExistingLevelVariables(_currentWave: int, enemyStates: Array[Dictionary]
 	_enemiesToSpawn = enemiesToSpawn
 	_existingEnemyStates = enemyStates
 	_hasExistingLevelState = true
+	_entryBoostUsedThisWave = false
+	for wave in levelInfo.waves:
+		if wave["order"] == currentWave:
+			_entryBoostUsedThisWave = _enemiesToSpawn.size() < int(wave["enemyCount"])
+			break
 
 func _finishLevel() -> void:
 	if _levelFinished:
