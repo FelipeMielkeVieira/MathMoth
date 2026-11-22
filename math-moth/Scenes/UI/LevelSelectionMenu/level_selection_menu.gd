@@ -5,7 +5,9 @@ signal changeToMainMenu
 signal selectLevel(parameters: Dictionary)
 signal openTutorial
 
+@onready var backgroundSprite: Sprite2D = $Panel/Background
 @onready var packageTitleLabel: Label = $Panel/PackageTitleLabel
+@onready var packageProgressLabel: Label = $Panel/PackageProgressLabel
 @onready var tutorialButton: Button = $Panel/TutorialButton
 @onready var buttonsContainer: HBoxContainer = $Panel/ButtonsContainer
 
@@ -37,6 +39,23 @@ func _refresh_levels() -> void:
 	if levelInfo != null:
 		currentLevelNumber = levelInfo.currentLevelNumber
 
+	var completedCount: int = LevelService.getCompletedLevelsCountInPackage(_packageNumber, currentLevelNumber)
+	var totalCount: int = LevelService.getTotalLevelsCountInPackage(_packageNumber)
+	var isCompleted: bool = LevelService.isPackageCompleted(_packageNumber, currentLevelNumber)
+
+	if packageProgressLabel != null:
+		if isCompleted:
+			packageProgressLabel.text = "Pacote Concluído! (%d / %d fases)" % [completedCount, totalCount]
+			packageProgressLabel.add_theme_color_override("font_color", Color(1.0, 0.85, 0.25, 1.0))
+		else:
+			packageProgressLabel.text = "Progresso: %d / %d fases concluídas" % [completedCount, totalCount]
+			packageProgressLabel.add_theme_color_override("font_color", Color(0.84, 0.92, 0.86, 0.95))
+
+	if backgroundSprite != null:
+		var bgPath: String = LevelService.getPackageBackgroundPath(_packageNumber, currentLevelNumber)
+		if ResourceLoader.exists(bgPath):
+			backgroundSprite.texture = load(bgPath)
+
 	var pkgLevels: Array[Level] = LevelService.getLevelsForPackage(_packageNumber)
 	var buttons = buttonsContainer.get_children()
 
@@ -61,6 +80,10 @@ func _refresh_levels() -> void:
 				button.disabled = false
 				button.text = "%02d" % levelNum
 				button.icon = null
+				if currentLevelNumber > levelNum:
+					button.add_theme_color_override("font_color", Color(0.55, 0.95, 0.58, 1.0))
+				else:
+					button.add_theme_color_override("font_color", Color(1.0, 1.0, 1.0, 1.0))
 				button.pressed.connect(_on_level_button_pressed.bind(levelNum))
 		else:
 			button.visible = false

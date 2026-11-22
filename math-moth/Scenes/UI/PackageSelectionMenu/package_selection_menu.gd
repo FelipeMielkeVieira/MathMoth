@@ -27,10 +27,13 @@ func _load_packages() -> void:
 		var pkgNumber: int = pkgData.get("number", 1)
 		var hasLevels: bool = LevelService.returnLevel(pkgData.get("firstLevel", 1)) != null
 		var isUnlocked: bool = LevelService.isPackageUnlocked(pkgNumber, currentLevelNumber)
+		var completedCount: int = LevelService.getCompletedLevelsCountInPackage(pkgNumber, currentLevelNumber)
+		var totalCount: int = LevelService.getTotalLevelsCountInPackage(pkgNumber)
+		var isCompleted: bool = LevelService.isPackageCompleted(pkgNumber, currentLevelNumber)
 
 		var card: Panel = PACKAGE_CARD_SCENE.instantiate()
 		packageContainer.add_child(card)
-		card.setup(pkgData, isUnlocked, hasLevels)
+		card.setup(pkgData, isUnlocked, hasLevels, completedCount, totalCount, isCompleted)
 		card.packageSelected.connect(_on_package_card_selected)
 
 func _on_main_menu_button_pressed() -> void:

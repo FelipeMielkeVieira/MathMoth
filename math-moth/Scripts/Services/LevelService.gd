@@ -14,7 +14,9 @@ const PACKAGES: Array[Dictionary] = [
 		"symbol": "I - V - X",
 		"description": "Aprenda e pratique a numeração romana.",
 		"firstLevel": 1,
-		"lastLevel": 5
+		"lastLevel": 5,
+		"bgOff": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-1-luz-apagada.png",
+		"bgOn": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-1-luz-acesa.png"
 	},
 	{
 		"number": 2,
@@ -22,7 +24,9 @@ const PACKAGES: Array[Dictionary] = [
 		"symbol": "2 x 3 | 8 / 2",
 		"description": "Pratique operações de multiplicação e divisão.",
 		"firstLevel": 6,
-		"lastLevel": 10
+		"lastLevel": 10,
+		"bgOff": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-2-luz-apagada.png",
+		"bgOn": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-2-luz-acesa.png"
 	},
 	{
 		"number": 3,
@@ -30,7 +34,9 @@ const PACKAGES: Array[Dictionary] = [
 		"symbol": "50% = 1 / 2",
 		"description": "Pratique cálculos de porcentagem.",
 		"firstLevel": 11,
-		"lastLevel": 15
+		"lastLevel": 15,
+		"bgOff": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-3-luz-apagada.png",
+		"bgOn": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-3-luz-acesa.png"
 	},
 	{
 		"number": 4,
@@ -38,7 +44,9 @@ const PACKAGES: Array[Dictionary] = [
 		"symbol": "3 x 3 = 9",
 		"description": "Pratique potenciação e raiz quadrada.",
 		"firstLevel": 16,
-		"lastLevel": 20
+		"lastLevel": 20,
+		"bgOff": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-4-luz-apagada.png",
+		"bgOn": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-4-luz-acesa.png"
 	},
 	{
 		"number": 5,
@@ -46,7 +54,9 @@ const PACKAGES: Array[Dictionary] = [
 		"symbol": "f(x) = ax + b",
 		"description": "Em breve...",
 		"firstLevel": 21,
-		"lastLevel": 25
+		"lastLevel": 25,
+		"bgOff": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-5-luz-apagada.png",
+		"bgOn": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-5-luz-acesa.png"
 	}
 ]
 
@@ -854,3 +864,37 @@ func isPackageUnlocked(packageNumber: int, currentLevelNumber: int) -> bool:
 	if pkg.is_empty():
 		return false
 	return currentLevelNumber >= pkg["firstLevel"] and returnLevel(pkg["firstLevel"]) != null
+
+func isPackageCompleted(packageNumber: int, currentLevelNumber: int) -> bool:
+	var pkg: Dictionary = getPackage(packageNumber)
+	if pkg.is_empty():
+		return false
+	var lastLevel: int = pkg.get("lastLevel", 5)
+	if returnLevel(lastLevel) == null:
+		return false
+	return currentLevelNumber > lastLevel
+
+func getTotalLevelsCountInPackage(packageNumber: int) -> int:
+	var pkg: Dictionary = getPackage(packageNumber)
+	if pkg.is_empty():
+		return 5
+	var firstLevel: int = pkg.get("firstLevel", 1)
+	var lastLevel: int = pkg.get("lastLevel", 5)
+	return maxi(0, lastLevel - firstLevel + 1)
+
+func getCompletedLevelsCountInPackage(packageNumber: int, currentLevelNumber: int) -> int:
+	var pkg: Dictionary = getPackage(packageNumber)
+	if pkg.is_empty():
+		return 0
+	var firstLevel: int = pkg.get("firstLevel", 1)
+	if returnLevel(firstLevel) == null:
+		return 0
+	var total: int = getTotalLevelsCountInPackage(packageNumber)
+	return clampi(currentLevelNumber - firstLevel, 0, total)
+
+func getPackageBackgroundPath(packageNumber: int, currentLevelNumber: int) -> String:
+	var pkg: Dictionary = getPackage(packageNumber)
+	if pkg.is_empty():
+		return "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-1-luz-apagada.png"
+	var completed: bool = isPackageCompleted(packageNumber, currentLevelNumber)
+	return pkg.get("bgOn" if completed else "bgOff", "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-1-luz-apagada.png")
