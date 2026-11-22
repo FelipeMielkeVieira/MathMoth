@@ -4,6 +4,51 @@ func _init() -> void:
 	call_deferred("_run_tests")
 
 func _run_tests() -> void:
+	var levelService = root.get_node("LevelService")
+	var mathService = root.get_node("MathService")
+	for levelNumber in range(21, 26):
+		var level: Level = levelService.returnLevel(levelNumber)
+		var expectedContents: Array = [1, 2, 3, 4, 5] if levelNumber == 25 else [5]
+		if level == null or level.packageNumber != 5 or level.order != levelNumber or level.contentList != expectedContents:
+			push_error("Level %d is missing or has incorrect package metadata." % levelNumber)
+			quit(1)
+			return
+		mathService.setCurrentLevel(levelNumber, 5)
+		if level.waves.is_empty():
+			push_error("Level %d has no waves." % levelNumber)
+			quit(1)
+			return
+		for waveIndex in range(level.waves.size()):
+			var wave: Dictionary = level.waves[waveIndex]
+			if (
+				wave["order"] != waveIndex + 1
+				or wave["interval"] <= 0
+				or wave["enemyCount"] <= 0
+				or wave["enemies"].is_empty()
+				or wave["contentDifficultyList"].size() != level.contentList.size()
+			):
+				push_error("Level %d has an invalid wave." % levelNumber)
+				quit(1)
+				return
+			for contentIndex in range(level.contentList.size()):
+				var content: int = level.contentList[contentIndex]
+				for difficulty in wave["contentDifficultyList"][contentIndex]:
+					var equation: Equation = mathService.returnRandomQuestion(content, [difficulty], levelNumber)
+					if equation == null or equation.contentLevel != content:
+						push_error("Level %d could not generate content %d, difficulty %d." % [levelNumber, content, difficulty])
+						quit(1)
+						return
+			for enemyName in wave["enemies"]:
+				var enemyPath: String = levelService.returnEnemyPath(enemyName)
+				if enemyPath.is_empty() or not ResourceLoader.exists(enemyPath):
+					push_error("Level %d references an unavailable enemy %s." % [levelNumber, enemyName])
+					quit(1)
+					return
+	if not levelService.isFirstLevelInPackage(21) or not levelService.isLastLevelInPackage(25):
+		push_error("Package 5 has incorrect level boundaries.")
+		quit(1)
+		return
+
 	var managerScene: PackedScene = load("res://Scenes/Levels/EnemySpawnManager/EnemySpawnManager.tscn")
 	var manager = managerScene.instantiate()
 	root.add_child(manager)
@@ -23,6 +68,36 @@ func _run_tests() -> void:
 		or manager.spawnTimer.wait_time != manager.levelInfo.waves[5]["interval"]
 	):
 		push_error("Level 20's final wave must be available as wave 6.")
+		quit(1)
+		return
+
+	manager.levelInfo = levelService.returnLevel(25)
+	mathService.setCurrentLevel(25, 5)
+	var spiderScene: PackedScene = load(levelService.returnEnemyPath("Spider"))
+	manager._enemyObjectDict["Spider"] = spiderScene
+	manager._startedWaveNumber = -1
+	manager._startWave(1)
+	manager.spawnTimer.stop()
+	manager._enemiesToSpawn.clear()
+	manager._waveSpawnLimit = 100
+	for index in range(100):
+		manager._enemiesToSpawn.append(spiderScene)
+	seed(2501)
+	var contentsSeen: Array[int] = []
+	for index in range(100):
+		manager._spawnEnemy()
+		var spawnedEnemy = manager.enemies.get_child(0)
+		var equation: Equation = spawnedEnemy.returnEquationObject()
+		if equation == null or equation.contentLevel != spawnedEnemy._equationContent:
+			push_error("A level 25 enemy did not receive an equation for its selected content.")
+			quit(1)
+			return
+		if not contentsSeen.has(equation.contentLevel):
+			contentsSeen.append(equation.contentLevel)
+		manager.enemies.remove_child(spawnedEnemy)
+		spawnedEnemy.queue_free()
+	if contentsSeen.size() != 5:
+		push_error("Level 25 did not produce all five contents in the spawn test.")
 		quit(1)
 		return
 	manager.queue_free()

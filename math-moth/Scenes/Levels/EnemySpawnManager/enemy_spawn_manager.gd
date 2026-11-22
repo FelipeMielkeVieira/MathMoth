@@ -190,6 +190,8 @@ func _restoreExistingEnemies() -> void:
 		enemy.attackDirection = enemyState["attackDirection"]
 		enemy.velocity = enemyState["velocity"]
 		enemy.sprite.rotation = enemyState["spriteRotation"]
+		if enemyState.has("batState") and enemy.has_method("restoreBatState"):
+			enemy.call("restoreBatState", enemyState["batState"])
 
 func _getWaveInterval(waveNumber: int) -> float:
 	for wave in levelInfo.waves:
@@ -358,6 +360,8 @@ func returnEnemyStates() -> Array[Dictionary]:
 		var spiderWeb: Node = enemy.get_node_or_null("SpiderWeb")
 		if spiderWeb != null and spiderWeb.has_method("get_start_position"):
 			enemyState["spiderWebStartPosition"] = spiderWeb.call("get_start_position")
+		if enemy.has_method("getBatState"):
+			enemyState["batState"] = enemy.call("getBatState")
 		enemyStates.append(enemyState)
 	return enemyStates
 

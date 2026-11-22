@@ -67,6 +67,57 @@ func _run_tests() -> void:
 			return
 		selection.queue_free()
 		await process_frame
+
+	var finalLevel = levelScene.instantiate()
+	finalLevel.setup({"levelNumber": 25})
+	root.add_child(finalLevel)
+	await create_timer(3.2, true).timeout
+	if (
+		not paused
+		or finalLevel._currentOpenedPopupName != "FinalChallenge"
+		or finalLevel._startTimerFinished
+		or finalLevel.levelStarted
+	):
+		push_error("The final challenge warning must appear before the countdown.")
+		quit(1)
+		return
+	var warning = finalLevel._currentOpenedPopup
+	var panel: Panel = warning.get_node("BackgroundPanel/MainPanel")
+	var message: Label = panel.get_node("Message")
+	var backgroundStyle: StyleBoxFlat = warning.backgroundPanel.get_theme_stylebox("panel")
+	if (
+		not message.text.contains("último desafio")
+		or not message.text.contains("todos os conteúdos")
+		or message.get_visible_line_count() < message.get_line_count()
+		or backgroundStyle.bg_color != warning.PACKAGE_BACKGROUND_COLORS[5]
+		or panel.get_node("OptionsButton").visible
+		or panel.get_node("MainMenuButton").visible
+	):
+		push_error("The final challenge warning has incorrect or clipped content.")
+		quit(1)
+		return
+	panel.get_node("ContinueButton").pressed.emit()
+	await create_timer(3.2).timeout
+	if paused or not finalLevel._startTimerFinished or not finalLevel.levelStarted:
+		push_error("The final level did not start after continuing.")
+		quit(1)
+		return
+	finalLevel.queue_free()
+	await process_frame
+
+	var savedLevel = load("res://Scripts/Resources/PlayingLevelResource.gd").new()
+	savedLevel.levelInfo = root.get_node("LevelService").returnLevel(25)
+	gameManager.setCurrentPlayingLevel(savedLevel)
+	finalLevel = levelScene.instantiate()
+	finalLevel.setup({"levelNumber": 25})
+	root.add_child(finalLevel)
+	await create_timer(0.2, true).timeout
+	if paused or is_instance_valid(finalLevel._currentOpenedPopup):
+		push_error("Returning to a saved final level must not repeat the warning.")
+		quit(1)
+		return
+	finalLevel.queue_free()
+	await process_frame
 	main.free()
 	print("Pause background and level selection tests passed.")
 	quit(0)

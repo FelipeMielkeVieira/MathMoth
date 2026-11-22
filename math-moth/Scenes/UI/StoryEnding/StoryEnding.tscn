@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/UI/StoryIntroduction/StoryIntroduction.tscn" id="1_story"]
+[ext_resource type="Script" path="res://Scenes/UI/StoryEnding/story_ending.gd" id="2_ending"]
+[ext_resource type="FontFile" path="res://Assets/Fonts/PixelPurl.ttf" id="3_font"]
+
+[node name="StoryEnding" instance=ExtResource("1_story")]
+script = ExtResource("2_ending")
+
+[node name="FinalContent" type="Control" parent="." index="2"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="FinalContent"]
+layout_mode = 1
+anchor_left = 0.1
+anchor_top = 0.3
+anchor_right = 0.9
+anchor_bottom = 0.56
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 64
+text = "MathMoth"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="FinalContent"]
+layout_mode = 1
+anchor_left = 0.1
+anchor_top = 0.57
+anchor_right = 0.9
+anchor_bottom = 0.68
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 24
+text = "Obrigado por Jogar"
+horizontal_alignment = 1
+vertical_alignment = 1

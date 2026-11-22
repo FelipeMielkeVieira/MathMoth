@@ -48,13 +48,13 @@ func _process(delta: float) -> void:
 		_advanceParagraph(false)
 
 func _showParagraph(index: int, useQuickFade: bool = false) -> void:
-	if index >= STORY_PARAGRAPHS.size():
+	if index >= _getStoryParagraphs().size():
 		_finishStory()
 		return
 
 	_paragraphIndex = index
 	_paragraphTimeRemaining = 0.0
-	paragraphLabel.text = STORY_PARAGRAPHS[index]
+	paragraphLabel.text = _getStoryParagraphs()[index]
 	paragraphLabel.modulate.a = 0.0
 	_isParagraphTransitioning = true
 	_isFadingInParagraph = true
@@ -76,6 +76,9 @@ func _onParagraphFadeInFinished() -> void:
 	_isFadingInParagraph = false
 	_paragraphTimeRemaining = PARAGRAPH_DURATION
 
+func _getStoryParagraphs() -> Array[String]:
+	return STORY_PARAGRAPHS
+
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
 		_advanceParagraph(true)
@@ -86,7 +89,7 @@ func _advanceParagraph(useQuickFade: bool) -> void:
 	if _isCompleting:
 		return
 
-	if _paragraphIndex == STORY_PARAGRAPHS.size() - 1:
+	if _paragraphIndex == _getStoryParagraphs().size() - 1:
 		_finishStory()
 		return
 

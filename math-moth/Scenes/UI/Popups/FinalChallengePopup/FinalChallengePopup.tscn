@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://Scenes/UI/Popups/PausePopup/PausePopup.tscn" id="1_pause"]
+[ext_resource type="Script" path="res://Scenes/UI/Popups/FinalChallengePopup/final_challenge_popup.gd" id="2_script"]
+[ext_resource type="Theme" path="res://Assets/Themes/SingleText.tres" id="3_text"]
+
+[node name="FinalChallengePopup" instance=ExtResource("1_pause")]
+script = ExtResource("2_script")
+
+[node name="MainPanel" parent="BackgroundPanel" index="0"]
+anchor_left = 0.25
+anchor_top = 0.20
+anchor_right = 0.75
+anchor_bottom = 0.80
+
+[node name="Label" parent="BackgroundPanel/MainPanel" index="0"]
+anchor_left = 0.08
+anchor_top = 0.08
+anchor_right = 0.92
+anchor_bottom = 0.23
+text = "Desafio final!"
+
+[node name="ContinueButton" parent="BackgroundPanel/MainPanel" index="1"]
+anchor_left = 0.28
+anchor_top = 0.73
+anchor_right = 0.72
+anchor_bottom = 0.88
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="OptionsButton" parent="BackgroundPanel/MainPanel" index="2"]
+visible = false
+
+[node name="MainMenuButton" parent="BackgroundPanel/MainPanel" index="3"]
+visible = false
+
+[node name="Message" type="Label" parent="BackgroundPanel/MainPanel" index="4"]
+layout_mode = 1
+anchor_left = 0.08
+anchor_top = 0.27
+anchor_right = 0.92
+anchor_bottom = 0.68
+theme = ExtResource("3_text")
+theme_override_font_sizes/font_size = 16
+text = "Este é o último desafio!
+Prepare-se para enfrentar questões de todos os conteúdos."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

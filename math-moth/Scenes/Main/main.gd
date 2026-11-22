@@ -12,6 +12,7 @@ var _levelSelectionMenuPath: String = "res://Scenes/UI/LevelSelectionMenu/LevelS
 var _levelPath: String = "res://Scenes/Levels/Level.tscn"
 var _tutorialPath: String = "res://Scenes/Levels/Tutorial/Tutorial.tscn"
 var _storyIntroductionPath: String = "res://Scenes/UI/StoryIntroduction/StoryIntroduction.tscn"
+var _storyEndingPath: String = "res://Scenes/UI/StoryEnding/StoryEnding.tscn"
 
 var _currentLoadingScene: String = ""
 var _currentLoadingSceneParameters = {}
@@ -24,6 +25,8 @@ var _initialLoadingSkipped: bool = false
 
 const INITIAL_MAIN_MENU_FADE_DURATION: float = 4.0
 const MENU_TO_STORY_FADE_DURATION: float = 1.0
+const ENDING_TRANSITION_DURATION: float = 1.0
+const ENDING_BACKGROUND_COLOR: Color = Color(0, 0.105882354, 0.14117648, 1)
 const SCENE_LOAD_TIMEOUT_SECONDS: float = 60.0
 
 var _sceneLoadElapsed: float = 0.0
@@ -177,6 +180,7 @@ func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 		newScene.restartLevelRequested.connect(_restartLevel)
 		newScene.nextLevelRequested.connect(_nextLevelScene)
 		newScene.goToOptions.connect(_optionsMenuScene)
+		newScene.gameCompleted.connect(_onGameCompleted)
 	if newScenePath == _tutorialPath:
 		if newScene.has_signal("goToMainMenu"):
 			newScene.goToMainMenu.connect(_mainMenuScene)
@@ -184,6 +188,8 @@ func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 		newScene.tutorialCompletedSignal.connect(_onTutorialCompleted)
 	if newScenePath == _storyIntroductionPath:
 		newScene.storyCompleted.connect(_onStoryCompleted)
+	if newScenePath == _storyEndingPath:
+		newScene.storyCompleted.connect(_onStoryEndingCompleted)
 
 func _verifyBackingScene() -> bool:
 	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
@@ -252,6 +258,42 @@ func _onStoryCompleted() -> void:
 		false,
 		{"launchLevelAfterCompletion": true}
 	)
+
+func _onGameCompleted() -> void:
+	var completedLevel: Node = _currentScene
+	if is_instance_valid(_initialLoadingScene):
+		_initialLoadingScene.hide()
+	var overlay := CanvasLayer.new()
+	overlay.layer = 100
+	var fade := ColorRect.new()
+	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fade.color = ENDING_BACKGROUND_COLOR
+	fade.color.a = 0.0
+	overlay.add_child(fade)
+	add_child(overlay)
+	var transition := create_tween()
+	transition.tween_property(fade, "color:a", 1.0, ENDING_TRANSITION_DURATION)
+	await transition.finished
+	if _currentScene == completedLevel:
+		changeMainScene(_storyEndingPath)
+	overlay.queue_free()
+
+func _onStoryEndingCompleted() -> void:
+	GameManager.setCurrentPlayingLevel(null)
+	changeMainScene(_mainMenuPath)
+	var mainMenu := _currentScene as Control
+	mainMenu.modulate.a = 0.0
+	mainMenu.process_mode = Node.PROCESS_MODE_DISABLED
+	_mainMenuFadeTween = create_tween()
+	_mainMenuFadeTween.tween_property(
+		mainMenu,
+		"modulate:a",
+		1.0,
+		ENDING_TRANSITION_DURATION
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await _mainMenuFadeTween.finished
+	if is_instance_valid(mainMenu):
+		mainMenu.process_mode = Node.PROCESS_MODE_INHERIT
 
 func _mainMenuScene() -> void:
 	if _verifyBackingScene(): return
