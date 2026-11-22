@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://w3uuxo3owayy"
+path="res://.godot/imported/audio da ra v2.wav-1d26448f42d5a9ca2c31fb774cd3f8e8.sample"
+
+[deps]
+
+source_file="res://Assets/Sons/Inimigos/Rã/audio da ra v2.wav"
+dest_files=["res://.godot/imported/audio da ra v2.wav-1d26448f42d5a9ca2c31fb774cd3f8e8.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -3,6 +3,10 @@ extends Node
 @onready var _loadingScreen: Control
 @onready var _initialLoadingScene: Control = $InitialLoadingScreen
 @onready var _sceneContainer: Node = $SceneContainer
+var _musicPlayer: AudioStreamPlayer
+
+const MENU_MUSIC: AudioStream = preload("res://Assets/Sons/Musica tela inicial.wav")
+const LEVEL_MUSIC: AudioStream = preload("res://Assets/Sons/musica exploratoria v1.wav")
 
 var _loadingScreenPath: String = "Scenes/UI/LoadingScreen/LoadingScreen.tscn"
 var _mainMenuPath: String = "Scenes/UI/MainMenu/MainMenu.tscn"
@@ -29,6 +33,9 @@ const SCENE_LOAD_TIMEOUT_SECONDS: float = 60.0
 var _sceneLoadElapsed: float = 0.0
 
 func _ready() -> void:
+	_musicPlayer = AudioStreamPlayer.new()
+	_musicPlayer.name = "MusicPlayer"
+	add_child(_musicPlayer)
 	set_process(false)
 	_initialLoadingScene.finished.connect(_onInitialLoadingFinished)
 
@@ -99,6 +106,8 @@ func _process(_delta: float) -> void:
 
 		if len(_currentLoadingSceneParameters) > 0: _currentScene.setup(_currentLoadingSceneParameters)
 		_sceneContainer.add_child(_currentScene)
+		
+		_updateMusic(_currentLoadingScene)
 
 		if _loadingScreen:
 			_loadingScreen.queue_free()
@@ -138,6 +147,7 @@ func changeMainScene(newScenePath: String, loadingScreenEnabled: bool = false, p
 		
 		if len(parameters) > 0: newScene.setup(parameters)
 		_sceneContainer.add_child(newScene)
+		_updateMusic(newScenePath)
 		
 		## Removes the previous scene
 		if _currentScene:
@@ -299,3 +309,28 @@ func _nextLevelScene(levelNumber: int) -> void:
 		_packageSelectionMenuScene()
 		return
 	changeMainScene(_levelPath, true, {"levelNumber": levelNumber})
+
+## Returns the music that should be playing for each scene (null = silence)
+func _getMusicForScene(scenePath: String) -> AudioStream:
+	if scenePath == _levelPath:
+		return LEVEL_MUSIC
+	if scenePath in [
+		_mainMenuPath,
+		_optionsMenuPath,
+		_packageSelectionMenuPath,
+		_levelSelectionMenuPath
+	]:
+		return MENU_MUSIC
+	return null
+
+## Switches the music only when the track changes,
+## so moving between menus doesn't restart it
+func _updateMusic(scenePath: String) -> void:
+	var targetMusic: AudioStream = _getMusicForScene(scenePath)
+	if targetMusic == null:
+		_musicPlayer.stop()
+		return
+	if _musicPlayer.stream == targetMusic and _musicPlayer.playing:
+		return
+	_musicPlayer.stream = targetMusic
+	_musicPlayer.play()

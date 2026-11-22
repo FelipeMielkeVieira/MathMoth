@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://yhb6ysicmspp"
+path="res://.godot/imported/Ataque de ar.wav-2ef485bd8de59844a141df0b05441c37.sample"
+
+[deps]
+
+source_file="res://Assets/Sons/Sons do Jogo/Ataque de ar.wav"
+dest_files=["res://.godot/imported/Ataque de ar.wav-2ef485bd8de59844a141df0b05441c37.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

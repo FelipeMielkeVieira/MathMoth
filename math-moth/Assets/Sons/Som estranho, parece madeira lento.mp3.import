@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cp0u8qm0h35fp"
+path="res://.godot/imported/Som estranho, parece madeira lento.mp3-8a5744f3ff0ef9b7c213c0b32974c836.mp3str"
+
+[deps]
+
+source_file="res://Assets/Sons/Som estranho, parece madeira lento.mp3"
+dest_files=["res://.godot/imported/Som estranho, parece madeira lento.mp3-8a5744f3ff0ef9b7c213c0b32974c836.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
