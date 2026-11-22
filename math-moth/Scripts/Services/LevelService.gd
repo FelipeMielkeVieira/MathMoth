@@ -7,6 +7,59 @@ extends Node
 # Array to store all levels' information
 static var levels: Array[Level] = []
 
+const PACKAGES: Array[Dictionary] = [
+	{
+		"number": 1,
+		"name": "Números Romanos",
+		"symbol": "I - V - X",
+		"description": "Aprenda e pratique a numeração romana.",
+		"firstLevel": 1,
+		"lastLevel": 5,
+		"bgOff": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-1-luz-apagada.png",
+		"bgOn": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-1-luz-acesa.png"
+	},
+	{
+		"number": 2,
+		"name": "Mult. e Divisão",
+		"symbol": "2 x 3 | 8 / 2",
+		"description": "Pratique operações de multiplicação e divisão.",
+		"firstLevel": 6,
+		"lastLevel": 10,
+		"bgOff": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-2-luz-apagada.png",
+		"bgOn": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-2-luz-acesa.png"
+	},
+	{
+		"number": 3,
+		"name": "Porcentagem",
+		"symbol": "50% = 1 / 2",
+		"description": "Pratique cálculos de porcentagem.",
+		"firstLevel": 11,
+		"lastLevel": 15,
+		"bgOff": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-3-luz-apagada.png",
+		"bgOn": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-3-luz-acesa.png"
+	},
+	{
+		"number": 4,
+		"name": "Potência e Raiz",
+		"symbol": "3 x 3 = 9",
+		"description": "Pratique potenciação e raiz quadrada.",
+		"firstLevel": 16,
+		"lastLevel": 20,
+		"bgOff": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-4-luz-apagada.png",
+		"bgOn": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-4-luz-acesa.png"
+	},
+	{
+		"number": 5,
+		"name": "Função Afim",
+		"symbol": "f(x) = ax + b",
+		"description": "Em breve...",
+		"firstLevel": 21,
+		"lastLevel": 25,
+		"bgOff": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-5-luz-apagada.png",
+		"bgOn": "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-5-luz-acesa.png"
+	}
+]
+
 ## Called on Game initialization, setting all the levels
 func _init() -> void:
 
@@ -575,21 +628,21 @@ func _init() -> void:
 		},
 		{
 			"order": 2,
-			"interval": 6,
+			"interval": 5,
 			"enemies": ["Spider", "Chameleon"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[1, 2]]
 		},
 		{
 			"order": 3,
-			"interval": 5,
+			"interval": 4,
 			"enemies": ["Beetle", "Chameleon"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[1, 2]]
 		},
 		{
 			"order": 4,
-			"interval": 6,
+			"interval": 4,
 			"enemies": ["Chameleon"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[2]]
@@ -605,21 +658,21 @@ func _init() -> void:
 	eighteenthLevel.waves = [
 		{
 			"order": 1,
-			"interval": 6,
+			"interval": 4,
 			"enemies": ["Spider", "Gecko"],
 			"enemyCount": 5,
 			"contentDifficultyList": [[1, 2]]
 		},
 		{
 			"order": 2,
-			"interval": 5,
+			"interval": 4,
 			"enemies": ["Chameleon", "Beetle"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[2]]
 		},
 		{
 			"order": 3,
-			"interval": 6,
+			"interval": 4,
 			"enemies": ["Chameleon", "Spider"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[2, 3]]
@@ -633,7 +686,7 @@ func _init() -> void:
 		},
 		{
 			"order": 5,
-			"interval": 6,
+			"interval": 4,
 			"enemies": ["Chameleon", "Spider"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[3]]
@@ -656,14 +709,14 @@ func _init() -> void:
 		},
 		{
 			"order": 2,
-			"interval": 6,
+			"interval": 5,
 			"enemies": ["Gecko"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[2]]
 		},
 		{
 			"order": 3,
-			"interval": 8,
+			"interval": 6,
 			"enemies": ["Beetle"],
 			"enemyCount": 5,
 			"contentDifficultyList": [[2, 3, 4]]
@@ -693,44 +746,44 @@ func _init() -> void:
 	twentiethLevel.waves = [
 		{
 			"order": 1,
-			"interval": 8,
+			"interval": 6,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[2, 3]]
 		},
 		{
 			"order": 2,
-			"interval": 7,
+			"interval": 5,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[2, 3]]
 		},
 		{
 			"order": 3,
-			"interval": 6,
+			"interval": 4,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[2, 3, 4]]
 		},
 		{
 			"order": 4,
-			"interval": 5,
+			"interval": 3,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[3, 4]]
 		},
 		{
 			"order": 5,
-			"interval": 4,
+			"interval": 2,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[3, 4]]
 		},
 		{
-			"order": 1,
-			"interval": 3,
+			"order": 6,
+			"interval": 1,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[4]]
 		}
 	]
@@ -778,3 +831,70 @@ func createDefaultLevelSave() -> LevelSave:
 	levelSave.currentLevelNumber = 1
 	levelSave.tutorialCompleted = false
 	return levelSave
+
+func getPackages() -> Array[Dictionary]:
+	return PACKAGES
+
+func getPackage(packageNumber: int) -> Dictionary:
+	for pkg in PACKAGES:
+		if pkg["number"] == packageNumber:
+			return pkg
+	return {}
+
+func getLevelsForPackage(packageNumber: int) -> Array[Level]:
+	var result: Array[Level] = []
+	for lvl in levels:
+		if lvl.packageNumber == packageNumber:
+			result.append(lvl)
+	return result
+
+func getPackageForLevel(levelNumber: int) -> int:
+	var lvl: Level = returnLevel(levelNumber)
+	if lvl != null:
+		return lvl.packageNumber
+	for pkg in PACKAGES:
+		if levelNumber >= pkg["firstLevel"] and levelNumber <= pkg["lastLevel"]:
+			return pkg["number"]
+	return 1
+
+func isPackageUnlocked(packageNumber: int, currentLevelNumber: int) -> bool:
+	if packageNumber == 1:
+		return true
+	var pkg: Dictionary = getPackage(packageNumber)
+	if pkg.is_empty():
+		return false
+	return currentLevelNumber >= pkg["firstLevel"] and returnLevel(pkg["firstLevel"]) != null
+
+func isPackageCompleted(packageNumber: int, currentLevelNumber: int) -> bool:
+	var pkg: Dictionary = getPackage(packageNumber)
+	if pkg.is_empty():
+		return false
+	var lastLevel: int = pkg.get("lastLevel", 5)
+	if returnLevel(lastLevel) == null:
+		return false
+	return currentLevelNumber > lastLevel
+
+func getTotalLevelsCountInPackage(packageNumber: int) -> int:
+	var pkg: Dictionary = getPackage(packageNumber)
+	if pkg.is_empty():
+		return 5
+	var firstLevel: int = pkg.get("firstLevel", 1)
+	var lastLevel: int = pkg.get("lastLevel", 5)
+	return maxi(0, lastLevel - firstLevel + 1)
+
+func getCompletedLevelsCountInPackage(packageNumber: int, currentLevelNumber: int) -> int:
+	var pkg: Dictionary = getPackage(packageNumber)
+	if pkg.is_empty():
+		return 0
+	var firstLevel: int = pkg.get("firstLevel", 1)
+	if returnLevel(firstLevel) == null:
+		return 0
+	var total: int = getTotalLevelsCountInPackage(packageNumber)
+	return clampi(currentLevelNumber - firstLevel, 0, total)
+
+func getPackageBackgroundPath(packageNumber: int, currentLevelNumber: int) -> String:
+	var pkg: Dictionary = getPackage(packageNumber)
+	if pkg.is_empty():
+		return "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-1-luz-apagada.png"
+	var completed: bool = isPackageCompleted(packageNumber, currentLevelNumber)
+	return pkg.get("bgOn" if completed else "bgOff", "res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-1-luz-apagada.png")

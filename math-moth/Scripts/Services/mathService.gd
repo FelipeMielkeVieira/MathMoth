@@ -558,15 +558,18 @@ func _generatePowerRootQuestion(config: Dictionary) -> Equation:
 	var operadores: Array = config.get("operadores", ["^"])
 	var dificuldade: int = config.get("dificuldade", 1)
 
-	var canUseSqrt: bool = operadores.has("sqrt()") and (dificuldade >= 2)
-	var chosenOp: String = "sqrt()" if (canUseSqrt and randf() < 0.5) else "^"
+	var canUseSqrt: bool = (
+		(operadores.has("sqrt()") or operadores.has("√"))
+		and dificuldade >= 2
+	)
+	var chosenOp: String = "√" if (canUseSqrt and randf() < 0.5) else "^"
 
-	if chosenOp == "sqrt()":
+	if chosenOp == "√":
 		for _i in range(30):
 			var root: int = randi_range(1, mini(maxAnswer, int(sqrt(maxOperand))))
 			var square: int = root * root
 			if square >= minOperand and square <= maxOperand and not numsExcluir.has(root):
-				return Equation.new("sqrt(%d)" % square, root, 4, dificuldade)
+				return Equation.new("√%d" % square, root, 4, dificuldade)
 
 	var baseLimit: int = 6 if dificuldade <= 1 else (8 if dificuldade == 2 else 10)
 	var exponentLimit: int = 3 if dificuldade <= 2 else 4
@@ -585,12 +588,12 @@ func _generatePowerRootQuestion(config: Dictionary) -> Equation:
 		if answer <= maxAnswer and not numsExcluir.has(answer):
 			return Equation.new("%d^%d" % [base, exponent], answer, 4, dificuldade)
 
-	if canUseSqrt and chosenOp != "sqrt()":
+	if canUseSqrt and chosenOp != "√":
 		for _i in range(30):
 			var root: int = randi_range(1, mini(maxAnswer, int(sqrt(maxOperand))))
 			var square: int = root * root
 			if square >= minOperand and square <= maxOperand and not numsExcluir.has(root):
-				return Equation.new("sqrt(%d)" % square, root, 4, dificuldade)
+				return Equation.new("√%d" % square, root, 4, dificuldade)
 
 	return null
 

@@ -1,15 +1,19 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://4t7wvn1kactl"]
 
-[ext_resource type="Theme" path="res://Assets/Themes/BookThemes/TitleText.tres" id="1_title"]
-[ext_resource type="Theme" path="res://Assets/Themes/SingleText.tres" id="2_equation"]
-[ext_resource type="Theme" path="res://Assets/Themes/BookThemes/MinorPanel.tres" id="3_example"]
-[ext_resource type="Theme" path="res://Assets/Themes/BookThemes/MinorGreenText.tres" id="4_note"]
-[ext_resource type="Theme" path="res://Assets/Themes/BookThemes/CuriosityPanel.tres" id="5_tip_panel"]
-[ext_resource type="Theme" path="res://Assets/Themes/BookThemes/CuriosityText.tres" id="6_tip_text"]
+[ext_resource type="Texture2D" uid="uid://dmr1nuywwkkyy" path="res://Assets/Sprites/UI/BookBackground.png" id="1_3wlcn"]
+[ext_resource type="Theme" uid="uid://cl3a1xbscdp2a" path="res://Assets/Themes/BookThemes/TitleText.tres" id="1_title"]
+[ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="2_equation"]
+[ext_resource type="Theme" uid="uid://c4uq5orunn8rc" path="res://Assets/Themes/BookThemes/MinorPanel.tres" id="3_example"]
+[ext_resource type="Theme" uid="uid://g4rrv0bthwnb" path="res://Assets/Themes/BookThemes/MinorGreenText.tres" id="4_note"]
+[ext_resource type="Theme" uid="uid://bnb55gq33g4o" path="res://Assets/Themes/BookThemes/CuriosityPanel.tres" id="5_tip_panel"]
+[ext_resource type="Theme" uid="uid://boxfjqnqnxi4n" path="res://Assets/Themes/BookThemes/CuriosityText.tres" id="6_tip_text"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oo5go"]
+texture = ExtResource("1_3wlcn")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_page"]
 
-[node name="Package05Class" type="Control"]
+[node name="Package05Class" type="Control" unique_id=748236661]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,52 +21,59 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Page01" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=1860482798]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 359.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_oo5go")
+
+[node name="Page01" type="Panel" parent="." unique_id=655126153]
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_page")
 
-[node name="TitleLabel" type="Label" parent="Page01"]
+[node name="TitleLabel" type="Label" parent="Page01" unique_id=892818730]
 layout_mode = 0
 offset_left = 78.0
-offset_top = 38.0
-offset_right = 565.0
-offset_bottom = 72.0
+offset_top = 44.0
+offset_right = 306.0
+offset_bottom = 65.0
 theme = ExtResource("1_title")
 theme_override_font_sizes/font_size = 24
 text = "Função do Primeiro Grau"
 
-[node name="Introduction" type="Label" parent="Page01"]
+[node name="Introduction" type="Label" parent="Page01" unique_id=1582998107]
 layout_mode = 0
 offset_left = 78.0
-offset_top = 77.0
-offset_right = 565.0
-offset_bottom = 103.0
+offset_top = 69.0
+offset_right = 306.0
+offset_bottom = 99.0
 theme = ExtResource("1_title")
 theme_override_font_sizes/font_size = 9
-text = "Uma função do primeiro grau relaciona valores: um deles depende do outro."
+text = "Uma função do primeiro grau relaciona dois valores, em que uma variável depende da outra. Sua representação é uma expressão matemática de primeiro grau."
 autowrap_mode = 2
 
-[node name="SectionForm" type="Label" parent="Page01"]
+[node name="Introduction2" type="Label" parent="Page01" unique_id=1996685778]
 layout_mode = 0
-offset_left = 76.0
-offset_top = 109.0
-offset_right = 306.0
-offset_bottom = 128.0
+offset_left = 78.0
+offset_top = 103.0
+offset_right = 300.0
+offset_bottom = 114.0
 theme = ExtResource("1_title")
-theme_override_font_sizes/font_size = 11
-text = "Forma geral"
+theme_override_font_sizes/font_size = 9
+text = "Uma função do primeiro grau é representada por:"
+autowrap_mode = 2
 
-[node name="FormPanel" type="Panel" parent="Page01"]
+[node name="FormPanel" type="Panel" parent="Page01" unique_id=1675187889]
 layout_mode = 0
 offset_left = 76.0
-offset_top = 131.0
+offset_top = 114.0
 offset_right = 306.0
-offset_bottom = 161.0
+offset_bottom = 136.0
 theme = ExtResource("3_example")
 
-[node name="Label" type="Label" parent="Page01/FormPanel"]
+[node name="Label" type="Label" parent="Page01/FormPanel" unique_id=1092418128]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -75,119 +86,284 @@ text = "f(x) = ax + b"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DescriptionForm" type="Label" parent="Page01"]
+[node name="DescriptionForm" type="Label" parent="Page01" unique_id=978239653]
 layout_mode = 0
-offset_left = 76.0
-offset_top = 167.0
-offset_right = 306.0
-offset_bottom = 209.0
+offset_left = 82.0
+offset_top = 140.0
+offset_right = 183.0
+offset_bottom = 182.0
 theme = ExtResource("4_note")
 theme_override_font_sizes/font_size = 8
-text = "x é a variável independente.\na é o coeficiente angular; b, o linear.\na deve ser diferente de zero."
+text = "x = variável independente.
+f(x) = resultado da função.
+a = coeficiente angular.
+b = coeficiente linear."
 autowrap_mode = 2
 
-[node name="SectionBehavior" type="Label" parent="Page01"]
+[node name="Introduction3" type="Label" parent="Page01" unique_id=122274405]
 layout_mode = 0
-offset_left = 76.0
-offset_top = 215.0
-offset_right = 306.0
-offset_bottom = 234.0
+offset_left = 78.0
+offset_top = 186.0
+offset_right = 300.0
+offset_bottom = 197.0
 theme = ExtResource("1_title")
-theme_override_font_sizes/font_size = 11
-text = "Crescente ou decrescente"
-
-[node name="DescriptionBehavior" type="Label" parent="Page01"]
-layout_mode = 0
-offset_left = 76.0
-offset_top = 237.0
-offset_right = 306.0
-offset_bottom = 259.0
-theme = ExtResource("4_note")
-theme_override_font_sizes/font_size = 8
-text = "Se a > 0, é crescente. Se a < 0, é decrescente."
+theme_override_font_sizes/font_size = 9
+text = "O valor de a deve ser diferente de zero."
 autowrap_mode = 2
 
-[node name="BehaviorPanel" type="Panel" parent="Page01"]
+[node name="Introduction4" type="Label" parent="Page01" unique_id=320136470]
 layout_mode = 0
-offset_left = 76.0
-offset_top = 263.0
-offset_right = 306.0
-offset_bottom = 298.0
+offset_left = 78.0
+offset_top = 201.0
+offset_right = 300.0
+offset_bottom = 220.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Para calcular uma função, substituímos x pelo valor informado e resolvemos a expressão."
+autowrap_mode = 2
+
+[node name="FormPanel2" type="Panel" parent="Page01" unique_id=494742971]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 226.0
+offset_right = 308.0
+offset_bottom = 270.0
 theme = ExtResource("3_example")
 
-[node name="Label" type="Label" parent="Page01/BehaviorPanel"]
+[node name="Label" type="Label" parent="Page01/FormPanel2" unique_id=1330893281]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_equation")
-theme_override_font_sizes/font_size = 8
-text = "f(x)=2x+1: crescente\nf(x)=-2x+1: decrescente"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SectionExamples" type="Label" parent="Page01"]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 109.0
-offset_right = 566.0
-offset_bottom = 128.0
-theme = ExtResource("1_title")
-theme_override_font_sizes/font_size = 11
-text = "Cálculo, zero e aplicação"
-
-[node name="DescriptionExamples" type="Label" parent="Page01"]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 131.0
-offset_right = 566.0
-offset_bottom = 158.0
-theme = ExtResource("4_note")
-theme_override_font_sizes/font_size = 8
-text = "Substitua x para calcular. O zero é o valor que faz f(x) = 0."
-autowrap_mode = 2
-
-[node name="ExamplesPanel" type="Panel" parent="Page01"]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 162.0
-offset_right = 566.0
-offset_bottom = 236.0
-theme = ExtResource("3_example")
-
-[node name="Label" type="Label" parent="Page01/ExamplesPanel"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_equation")
-theme_override_font_sizes/font_size = 8
-text = "f(x)=2x+1; f(3)=2*3+1=7\nZero: f(x)=2x-4=0\n2x=4; x=2\nTáxi: f(x)=2x+5\nf(3)=2*3+5=R$ 11"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="CuriosityPanel" type="Panel" parent="Page01"]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 244.0
-offset_right = 566.0
-offset_bottom = 294.0
-theme = ExtResource("5_tip_panel")
-
-[node name="Label" type="Label" parent="Page01/CuriosityPanel"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 6.0
+offset_left = 20.0
 offset_top = 4.0
-offset_right = -6.0
-offset_bottom = -4.0
-theme = ExtResource("6_tip_text")
-theme_override_font_sizes/font_size = 8
-text = "Curiosidade: funções do primeiro grau modelam custos, salários e distâncias que variam constantemente."
+offset_right = -33.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "f(x) = 2x + 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Introduction3" type="Label" parent="Page01/FormPanel2" unique_id=293056615]
+layout_mode = 0
+offset_left = 15.0
+offset_top = 19.0
+offset_right = 55.0
+offset_bottom = 28.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Para x = 3:"
 autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="Page01/FormPanel2" unique_id=429632750]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 28.0
+offset_right = -33.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "f(3) = 2 x 3 + 1 = 7"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Introduction5" type="Label" parent="Page01" unique_id=310141296]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 44.0
+offset_right = 565.0
+offset_bottom = 61.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 16
+text = "Raiz"
+autowrap_mode = 2
+
+[node name="Introduction6" type="Label" parent="Page01" unique_id=180325806]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 65.0
+offset_right = 565.0
+offset_bottom = 88.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "A raiz de uma função é o valor de x que faz o resultado ser igual a zero. Para encontrá-la, basta resolver f(x) = 0."
+autowrap_mode = 2
+
+[node name="FormPanel3" type="Panel" parent="Page01" unique_id=1369396194]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 88.0
+offset_right = 567.0
+offset_bottom = 136.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/FormPanel3" unique_id=1548463228]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 5.0
+offset_right = -33.0
+offset_bottom = -31.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "f(x) = 2x - 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Page01/FormPanel3" unique_id=1317074561]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 19.0
+offset_right = -33.0
+offset_bottom = -17.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "2x - 4 = 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Page01/FormPanel3" unique_id=1602238247]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 32.0
+offset_right = -33.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "x = 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Introduction7" type="Label" parent="Page01" unique_id=294619786]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 143.0
+offset_right = 565.0
+offset_bottom = 166.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Para resolver uma equação, devemos deixar a incógnita x isolada em um dos lados da igualdade, realizando as mesmas operações nos dois lados."
+autowrap_mode = 2
+
+[node name="FormPanel4" type="Panel" parent="Page01" unique_id=907204648]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 166.0
+offset_right = 567.0
+offset_bottom = 220.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/FormPanel4" unique_id=597140923]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 2.0
+offset_right = -33.0
+offset_bottom = -40.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "2x + 4 = 12"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Page01/FormPanel4" unique_id=612531780]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 15.0
+offset_right = -33.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "2x = 12 - 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Page01/FormPanel4" unique_id=686147193]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 28.0
+offset_right = -33.0
+offset_bottom = -14.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "x = 8 ÷ 2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="Page01/FormPanel4" unique_id=1682524566]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 40.0
+offset_right = -33.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "x = 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Page01" unique_id=1637439071]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5265625
+anchor_top = 0.6388889
+anchor_right = 0.875
+anchor_bottom = 0.7138889
+theme = ExtResource("5_tip_panel")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/Panel2" unique_id=633177097]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.031390194
+anchor_top = 0.22222194
+anchor_right = 0.980333
+anchor_bottom = 0.96329606
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("6_tip_text")
+theme_override_font_sizes/font_size = 7
+text = "Uma equação do primeiro grau possui uma única raiz quando o coeficiente de x é diferente de zero."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true

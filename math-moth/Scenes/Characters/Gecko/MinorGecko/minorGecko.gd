@@ -7,7 +7,7 @@ var _spawnAnimationFinished: bool = false
 var _hasEnteredScreenAfterSpawn: bool = false
 
 func _ready() -> void:
-	speed = 20.0
+	speed = 8.0
 	visibleOnScreenNotifier.screen_entered.connect(_on_screen_entered)
 	super._ready()
 	

@@ -1,0 +1,202 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/UI/PackageSelectionMenu/package_card.gd" id="1_card"]
+[ext_resource type="Texture2D" uid="uid://cmy1c1vu5f7wd" path="res://Assets/Sprites/UI/BackPopup.png" id="2_popup_tex"]
+[ext_resource type="Theme" uid="uid://cwuix6k8mu3c2" path="res://Assets/Themes/MainMenuButtons.tres" id="3_btn"]
+[ext_resource type="FontFile" uid="uid://c6e6d1k88nsx2" path="res://Assets/Fonts/PixelPurl.ttf" id="4_font"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_card"]
+texture = ExtResource("2_popup_tex")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_completed_border"]
+bg_color = Color(1, 0.82, 0.2, 0.05)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 0.82, 0.22, 0.85)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_header"]
+content_margin_left = 4.0
+content_margin_top = 2.0
+content_margin_right = 4.0
+content_margin_bottom = 2.0
+bg_color = Color(0.789708, 0.576318, 0.0635337, 0.14)
+border_width_bottom = 1
+border_color = Color(0.789708, 0.576318, 0.0635337, 0.45)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_symbol"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+bg_color = Color(0.04, 0.07, 0.06, 0.55)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.789708, 0.576318, 0.0635337, 0.28)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[node name="PackageCard" type="Panel"]
+custom_minimum_size = Vector2(112, 164)
+offset_right = 112.0
+offset_bottom = 164.0
+mouse_filter = 0
+theme_override_styles/panel = SubResource("StyleBoxTexture_card")
+script = ExtResource("1_card")
+
+[node name="CompletedBorder" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03
+anchor_top = 0.025
+anchor_right = 0.97
+anchor_bottom = 0.975
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_completed_border")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07
+anchor_top = 0.055
+anchor_right = 0.93
+anchor_bottom = 0.915
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 2
+
+[node name="HeaderPanel" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_header")
+
+[node name="PackageNumberLabel" type="Label" parent="VBoxContainer/HeaderPanel"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.92, 0.7, 0.15, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.7)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 12
+text = "PACOTE 01"
+horizontal_alignment = 1
+
+[node name="PackageNameLabel" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 17)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 13
+text = "Números Romanos"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="SymbolBadge" type="PanelContainer" parent="VBoxContainer"]
+custom_minimum_size = Vector2(82, 20)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_symbol")
+
+[node name="SymbolLabel" type="Label" parent="VBoxContainer/SymbolBadge"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 12
+text = "I - V - X"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LevelRangeLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.78, 0.84, 0.82, 0.9)
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 11
+text = "0 / 5 Fases"
+horizontal_alignment = 1
+
+[node name="ProgressPips" type="HBoxContainer" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_constants/separation = 3
+alignment = 1
+
+[node name="Pip1" type="ColorRect" parent="VBoxContainer/ProgressPips"]
+custom_minimum_size = Vector2(13, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.14, 0.18, 0.17, 0.85)
+
+[node name="Pip2" type="ColorRect" parent="VBoxContainer/ProgressPips"]
+custom_minimum_size = Vector2(13, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.14, 0.18, 0.17, 0.85)
+
+[node name="Pip3" type="ColorRect" parent="VBoxContainer/ProgressPips"]
+custom_minimum_size = Vector2(13, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.14, 0.18, 0.17, 0.85)
+
+[node name="Pip4" type="ColorRect" parent="VBoxContainer/ProgressPips"]
+custom_minimum_size = Vector2(13, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.14, 0.18, 0.17, 0.85)
+
+[node name="Pip5" type="ColorRect" parent="VBoxContainer/ProgressPips"]
+custom_minimum_size = Vector2(13, 3)
+layout_mode = 2
+mouse_filter = 2
+color = Color(0.14, 0.18, 0.17, 0.85)
+
+[node name="TopStatusGap" type="Control" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="StatusLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("4_font")
+theme_override_font_sizes/font_size = 10
+text = "Disponível"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_vertical = 3
+mouse_filter = 2
+
+[node name="ActionButton" type="Button" parent="VBoxContainer"]
+custom_minimum_size = Vector2(86, 24)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+theme = ExtResource("3_btn")
+theme_override_font_sizes/font_size = 12
+text = "Jogar"
+icon_alignment = 1

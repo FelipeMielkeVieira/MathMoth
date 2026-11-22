@@ -1,15 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b5adtn0cd0qrl"]
 
-[ext_resource type="Theme" path="res://Assets/Themes/BookThemes/TitleText.tres" id="1_title"]
-[ext_resource type="Theme" path="res://Assets/Themes/SingleText.tres" id="2_equation"]
-[ext_resource type="Theme" path="res://Assets/Themes/BookThemes/MinorPanel.tres" id="3_example"]
-[ext_resource type="Theme" path="res://Assets/Themes/BookThemes/MinorGreenText.tres" id="4_note"]
-[ext_resource type="Theme" path="res://Assets/Themes/BookThemes/CuriosityPanel.tres" id="5_tip_panel"]
-[ext_resource type="Theme" path="res://Assets/Themes/BookThemes/CuriosityText.tres" id="6_tip_text"]
+[ext_resource type="Theme" uid="uid://cl3a1xbscdp2a" path="res://Assets/Themes/BookThemes/TitleText.tres" id="1_title"]
+[ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="2_equation"]
+[ext_resource type="Theme" uid="uid://c4uq5orunn8rc" path="res://Assets/Themes/BookThemes/MinorPanel.tres" id="3_example"]
+[ext_resource type="Theme" uid="uid://g4rrv0bthwnb" path="res://Assets/Themes/BookThemes/MinorGreenText.tres" id="4_note"]
+[ext_resource type="Theme" uid="uid://bnb55gq33g4o" path="res://Assets/Themes/BookThemes/CuriosityPanel.tres" id="5_tip_panel"]
+[ext_resource type="Theme" uid="uid://boxfjqnqnxi4n" path="res://Assets/Themes/BookThemes/CuriosityText.tres" id="6_tip_text"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_page"]
 
-[node name="Package04SquareRoot" type="Control"]
+[node name="Package04SquareRoot" type="Control" unique_id=118684185]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -17,198 +17,475 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Page01" type="Panel" parent="."]
+[node name="Page01" type="Panel" parent="." unique_id=1367931739]
 layout_mode = 0
 offset_right = 640.0
 offset_bottom = 360.0
 theme_override_styles/panel = SubResource("StyleBoxEmpty_page")
 
-[node name="TitleLabel" type="Label" parent="Page01"]
+[node name="TitleLabel" type="Label" parent="Page01" unique_id=1985953402]
 layout_mode = 0
 offset_left = 78.0
-offset_top = 38.0
-offset_right = 565.0
-offset_bottom = 72.0
+offset_top = 46.0
+offset_right = 304.0
+offset_bottom = 70.0
 theme = ExtResource("1_title")
 theme_override_font_sizes/font_size = 27
 text = "Raiz Quadrada"
 
-[node name="Introduction" type="Label" parent="Page01"]
+[node name="Introduction" type="Label" parent="Page01" unique_id=683748699]
 layout_mode = 0
 offset_left = 78.0
-offset_top = 77.0
-offset_right = 565.0
+offset_top = 73.0
+offset_right = 314.0
 offset_bottom = 103.0
 theme = ExtResource("1_title")
 theme_override_font_sizes/font_size = 9
-text = "A raiz quadrada desfaz a potenciação ao quadrado: encontra o fator que forma determinado valor."
+text = "A raiz quadrada é a operação inversa da potenciação ao quadrado. Ela permite descobrir qual número multiplicado por ele mesmo resulta em determinado valor."
 autowrap_mode = 2
 
-[node name="SectionConcept" type="Label" parent="Page01"]
+[node name="Introduction2" type="Label" parent="Page01" unique_id=951875825]
 layout_mode = 0
-offset_left = 76.0
-offset_top = 109.0
-offset_right = 306.0
-offset_bottom = 128.0
+offset_left = 78.0
+offset_top = 107.0
+offset_right = 314.0
+offset_bottom = 137.0
 theme = ExtResource("1_title")
-theme_override_font_sizes/font_size = 11
-text = "Conceito e termos"
-
-[node name="DescriptionConcept" type="Label" parent="Page01"]
-layout_mode = 0
-offset_left = 76.0
-offset_top = 131.0
-offset_right = 306.0
-offset_bottom = 161.0
-theme = ExtResource("1_title")
-theme_override_font_sizes/font_size = 8
-text = "sqrt(n) é o número que ao quadrado resulta em n. n é o radicando e o resultado é a raiz."
-autowrap_mode = 2
-
-[node name="ConceptExample" type="Panel" parent="Page01"]
-layout_mode = 0
-offset_left = 76.0
-offset_top = 165.0
-offset_right = 306.0
-offset_bottom = 197.0
-theme = ExtResource("3_example")
-
-[node name="Label" type="Label" parent="Page01/ConceptExample"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_equation")
-theme_override_font_sizes/font_size = 11
-text = "sqrt(25) = 5; 5 * 5 = 25"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="SectionPerfectSquares" type="Label" parent="Page01"]
-layout_mode = 0
-offset_left = 76.0
-offset_top = 204.0
-offset_right = 306.0
-offset_bottom = 223.0
-theme = ExtResource("1_title")
-theme_override_font_sizes/font_size = 11
-text = "Quadrados perfeitos"
-
-[node name="PerfectSquaresPanel" type="Panel" parent="Page01"]
-layout_mode = 0
-offset_left = 76.0
-offset_top = 227.0
-offset_right = 306.0
-offset_bottom = 269.0
-theme = ExtResource("3_example")
-
-[node name="Label" type="Label" parent="Page01/PerfectSquaresPanel"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_equation")
 theme_override_font_sizes/font_size = 9
-text = "sqrt(4)=2; sqrt(9)=3; sqrt(16)=4\nsqrt(25)=5; sqrt(36)=6"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="AreaNote" type="Label" parent="Page01"]
-layout_mode = 0
-offset_left = 76.0
-offset_top = 276.0
-offset_right = 306.0
-offset_bottom = 298.0
-theme = ExtResource("4_note")
-theme_override_font_sizes/font_size = 8
-text = "Área 36 cm^2: lado = sqrt(36) = 6 cm."
+text = "O símbolo √ representa a raiz quadrada. O número dentro dele é chamado de radicando, e o resultado é a raiz."
 autowrap_mode = 2
 
-[node name="SectionCalculation" type="Label" parent="Page01"]
+[node name="MinorNumberPanel01" type="Panel" parent="Page01" unique_id=437786800]
 layout_mode = 0
-offset_left = 334.0
-offset_top = 109.0
-offset_right = 566.0
-offset_bottom = 128.0
+offset_left = 81.0
+offset_top = 135.0
+offset_right = 137.0
+offset_bottom = 159.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel01" unique_id=1029672543]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.017857144
+anchor_top = -0.16666667
+anchor_right = 0.98214287
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 20
+text = "√25"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel01" unique_id=519309119]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0793651
+anchor_top = -0.041666668
+anchor_right = 1.7793652
+anchor_bottom = 0.9166667
 theme = ExtResource("1_title")
-theme_override_font_sizes/font_size = 11
-text = "Calculando raízes"
-
-[node name="ExactExample" type="Panel" parent="Page01"]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 132.0
-offset_right = 566.0
-offset_bottom = 175.0
-theme = ExtResource("3_example")
-
-[node name="Label" type="Label" parent="Page01/ExactExample"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_equation")
-theme_override_font_sizes/font_size = 10
-text = "sqrt(64) = ?\n8 * 8 = 64\nsqrt(64) = 8"
+theme_override_font_sizes/font_size = 26
+text = "= 5"
 horizontal_alignment = 1
 vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
 
-[node name="DescriptionApproximate" type="Label" parent="Page01"]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 182.0
-offset_right = 566.0
-offset_bottom = 225.0
-theme = ExtResource("4_note")
-theme_override_font_sizes/font_size = 8
-text = "Nem todo número tem raiz inteira. Exemplo: sqrt(20) aprox. 4,47, pois 4^2 = 16 e 5^2 = 25."
-autowrap_mode = 2
-
-[node name="ApproximatePanel" type="Panel" parent="Page01"]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 229.0
-offset_right = 566.0
-offset_bottom = 256.0
-theme = ExtResource("3_example")
-
-[node name="Label" type="Label" parent="Page01/ApproximatePanel"]
+[node name="Panel4" type="Panel" parent="Page01" unique_id=1671675082]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_equation")
-theme_override_font_sizes/font_size = 9
-text = "4 < sqrt(20) < 5"
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[node name="RulesPanel" type="Panel" parent="Page01"]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 263.0
-offset_right = 566.0
-offset_bottom = 294.0
+anchors_preset = -1
+anchor_left = 0.3515625
+anchor_top = 0.33055556
+anchor_right = 0.4203125
+anchor_bottom = 0.37777779
+offset_left = -5.0
+offset_top = 19.0
+offset_right = -5.0
+offset_bottom = 19.0
 theme = ExtResource("5_tip_panel")
+metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="Page01/RulesPanel"]
+[node name="Label2" type="Label" parent="Page01/Panel4" unique_id=1543908068]
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
+anchors_preset = -1
+anchor_left = 0.09090909
+anchor_top = 0.23529412
+anchor_right = 0.9318182
+anchor_bottom = 0.8235294
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_tip_text")
+theme_override_font_sizes/font_size = 9
+text = "5 x 5 = 25"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel02" type="Panel" parent="Page01" unique_id=730459026]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 166.0
+offset_right = 137.0
+offset_bottom = 190.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel02" unique_id=413869054]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.017857144
+anchor_top = -0.16666667
+anchor_right = 0.98214287
 anchor_bottom = 1.0
-offset_left = 6.0
-offset_top = 4.0
-offset_right = -6.0
-offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 20
+text = "√9"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel02" unique_id=768029284]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0793651
+anchor_top = -0.041666668
+anchor_right = 1.7793652
+anchor_bottom = 0.9166667
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "= 3"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel5" type="Panel" parent="Page01" unique_id=1569903595]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3515625
+anchor_top = 0.33055556
+anchor_right = 0.4203125
+anchor_bottom = 0.37777779
+offset_left = -5.0
+offset_top = 50.0
+offset_right = -5.0
+offset_bottom = 50.0
+theme = ExtResource("5_tip_panel")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/Panel5" unique_id=410390489]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.09090909
+anchor_top = 0.23529412
+anchor_right = 0.9318182
+anchor_bottom = 0.8235294
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_tip_text")
+theme_override_font_sizes/font_size = 9
+text = "3 x 3 = 9"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel03" type="Panel" parent="Page01" unique_id=42464131]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 197.0
+offset_right = 138.0
+offset_bottom = 221.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel03" unique_id=95325159]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.017857144
+anchor_top = -0.16666667
+anchor_right = 0.98214287
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 20
+text = "√100"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel03" unique_id=1212630167]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0793651
+anchor_top = -0.041666668
+anchor_right = 1.7793652
+anchor_bottom = 0.9166667
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "= 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel6" type="Panel" parent="Page01" unique_id=1211742463]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3515625
+anchor_top = 0.33055556
+anchor_right = 0.4203125
+anchor_bottom = 0.37777779
+offset_left = -4.0
+offset_top = 81.0
+offset_right = -4.0
+offset_bottom = 81.0
+theme = ExtResource("5_tip_panel")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/Panel6" unique_id=718863248]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06818182
+anchor_top = 0.23529412
+anchor_right = 0.97727275
+anchor_bottom = 0.8235294
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("6_tip_text")
+theme_override_font_sizes/font_size = 9
+text = "10 x 10 = 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="PercentExamples3" type="Panel" parent="Page01" unique_id=248128619]
+layout_mode = 0
+offset_left = 81.0
+offset_top = 227.0
+offset_right = 311.0
+offset_bottom = 298.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/PercentExamples3" unique_id=15461852]
+layout_mode = 0
+offset_left = 36.0
+offset_top = 1.0
+offset_right = 67.0
+offset_bottom = 20.0
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "√64"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionApplications2" type="Label" parent="Page01/PercentExamples3" unique_id=885722372]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03043478
+anchor_top = 0.115384616
+anchor_right = 0.19565225
+anchor_bottom = 0.26923078
+offset_right = -1.5258789e-05
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Exemplo:"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="DescriptionApplications3" type="Label" parent="Page01/PercentExamples3" unique_id=2058078947]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.030434782
+anchor_top = 0.29577464
+anchor_right = 0.97391313
+anchor_bottom = 0.5915493
+offset_right = -1.5258789e-05
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Precisamos encontrar um número que multiplicado por ele mesmo resulte em 64."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/PercentExamples3" unique_id=1594679850]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 37.0
+offset_right = 138.0
+offset_bottom = 56.0
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "8 x 8 = 64"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Page01/PercentExamples3" unique_id=1743609908]
+layout_mode = 0
+offset_left = 91.0
+offset_top = 49.0
+offset_right = 138.0
+offset_bottom = 68.0
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "√64 = 8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Introduction3" type="Label" parent="Page01" unique_id=1595606790]
+layout_mode = 0
+offset_left = 333.0
+offset_top = 51.0
+offset_right = 569.0
+offset_bottom = 81.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Nem todo número possui uma raiz quadrada inteira. Nesses casos, podemos encontrar um valor aproximado."
+autowrap_mode = 2
+
+[node name="MinorNumberPanel04" type="Panel" parent="Page01" unique_id=1381627772]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 76.0
+offset_right = 391.0
+offset_bottom = 100.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel04" unique_id=208690629]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.017857144
+anchor_top = -0.16666667
+anchor_right = 0.98214287
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 20
+text = "√20"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel04" unique_id=1619460214]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0793651
+anchor_top = -0.041666668
+anchor_right = 1.7793652
+anchor_bottom = 0.9166667
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "= 4,47"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Label4" type="Label" parent="Page01/MinorNumberPanel04" unique_id=19072192]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.017857144
+anchor_top = 1.1250001
+anchor_right = 4.071429
+anchor_bottom = 1.7916669
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "Isso acontece porque 4^2 = 16 e 5^2 = 25. Portanto, a raiz de 20 está entre 4 e 5."
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Introduction4" type="Label" parent="Page01" unique_id=1889698910]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 126.0
+offset_right = 570.0
+offset_bottom = 156.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "- A raiz quadrada de zero é zero.
+- A raiz quadrada de um é um.
+- Nos números reais, não existe raiz quadrada de números negativos."
+autowrap_mode = 2
+
+[node name="Panel2" type="Panel" parent="Page01" unique_id=1965055446]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5234375
+anchor_top = 0.45555556
+anchor_right = 0.871875
+anchor_bottom = 0.53055555
+theme = ExtResource("5_tip_panel")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/Panel2" unique_id=1457473354]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.031847138
+anchor_top = 0.15046269
+anchor_right = 0.98078996
+anchor_bottom = 0.8915368
+offset_right = 0.01599884
+offset_bottom = -0.009000778
 theme = ExtResource("6_tip_text")
 theme_override_font_sizes/font_size = 7
-text = "sqrt(0)=0; sqrt(1)=1. Nos reais, negativos não têm raiz. O radical representa a radiciação."
+text = "O símbolo √ é chamado de radical. Ele começou a ser utilizado na matemática há vários séculos e é uma das formas mais conhecidas de representar raízes."
 autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="Page01" unique_id=64394342]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 198.0
+offset_right = 558.0
+offset_bottom = 264.0
+theme = ExtResource("5_tip_panel")
+
+[node name="Label" type="Label" parent="Page01/Panel" unique_id=1601211272]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.038216565
+anchor_top = 0.06872605
+anchor_right = 0.28025478
+anchor_bottom = 0.34458813
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 8
+text = "Curiosidade"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/Panel" unique_id=159712771]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.036036067
+anchor_top = 0.25
+anchor_right = 0.9849789
+anchor_bottom = 0.70612156
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("6_tip_text")
+theme_override_font_sizes/font_size = 8
+text = "A raiz quadrada também pode ser utilizada para descobrir o lado de um quadrado conhecendo sua área.
+Um quadrado possui área de 36 cm^2. Seu lado mede:"
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Label4" type="Label" parent="Page01/Panel" unique_id=1624709293]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.39189193
+anchor_top = 0.6212121
+anchor_right = 0.6305586
+anchor_bottom = 0.9243788
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("6_tip_text")
+theme_override_font_sizes/font_size = 14
+text = "√36 = 6"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true

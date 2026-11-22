@@ -4,7 +4,7 @@ const minorGecko = preload("res://Scenes/Characters/Gecko/MinorGecko/MinorGecko.
 const MINOR_GECKO_SPAWN_HEIGHT_OFFSET: float = 75.0
 
 func _ready() -> void:
-	speed = 20.0
+	speed = 9.0
 	super._ready()
 
 func destroy() -> void:

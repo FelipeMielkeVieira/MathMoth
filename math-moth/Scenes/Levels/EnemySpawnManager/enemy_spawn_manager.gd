@@ -23,6 +23,9 @@ var _activeEnemies: Dictionary[int, Enemy] = {}
 var _hasExistingLevelState: bool = false
 var _isPrepared: bool = false
 var _spawningStarted: bool = false
+var _startedWaveNumber: int = -1
+var _waveSpawnLimit: int = 0
+var _waveSpawnedCount: int = 0
 var _levelFinished: bool = false
 var _waveTransitionPending: bool = false
 var _entryBoostUsedThisWave: bool = false
@@ -195,19 +198,25 @@ func _getWaveInterval(waveNumber: int) -> float:
 	return spawnTimer.wait_time
 
 func _startWave(number: int) -> void:
+	if number == _startedWaveNumber:
+		return
+	_startedWaveNumber = number
 	currentWave = number
 	_entryBoostUsedThisWave = false
+	_enemiesToSpawn.clear()
 	var waveFound: bool = false
 
 	for wave in levelInfo.waves:
 		if wave["order"] == number:
 			waveFound = true
+			_waveSpawnLimit = int(wave["enemyCount"])
+			_waveSpawnedCount = 0
 			var waveEnemyPool: Array[PackedScene] = []
 			for waveEnemyName in wave["enemies"]:
 				if _enemyObjectDict.has(waveEnemyName):
 					waveEnemyPool.append(_enemyObjectDict[waveEnemyName])
 
-			for spawnIndex in range(wave["enemyCount"]):
+			for spawnIndex in range(_waveSpawnLimit):
 				if waveEnemyPool.is_empty():
 					break
 				_enemiesToSpawn.append(waveEnemyPool[randi_range(0, waveEnemyPool.size() - 1)])
@@ -222,6 +231,19 @@ func _startWave(number: int) -> void:
 		_try_schedule_next_wave()
 
 func _spawnEnemy() -> void:
+	if _enemiesToSpawn.is_empty():
+		return
+	if _waveSpawnedCount >= _waveSpawnLimit:
+		push_warning(
+			"EnemySpawnManager: Wave %d exceeded its enemy limit of %d." % [
+				currentWave,
+				_waveSpawnLimit
+			]
+		)
+		_enemiesToSpawn.clear()
+		_try_schedule_next_wave()
+		return
+
 	var spawnPointNumber = randi_range(1, 5)
 	while spawnPointNumber == _lastSpawnUsed: spawnPointNumber = randi_range(1, 5)
 
@@ -245,6 +267,7 @@ func _spawnEnemy() -> void:
 		enemy.activateEntrySpeedBoost()
 		_entryBoostUsedThisWave = true
 	_enemiesToSpawn.remove_at(0)
+	_waveSpawnedCount += 1
 	_try_schedule_next_wave()
 
 func _on_spawn_timer_timeout() -> void:
@@ -340,7 +363,13 @@ func returnEnemyStates() -> Array[Dictionary]:
 
 func setExistingLevelVariables(_currentWave: int, enemyStates: Array[Dictionary], enemiesToSpawn: Array[PackedScene]) -> void:
 	currentWave = _currentWave
+	_startedWaveNumber = _currentWave
 	_enemiesToSpawn = enemiesToSpawn
+	for wave in levelInfo.waves:
+		if wave["order"] == _currentWave:
+			_waveSpawnLimit = int(wave["enemyCount"])
+			break
+	_waveSpawnedCount = maxi(0, _waveSpawnLimit - enemiesToSpawn.size())
 	_existingEnemyStates = enemyStates
 	_hasExistingLevelState = true
 	_entryBoostUsedThisWave = false

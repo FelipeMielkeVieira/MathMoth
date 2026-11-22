@@ -6,10 +6,6 @@
 [ext_resource type="Theme" uid="uid://g4rrv0bthwnb" path="res://Assets/Themes/BookThemes/MinorGreenText.tres" id="4_note"]
 [ext_resource type="Theme" uid="uid://bnb55gq33g4o" path="res://Assets/Themes/BookThemes/CuriosityPanel.tres" id="5_tip_panel"]
 [ext_resource type="Theme" uid="uid://boxfjqnqnxi4n" path="res://Assets/Themes/BookThemes/CuriosityText.tres" id="6_tip_text"]
-[ext_resource type="Texture2D" uid="uid://dmr1nuywwkkyy" path="res://Assets/Sprites/UI/BookBackground.png" id="7_pte6r"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_evs6g"]
-texture = ExtResource("7_pte6r")
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_page"]
 
@@ -21,12 +17,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Panel" type="Panel" parent="." unique_id=1461957867]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 359.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_evs6g")
-
 [node name="Page01" type="Panel" parent="." unique_id=1951428205]
 layout_mode = 0
 offset_right = 640.0
@@ -36,9 +26,9 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_page")
 [node name="TitleLabel" type="Label" parent="Page01" unique_id=2050184575]
 layout_mode = 0
 offset_left = 78.0
-offset_top = 38.0
-offset_right = 565.0
-offset_bottom = 72.0
+offset_top = 45.0
+offset_right = 303.0
+offset_bottom = 69.0
 theme = ExtResource("1_title")
 theme_override_font_sizes/font_size = 27
 text = "Potenciação"
@@ -46,44 +36,34 @@ text = "Potenciação"
 [node name="Introduction" type="Label" parent="Page01" unique_id=1788805193]
 layout_mode = 0
 offset_left = 78.0
-offset_top = 77.0
-offset_right = 565.0
-offset_bottom = 103.0
+offset_top = 70.0
+offset_right = 305.0
+offset_bottom = 89.0
 theme = ExtResource("1_title")
 theme_override_font_sizes/font_size = 9
 text = "Potenciação é uma forma de representar a multiplicação repetida de um mesmo fator."
 autowrap_mode = 2
 
-[node name="SectionBase" type="Label" parent="Page01" unique_id=1541871465]
-layout_mode = 0
-offset_left = 76.0
-offset_top = 109.0
-offset_right = 306.0
-offset_bottom = 128.0
-theme = ExtResource("1_title")
-theme_override_font_sizes/font_size = 11
-text = "Base e expoente"
-
 [node name="DescriptionBase" type="Label" parent="Page01" unique_id=334101906]
 layout_mode = 0
-offset_left = 76.0
-offset_top = 131.0
-offset_right = 306.0
-offset_bottom = 158.0
+offset_left = 78.0
+offset_top = 94.0
+offset_right = 302.0
+offset_bottom = 113.0
 theme = ExtResource("1_title")
 theme_override_font_sizes/font_size = 9
-text = "Em a^n, a é a base e n é o expoente: a base se repete n vezes."
+text = "Em uma potência (a^n), o número a é a base e n é o expoente. A base é multiplicada por ela mesma a quantidade de vezes indicada pelo expoente."
 autowrap_mode = 2
 
-[node name="BaseExample" type="Panel" parent="Page01" unique_id=366666865]
+[node name="ConversionExamples" type="Panel" parent="Page01" unique_id=1074011666]
 layout_mode = 0
-offset_left = 76.0
-offset_top = 162.0
-offset_right = 306.0
-offset_bottom = 212.0
+offset_left = 78.0
+offset_top = 120.0
+offset_right = 134.0
+offset_bottom = 144.0
 theme = ExtResource("3_example")
 
-[node name="Label" type="Label" parent="Page01/BaseExample" unique_id=666984892]
+[node name="Label" type="Label" parent="Page01/ConversionExamples" unique_id=80890414]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -91,42 +71,37 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_equation")
-theme_override_font_sizes/font_size = 10
-text = "2^3 = 2 * 2 * 2 = 8
-Base: 2; expoente: 3; resultado: 8"
+theme_override_font_sizes/font_size = 16
+text = "2^3"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SectionSameBase" type="Label" parent="Page01" unique_id=480494002]
-layout_mode = 0
-offset_left = 76.0
-offset_top = 219.0
-offset_right = 306.0
-offset_bottom = 238.0
+[node name="Label2" type="Label" parent="Page01" unique_id=688547457]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -522.127
+offset_top = 134.0
+offset_right = -522.127
+offset_bottom = 134.0
 theme = ExtResource("1_title")
-theme_override_font_sizes/font_size = 11
-text = "Potências de mesma base"
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="DescriptionSameBase" type="Label" parent="Page01" unique_id=1801990551]
+[node name="ConversionExamples2" type="Panel" parent="Page01" unique_id=1220310773]
 layout_mode = 0
-offset_left = 76.0
-offset_top = 241.0
-offset_right = 306.0
-offset_bottom = 268.0
-theme = ExtResource("4_note")
-theme_override_font_sizes/font_size = 8
-text = "Multiplique: some os expoentes. Divida: subtraia-os (base != 0)."
-autowrap_mode = 2
-
-[node name="SameBaseExamples" type="Panel" parent="Page01" unique_id=52151897]
-layout_mode = 0
-offset_left = 76.0
-offset_top = 272.0
-offset_right = 306.0
-offset_bottom = 298.0
+offset_left = 164.0
+offset_top = 120.0
+offset_right = 220.0
+offset_bottom = 144.0
 theme = ExtResource("3_example")
 
-[node name="Label" type="Label" parent="Page01/SameBaseExamples" unique_id=7509003]
+[node name="Label" type="Label" parent="Page01/ConversionExamples2" unique_id=155289273]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -134,74 +109,37 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_equation")
-theme_override_font_sizes/font_size = 8
-text = "2^2 * 2^3 = 2^5 = 32
-2^5 ÷ 2^3 = 2^2 = 4"
+theme_override_font_sizes/font_size = 16
+text = "2 x 2 x 2"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SectionOtherProperties" type="Label" parent="Page01" unique_id=916640744]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 109.0
-offset_right = 566.0
-offset_bottom = 128.0
+[node name="Label3" type="Label" parent="Page01" unique_id=180078174]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -435.12695
+offset_top = 134.0
+offset_right = -435.12695
+offset_bottom = 134.0
 theme = ExtResource("1_title")
-theme_override_font_sizes/font_size = 11
-text = "Outras propriedades"
-
-[node name="DescriptionPower" type="Label" parent="Page01" unique_id=1133401264]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 131.0
-offset_right = 566.0
-offset_bottom = 157.0
-theme = ExtResource("4_note")
-theme_override_font_sizes/font_size = 8
-text = "Potência de potência: mantemos a base e multiplicamos os expoentes."
-autowrap_mode = 2
-
-[node name="PowerExample" type="Panel" parent="Page01" unique_id=1862598110]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 160.0
-offset_right = 566.0
-offset_bottom = 187.0
-theme = ExtResource("3_example")
-
-[node name="Label" type="Label" parent="Page01/PowerExample" unique_id=333478775]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme = ExtResource("2_equation")
-theme_override_font_sizes/font_size = 10
-text = "(3^2)^3 = 3^6 = 729"
+theme_override_font_sizes/font_size = 26
+text = "="
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="DescriptionProduct" type="Label" parent="Page01" unique_id=1466749116]
+[node name="ConversionExamples3" type="Panel" parent="Page01" unique_id=1942140500]
 layout_mode = 0
-offset_left = 334.0
-offset_top = 193.0
-offset_right = 566.0
-offset_bottom = 219.0
-theme = ExtResource("4_note")
-theme_override_font_sizes/font_size = 8
-text = "Potência de produto: cada fator recebe o mesmo expoente."
-autowrap_mode = 2
-
-[node name="ProductExample" type="Panel" parent="Page01" unique_id=1818576256]
-layout_mode = 0
-offset_left = 334.0
-offset_top = 222.0
-offset_right = 566.0
-offset_bottom = 249.0
+offset_left = 251.00006
+offset_top = 120.0
+offset_right = 307.00006
+offset_bottom = 144.0
 theme = ExtResource("3_example")
 
-[node name="Label" type="Label" parent="Page01/ProductExample" unique_id=366965784]
+[node name="Label" type="Label" parent="Page01/ConversionExamples3" unique_id=1982536477]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -209,32 +147,580 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "8"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="Page01" unique_id=873716433]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.125
+anchor_top = 0.4
+anchor_right = 0.2265625
+anchor_bottom = 0.48055556
+theme = ExtResource("4_note")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "2 = base
+3 = expoente
+8 = potência (resultado)"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="DescriptionBase2" type="Label" parent="Page01" unique_id=1201423668]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 180.0
+offset_right = 304.0
+offset_bottom = 199.0
+theme = ExtResource("1_title")
 theme_override_font_sizes/font_size = 9
-text = "(2 * 3)^2 = 2^2 * 3^2 = 36"
+text = "Quando multiplicamos potências de mesma base, mantemos a base e somamos os expoentes."
+autowrap_mode = 2
+
+[node name="ConversionExamples4" type="Panel" parent="Page01" unique_id=1076781090]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 204.0
+offset_right = 134.0
+offset_bottom = 228.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples4" unique_id=1877901787]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "2^2 x 2^3"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="SpecialPanel" type="Panel" parent="Page01" unique_id=85053609]
+[node name="Label5" type="Label" parent="Page01" unique_id=129731735]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -522.127
+offset_top = 218.0
+offset_right = -522.127
+offset_bottom = 218.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples5" type="Panel" parent="Page01" unique_id=2012036053]
 layout_mode = 0
-offset_left = 334.0
-offset_top = 256.0
-offset_right = 566.0
-offset_bottom = 294.0
+offset_left = 164.0
+offset_top = 204.0
+offset_right = 220.0
+offset_bottom = 228.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples5" unique_id=2045331976]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "2^5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label6" type="Label" parent="Page01" unique_id=2123829367]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -435.12695
+offset_top = 218.0
+offset_right = -435.12695
+offset_bottom = 218.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples6" type="Panel" parent="Page01" unique_id=758760446]
+layout_mode = 0
+offset_left = 251.00006
+offset_top = 204.0
+offset_right = 307.00006
+offset_bottom = 228.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples6" unique_id=2027409170]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "32"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionBase3" type="Label" parent="Page01" unique_id=1347894762]
+layout_mode = 0
+offset_left = 79.0
+offset_top = 236.0
+offset_right = 303.0
+offset_bottom = 255.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Quando dividimos potências de mesma base, mantemos a base e subtraímos os expoentes, desde que a base seja diferente de zero."
+autowrap_mode = 2
+
+[node name="ConversionExamples7" type="Panel" parent="Page01" unique_id=1892543066]
+layout_mode = 0
+offset_left = 77.0
+offset_top = 260.0
+offset_right = 133.0
+offset_bottom = 284.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples7" unique_id=526113213]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "2^5 ÷ 2^3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label7" type="Label" parent="Page01" unique_id=1861042574]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -523.127
+offset_top = 274.0
+offset_right = -523.127
+offset_bottom = 274.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples8" type="Panel" parent="Page01" unique_id=854501626]
+layout_mode = 0
+offset_left = 163.0
+offset_top = 260.0
+offset_right = 219.0
+offset_bottom = 284.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples8" unique_id=665070871]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "2^2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label8" type="Label" parent="Page01" unique_id=2006338966]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -436.12695
+offset_top = 274.0
+offset_right = -436.12695
+offset_bottom = 274.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples9" type="Panel" parent="Page01" unique_id=963585225]
+layout_mode = 0
+offset_left = 250.00006
+offset_top = 260.0
+offset_right = 306.00006
+offset_bottom = 284.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples9" unique_id=217548077]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionBase4" type="Label" parent="Page01" unique_id=913570287]
+layout_mode = 0
+offset_left = 337.0
+offset_top = 49.0
+offset_right = 561.0
+offset_bottom = 68.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Existem outras propriedades que facilitam a resolução de operações com potências."
+autowrap_mode = 2
+
+[node name="DescriptionBase5" type="Label" parent="Page01" unique_id=1078904682]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 72.0
+offset_right = 560.0
+offset_bottom = 91.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Quando elevamos uma potência a outro expoente, mantemos a base e multiplicamos os expoentes."
+autowrap_mode = 2
+
+[node name="ConversionExamples10" type="Panel" parent="Page01" unique_id=680158945]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 97.0
+offset_right = 392.0
+offset_bottom = 121.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples10" unique_id=1698295421]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "(3^2)^3"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label9" type="Label" parent="Page01" unique_id=2069653432]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -264.127
+offset_top = 111.0
+offset_right = -264.127
+offset_bottom = 111.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples11" type="Panel" parent="Page01" unique_id=1995680655]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 97.0
+offset_right = 478.0
+offset_bottom = 121.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples11" unique_id=1060303249]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "3^6"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label10" type="Label" parent="Page01" unique_id=587142532]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -177.12695
+offset_top = 111.0
+offset_right = -177.12695
+offset_bottom = 111.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples12" type="Panel" parent="Page01" unique_id=1860931344]
+layout_mode = 0
+offset_left = 509.00006
+offset_top = 97.0
+offset_right = 565.00006
+offset_bottom = 121.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples12" unique_id=1703481671]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "729"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionBase6" type="Label" parent="Page01" unique_id=203839676]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 130.0
+offset_right = 560.0
+offset_bottom = 149.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Quando um produto é elevado a uma potência, cada fator recebe o mesmo expoente."
+autowrap_mode = 2
+
+[node name="ConversionExamples13" type="Panel" parent="Page01" unique_id=1238620913]
+layout_mode = 0
+offset_left = 336.0
+offset_top = 155.0
+offset_right = 392.0
+offset_bottom = 179.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples13" unique_id=982640393]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "(2 x 3)^2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label11" type="Label" parent="Page01" unique_id=1571087397]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -264.127
+offset_top = 169.0
+offset_right = -264.127
+offset_bottom = 169.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples14" type="Panel" parent="Page01" unique_id=467994633]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 155.0
+offset_right = 478.0
+offset_bottom = 179.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples14" unique_id=1530863657]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "2^2 x 3^2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label12" type="Label" parent="Page01" unique_id=2107378306]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -177.12695
+offset_top = 169.0
+offset_right = -177.12695
+offset_bottom = 169.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples15" type="Panel" parent="Page01" unique_id=2009373062]
+layout_mode = 0
+offset_left = 509.00006
+offset_top = 155.0
+offset_right = 565.00006
+offset_bottom = 179.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples15" unique_id=129109187]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "36"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionBase7" type="Label" parent="Page01" unique_id=1898893775]
+layout_mode = 0
+offset_left = 338.0
+offset_top = 191.0
+offset_right = 562.0
+offset_bottom = 210.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Expoente 1: qualquer número elevado a 1 permanece igual.
+Expoente 0: qualquer número diferente de zero elevado a 0 resulta em 1."
+autowrap_mode = 2
+
+[node name="ConversionExamples16" type="Panel" parent="Page01" unique_id=627568626]
+layout_mode = 0
+offset_left = 339.0
+offset_top = 217.0
+offset_right = 382.0
+offset_bottom = 241.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples16" unique_id=1728980939]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "5^1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label13" type="Label" parent="Page01" unique_id=705035001]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -274.12695
+offset_top = 231.0
+offset_right = -274.12695
+offset_bottom = 231.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "= 5"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples17" type="Panel" parent="Page01" unique_id=1879066863]
+layout_mode = 0
+offset_left = 450.0
+offset_top = 217.0
+offset_right = 493.0
+offset_bottom = 241.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples17" unique_id=916567569]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "8^0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label14" type="Label" parent="Page01" unique_id=1224622975]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -163.12695
+offset_top = 231.0
+offset_right = -154.46033
+offset_bottom = 231.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "= 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Panel2" type="Panel" parent="Page01" unique_id=666810600]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5296875
+anchor_top = 0.6944444
+anchor_right = 0.775
+anchor_bottom = 0.78333336
 theme = ExtResource("5_tip_panel")
+metadata/_edit_use_anchors_ = true
 
-[node name="Label" type="Label" parent="Page01/SpecialPanel" unique_id=932769768]
+[node name="Label2" type="Label" parent="Page01/Panel2" unique_id=1671509568]
+custom_minimum_size = Vector2(100, 20)
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 6.0
-offset_top = 4.0
-offset_right = -6.0
-offset_bottom = -4.0
-grow_horizontal = 2
-grow_vertical = 2
+anchors_preset = -1
+anchor_left = 0.031847134
+anchor_top = 0.18749973
+anchor_right = 0.98078984
+anchor_bottom = 0.87528104
+offset_right = 0.01599884
+offset_bottom = -0.009000778
 theme = ExtResource("6_tip_text")
-theme_override_font_sizes/font_size = 8
-text = "a^1 = a; a^0 = 1 (a != 0).
-Curiosidade: 1.000.000 = 10^6."
+theme_override_font_sizes/font_size = 7
+text = "A potenciação permite representar números muito grandes de forma compacta. Por exemplo, um milhão pode ser escrito como 10^6."
 autowrap_mode = 2
+metadata/_edit_use_anchors_ = true

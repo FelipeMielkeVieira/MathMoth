@@ -74,7 +74,7 @@
       "endNumber": 50,
       "maxAnswer": 50,
       "excludedNumbers": [],
-      "operators": ["^", "sqrt()"],
+      "operators": ["^", "√"],
       "chanceUseOperators": 100
     },
 
@@ -88,7 +88,7 @@
       "endNumber": 30,
       "maxAnswer": 30,
       "excludedNumbers": [],
-      "operators": ["^", "sqrt()"],
+      "operators": ["^", "√"],
       "chanceUseOperators": 100
     },
     {
@@ -100,7 +100,7 @@
       "endNumber": 50,
       "maxAnswer": 50,
       "excludedNumbers": [],
-      "operators": ["^", "sqrt()"],
+      "operators": ["^", "√"],
       "chanceUseOperators": 100
     },
     {
@@ -112,7 +112,7 @@
       "endNumber": 100,
       "maxAnswer": 100,
       "excludedNumbers": [],
-      "operators": ["^", "sqrt()"],
+      "operators": ["^", "√"],
       "chanceUseOperators": 100
     },
 
@@ -126,7 +126,7 @@
       "endNumber": 50,
       "maxAnswer": 50,
       "excludedNumbers": [],
-      "operators": ["^", "sqrt()"],
+      "operators": ["^", "√"],
       "chanceUseOperators": 100
     },
     {
@@ -138,7 +138,7 @@
       "endNumber": 100,
       "maxAnswer": 100,
       "excludedNumbers": [],
-      "operators": ["^", "sqrt()"],
+      "operators": ["^", "√"],
       "chanceUseOperators": 100
     },
     {
@@ -150,7 +150,7 @@
       "endNumber": 150,
       "maxAnswer": 150,
       "excludedNumbers": [],
-      "operators": ["^", "sqrt()"],
+      "operators": ["^", "√"],
       "chanceUseOperators": 100
     }
   ]

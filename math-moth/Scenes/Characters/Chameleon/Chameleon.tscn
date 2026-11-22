@@ -1,23 +1,35 @@
 [gd_scene format=3 uid="uid://b0qxm1xvuc4js"]
 
 [ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_enemy"]
-[ext_resource type="Script" path="res://Scenes/Characters/Chameleon/chameleon.gd" id="2_chameleon"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal01.png" id="3_normal01"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal02.png" id="3_normal02"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal03.png" id="3_normal03"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal04.png" id="3_normal04"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal05.png" id="3_normal05"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal06.png" id="3_normal06"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal07.png" id="3_normal07"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal08.png" id="3_normal08"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal09.png" id="3_normal09"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal10.png" id="3_normal10"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal11.png" id="3_normal11"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal12.png" id="3_normal12"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal13.png" id="3_normal13"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal14.png" id="3_normal14"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal15.png" id="3_normal15"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Chameleon/Normal16.png" id="3_normal16"]
+[ext_resource type="Script" uid="uid://cea5wrntut3nk" path="res://Scenes/Characters/Chameleon/chameleon.gd" id="2_chameleon"]
+[ext_resource type="Texture2D" uid="uid://bdee6l6n5e4vc" path="res://Assets/Sprites/Personagens/Chameleon/Normal01.png" id="3_normal01"]
+[ext_resource type="Texture2D" uid="uid://chw8k34nviitb" path="res://Assets/Sprites/Personagens/Chameleon/Normal02.png" id="3_normal02"]
+[ext_resource type="Texture2D" uid="uid://cq10ry1jsdq13" path="res://Assets/Sprites/Personagens/Chameleon/Normal03.png" id="3_normal03"]
+[ext_resource type="Texture2D" uid="uid://clnjvyfay54bi" path="res://Assets/Sprites/Personagens/Chameleon/Normal04.png" id="3_normal04"]
+[ext_resource type="Texture2D" uid="uid://5mh22nfpr41m" path="res://Assets/Sprites/Personagens/Chameleon/Normal05.png" id="3_normal05"]
+[ext_resource type="Texture2D" uid="uid://beerx5p24pm7y" path="res://Assets/Sprites/Personagens/Chameleon/Normal06.png" id="3_normal06"]
+[ext_resource type="Texture2D" uid="uid://kj5wo1vti4aw" path="res://Assets/Sprites/Personagens/Chameleon/Normal07.png" id="3_normal07"]
+[ext_resource type="Texture2D" uid="uid://cn8ptqcymwf6j" path="res://Assets/Sprites/Personagens/Chameleon/Normal08.png" id="3_normal08"]
+[ext_resource type="Texture2D" uid="uid://c5cqjwf4mehie" path="res://Assets/Sprites/Personagens/Chameleon/Normal09.png" id="3_normal09"]
+[ext_resource type="Texture2D" uid="uid://bbw0c66kttb5t" path="res://Assets/Sprites/Personagens/Chameleon/Normal10.png" id="3_normal10"]
+[ext_resource type="Texture2D" uid="uid://q0rar1en6wdx" path="res://Assets/Sprites/Personagens/Chameleon/Normal11.png" id="3_normal11"]
+[ext_resource type="Texture2D" uid="uid://cfpybyg8m0li3" path="res://Assets/Sprites/Personagens/Chameleon/Normal12.png" id="3_normal12"]
+[ext_resource type="Texture2D" uid="uid://bejgsarvbwbxg" path="res://Assets/Sprites/Personagens/Chameleon/Normal13.png" id="3_normal13"]
+[ext_resource type="Texture2D" uid="uid://5sinvgrqc31t" path="res://Assets/Sprites/Personagens/Chameleon/Normal14.png" id="3_normal14"]
+[ext_resource type="Texture2D" uid="uid://c002kcsaf6s05" path="res://Assets/Sprites/Personagens/Chameleon/Normal15.png" id="3_normal15"]
+[ext_resource type="Texture2D" uid="uid://dn7sfm1nfmjo1" path="res://Assets/Sprites/Personagens/Chameleon/Normal16.png" id="3_normal16"]
+[ext_resource type="Texture2D" uid="uid://bqt2jqv6jcscy" path="res://Assets/Sprites/Personagens/Frog/tongue01.png" id="4_tongue01"]
+[ext_resource type="Texture2D" uid="uid://dfi0v5dcq0kov" path="res://Assets/Sprites/Personagens/Frog/tongue02.png" id="4_tongue02"]
+[ext_resource type="Texture2D" uid="uid://dkjy1k7t6wiyp" path="res://Assets/Sprites/Personagens/Frog/tongue03.png" id="4_tongue03"]
+[ext_resource type="Texture2D" uid="uid://dg24kmc4044os" path="res://Assets/Sprites/Personagens/Frog/tongue04.png" id="4_tongue04"]
+[ext_resource type="Texture2D" uid="uid://c6md7n7danswc" path="res://Assets/Sprites/Personagens/Frog/tongue05.png" id="4_tongue05"]
+[ext_resource type="Texture2D" uid="uid://ctjxftk1tdlnm" path="res://Assets/Sprites/Personagens/Frog/tongue06.png" id="4_tongue06"]
+[ext_resource type="Texture2D" uid="uid://de1ipcu8v1cbc" path="res://Assets/Sprites/Personagens/Frog/tongue07.png" id="4_tongue07"]
+[ext_resource type="Texture2D" uid="uid://j78brmjg0gja" path="res://Assets/Sprites/Personagens/Frog/tongue08.png" id="4_tongue08"]
+[ext_resource type="Texture2D" uid="uid://6kdmj7tkiun3" path="res://Assets/Sprites/Personagens/Frog/tongue09.png" id="4_tongue09"]
+[ext_resource type="Texture2D" uid="uid://b86o1f8vttjfx" path="res://Assets/Sprites/Personagens/Frog/tongue10.png" id="4_tongue10"]
+[ext_resource type="Texture2D" uid="uid://y8v8xcwq5xry" path="res://Assets/Sprites/Personagens/Frog/tongue11.png" id="4_tongue11"]
+[ext_resource type="Texture2D" uid="uid://ip4auwy744mw" path="res://Assets/Sprites/Personagens/Frog/tongue12.png" id="4_tongue12"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_chameleon"]
 animations = [{
@@ -70,13 +82,57 @@ animations = [{
 "duration": 1.0,
 "texture": ExtResource("3_normal16")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
-"speed": 8.0
+"speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_chameleon"]
 size = Vector2(42, 42)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_chameleon_tongue"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_tongue01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tongue02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tongue03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tongue04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tongue05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tongue06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tongue07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tongue08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tongue09")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tongue10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tongue11")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_tongue12")
+}],
+"loop": 0,
+"name": &"tongue",
+"speed": 30.0
+}]
 
 [node name="Chameleon" unique_id=200000022 instance=ExtResource("1_enemy")]
 script = ExtResource("2_chameleon")
@@ -84,6 +140,17 @@ script = ExtResource("2_chameleon")
 [node name="Sprite2D" parent="." index="0" unique_id=925524656]
 sprite_frames = SubResource("SpriteFrames_chameleon")
 autoplay = "default"
+frame = 11
+frame_progress = 0.26067433
+
+[node name="TongueOrigin" type="Marker2D" parent="Sprite2D" index="0" unique_id=158865597]
+position = Vector2(22, -45)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1905882984) index="0" unique_id=200000023]
 shape = SubResource("RectangleShape2D_chameleon")
+
+[node name="Tongue" type="AnimatedSprite2D" parent="." index="3" unique_id=385750385]
+visible = false
+z_index = 2
+sprite_frames = SubResource("SpriteFrames_chameleon_tongue")
+animation = &"tongue"

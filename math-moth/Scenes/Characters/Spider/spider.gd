@@ -27,7 +27,7 @@ var _spiderIsDying: bool = false
 var _stopAnimationLoopAfterCurrent: bool = false
 
 func _ready() -> void:
-	speed = 25.0
+	speed = 11.0
 
 	super._ready()
 	animatedSprite.animation_finished.connect(_on_animation_finished)
