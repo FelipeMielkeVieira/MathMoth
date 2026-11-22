@@ -7,11 +7,11 @@ const ADJUSTMENT_JUMP_SPEED: float = 120.0
 const ADJUSTMENT_ANGLE_OFFSET: float = 0.45
 const SCREEN_EDGE_MARGIN: float = 12.0
 const NORMAL_JUMP_DURATION: float = 1.8
-const NORMAL_JUMP_SPEED: float = 45.0
+const NORMAL_JUMP_SPEED: float = 37.5
 const NORMAL_JUMP_HORIZONTAL_SPEED: float = 30.0
 const NORMAL_JUMP_HORIZONTAL_ACCELERATION: float = 37.5
 const INITIAL_JUMP_DELAY: float = 1.0
-const JUMP_COOLDOWN: float = 3.7
+const JUMP_COOLDOWN: float = 3.8
 
 @onready var jumpTimer: Timer = $JumpTimer
 @onready var jumpDurationTimer: Timer = $JumpDurationTimer
@@ -33,16 +33,9 @@ var _adjustmentSequenceActive: bool = false
 var _tongueCooldownRemaining: float = 0.0
 
 func _ready() -> void:
-	# Drawing input slows enemies globally, but should not change the Frog's jump distance.
-	var speedMultiplier: float = movementSpeedMultiplier
-	if speedMultiplier > 0.0:
-		speed = NORMAL_JUMP_SPEED / speedMultiplier
-		horizontalSpeed = NORMAL_JUMP_HORIZONTAL_SPEED / speedMultiplier
-		horizontalAcceleration = NORMAL_JUMP_HORIZONTAL_ACCELERATION / speedMultiplier
-	else:
-		speed = NORMAL_JUMP_SPEED
-		horizontalSpeed = NORMAL_JUMP_HORIZONTAL_SPEED
-		horizontalAcceleration = NORMAL_JUMP_HORIZONTAL_ACCELERATION
+	speed = NORMAL_JUMP_SPEED
+	horizontalSpeed = NORMAL_JUMP_HORIZONTAL_SPEED
+	horizontalAcceleration = NORMAL_JUMP_HORIZONTAL_ACCELERATION
 	curveAmplitude = 12.0
 	super._ready()
 	var equationComponent: Control = _equationComponent as Control
@@ -60,6 +53,11 @@ func _ready() -> void:
 	jumpDurationTimer.timeout.connect(_stopJump)
 	jumpTimer.wait_time = INITIAL_JUMP_DELAY
 	jumpTimer.start()
+
+# The Frog uses timed jumps rather than normal entry movement, so the wave entry
+# speed boost would make its first jump reach too far.
+func activateEntrySpeedBoost() -> void:
+	pass
 
 func _physics_process(delta: float) -> void:
 	if _isDying:

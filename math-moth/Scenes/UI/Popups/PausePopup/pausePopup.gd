@@ -6,7 +6,10 @@ signal goToOptions
 
 const PACKAGE_BACKGROUND_COLORS: Dictionary = {
 	1: Color(0.46, 0.41, 0.48, 0.82),
-	2: Color(0.70, 0.55, 0.26, 0.82)
+	2: Color(0.70, 0.55, 0.26, 0.82),
+	3: Color(0.31, 0.60, 0.55, 0.82),
+	4: Color(0.29, 0.63, 0.25, 0.82),
+	5: Color(0.80, 0.84, 0.69, 0.82)
 }
 
 @onready var backgroundPanel: Panel = $BackgroundPanel

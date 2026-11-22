@@ -206,11 +206,7 @@ func _levelSelectionMenuScene(parameters: Dictionary = {}) -> void:
 func _onPackageSelected(packageNumber: int) -> void:
 	_levelSelectionMenuScene({"packageNumber": packageNumber})
 
-func _onLevelExitedToSelection() -> void:
-	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
-	var packageNumber: int = 1
-	if currentPlayingLevel != null and currentPlayingLevel.levelInfo != null:
-		packageNumber = currentPlayingLevel.levelInfo.packageNumber
+func _onLevelExitedToSelection(packageNumber: int) -> void:
 	_levelSelectionMenuScene({"packageNumber": packageNumber})
 
 func _onTutorialExitedToSelection() -> void:

@@ -3,7 +3,7 @@ extends Enemy
 var _health: int = 2
 
 func _ready() -> void:
-	speed = 15.0
+	speed = 6.0
 	super._ready()
 
 ## The Beetle needs two damages to be destroyed

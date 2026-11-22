@@ -64,6 +64,11 @@ func _ready() -> void:
 
 func _fit_label_to_equation() -> void:
 	var font: Font = equationLabel.get_theme_font("font")
+	if equation.text.contains("√"):
+		var rootFont := SystemFont.new()
+		rootFont.font_names = ["Segoe UI Symbol", "Noto Sans Symbols", "Arial"]
+		equationLabel.add_theme_font_override("font", rootFont)
+		font = rootFont
 	equationLabel.add_theme_font_size_override("font_size", EQUATION_FONT_SIZE)
 	equationLabel.add_theme_color_override("font_outline_color", Color.BLACK)
 	equationLabel.add_theme_constant_override("outline_size", 1)

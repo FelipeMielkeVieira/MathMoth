@@ -6,8 +6,7 @@
 [node name="Main" type="Node" unique_id=620008224]
 script = ExtResource("1_qtv3y")
 
-[node name="TransitionBackground" type="ColorRect" parent="."]
-layout_mode = 1
+[node name="TransitionBackground" type="ColorRect" parent="." unique_id=2082279769]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0

@@ -43,7 +43,9 @@ const projectileScene: PackedScene = preload("res://Scenes/Characters/Moth/Proje
 const START_TIMER_DURATION: float = 3.0
 const PACKAGE_INTRO_DELAY: float = 0.4
 const DIVISION_BOOK_PAGE_KEY: String = "division"
-const PAINTER_CANVAS_ENEMY_SPEED_MULTIPLIER: float = 0.4
+const SQUARE_ROOTS_BOOK_PAGE_KEY: String = "square_roots"
+const PAINTER_CANVAS_ENEMY_SPEED_MULTIPLIER: float = 1.0
+const TYPING_CANVAS_ENEMY_SPEED_MULTIPLIER: float = 1.15
 const MOTH_DEFEAT_Z_INDEX: int = 5
 const ENEMY_EQUATION_GROUP: StringName = &"EnemyEquationComponents"
 const PAINTER_INPUT_BLOCKER_GROUP: StringName = &"PainterInputBlockers"
@@ -66,7 +68,7 @@ var _warningLabelShown: bool = false
 
 ## Signals used on popups to return to menus/restart level
 signal goToMainMenu
-signal goToLevelSelection
+signal goToLevelSelection(packageNumber: int)
 signal goToOptions
 signal restartLevelRequested(levelNumber: int)
 signal nextLevelRequested(levelNumber: int)
@@ -117,10 +119,11 @@ func _ready() -> void:
 	
 	_configureImageRecongition()
 	enemySpawnManager.startup()
+	var bookPageIntroKey: String = _getBookPageIntroKey()
 	if _shouldShowPackageIntro():
 		await _showPackageIntro()
-	elif _shouldShowDivisionIntro():
-		await _showDivisionIntro()
+	elif not bookPageIntroKey.is_empty():
+		await _showBookPageIntro(bookPageIntroKey)
 	levelStartAnimation.play(START_TIMER_DURATION)
 	## Timer to start the level after the countdown
 	get_tree().create_timer(START_TIMER_DURATION, false).timeout.connect(_startLevelTimeout)
@@ -183,7 +186,7 @@ func _onEnemySpawnerPreparationFailed(errorMessage: String) -> void:
 	levelStarted = false
 	enemySpawnManager.stopLevelActivity()
 	push_error("Could not prepare level %d: %s" % [levelNumber, errorMessage])
-	goToLevelSelection.emit()
+	goToLevelSelection.emit(levelInfo.packageNumber)
 
 func _tryStartLevel() -> void:
 	if not _startTimerFinished or not _enemySpawnerPrepared:
@@ -201,12 +204,14 @@ func _createEquationCanvas() -> void:
 	if configuration.enableEquationTyping:
 		canvas = typingCanvas.instantiate()
 		canvas.connect("answerSubmitted", onTypingSubmit)
+		enemySpawnManager.movementSpeedMultiplier = TYPING_CANVAS_ENEMY_SPEED_MULTIPLIER
 	else: 
 		var backendPID: int = GameManager.getBackendPID()
 		## If the API is not running properly, forces the Typing canvas
 		if backendPID == -1:
 			canvas = typingCanvas.instantiate()
 			canvas.connect("answerSubmitted", onTypingSubmit)
+			enemySpawnManager.movementSpeedMultiplier = TYPING_CANVAS_ENEMY_SPEED_MULTIPLIER
 			_apiErrorWarning()
 		else:
 			canvas = painterCanvas.instantiate()
@@ -273,6 +278,8 @@ func _resolveEquation(number: int) -> void:
 	var anyEnemyFound: bool = false
 
 	for enemy in enemies:
+		if enemy == null or not is_instance_valid(enemy) or enemy._isDying:
+			continue
 		if not enemy.isVisibleOnScreen():
 			continue
 
@@ -524,7 +531,7 @@ func _setMothFlightPosition(
 
 func _goToLevelSelection() -> void:
 	get_tree().paused = false
-	goToLevelSelection.emit()
+	goToLevelSelection.emit(levelInfo.packageNumber)
 
 func _onPauseMenuGoToMainMenu() -> void:
 	if not _endingAnimationStarted:
@@ -601,15 +608,20 @@ func _shouldShowPackageIntro() -> bool:
 		and not levelSave.introducedPackageNumbers.has(levelInfo.packageNumber)
 	)
 
-func _shouldShowDivisionIntro() -> bool:
-	if levelNumber != 8 or levelInfo.packageNumber != 2:
-		return false
-
+func _getBookPageIntroKey() -> String:
+	var pageKey: String = ""
+	if levelNumber == 8 and levelInfo.packageNumber == 2:
+		pageKey = DIVISION_BOOK_PAGE_KEY
+	elif levelNumber == 18 and levelInfo.packageNumber == 4:
+		pageKey = SQUARE_ROOTS_BOOK_PAGE_KEY
 	var levelSave: LevelSave = GameManager.getLevelInfo()
-	return (
+	if (
 		levelSave != null
-		and not levelSave.introducedBookPageKeys.has(DIVISION_BOOK_PAGE_KEY)
-	)
+		and not pageKey.is_empty()
+		and not levelSave.introducedBookPageKeys.has(pageKey)
+	):
+		return pageKey
+	return ""
 
 func _showPackageIntro() -> void:
 	var levelSave: LevelSave = GameManager.getLevelInfo()
@@ -623,16 +635,16 @@ func _showPackageIntro() -> void:
 	_openBookPopup()
 	await _bookPopupClosed
 
-func _showDivisionIntro() -> void:
+func _showBookPageIntro(pageKey: String) -> void:
 	var levelSave: LevelSave = GameManager.getLevelInfo()
 	if levelSave == null:
 		return
 
-	levelSave.introducedBookPageKeys.append(DIVISION_BOOK_PAGE_KEY)
+	levelSave.introducedBookPageKeys.append(pageKey)
 	GameManager.setLevelInfo(levelSave)
 
 	await get_tree().create_timer(PACKAGE_INTRO_DELAY).timeout
-	_openBookPopup(DIVISION_BOOK_PAGE_KEY)
+	_openBookPopup(pageKey)
 	await _bookPopupClosed
 
 func _on_book_button_pressed() -> void:

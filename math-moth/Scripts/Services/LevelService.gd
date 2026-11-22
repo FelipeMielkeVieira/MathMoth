@@ -628,21 +628,21 @@ func _init() -> void:
 		},
 		{
 			"order": 2,
-			"interval": 6,
+			"interval": 5,
 			"enemies": ["Spider", "Chameleon"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[1, 2]]
 		},
 		{
 			"order": 3,
-			"interval": 5,
+			"interval": 4,
 			"enemies": ["Beetle", "Chameleon"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[1, 2]]
 		},
 		{
 			"order": 4,
-			"interval": 6,
+			"interval": 4,
 			"enemies": ["Chameleon"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[2]]
@@ -658,21 +658,21 @@ func _init() -> void:
 	eighteenthLevel.waves = [
 		{
 			"order": 1,
-			"interval": 6,
+			"interval": 4,
 			"enemies": ["Spider", "Gecko"],
 			"enemyCount": 5,
 			"contentDifficultyList": [[1, 2]]
 		},
 		{
 			"order": 2,
-			"interval": 5,
+			"interval": 4,
 			"enemies": ["Chameleon", "Beetle"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[2]]
 		},
 		{
 			"order": 3,
-			"interval": 6,
+			"interval": 4,
 			"enemies": ["Chameleon", "Spider"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[2, 3]]
@@ -686,7 +686,7 @@ func _init() -> void:
 		},
 		{
 			"order": 5,
-			"interval": 6,
+			"interval": 4,
 			"enemies": ["Chameleon", "Spider"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[3]]
@@ -709,14 +709,14 @@ func _init() -> void:
 		},
 		{
 			"order": 2,
-			"interval": 6,
+			"interval": 5,
 			"enemies": ["Gecko"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[2]]
 		},
 		{
 			"order": 3,
-			"interval": 8,
+			"interval": 6,
 			"enemies": ["Beetle"],
 			"enemyCount": 5,
 			"contentDifficultyList": [[2, 3, 4]]
@@ -746,44 +746,44 @@ func _init() -> void:
 	twentiethLevel.waves = [
 		{
 			"order": 1,
-			"interval": 8,
+			"interval": 6,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[2, 3]]
 		},
 		{
 			"order": 2,
-			"interval": 7,
+			"interval": 5,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[2, 3]]
 		},
 		{
 			"order": 3,
-			"interval": 6,
+			"interval": 4,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[2, 3, 4]]
 		},
 		{
 			"order": 4,
-			"interval": 5,
+			"interval": 3,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[3, 4]]
 		},
 		{
 			"order": 5,
-			"interval": 4,
+			"interval": 2,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[3, 4]]
 		},
 		{
-			"order": 1,
-			"interval": 3,
+			"order": 6,
+			"interval": 1,
 			"enemies": ["Chameleon"],
-			"enemyCount": 4,
+			"enemyCount": 6,
 			"contentDifficultyList": [[4]]
 		}
 	]

@@ -140,7 +140,7 @@ func isVisibleOnScreen() -> bool:
 		sprite.global_position - spriteSize / 2.0,
 		spriteSize
 	)
-	return spriteRect.intersects(worldViewportRect)
+	return worldViewportRect.intersects(spriteRect)
 
 func activateEntrySpeedBoost() -> void:
 	if _entrySpeedBoostActive or _isDying:
