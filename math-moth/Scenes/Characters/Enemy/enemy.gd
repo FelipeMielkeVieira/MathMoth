@@ -1,6 +1,8 @@
 class_name Enemy
 extends CharacterBody2D
 
+signal death_started(enemy: Enemy)
+
 const enemyEquationComponent = preload("res://Scenes/Characters/Enemy/EnemyEquationComponent/EnemyEquationComponent.tscn")
 const DEATH_RISE_DISTANCE: float = 55.0
 const DEATH_RISE_DURATION: float = 0.25
@@ -8,6 +10,7 @@ const DEATH_FALL_DURATION: float = 0.9
 const DEATH_ZOOM_DURATION: float = 0.15
 const DEATH_ZOOM_SCALE: float = 1.2
 const DEATH_SPIN_ROTATIONS: float = 1.5
+const ENTRY_SPEED_MULTIPLIER: float = 2.5
 
 enum State {
 	NORMAL,
@@ -40,6 +43,9 @@ var _curveDirection: float = 1.0
 var _curveInitialized: bool = false
 var _isDying: bool = false
 var _moth: Node2D
+var _entrySpeedBoostActive: bool = false
+var _normalSpeed: float = 0.0
+var _excludedEquationTexts: Array[String] = []
 
 ## Assigning the global variables before the enemy is created
 func setup(equationContent: int, equationContentDifficulties: Array, equationState: Dictionary = {}, movementCurve: Dictionary = {}) -> void:
@@ -50,10 +56,13 @@ func setup(equationContent: int, equationContentDifficulties: Array, equationSta
 	_savedMovementCurve = movementCurve
 
 func _ready() -> void:
+	add_to_group("Enemies")
 	speed *= movementSpeedMultiplier
 	attackSpeed *= movementSpeedMultiplier
 	horizontalSpeed *= movementSpeedMultiplier
 	horizontalAcceleration *= movementSpeedMultiplier
+	_normalSpeed = speed
+	visibleOnScreenNotifier.screen_entered.connect(_on_entry_screen_entered)
 	_createEquation()
 
 func _get_moth() -> Node2D:
@@ -83,7 +92,12 @@ func _createEquation() -> void:
 	var equationDifficulties: Array = _equationContentDifficulties
 	if not equationDifficulties.is_empty():
 		equationDifficulties = [equationDifficulties.pick_random()]
-	_equationComponent.setup(_equationContent, equationDifficulties, _equationState)
+	_equationComponent.setup(
+		_equationContent,
+		equationDifficulties,
+		_equationState,
+		_excludedEquationTexts
+	)
 	add_child(_equationComponent)
 
 func returnEquationObject() -> Equation:
@@ -91,15 +105,54 @@ func returnEquationObject() -> Equation:
 		return _equationComponent.equation
 	return null
 
-func replaceEquation() -> void:
+func replaceEquation(excludedEquationText: String = "") -> void:
 	if is_instance_valid(_equationComponent):
 		remove_child(_equationComponent)
 		_equationComponent.queue_free()
 	_equationComponent = null
+	_equationState.clear()
+	_excludedEquationTexts.clear()
+	if not excludedEquationText.is_empty():
+		_excludedEquationTexts.append(excludedEquationText)
 	_createEquation()
 
 func isVisibleOnScreen() -> bool:
-	return visibleOnScreenNotifier.is_on_screen()
+	var viewport: Viewport = get_viewport()
+	if viewport == null:
+		return false
+
+	var viewportRect: Rect2 = viewport.get_visible_rect()
+	var inverseCanvasTransform: Transform2D = viewport.get_canvas_transform().affine_inverse()
+	var topLeft: Vector2 = inverseCanvasTransform * viewportRect.position
+	var bottomRight: Vector2 = inverseCanvasTransform * viewportRect.end
+	var worldViewportRect: Rect2 = Rect2(topLeft, bottomRight - topLeft)
+
+	var texture: Texture2D = sprite.sprite_frames.get_frame_texture(
+		sprite.animation,
+		sprite.frame
+	)
+	if texture == null:
+		return false
+
+	var spriteSize: Vector2 = texture.get_size() * sprite.scale.abs()
+	spriteSize *= global_scale.abs()
+	var spriteRect: Rect2 = Rect2(
+		sprite.global_position - spriteSize / 2.0,
+		spriteSize
+	)
+	return spriteRect.intersects(worldViewportRect)
+
+func activateEntrySpeedBoost() -> void:
+	if _entrySpeedBoostActive or _isDying:
+		return
+	_entrySpeedBoostActive = true
+	speed = _normalSpeed * ENTRY_SPEED_MULTIPLIER
+
+func _on_entry_screen_entered() -> void:
+	if not _entrySpeedBoostActive:
+		return
+	speed = _normalSpeed
+	_entrySpeedBoostActive = false
 
 #endregion
 
@@ -164,7 +217,7 @@ func _attack_move() -> void:
 
 ## Called whenever the Moth enters its HitArea collision, triggering an Attack
 func _on_hit_area_body_entered(body: Node2D) -> void:
-	if state == State.ATTACK:
+	if _isDying or state == State.ATTACK:
 		return
 	
 	if body.is_in_group("Moth"):
@@ -172,6 +225,9 @@ func _on_hit_area_body_entered(body: Node2D) -> void:
 
 ## Starts the Attack state in the Moth's direction
 func _start_attack(moth: Node2D) -> void:
+	if _isDying or state == State.ATTACK:
+		return
+
 	state = State.ATTACK
 	
 	attackDirection = (
@@ -180,6 +236,12 @@ func _start_attack(moth: Node2D) -> void:
 	sprite.rotation = attackDirection.angle() - PI / 2 + _getAttackSpriteRotationOffset()
 	
 	moth.takeDamageFunction()
+
+func _disable_hit_area() -> void:
+	var hitArea := get_node_or_null("HitArea") as Area2D
+	if hitArea != null:
+		hitArea.set_deferred("monitoring", false)
+		hitArea.set_deferred("monitorable", false)
 
 func _getAttackSpriteRotationOffset() -> float:
 	return 0.0
@@ -191,12 +253,9 @@ func destroy() -> void:
 	if _isDying:
 		return
 	_isDying = true
+	death_started.emit(self)
 	velocity = Vector2.ZERO
-
-	var hitArea := get_node_or_null("HitArea") as Area2D
-	if hitArea != null:
-		hitArea.set_deferred("monitoring", false)
-		hitArea.set_deferred("monitorable", false)
+	_disable_hit_area()
 
 	if is_instance_valid(_equationComponent):
 		remove_child(_equationComponent)

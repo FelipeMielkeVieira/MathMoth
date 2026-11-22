@@ -31,8 +31,12 @@ func _loadConfigSave() -> void:
 		_saveConfig.save()
 	else:
 		# Loading the existing save
-		_saveConfig = SaveConfig.loadSave() as SaveConfig
-	
+		_saveConfig = SaveConfig.loadSave()
+		if _saveConfig == null or _saveConfig.config == null:
+			push_warning("Configuration save is invalid; using default configuration.")
+			_saveConfig = SaveConfig.new()
+			_saveConfig.config = ConfigurationService.createDefaultConfig()
+
 	# Allowing the "returnConfigAsync" method to return
 	_saveConfigLoaded = true
 	emit_signal("_saveConfigSignal")
@@ -45,7 +49,11 @@ func _loadLevelSave() -> void:
 		_saveLevel.save()
 	else:
 		# Loading the existing save
-		_saveLevel = SaveLevel.loadSave() as SaveLevel
+		_saveLevel = SaveLevel.loadSave()
+		if _saveLevel == null or _saveLevel.levelSave == null:
+			push_warning("Level save is invalid; using default level progress.")
+			_saveLevel = SaveLevel.new()
+			_saveLevel.levelSave = LevelService.createDefaultLevelSave()
 	
 	_saveLevelLoaded = true
 	emit_signal("_saveLevelSignal")

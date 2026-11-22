@@ -53,7 +53,7 @@ position = Vector2(9, 51)
 position = Vector2(320, 288)
 
 [node name="UIPopupCanvas" type="CanvasLayer" parent="." unique_id=1125836940]
-layer = 3
+layer = 11
 
 [node name="EnemySpawnManager" parent="." unique_id=984700691 instance=ExtResource("4_5lnup")]
 

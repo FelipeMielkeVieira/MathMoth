@@ -3,6 +3,8 @@ extends Node2D
 @onready var popupCanvas: CanvasLayer = $UIPopupCanvas
 @onready var bookButtonCanvas: CanvasLayer = $BookButtonCanvas
 @onready var pauseButtonCanvas: CanvasLayer = $PauseButtonCanvas
+@onready var bookButton: Button = $BookButtonCanvas/BookButton
+@onready var pauseButton: Button = $PauseButtonCanvas/PauseButton
 
 const pausePopup: PackedScene = preload("res://Scenes/UI/Popups/PausePopup/PausePopup.tscn")
 const completeLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/CompleteLevelPopup/CompleteLevelPopup.tscn")
@@ -39,7 +41,12 @@ const projectileScene: PackedScene = preload("res://Scenes/Characters/Moth/Proje
 @export var levelEndAnimationDuration: float = 8.0
 
 const START_TIMER_DURATION: float = 3.0
+const PACKAGE_INTRO_DELAY: float = 0.4
+const DIVISION_BOOK_PAGE_KEY: String = "division"
 const PAINTER_CANVAS_ENEMY_SPEED_MULTIPLIER: float = 0.4
+const MOTH_DEFEAT_Z_INDEX: int = 5
+const ENEMY_EQUATION_GROUP: StringName = &"EnemyEquationComponents"
+const PAINTER_INPUT_BLOCKER_GROUP: StringName = &"PainterInputBlockers"
 
 ## True while the normal gameplay is running
 var levelStarted: bool = false
@@ -63,6 +70,7 @@ signal goToLevelSelection
 signal goToOptions
 signal restartLevelRequested(levelNumber: int)
 signal nextLevelRequested(levelNumber: int)
+signal _bookPopupClosed
 
 ## Sets parameters before starting the Level
 func setup(parameters: Dictionary) -> void:
@@ -72,6 +80,8 @@ func setup(parameters: Dictionary) -> void:
 ## Called on Scene's instantiation
 func _ready() -> void:
 	_mothFloorSpawnPosition = moth.global_position
+	bookButton.add_to_group(PAINTER_INPUT_BLOCKER_GROUP)
+	pauseButton.add_to_group(PAINTER_INPUT_BLOCKER_GROUP)
 	
 	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
 	if currentPlayingLevel != null:
@@ -98,6 +108,7 @@ func _ready() -> void:
 	## Connects the signal emitted when the level is completed
 	enemySpawnManager.finishLevelSignal.connect(_levelCompleted)
 	enemySpawnManager.preparationCompleted.connect(_onEnemySpawnerPrepared)
+	enemySpawnManager.preparationFailed.connect(_onEnemySpawnerPreparationFailed)
 	
 	## Connects the Moth's damage signal to the Health component
 	moth.takeDamage.connect(health.takeDamage)
@@ -106,9 +117,32 @@ func _ready() -> void:
 	
 	_configureImageRecongition()
 	enemySpawnManager.startup()
+	if _shouldShowPackageIntro():
+		await _showPackageIntro()
+	elif _shouldShowDivisionIntro():
+		await _showDivisionIntro()
 	levelStartAnimation.play(START_TIMER_DURATION)
 	## Timer to start the level after the countdown
 	get_tree().create_timer(START_TIMER_DURATION, false).timeout.connect(_startLevelTimeout)
+
+func _notification(what: int) -> void:
+	if (
+		what == NOTIFICATION_WM_WINDOW_FOCUS_OUT
+		or what == NOTIFICATION_APPLICATION_FOCUS_OUT
+	):
+		_pauseForWindowFocusLoss()
+
+func _pauseForWindowFocusLoss() -> void:
+	if (
+		not is_node_ready()
+		or levelInfo == null
+		or _endingAnimationStarted
+		or is_instance_valid(_currentOpenedPopup)
+		or is_instance_valid(_bookPopup)
+	):
+		return
+
+	_togglePopup("Pause")
 
 func _input(event: InputEvent) -> void:
 	## Pressing Esc to toggle pause
@@ -144,6 +178,12 @@ func _startLevelTimeout() -> void:
 func _onEnemySpawnerPrepared() -> void:
 	_enemySpawnerPrepared = true
 	_tryStartLevel()
+
+func _onEnemySpawnerPreparationFailed(errorMessage: String) -> void:
+	levelStarted = false
+	enemySpawnManager.stopLevelActivity()
+	push_error("Could not prepare level %d: %s" % [levelNumber, errorMessage])
+	goToLevelSelection.emit()
 
 func _tryStartLevel() -> void:
 	if not _startTimerFinished or not _enemySpawnerPrepared:
@@ -205,13 +245,16 @@ func onTypingSubmit(number: int) -> void:
 
 ## Image recognition has completed successfully
 func onRecognitionCompleted(number: String) -> void:
-	print(number)
 	if number.is_valid_int():
-		_resolveEquation(int(number))
+		var recognizedNumber: int = int(number)
+		if recognizedNumber > 0:
+			_resolveEquation(recognizedNumber)
+		else:
+			push_warning("Image recognition returned a non-positive answer: %s" % number)
 
 ## Image recognition returned an error
-func onRecognitionFailed(number: String) -> void:
-	print(number)
+func onRecognitionFailed(error: String) -> void:
+	print(error)
 
 ## Creates the number animation in the middle screen when a number is submitted
 func _numberAnimation(number: String, animationIndex: int) -> void:
@@ -333,6 +376,7 @@ func _levelDefeat() -> void:
 	if _endingAnimationStarted:
 		return
 	_endingAnimationStarted = true
+	moth.z_index = MOTH_DEFEAT_Z_INDEX
 	levelStarted = false
 	enemySpawnManager.stopLevelActivity()
 	backgroundCanvas.stopLevel()
@@ -383,12 +427,14 @@ func _togglePopup(popupName: String):
 		if popupName == "Pause":
 			pauseButtonCanvas.layer = 0
 		if wasPausePopup:
+			_setEnemyEquationsVisible(true)
 			_restoreEquationCanvasFocus()
 		return
 	
 	var popup: Node2D
 	if popupName == "Pause": 
 		popup = pausePopup.instantiate()
+		popup.call("setPackageNumber", levelInfo.packageNumber)
 		popup.continueGame.connect(_pauseMenuContinueGame)
 		popup.goToOptions.connect(_goToOptions)
 		popup.goToMainMenu.connect(_onPauseMenuGoToMainMenu)
@@ -410,9 +456,14 @@ func _togglePopup(popupName: String):
 	_currentOpenedPopup = popup
 	_currentOpenedPopupName = popupName
 	if popupName == "Pause":
+		_setEnemyEquationsVisible(false)
 		pauseButtonCanvas.layer = popupCanvas.layer + 1
 	
 	get_tree().paused = true
+
+func _setEnemyEquationsVisible(shouldBeVisible: bool) -> void:
+	for equationComponent in get_tree().get_nodes_in_group(ENEMY_EQUATION_GROUP):
+		equationComponent.visible = shouldBeVisible
 
 ## PauseMenu signal to continue the current level
 func _pauseMenuContinueGame() -> void:
@@ -540,21 +591,77 @@ func _on_pause_button_pressed() -> void:
 
 #region Book Handling
 
+func _shouldShowPackageIntro() -> bool:
+	if not LevelService.isFirstLevelInPackage(levelNumber):
+		return false
+
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	return (
+		levelSave != null
+		and not levelSave.introducedPackageNumbers.has(levelInfo.packageNumber)
+	)
+
+func _shouldShowDivisionIntro() -> bool:
+	if levelNumber != 8 or levelInfo.packageNumber != 2:
+		return false
+
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	return (
+		levelSave != null
+		and not levelSave.introducedBookPageKeys.has(DIVISION_BOOK_PAGE_KEY)
+	)
+
+func _showPackageIntro() -> void:
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	if levelSave == null:
+		return
+
+	levelSave.introducedPackageNumbers.append(levelInfo.packageNumber)
+	GameManager.setLevelInfo(levelSave)
+
+	await get_tree().create_timer(PACKAGE_INTRO_DELAY).timeout
+	_openBookPopup()
+	await _bookPopupClosed
+
+func _showDivisionIntro() -> void:
+	var levelSave: LevelSave = GameManager.getLevelInfo()
+	if levelSave == null:
+		return
+
+	levelSave.introducedBookPageKeys.append(DIVISION_BOOK_PAGE_KEY)
+	GameManager.setLevelInfo(levelSave)
+
+	await get_tree().create_timer(PACKAGE_INTRO_DELAY).timeout
+	_openBookPopup(DIVISION_BOOK_PAGE_KEY)
+	await _bookPopupClosed
+
 func _on_book_button_pressed() -> void:
 	if is_instance_valid(_bookPopup):
 		_closeBookPopup()
 	else:
 		_openBookPopup()
 
-func _openBookPopup() -> void:
+func _openBookPopup(initialPageKey: String = "") -> void:
 	_bookPopup = bookPopup.instantiate()
+	_bookPopup.position = Vector2(0.0, -8.0)
+	_bookPopup.modulate.a = 0.0
 
 	_bookPopup.call("setPackageNumber", levelInfo.packageNumber)
+	if not initialPageKey.is_empty():
+		_bookPopup.call("setPageKey", initialPageKey)
 	_bookPopup.exit.connect(_closeBookPopup)
 	popupCanvas.add_child(_bookPopup)
 	bookButtonCanvas.layer = popupCanvas.layer + 1
 
 	get_tree().paused = true
+	var openTween: Tween = _bookPopup.create_tween()
+	openTween.tween_property(
+		_bookPopup,
+		"position",
+		Vector2.ZERO,
+		0.24
+	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	openTween.parallel().tween_property(_bookPopup, "modulate:a", 1.0, 0.2)
 
 func _closeBookPopup() -> void:
 	get_tree().paused = false
@@ -562,6 +669,7 @@ func _closeBookPopup() -> void:
 		_bookPopup.queue_free()
 	_bookPopup = null
 	bookButtonCanvas.layer = 0
+	_bookPopupClosed.emit()
 
 	_restoreEquationCanvasFocus()
 

@@ -1,5 +1,7 @@
 extends Node2D
 
+const WAVE_TRANSITION_DELAY: float = 1.5
+
 @onready var spawnPoints: Node2D = $SpawnPoints
 @onready var spawnTimer: Timer = $SpawnTimer
 
@@ -17,10 +19,13 @@ var _enemyObjectDict: Dictionary[String, PackedScene]
 ## Enemies to spawn in the current wave
 var _enemiesToSpawn: Array[PackedScene]
 var _existingEnemyStates: Array[Dictionary] = []
+var _activeEnemies: Dictionary[int, Enemy] = {}
 var _hasExistingLevelState: bool = false
 var _isPrepared: bool = false
 var _spawningStarted: bool = false
 var _levelFinished: bool = false
+var _waveTransitionPending: bool = false
+var _entryBoostUsedThisWave: bool = false
 ## Last Spawn point number to be used. Used to not repeat the same spawn twice
 var _lastSpawnUsed: int = 0
 
@@ -28,14 +33,20 @@ var _lastSpawnUsed: int = 0
 
 signal finishLevelSignal
 signal preparationCompleted
+signal preparationFailed(errorMessage: String)
+
+var _enemyLoadFailureReported: bool = false
 
 func _ready() -> void:
 	enemies.process_mode = Node.PROCESS_MODE_DISABLED
+	enemies.child_entered_tree.connect(_on_enemy_child_entered_tree)
 
 ## Starts the Spawner
 func startup() -> void:
 	if levelInfo:
 		_startLoadEnemies()
+		if _enemyLoadFailureReported:
+			return
 		_finishEnemiesLoading()
 	else:
 		_isPrepared = true
@@ -53,6 +64,7 @@ func startSpawning() -> void:
 
 func stopLevelActivity() -> void:
 	_spawningStarted = false
+	_waveTransitionPending = false
 	spawnTimer.stop()
 	enemies.process_mode = Node.PROCESS_MODE_DISABLED
 	for enemy: Enemy in enemies.get_children():
@@ -74,12 +86,23 @@ func _startLoadEnemies() -> void:
 
 	for enemyName in totalEnemies:
 		var enemyPath: String = LevelService.returnEnemyPath(enemyName)
+		if enemyPath.is_empty():
+			_failEnemyLoading("No scene is registered for enemy '%s'." % enemyName)
+			return
 		_enemyPaths[enemyName] = enemyPath
 		
-		var error := ResourceLoader.load_threaded_request(enemyPath)
-		if error != OK: print("Error during enemy loading: ", enemyName, ", ", enemyPath)
+		var requestError: Error = ResourceLoader.load_threaded_request(enemyPath)
+		if requestError != OK and requestError != ERR_BUSY:
+			_failEnemyLoading(
+				"Could not request enemy '%s' at '%s' (error %d)." % [
+					enemyName,
+					enemyPath,
+					requestError
+				]
+			)
+			return
 
-## Verifies if all enemies in the current level were fully loaded
+## Verifies if all enemies in the current Level were fully loaded
 ## If not loaded, retries the status check periodically
 ## If loaded, calls the _loadEnemies method to store all Enemy Scenes into the variable Dictionary
 func _finishEnemiesLoading() -> void:
@@ -88,10 +111,19 @@ func _finishEnemiesLoading() -> void:
 
 	for enemyName in _enemyPaths:
 		var path: String = _enemyPaths[enemyName]
-		var currentEnemyProgress: Array = [0]
-		ResourceLoader.load_threaded_get_status(path, currentEnemyProgress)
-		
-		if currentEnemyProgress[0] < 1: finished = false
+		var loadProgress: Array = []
+		var loadStatus: ResourceLoader.ThreadLoadStatus = ResourceLoader.load_threaded_get_status(
+			path,
+			loadProgress
+		)
+		if loadStatus == ResourceLoader.THREAD_LOAD_FAILED:
+			_failEnemyLoading("Loading enemy '%s' from '%s' failed." % [enemyName, path])
+			return
+		if loadStatus == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			_failEnemyLoading("Enemy '%s' has an invalid scene at '%s'." % [enemyName, path])
+			return
+		if loadStatus != ResourceLoader.THREAD_LOAD_LOADED:
+			finished = false
 
 	if finished: _loadEnemies()
 	else: get_tree().create_timer(0.1).timeout.connect(_finishEnemiesLoading)
@@ -101,7 +133,10 @@ func _finishEnemiesLoading() -> void:
 func _loadEnemies() -> void:
 	for enemyName in _enemyPaths:
 		var path: String = _enemyPaths[enemyName]
-		var currentEnemyScene: PackedScene = ResourceLoader.load_threaded_get(path)
+		var currentEnemyScene: PackedScene = ResourceLoader.load_threaded_get(path) as PackedScene
+		if currentEnemyScene == null:
+			_failEnemyLoading("Loaded enemy resource '%s' is not a PackedScene." % path)
+			return
 		_enemyObjectDict[enemyName] = currentEnemyScene
 
 	if _hasExistingLevelState:
@@ -112,9 +147,18 @@ func _loadEnemies() -> void:
 		_startCurrentWave()
 	preparationCompleted.emit()
 
+func _failEnemyLoading(errorMessage: String) -> void:
+	if _enemyLoadFailureReported:
+		return
+	_enemyLoadFailureReported = true
+	push_error("EnemySpawnManager: " + errorMessage)
+	preparationFailed.emit(errorMessage)
+
 func _startCurrentWave() -> void:
 	if currentWave == 0:
 		_startWave(1)
+	elif _enemiesToSpawn.is_empty() and _activeEnemies.is_empty():
+		_try_schedule_next_wave()
 	else:
 		spawnTimer.wait_time = _getWaveInterval(currentWave)
 		spawnTimer.one_shot = false
@@ -152,6 +196,7 @@ func _getWaveInterval(waveNumber: int) -> float:
 
 func _startWave(number: int) -> void:
 	currentWave = number
+	_entryBoostUsedThisWave = false
 	var waveFound: bool = false
 
 	for wave in levelInfo.waves:
@@ -168,10 +213,13 @@ func _startWave(number: int) -> void:
 				_enemiesToSpawn.append(waveEnemyPool[randi_range(0, waveEnemyPool.size() - 1)])
 			
 			spawnTimer.wait_time = wave["interval"]
-			spawnTimer.start()
 			spawnTimer.one_shot = false
+			spawnTimer.start()
 
-	if not waveFound: _finishLevel()
+	if not waveFound:
+		_finishLevel()
+	else:
+		_try_schedule_next_wave()
 
 func _spawnEnemy() -> void:
 	var spawnPointNumber = randi_range(1, 5)
@@ -193,16 +241,66 @@ func _spawnEnemy() -> void:
 
 	enemy.global_position = spawnPoint.global_position
 	enemy.initializeMovementCurve()
+	if not _entryBoostUsedThisWave:
+		enemy.activateEntrySpeedBoost()
+		_entryBoostUsedThisWave = true
 	_enemiesToSpawn.remove_at(0)
+	_try_schedule_next_wave()
 
 func _on_spawn_timer_timeout() -> void:
 	if not _spawningStarted:
 		return
-	if len(_enemiesToSpawn) > 0:
-		_spawnEnemy()
-	elif enemies.get_child_count() == 0:
+
+	if _waveTransitionPending:
+		_waveTransitionPending = false
+		if not _enemiesToSpawn.is_empty() or not _activeEnemies.is_empty():
+			_startCurrentWave()
+			return
 		currentWave += 1
 		_startWave(currentWave)
+		return
+
+	if len(_enemiesToSpawn) > 0:
+		_spawnEnemy()
+	else:
+		_try_schedule_next_wave()
+
+func _on_enemy_child_entered_tree(child: Node) -> void:
+	var enemy: Enemy = child as Enemy
+	if enemy == null:
+		return
+
+	var enemyInstanceId: int = enemy.get_instance_id()
+	_activeEnemies[enemyInstanceId] = enemy
+	enemy.death_started.connect(_on_enemy_death_started)
+	enemy.tree_exited.connect(_on_enemy_tree_exited.bind(enemyInstanceId))
+
+func _on_enemy_death_started(enemy: Enemy) -> void:
+	_activeEnemies.erase(enemy.get_instance_id())
+	_try_schedule_next_wave()
+
+func _on_enemy_tree_exited(enemyInstanceId: int) -> void:
+	_activeEnemies.erase(enemyInstanceId)
+	_try_schedule_next_wave()
+
+func _try_schedule_next_wave() -> void:
+	if (
+		not is_inside_tree()
+		or not is_instance_valid(spawnTimer)
+		or not spawnTimer.is_inside_tree()
+		or not _spawningStarted
+		or _levelFinished
+		or _waveTransitionPending
+		or not _enemiesToSpawn.is_empty()
+		or not _activeEnemies.is_empty()
+	):
+		return
+
+	_waveTransitionPending = true
+	spawnTimer.stop()
+	spawnTimer.wait_time = WAVE_TRANSITION_DELAY
+	spawnTimer.one_shot = true
+	spawnTimer.start()
 
 func returnEnemies() -> Array[Node]:
 	return enemies.get_children()
@@ -245,6 +343,11 @@ func setExistingLevelVariables(_currentWave: int, enemyStates: Array[Dictionary]
 	_enemiesToSpawn = enemiesToSpawn
 	_existingEnemyStates = enemyStates
 	_hasExistingLevelState = true
+	_entryBoostUsedThisWave = false
+	for wave in levelInfo.waves:
+		if wave["order"] == currentWave:
+			_entryBoostUsedThisWave = _enemiesToSpawn.size() < int(wave["enemyCount"])
+			break
 
 func _finishLevel() -> void:
 	if _levelFinished:

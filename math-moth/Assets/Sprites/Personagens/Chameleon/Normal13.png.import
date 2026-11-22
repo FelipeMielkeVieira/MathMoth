@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://civsgynelrnks"
-path="res://.godot/imported/Normal.png-5c8c105f57c93320e34522d48c8d933f.ctex"
+uid="uid://bejgsarvbwbxg"
+path="res://.godot/imported/Normal13.png-7e832e2cc93730af8f1ab0797caf3d42.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Sprites/Personagens/Frog/Normal.png"
-dest_files=["res://.godot/imported/Normal.png-5c8c105f57c93320e34522d48c8d933f.ctex"]
+source_file="res://Assets/Sprites/Personagens/Chameleon/Normal13.png"
+dest_files=["res://.godot/imported/Normal13.png-7e832e2cc93730af8f1ab0797caf3d42.ctex"]
 
 [params]
 

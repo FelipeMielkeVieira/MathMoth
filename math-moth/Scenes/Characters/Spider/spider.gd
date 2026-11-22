@@ -24,6 +24,7 @@ var _attackPhase: AttackPhase = AttackPhase.APPROACH
 var _attackTarget: Node2D
 var _deathAnimationSpeed: float = 100.0
 var _spiderIsDying: bool = false
+var _stopAnimationLoopAfterCurrent: bool = false
 
 func _ready() -> void:
 	speed = 25.0
@@ -46,7 +47,18 @@ func _on_animation_finished() -> void:
 	if spiderAnimationState == AnimationState.IDLE:
 		return
 	_set_animation_state(AnimationState.IDLE)
-	_reset_animation_timer()
+	if _stopAnimationLoopAfterCurrent:
+		set_process(false)
+	else:
+		_reset_animation_timer()
+
+func stopAnimationLoopAfterCurrent() -> void:
+	_stopAnimationLoopAfterCurrent = true
+
+func stopAnimations() -> void:
+	set_process(false)
+	if spiderAnimationState != AnimationState.IDLE:
+		_set_animation_state(AnimationState.IDLE)
 
 func _move(_delta: float) -> void:
 	## If death is enabled, the spider falls
@@ -64,11 +76,11 @@ func _move(_delta: float) -> void:
 	move_and_slide()
 
 func _on_hit_area_body_entered(body: Node2D) -> void:
-	if body.is_in_group("Moth"):
+	if not _spiderIsDying and body.is_in_group("Moth"):
 		_start_attack(body)
 
 func _start_attack(moth: Node2D) -> void:
-	if state == State.ATTACK or not moth.is_in_group("Moth"):
+	if _spiderIsDying or state == State.ATTACK or not moth.is_in_group("Moth"):
 		return
 
 	set_process(false)
@@ -124,16 +136,14 @@ func destroy() -> void:
 	if _spiderIsDying:
 		return
 	_spiderIsDying = true
+	death_started.emit(self)
 	set_process(false)
 
 	var spiderWeb := get_node_or_null("SpiderWeb")
 	if spiderWeb != null and spiderWeb.has_method("cut_and_fade"):
 		spiderWeb.call("cut_and_fade")
 	
-	var hitArea: Area2D = get_node_or_null("HitArea") as Area2D
-	if hitArea:
-		hitArea.set_deferred("monitoring", false)
-		hitArea.set_deferred("monitorable", false)
+	_disable_hit_area()
 	
 	state = State.NORMAL
 	animatedSprite.play("idle")

@@ -19,23 +19,37 @@ const LAYOUT_DIRECTIONS: Array[Vector2] = [
 @export var _contentLevel: int = 1
 @export var _contentPossibleDifficulties: Array = []
 var _equationState: Dictionary = {}
+var _excludedEquationTexts: Array[String] = []
 
 @onready var equationLabel: Label = $EquationLabel
 
 var equation: Equation
 var _layoutUpdateTimer: float = 0.0
 
-func setup(contentLevel: int, contentPossibleDifficulties, equationState: Dictionary = {}) -> void:
+func setup(
+	contentLevel: int,
+	contentPossibleDifficulties,
+	equationState: Dictionary = {},
+	excludedEquationTexts: Array[String] = []
+) -> void:
 	_contentLevel = contentLevel
 	_contentPossibleDifficulties = contentPossibleDifficulties
 	_equationState = equationState
+	_excludedEquationTexts = excludedEquationTexts.duplicate()
 
 func _ready() -> void:
 	add_to_group(LAYOUT_GROUP)
 	_layoutUpdateTimer = randf() * LAYOUT_UPDATE_INTERVAL
 	if _equationState.is_empty():
 		## Gets a random question in the current content
-		equation = MathService.returnRandomQuestion(_contentLevel, _contentPossibleDifficulties)
+		for _attempt in range(20):
+			var candidate: Equation = MathService.returnRandomQuestion(
+				_contentLevel,
+				_contentPossibleDifficulties
+			)
+			if candidate != null and not _excludedEquationTexts.has(candidate.text):
+				equation = candidate
+				break
 	else:
 		## Restores an existing Equation (when returning to a saved Level instance)
 		equation = Equation.new(
@@ -44,6 +58,8 @@ func _ready() -> void:
 			_equationState["contentLevel"],
 			_equationState["difficultyLevel"]
 		)
+	if equation == null:
+		return
 	_fit_label_to_equation()
 
 func _fit_label_to_equation() -> void:
@@ -54,7 +70,7 @@ func _fit_label_to_equation() -> void:
 	equationLabel.text = equation.text
 	equationLabel.autowrap_mode = TextServer.AUTOWRAP_OFF
 	equationLabel.size = Vector2(
-		font.get_string_size(equation.text, EQUATION_FONT_SIZE).x,
+		font.get_string_size(equation.text, HORIZONTAL_ALIGNMENT_LEFT, -1, EQUATION_FONT_SIZE).x,
 		font.get_height(EQUATION_FONT_SIZE)
 	)
 	equationLabel.position = -equationLabel.size / 2.0

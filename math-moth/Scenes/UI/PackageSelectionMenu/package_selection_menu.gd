@@ -38,3 +38,7 @@ func _on_main_menu_button_pressed() -> void:
 
 func _on_package_card_selected(packageNumber: int) -> void:
 	selectPackage.emit(packageNumber)
+
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		changeToMainMenu.emit()

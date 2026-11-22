@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://dm58i7icpu2n1"]
 
-[ext_resource type="Texture2D" uid="uid://dmr1nuywwkkyy" path="res://Assets/Sprites/UI/BookBackground.png" id="1_kbcdq"]
 [ext_resource type="Theme" uid="uid://cl3a1xbscdp2a" path="res://Assets/Themes/BookThemes/TitleText.tres" id="2_pvn8h"]
 [ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="4_2t1mm"]
 [ext_resource type="Theme" uid="uid://c4uq5orunn8rc" path="res://Assets/Themes/BookThemes/MinorPanel.tres" id="5_b5omk"]
@@ -8,20 +7,11 @@
 [ext_resource type="Theme" uid="uid://bnb55gq33g4o" path="res://Assets/Themes/BookThemes/CuriosityPanel.tres" id="7_al21h"]
 [ext_resource type="Theme" uid="uid://boxfjqnqnxi4n" path="res://Assets/Themes/BookThemes/CuriosityText.tres" id="8_8vbbd"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v14ea"]
-texture = ExtResource("1_kbcdq")
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_bhunq"]
 
 [node name="Package02Class" type="Control" unique_id=1154808342]
 layout_mode = 3
 anchors_preset = 0
-
-[node name="Panel" type="Panel" parent="." unique_id=806232441]
-layout_mode = 0
-offset_right = 640.0
-offset_bottom = 359.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_v14ea")
 
 [node name="Page01" type="Panel" parent="." unique_id=1347234499]
 layout_mode = 0
@@ -387,6 +377,307 @@ offset_bottom = -0.009000778
 theme = ExtResource("8_8vbbd")
 theme_override_font_sizes/font_size = 7
 text = "Os principais símbolos para representar a operação de multiplicação são · e x.
-Em computação e programação, o símbolo * é utilizado."
+Em computação e programação, o asterisco * é utilizado."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="DescriptionLabel04" type="Label" parent="Page01" unique_id=363793154]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5171875
+anchor_top = 0.11111111
+anchor_right = 0.8671875
+anchor_bottom = 0.20277777
+theme = ExtResource("2_pvn8h")
+theme_override_font_sizes/font_size = 10
+text = "Multiplicar um número inteiro por 10, 100 ou 1.000 desloca seus algarismos uma, duas ou três posições para a esquerda, respectivamente."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel07" type="Panel" parent="Page01" unique_id=1030509581]
+layout_mode = 0
+offset_left = 332.0
+offset_top = 79.0
+offset_right = 397.0
+offset_bottom = 103.0
+theme = ExtResource("5_b5omk")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel07" unique_id=324977761]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_2t1mm")
+theme_override_font_sizes/font_size = 20
+text = "2 x 10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel07" unique_id=1007837675]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0793651
+anchor_top = -0.041666668
+anchor_right = 1.7579365
+anchor_bottom = 0.9166667
+theme = ExtResource("2_pvn8h")
+theme_override_font_sizes/font_size = 26
+text = "= 20"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel08" type="Panel" parent="Page01" unique_id=1406983680]
+layout_mode = 0
+offset_left = 452.0
+offset_top = 79.0
+offset_right = 516.0
+offset_bottom = 103.0
+theme = ExtResource("5_b5omk")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel08" unique_id=373147640]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_2t1mm")
+theme_override_font_sizes/font_size = 20
+text = "2 x 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel08" unique_id=1552407587]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0793651
+anchor_top = -0.041666668
+anchor_right = 1.7579365
+anchor_bottom = 0.9166667
+theme = ExtResource("2_pvn8h")
+theme_override_font_sizes/font_size = 26
+text = "= 200"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel09" type="Panel" parent="Page01" unique_id=284664090]
+layout_mode = 0
+offset_left = 332.0
+offset_top = 108.0
+offset_right = 397.0
+offset_bottom = 132.0
+theme = ExtResource("5_b5omk")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel09" unique_id=729062062]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_2t1mm")
+theme_override_font_sizes/font_size = 20
+text = "2 x 1000"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel09" unique_id=838128145]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0793651
+anchor_top = -0.041666668
+anchor_right = 1.7579365
+anchor_bottom = 0.9166667
+theme = ExtResource("2_pvn8h")
+theme_override_font_sizes/font_size = 26
+text = "= 2000"
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="DescriptionLabel05" type="Label" parent="Page01" unique_id=1698663444]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5203125
+anchor_top = 0.3888889
+anchor_right = 0.8875
+anchor_bottom = 0.5138889
+offset_top = 2.0
+offset_bottom = 2.0
+theme = ExtResource("2_pvn8h")
+theme_override_font_sizes/font_size = 10
+text = "Em contas com números maiores, pode-se usar o método vertical, organizando os números um abaixo do outro. Multiplica-se da direita para a esquerda, e valores de sobra são somados ao próximo resultado."
+autowrap_mode = 2
+
+[node name="MinorNumberPanel10" type="Panel" parent="Page01" unique_id=72315110]
+layout_mode = 0
+offset_left = 358.0
+offset_top = 193.0
+offset_right = 402.0
+offset_bottom = 246.0
+theme = ExtResource("5_b5omk")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel10" unique_id=30737506]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = -6.0
+offset_right = 1.0
+offset_bottom = -8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_2t1mm")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = " 23
+x 4"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="Page01/MinorNumberPanel10" unique_id=598753154]
+position = Vector2(3, 36)
+points = PackedVector2Array(0, -1, 39, -1)
+width = 1.0
+
+[node name="MinorNumberPanel11" type="Panel" parent="Page01" unique_id=290029599]
+layout_mode = 0
+offset_left = 420.0
+offset_top = 193.0
+offset_right = 464.0
+offset_bottom = 246.0
+theme = ExtResource("5_b5omk")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel11" unique_id=79108784]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_2t1mm")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = " 23
+x 4
+  2"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="Page01/MinorNumberPanel11" unique_id=453697112]
+position = Vector2(3, 36)
+points = PackedVector2Array(0, -1, 39, -1)
+width = 1.0
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel11" unique_id=812311128]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06818196
+anchor_top = 1.0000001
+anchor_right = 0.9772729
+anchor_bottom = 1.3962264
+theme = ExtResource("6_gidsv")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "3 x 4 = 12
+Sobra = 1"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="MinorNumberPanel12" type="Panel" parent="Page01" unique_id=1015665310]
+layout_mode = 0
+offset_left = 484.0
+offset_top = 194.0
+offset_right = 528.0
+offset_bottom = 247.0
+theme = ExtResource("5_b5omk")
+
+[node name="Label" type="Label" parent="Page01/MinorNumberPanel12" unique_id=1217597948]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_2t1mm")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 18
+text = " 23
+x 4
+ 92"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Page01/MinorNumberPanel12" unique_id=153860727]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
+offset_top = -2.0
+offset_right = -25.0
+offset_bottom = -43.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_2t1mm")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 10
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Line2D" type="Line2D" parent="Page01/MinorNumberPanel12" unique_id=1943693172]
+position = Vector2(3, 36)
+points = PackedVector2Array(0, -1, 39, -1)
+width = 1.0
+
+[node name="Label3" type="Label" parent="Page01/MinorNumberPanel12" unique_id=1464025271]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.06818196
+anchor_top = 1.0000001
+anchor_right = 0.9772729
+anchor_bottom = 1.3962264
+theme = ExtResource("6_gidsv")
+theme_override_constants/line_spacing = 0
+theme_override_font_sizes/font_size = 8
+text = "2 x 4 = 8
+8 + 1 = 9"
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel3" type="Panel" parent="Page01" unique_id=95724779]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5171875
+anchor_top = 0.76944447
+anchor_right = 0.7796875
+anchor_bottom = 0.85833335
+theme = ExtResource("7_al21h")
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/Panel3" unique_id=2008923873]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.031847134
+anchor_top = 0.18749973
+anchor_right = 1.0635924
+anchor_bottom = 0.93778104
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("8_8vbbd")
+theme_override_font_sizes/font_size = 7
+text = "Podemos dividir uma multiplicação em operações menores. 
+Por exemplo, 5 × 12 pode ser resolvido como (5 × 10) + (5 × 2), resultando em 60."
 autowrap_mode = 2
 metadata/_edit_use_anchors_ = true

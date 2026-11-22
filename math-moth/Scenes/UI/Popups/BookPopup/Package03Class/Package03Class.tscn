@@ -1,0 +1,444 @@
+[gd_scene format=3 uid="uid://cpt5oik3fcxhj"]
+
+[ext_resource type="Theme" uid="uid://cl3a1xbscdp2a" path="res://Assets/Themes/BookThemes/TitleText.tres" id="1_title"]
+[ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="2_equation"]
+[ext_resource type="Theme" uid="uid://c4uq5orunn8rc" path="res://Assets/Themes/BookThemes/MinorPanel.tres" id="3_example"]
+[ext_resource type="Theme" uid="uid://bnb55gq33g4o" path="res://Assets/Themes/BookThemes/CuriosityPanel.tres" id="5_tip_panel"]
+[ext_resource type="Theme" uid="uid://boxfjqnqnxi4n" path="res://Assets/Themes/BookThemes/CuriosityText.tres" id="6_tip_text"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_page"]
+
+[node name="Package03Class" type="Control" unique_id=710381291]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Page01" type="Panel" parent="." unique_id=1071976700]
+layout_mode = 0
+offset_right = 640.0
+offset_bottom = 360.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_page")
+
+[node name="TitleLabel" type="Label" parent="Page01" unique_id=1440407480]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 45.0
+offset_right = 215.0
+offset_bottom = 70.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 27
+text = "Porcentagem"
+
+[node name="Introduction" type="Label" parent="Page01" unique_id=2127401528]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 77.0
+offset_right = 306.0
+offset_bottom = 96.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "A Porcentagem representa uma parte de um total, considerando uma base de 100."
+autowrap_mode = 2
+
+[node name="DescriptionConcept" type="Label" parent="Page01" unique_id=951671583]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 100.0
+offset_right = 302.0
+offset_bottom = 128.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "O símbolo % significa \"por cento\". Assim, 100% representa o total, 50% representa a metade e 25% representa um quarto."
+autowrap_mode = 2
+
+[node name="PercentExamples" type="Panel" parent="Page01" unique_id=2082361908]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 124.0
+offset_right = 306.0
+offset_bottom = 176.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/PercentExamples" unique_id=1710199133]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "100% = 100/100 = 1
+50% = 50/100 = 0,5
+25% = 25/100 = 0,25"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionConcept2" type="Label" parent="Page01" unique_id=577297397]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 184.0
+offset_right = 302.0
+offset_bottom = 206.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Para converter uma porcentagem em número decimal, divida seu valor por 100. Para fazer o contrário, multiplique por 100."
+autowrap_mode = 2
+
+[node name="ConversionExamples" type="Panel" parent="Page01" unique_id=2099103706]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 208.0
+offset_right = 134.0
+offset_bottom = 232.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples" unique_id=566743557]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "25%"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="Page01" unique_id=1443589220]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -522.127
+offset_top = 222.0
+offset_right = -522.127
+offset_bottom = 222.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples2" type="Panel" parent="Page01" unique_id=848957198]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 208.0
+offset_right = 220.0
+offset_bottom = 232.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples2" unique_id=1018434713]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "25 ÷ 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label3" type="Label" parent="Page01" unique_id=628222982]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -435.12695
+offset_top = 222.0
+offset_right = -435.12695
+offset_bottom = 222.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples3" type="Panel" parent="Page01" unique_id=1563173339]
+layout_mode = 0
+offset_left = 251.00006
+offset_top = 208.0
+offset_right = 307.00006
+offset_bottom = 232.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples3" unique_id=242073249]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "0,25"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionConcept3" type="Label" parent="Page01" unique_id=1239804968]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 242.0
+offset_right = 302.0
+offset_bottom = 264.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Para calcular uma porcentagem de um valor, multiplique esse valor pela porcentagem e divida por 100."
+autowrap_mode = 2
+
+[node name="ConversionExamples4" type="Panel" parent="Page01" unique_id=1099482534]
+layout_mode = 0
+offset_left = 78.0
+offset_top = 266.0
+offset_right = 134.0
+offset_bottom = 290.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples4" unique_id=260974015]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 14
+text = "20% de 50"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label4" type="Label" parent="Page01" unique_id=289548867]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -522.127
+offset_top = 280.0
+offset_right = -522.127
+offset_bottom = 280.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples5" type="Panel" parent="Page01" unique_id=1716038895]
+layout_mode = 0
+offset_left = 164.0
+offset_top = 266.0
+offset_right = 220.0
+offset_bottom = 290.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples5" unique_id=897441989]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 9
+text = "(50 x 20) ÷ 100"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label5" type="Label" parent="Page01" unique_id=1673914713]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0361359
+anchor_top = -0.03888889
+anchor_right = 1.0663443
+anchor_bottom = 0.025
+offset_left = -435.12695
+offset_top = 280.0
+offset_right = -435.12695
+offset_bottom = 280.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 26
+text = "="
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ConversionExamples6" type="Panel" parent="Page01" unique_id=1600956429]
+layout_mode = 0
+offset_left = 251.00006
+offset_top = 266.0
+offset_right = 307.00006
+offset_bottom = 290.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/ConversionExamples6" unique_id=1125346428]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 16
+text = "10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionApplications" type="Label" parent="Page01" unique_id=958968068]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 51.0
+offset_right = 566.0
+offset_bottom = 78.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Descontos e acréscimos são aplicações da porcentagem. Ambos utilizam o valor inicial como referência para calcular a alteração."
+autowrap_mode = 2
+
+[node name="DescriptionApplications2" type="Label" parent="Page01" unique_id=1949543105]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 77.0
+offset_right = 566.0
+offset_bottom = 88.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Um desconto reduz o preço original de um produto."
+autowrap_mode = 2
+
+[node name="PercentExamples2" type="Panel" parent="Page01" unique_id=1700155036]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 92.0
+offset_right = 564.0
+offset_bottom = 144.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/PercentExamples2" unique_id=1791420018]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 12.0
+offset_right = 149.0
+offset_bottom = 54.0
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "20% de 50 = R$ 10
+R$ 50 - R$ 10 = R$ 40"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionApplications2" type="Label" parent="Page01/PercentExamples2" unique_id=1395719518]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.034782607
+anchor_top = 0.07692308
+anchor_right = 0.9565218
+anchor_bottom = 0.23076923
+offset_right = -1.5258789e-05
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Um produto custa R$ 50 e recebe um desconto de 20%."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="DescriptionApplications3" type="Label" parent="Page01" unique_id=2046294603]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 152.0
+offset_right = 566.0
+offset_bottom = 163.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Um acréscimo aumenta o valor original de um produto ou serviço."
+autowrap_mode = 2
+
+[node name="PercentExamples3" type="Panel" parent="Page01" unique_id=1251718972]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 167.0
+offset_right = 564.0
+offset_bottom = 219.0
+theme = ExtResource("3_example")
+
+[node name="Label" type="Label" parent="Page01/PercentExamples3" unique_id=80109610]
+layout_mode = 0
+offset_left = 61.0
+offset_top = 12.0
+offset_right = 149.0
+offset_bottom = 54.0
+theme = ExtResource("2_equation")
+theme_override_font_sizes/font_size = 13
+text = "10% de 50 = R$ 5
+R$ 50 + R$ 5 = R$ 55"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DescriptionApplications2" type="Label" parent="Page01/PercentExamples3" unique_id=219397007]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.034782607
+anchor_top = 0.07692308
+anchor_right = 0.9565218
+anchor_bottom = 0.23076923
+offset_right = -1.5258789e-05
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Um produto custa R$ 50 e recebe um acréscimo de 10%."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="DescriptionApplications4" type="Label" parent="Page01" unique_id=245682279]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 226.0
+offset_right = 566.0
+offset_bottom = 245.0
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 9
+text = "Em alterações sucessivas, cada nova porcentagem é calculada sobre o valor atualizado, e não necessariamente sobre o valor inicial."
+autowrap_mode = 2
+
+[node name="Panel" type="Panel" parent="Page01" unique_id=955160947]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 253.0
+offset_right = 515.0
+offset_bottom = 297.0
+theme = ExtResource("5_tip_panel")
+
+[node name="Label" type="Label" parent="Page01/Panel" unique_id=1895904766]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.038216565
+anchor_top = 0.06872605
+anchor_right = 0.28025478
+anchor_bottom = 0.34458813
+theme = ExtResource("1_title")
+theme_override_font_sizes/font_size = 8
+text = "Curiosidade"
+metadata/_edit_use_anchors_ = true
+
+[node name="Label2" type="Label" parent="Page01/Panel" unique_id=526292823]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.03821656
+anchor_top = 0.31681037
+anchor_right = 0.9871594
+anchor_bottom = 0.7715603
+offset_right = 0.01599884
+offset_bottom = -0.009000778
+theme = ExtResource("6_tip_text")
+theme_override_font_sizes/font_size = 8
+text = "O símbolo de porcentagem tem origem na expressão latina per centum, que significa \"por cento\"."
+autowrap_mode = 2
+metadata/_edit_use_anchors_ = true

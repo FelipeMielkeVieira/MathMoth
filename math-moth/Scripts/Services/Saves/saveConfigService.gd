@@ -14,13 +14,20 @@ const savePath = "user://config.tres"
 @export var config: Configuration
 
 ## Saves the current Configuration object
-func save() -> void:
-	ResourceSaver.save(self, savePath)
+func save() -> Error:
+	var saveError: Error = ResourceSaver.save(self, savePath)
+	if saveError != OK:
+		push_error("Could not save configuration to '%s' (error %d)." % [savePath, saveError])
+	return saveError
 
 ## Returns a Boolean value indicating if there is an existent Configuration save
 static func saveExists() -> bool:
 	return ResourceLoader.exists(savePath)
 
 ## Loads and returns a SaveConfig object saved on the SavePath
-static func loadSave() -> Resource:
-	return ResourceLoader.load(savePath, "", ResourceLoader.CacheMode.CACHE_MODE_IGNORE)
+static func loadSave() -> SaveConfig:
+	return ResourceLoader.load(
+		savePath,
+		"",
+		ResourceLoader.CacheMode.CACHE_MODE_IGNORE
+	) as SaveConfig

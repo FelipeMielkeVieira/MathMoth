@@ -6,7 +6,7 @@
 [ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="3_2tvyr"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_52ti6"]
-bg_color = Color(0.47843137, 0.47843137, 0.47843137, 0.14509805)
+bg_color = Color(0.46, 0.41, 0.48, 0.82)
 
 [node name="PauseMenu" type="Node2D" unique_id=157655475]
 script = ExtResource("1_psikb")
