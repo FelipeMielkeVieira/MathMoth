@@ -47,7 +47,7 @@ position = Vector2(320, 181)
 position = Vector2(320, 120)
 
 [node name="WarningLabelPosition" type="Marker2D" parent="GlobalPositions" unique_id=1025007524]
-position = Vector2(9, 51)
+position = Vector2(9, 69)
 
 [node name="Moth" parent="." unique_id=221353022 instance=ExtResource("4_65pnq")]
 position = Vector2(320, 288)
