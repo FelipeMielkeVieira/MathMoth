@@ -735,6 +735,8 @@ func _generateLinearFunctionQuestion(config: Dictionary) -> Equation:
 func _pickRandomNumber(numComeco: int, numFim: int, numsExcluir: Array) -> int:
 	var safeStart := maxi(1, numComeco)
 	var safeEnd := maxi(safeStart, numFim)
+	if numsExcluir.is_empty():
+		return randi_range(safeStart, safeEnd)
 	var pool: Array[int] = []
 	for n in range(safeStart, safeEnd + 1):
 		if not numsExcluir.has(n):

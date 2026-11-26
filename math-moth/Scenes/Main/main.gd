@@ -35,6 +35,14 @@ func _ready() -> void:
 	set_process(false)
 	_initialLoadingScene.finished.connect(_onInitialLoadingFinished)
 
+	if OS.has_feature("editor"):
+		var debugScript: Script = load("res://Scripts/Debug/debug_tools.gd")
+		if debugScript == null:
+			push_error("Could not load the editor debug tools.")
+		else:
+			var debugTools: Node = debugScript.new()
+			add_child(debugTools)
+
 	GameManager.initializationFinished.connect(_onGameInitializationFinished)
 	GameManager.init()
 
@@ -220,7 +228,8 @@ func _onTutorialExitedToSelection() -> void:
 
 func _onPlayPressed() -> void:
 	var levelSave: LevelSave = GameManager.getLevelInfo()
-	if levelSave != null and not levelSave.storyIntroductionSeen:
+	var debugUnlocked: bool = OS.has_feature("editor") and GameManager.debugUnlockLevels
+	if levelSave != null and not levelSave.storyIntroductionSeen and not debugUnlocked:
 		levelSave.storyIntroductionSeen = true
 		GameManager.setLevelInfo(levelSave)
 		if _mainMenuFadeTween != null:
@@ -242,7 +251,7 @@ func _onPlayPressed() -> void:
 		changeMainScene(_storyIntroductionPath)
 		return
 
-	if levelSave != null and not levelSave.tutorialCompleted:
+	if levelSave != null and not levelSave.tutorialCompleted and not debugUnlocked:
 		changeMainScene(
 			_tutorialPath,
 			true,
@@ -307,6 +316,7 @@ func _selectLevel(parameters: Dictionary) -> void:
 		and levelSave != null
 		and not levelSave.tutorialCompleted
 		and levelSave.currentLevelNumber <= 1
+		and not (OS.has_feature("editor") and GameManager.debugUnlockLevels)
 	):
 		changeMainScene(
 			_tutorialPath,

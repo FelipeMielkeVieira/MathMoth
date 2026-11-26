@@ -325,7 +325,7 @@ func _init() -> void:
 		},
 		{
 			"order": 4,
-			"interval": 3,
+			"interval": 4,
 			"enemies": ["Frog", "Gecko", "Spider"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[2, 2, 3]]
@@ -341,35 +341,35 @@ func _init() -> void:
 	tenthLevel.waves = [
 		{
 			"order": 1,
-			"interval": 4,
+			"interval": 7,
 			"enemies": ["Frog"],
 			"enemyCount": 5,
 			"contentDifficultyList": [[2, 3, 3]]
 		},
 		{
 			"order": 2,
-			"interval": 5,
+			"interval": 7,
 			"enemies": ["Gecko", "Frog"],
 			"enemyCount": 5,
 			"contentDifficultyList": [[2, 3, 3]]
 		},
 		{
 			"order": 3,
-			"interval": 4,
+			"interval": 6,
 			"enemies": ["Frog", "Spider"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[3, 3, 4]]
 		},
 		{
 			"order": 3,
-			"interval": 5,
+			"interval": 6,
 			"enemies": ["Frog"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[3, 3, 3, 4]]
 		},
 		{
 			"order": 4,
-			"interval": 4,
+			"interval": 6,
 			"enemies": ["Frog", "Gecko", "Spider"],
 			"enemyCount": 6,
 			"contentDifficultyList": [[3, 4]]

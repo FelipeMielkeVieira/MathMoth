@@ -9,6 +9,7 @@ var _config: Configuration
 var _levelInfo: LevelSave
 
 var _currentPlayingLevelInfo: PlayingLevelInfo
+var debugUnlockLevels: bool = false
 
 ## Indicates whether the game initialization has been completed (function _loadSave)
 signal initializationFinished

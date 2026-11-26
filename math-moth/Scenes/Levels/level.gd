@@ -94,14 +94,13 @@ func _ready() -> void:
 		_warningLabelShown = currentPlayingLevel.warningLabelShown
 		GameManager.setCurrentPlayingLevel(null)
 	
-	_createEquationCanvas()
-	
 	if currentPlayingLevel != null:
 		levelInfo = currentPlayingLevel.levelInfo
 	else:
 		## Gets the current Level info through the LevelService
 		levelInfo = LevelService.returnLevel(levelNumber)
 
+	_createEquationCanvas()
 	MathService.setCurrentLevel(levelInfo.number, levelInfo.packageNumber)
 
 	backgroundCanvas.setup(levelInfo.packageNumber)
@@ -120,6 +119,8 @@ func _ready() -> void:
 	moth.takeDamage.connect(health.takeDamage)
 	health.death.connect(_levelDefeat)
 	health.setLevel(levelInfo.number)
+	if levelInfo.packageNumber == 5:
+		health.levelNumberLabel.add_theme_color_override("font_color", Color.BLACK)
 	
 	_configureImageRecongition()
 	enemySpawnManager.startup()
@@ -236,7 +237,8 @@ func _apiErrorWarning() -> void:
 	_warningLabelShown = true
 
 	var warning = warningLabel.instantiate()
-	warning.setup("Erro no reconhecimento de imagens desenhadas. Modo de digitação ativado", 5)
+	var textColor: Color = Color.BLACK if levelInfo.packageNumber == 5 else Color.WHITE
+	warning.setup("Erro no reconhecimento de imagens desenhadas. Modo de digitação ativado", 5, textColor)
 	warning.global_position = warningLabelPosition.global_position
 	add_child(warning)
 
@@ -279,6 +281,8 @@ func _numberAnimation(number: String, animationIndex: int) -> void:
 
 	var animation: Node2D = numberAnimation.instantiate()
 	animation.setup(number, animationIndex)
+	if levelInfo.packageNumber == 5 and animationIndex == 1:
+		animation.get_node("NumberLabel").add_theme_color_override("font_color", Color.BLACK)
 	animation.global_position = resolvedNumberPosition.global_position
 	add_child(animation)
 	_currentNumberAnimationLabel = animation.get_node("NumberLabel") as Label
