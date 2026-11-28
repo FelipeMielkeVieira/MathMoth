@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
 signal takeDamage
+signal damageAttributed(source: Enemy)
 
 @onready var sprite: AnimatedSprite2D = $Sprite2D
 @export var idleHorizontalDrift: float = 2.0
@@ -22,9 +23,10 @@ func _process(delta: float) -> void:
 	)
 
 ## Moth has taken damage from an Enemy
-func takeDamageFunction() -> void:
+func takeDamageFunction(source: Enemy = null) -> void:
 	_play_hit_shake()
 	## TakeDamage is emitted externally to update the Health component in the Level
+	damageAttributed.emit(source)
 	takeDamage.emit()
 
 ## Plays a damage animation when the moth is hit

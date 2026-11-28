@@ -7,8 +7,10 @@ const ENDING_PARAGRAPHS: Array[String] = [
 ]
 const FINAL_FADE_DURATION: float = 1.0
 const FINAL_HOLD_DURATION: float = 5.0
+const CREDITS_HOLD_DURATION: float = 10.0
 
 @onready var finalContent: Control = $FinalContent
+@onready var creditsContent: Control = $CreditsContent
 
 func _getStoryParagraphs() -> Array[String]:
 	return ENDING_PARAGRAPHS
@@ -26,5 +28,8 @@ func _finishStory() -> void:
 	finalTween.tween_property(finalContent, "modulate:a", 1.0, FINAL_FADE_DURATION)
 	finalTween.tween_interval(FINAL_HOLD_DURATION)
 	finalTween.tween_property(finalContent, "modulate:a", 0.0, FINAL_FADE_DURATION)
+	finalTween.tween_property(creditsContent, "modulate:a", 1.0, FINAL_FADE_DURATION)
+	finalTween.tween_interval(CREDITS_HOLD_DURATION)
+	finalTween.tween_property(creditsContent, "modulate:a", 0.0, FINAL_FADE_DURATION)
 	await finalTween.finished
 	storyCompleted.emit()

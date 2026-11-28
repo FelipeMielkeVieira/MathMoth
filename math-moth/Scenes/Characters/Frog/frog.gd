@@ -285,7 +285,7 @@ func _try_tongue_attack() -> void:
 		ATTACK_RADIUS
 	)
 	_adjustmentSide = -1.0 if randf() < 0.5 else 1.0
-	moth.call("takeDamageFunction")
+	moth.call("takeDamageFunction", self)
 	_hasAttacked = true
 	_adjustmentSequenceActive = true
 	_adjustmentJumpsRemaining = ATTACK_JUMPS_REQUIRED

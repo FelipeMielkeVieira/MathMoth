@@ -67,6 +67,7 @@ var _enemySpawnerPrepared: bool = false
 var _mothFloorSpawnPosition: Vector2
 var _endingAnimationStarted: bool = false
 var _warningLabelShown: bool = false
+var _attemptStarted: bool = false
 
 ## Signals used on popups to return to menus/restart level
 signal goToMainMenu
@@ -91,6 +92,7 @@ func _ready() -> void:
 	
 	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
 	if currentPlayingLevel != null:
+		_attemptStarted = currentPlayingLevel.statisticsAttemptStarted
 		_warningLabelShown = currentPlayingLevel.warningLabelShown
 		GameManager.setCurrentPlayingLevel(null)
 	
@@ -112,10 +114,13 @@ func _ready() -> void:
 	
 	## Connects the signal emitted when the level is completed
 	enemySpawnManager.finishLevelSignal.connect(_levelCompleted)
+	enemySpawnManager.waveStarted.connect(_onWaveStarted)
 	enemySpawnManager.preparationCompleted.connect(_onEnemySpawnerPrepared)
 	enemySpawnManager.preparationFailed.connect(_onEnemySpawnerPreparationFailed)
+	enemySpawnManager.enemyDefeated.connect(_onEnemyDefeated)
 	
 	## Connects the Moth's damage signal to the Health component
+	moth.damageAttributed.connect(_onMothDamageAttributed)
 	moth.takeDamage.connect(health.takeDamage)
 	health.death.connect(_levelDefeat)
 	health.setLevel(levelInfo.number)
@@ -135,6 +140,9 @@ func _ready() -> void:
 	levelStartAnimation.play(START_TIMER_DURATION)
 	## Timer to start the level after the countdown
 	get_tree().create_timer(START_TIMER_DURATION, false).timeout.connect(_startLevelTimeout)
+
+func _exit_tree() -> void:
+	SaveGameService.saveStatistics()
 
 func _notification(what: int) -> void:
 	if (
@@ -204,9 +212,40 @@ func _tryStartLevel() -> void:
 	if not _startTimerFinished or not _enemySpawnerPrepared:
 		return
 
+	if not _attemptStarted:
+		_attemptStarted = true
+		SaveGameService.recordLevelStarted()
 	levelStarted = true
+	_onWaveStarted(enemySpawnManager.currentWave)
 	backgroundCanvas.startLevel()
 	enemySpawnManager.startSpawning()
+
+func _onEnemyDefeated(enemy: Enemy) -> void:
+	if levelStarted:
+		SaveGameService.recordEnemyDefeated(_getEnemyStatisticsType(enemy))
+
+func _onMothDamageAttributed(source: Enemy) -> void:
+	if not levelStarted or health.life <= 0:
+		return
+	var enemyType: String = "Unknown"
+	var contentNumber: int = 0
+	if is_instance_valid(source):
+		enemyType = _getEnemyStatisticsType(source)
+		contentNumber = source._equationContent
+	SaveGameService.recordLifeLost(enemyType, contentNumber)
+
+func _getEnemyStatisticsType(enemy: Enemy) -> String:
+	var enemyType: String = enemy.scene_file_path.get_base_dir().get_file()
+	if enemyType.is_empty():
+		push_warning("Cannot identify the enemy type for statistics.")
+		return "Unknown"
+	return enemyType
+
+func _onWaveStarted(number: int) -> void:
+	var lastWave: int = 0
+	for wave in levelInfo.waves:
+		lastWave = maxi(lastWave, int(wave["order"]))
+	backgroundCanvas.windowSpawningEnabled = number < lastWave
 
 ## Based on the configuration, enables painting or typing
 func _createEquationCanvas() -> void:
@@ -349,6 +388,7 @@ func _saveCurrentLevel() -> void:
 	currentPlayingLevel.mothPosition = moth.global_position
 	currentPlayingLevel.mothAboveFloor = backgroundCanvas.isMothAboveFloor(moth.global_position)
 	currentPlayingLevel.warningLabelShown = _warningLabelShown
+	currentPlayingLevel.statisticsAttemptStarted = _attemptStarted
 	GameManager.setCurrentPlayingLevel(currentPlayingLevel)
 
 ## Called by EnemySpawnManager when the level is completed
@@ -356,6 +396,8 @@ func _levelCompleted() -> void:
 	if _endingAnimationStarted:
 		return
 	_endingAnimationStarted = true
+	SaveGameService.recordLevelCompleted(levelNumber)
+	SaveGameService.saveStatistics()
 	## Stop normal gameplay
 	levelStarted = false
 	enemySpawnManager.stopLevelActivity()
@@ -405,6 +447,8 @@ func _levelDefeat() -> void:
 	if _endingAnimationStarted:
 		return
 	_endingAnimationStarted = true
+	SaveGameService.recordLevelLost(levelNumber)
+	SaveGameService.saveStatistics()
 	moth.z_index = MOTH_DEFEAT_Z_INDEX
 	levelStarted = false
 	enemySpawnManager.stopLevelActivity()

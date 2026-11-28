@@ -35,8 +35,10 @@ var _lastSpawnUsed: int = 0
 @onready var enemies: Node2D = $Enemies
 
 signal finishLevelSignal
+signal waveStarted(number: int)
 signal preparationCompleted
 signal preparationFailed(errorMessage: String)
+signal enemyDefeated(enemy: Enemy)
 
 var _enemyLoadFailureReported: bool = false
 
@@ -174,7 +176,7 @@ func _restoreExistingEnemies() -> void:
 			continue
 
 		var enemy: Enemy = enemyScene.instantiate() as Enemy
-		enemy.setup(enemyState["equationContent"], enemyState["equationContentDifficulties"], enemyState["equation"], enemyState.get("movementCurve", {}))
+		enemy.setup(enemyState["equationContent"], enemyState["equationContentDifficulties"], enemyState["equation"], enemyState.get("movementCurve", {}), enemyState.get("equationOperator", ""))
 		enemy.movementSpeedMultiplier = movementSpeedMultiplier
 		enemy.set_physics_process(false)
 		var spiderWeb: Node = enemy.get_node_or_null("SpiderWeb")
@@ -204,6 +206,7 @@ func _startWave(number: int) -> void:
 		return
 	_startedWaveNumber = number
 	currentWave = number
+	waveStarted.emit(number)
 	_entryBoostUsedThisWave = false
 	_enemiesToSpawn.clear()
 	var waveFound: bool = false
@@ -256,10 +259,12 @@ func _spawnEnemy() -> void:
 	var contentIndex: int = randi_range(1, len(levelInfo.contentList))
 	var contentNumber: int = levelInfo.contentList[contentIndex - 1]
 	var contentDifficulties: Array = [1]
+	var requiredOperator: String = ""
 	for wave in levelInfo.waves:
 		if wave["order"] == currentWave:
 			contentDifficulties = wave.contentDifficultyList[contentIndex - 1]
-	enemy.setup(contentNumber, contentDifficulties)
+			requiredOperator = wave.get("operator", "")
+	enemy.setup(contentNumber, contentDifficulties, {}, {}, requiredOperator)
 	enemy.movementSpeedMultiplier = movementSpeedMultiplier
 	enemies.add_child(enemy)
 
@@ -297,8 +302,12 @@ func _on_enemy_child_entered_tree(child: Node) -> void:
 
 	var enemyInstanceId: int = enemy.get_instance_id()
 	_activeEnemies[enemyInstanceId] = enemy
+	enemy.defeated.connect(_on_enemy_defeated)
 	enemy.death_started.connect(_on_enemy_death_started)
 	enemy.tree_exited.connect(_on_enemy_tree_exited.bind(enemyInstanceId))
+
+func _on_enemy_defeated(enemy: Enemy) -> void:
+	enemyDefeated.emit(enemy)
 
 func _on_enemy_death_started(enemy: Enemy) -> void:
 	_activeEnemies.erase(enemy.get_instance_id())
@@ -345,6 +354,7 @@ func returnEnemyStates() -> Array[Dictionary]:
 			"position": enemy.global_position,
 			"equationContent": enemy._equationContent,
 			"equationContentDifficulties": enemy._equationContentDifficulties,
+			"equationOperator": enemy._equationOperator,
 			"equation": {
 				"text": equation.text,
 				"answer": equation.answer,

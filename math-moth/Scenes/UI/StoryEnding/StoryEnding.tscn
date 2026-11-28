@@ -30,6 +30,46 @@ text = "MathMoth"
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="CreditsContent" type="Control" parent="." index="3"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="CreditsContent"]
+layout_mode = 1
+anchor_left = 0.1
+anchor_top = 0.09
+anchor_right = 0.9
+anchor_bottom = 0.22
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 30
+text = "Créditos"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Names" type="Label" parent="CreditsContent"]
+layout_mode = 1
+anchor_left = 0.05
+anchor_top = 0.24
+anchor_right = 0.95
+anchor_bottom = 0.91
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("3_font")
+theme_override_font_sizes/font_size = 18
+text = "Felipe Mielke Vieira - Programação
+João Victor Santana - Design de Som
+João Vitor Winter - Líder
+Karoliny Daiana Cieply - Design de Arte
+Kauê Schaefer de Andrade - Programação"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="Subtitle" type="Label" parent="FinalContent"]
 layout_mode = 1
 anchor_left = 0.1

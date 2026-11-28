@@ -1,6 +1,6 @@
 extends Enemy
 
-const ROAM_SPEED: float = 100.0
+const ROAM_SPEED: float = 115.0
 const CHARGE_SPEED: float = 240.0
 const MIN_ATTACK_DELAY: int = 10
 const MAX_ATTACK_DELAY: int = 16
@@ -8,6 +8,7 @@ const ATTACK_ROLL_INTERVAL: float = 1.0
 const ATTACK_CHANCE: float = 0.5
 const SCREEN_MARGIN: float = 8.0
 const MIN_TARGET_DISTANCE: float = 100.0
+const MOTH_ROAM_CLEARANCE: float = 100.0
 
 @onready var attackTimer: Timer = $AttackTimer
 
@@ -47,7 +48,7 @@ func _physics_process(delta: float) -> void:
 			move_and_slide()
 			return
 
-	if not _hasRoamTarget or global_position.distance_to(_roamTarget) <= speed * delta:
+	if not _hasRoamTarget or not bounds.has_point(_roamTarget) or global_position.distance_to(_roamTarget) <= speed * delta:
 		_choose_roam_target(bounds)
 	velocity = global_position.direction_to(_roamTarget) * speed
 	move_and_slide()
@@ -63,7 +64,12 @@ func _get_roam_bounds() -> Rect2:
 	var margin: Vector2 = halfSize + Vector2.ONE * SCREEN_MARGIN
 	var center: Vector2 = (topLeft + bottomRight) / 2.0
 	var halfBounds: Vector2 = ((bottomRight - topLeft) / 2.0 - margin).max(Vector2.ZERO)
-	return Rect2(center - halfBounds, halfBounds * 2.0)
+	var bounds := Rect2(center - halfBounds, halfBounds * 2.0)
+	var moth := _get_moth()
+	if moth != null:
+		var safeBottom: float = maxf(bounds.position.y, moth.global_position.y - MOTH_ROAM_CLEARANCE)
+		bounds.size.y = minf(bounds.end.y, safeBottom) - bounds.position.y
+	return bounds
 
 func _choose_roam_target(bounds: Rect2) -> void:
 	var bestTarget: Vector2 = bounds.get_center()
@@ -120,7 +126,7 @@ func _on_hit_area_body_entered(body: Node2D) -> void:
 		return
 	_hasHitMoth = true
 	_disable_hit_area()
-	body.takeDamageFunction()
+	body.takeDamageFunction(self)
 
 func getBatState() -> Dictionary:
 	return {

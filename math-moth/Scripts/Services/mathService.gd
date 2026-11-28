@@ -165,13 +165,22 @@ func hasQuestionForCurrentLevel(content: int, difficulty: Array = []) -> bool:
 	return false
 
 ## Returns a random Math equation for the given content and difficulty levels
-func returnRandomQuestion(content: int, difficulty: Array = [], levelNumber: int = -1) -> Equation:
+func returnRandomQuestion(content: int, difficulty: Array = [], levelNumber: int = -1, requiredOperator: String = "") -> Equation:
 	var targetLevel := levelNumber if levelNumber > 0 else _currentLevelNumber
 	var matchedConfig: Dictionary = _findBestConfig(content, difficulty, targetLevel)
 
 	if matchedConfig.is_empty():
 		push_warning("MathService: No config found for content %d, difficulties %s. Using default." % [content, str(difficulty)])
 		matchedConfig = _createDefaultConfig(content, difficulty)
+
+	if not requiredOperator.is_empty():
+		if content != 2 or requiredOperator != "/" or not matchedConfig.get("operadores", []).has(requiredOperator):
+			push_error("MathService: Operator '%s' is not configured for content %d, level %d." % [requiredOperator, content, targetLevel])
+			return null
+		matchedConfig = matchedConfig.duplicate()
+		matchedConfig["operadores"] = [requiredOperator]
+		matchedConfig["chainedOperationChance"] = 0
+		matchedConfig["_requiredDivision"] = true
 
 	var maxLimit: int = matchedConfig.get("maxAnswer", matchedConfig.get("numFim", 50))
 
@@ -339,6 +348,23 @@ func _generateMultDivQuestion(config: Dictionary) -> Equation:
 
 	if operadores.is_empty():
 		operadores = ["*", "/"]
+
+	if config.get("_requiredDivision", false):
+		var validDivisions: Array[Vector2i] = []
+		for divisor in range(minOperand, divisionMaxDivisor + 1):
+			for quotient in range(1, mini(maxAnswer, floori(float(divisionMaxDividend) / divisor)) + 1):
+				var dividend: int = divisor * quotient
+				if dividend >= minOperand and not numsExcluir.has(quotient):
+					validDivisions.append(Vector2i(dividend, divisor))
+		if validDivisions.is_empty():
+			return null
+		var division: Vector2i = validDivisions.pick_random()
+		return Equation.new(
+			"%d ÷ %d" % [division.x, division.y],
+			floori(float(division.x) / division.y),
+			2,
+			dificuldade
+		)
 
 	var chainedOperationChance: int = config.get("chainedOperationChance", 0)
 	if chainedOperationChance > 0 and randi_range(1, 100) <= chainedOperationChance:
@@ -513,36 +539,24 @@ func _generatePercentageQuestion(config: Dictionary) -> Equation:
 			_:
 				percentPool = [5, 12, 15, 16, 25, 35, 45, 60, 70, 75, 80, 90]
 
-	var validPercentages: Array[int] = []
+	var validOperandsByPercentage: Dictionary = {}
 	for percentage in percentPool:
-		if percentage >= minOperand and percentage <= maxOperand:
-			validPercentages.append(percentage)
-	if validPercentages.is_empty():
+		var validOperands: Array[int] = []
+		for value in range(minOperand, maxOperand + 1):
+			if numsExcluir.has(value) or (percentage * value) % 100 != 0:
+				continue
+			var possibleAnswer: int = floori(float(percentage * value) / 100.0)
+			if possibleAnswer >= 1 and possibleAnswer <= maxAnswer and not numsExcluir.has(possibleAnswer):
+				validOperands.append(value)
+		if not validOperands.is_empty():
+			validOperandsByPercentage[percentage] = validOperands
+	if validOperandsByPercentage.is_empty():
 		return null
 
-	var validOperandValues: Array[int] = []
-	for value in range(minOperand, maxOperand + 1):
-		if not numsExcluir.has(value):
-			validOperandValues.append(value)
-	if validOperandValues.is_empty():
-		return null
-
-	for _i in range(100):
-		var p: int = validPercentages.pick_random()
-		var v: int = validOperandValues.pick_random()
-		if (p * v) % 100 != 0:
-			continue
-		var ans: int = floori(float(p * v) / 100.0)
-
-		if (
-			ans >= 1
-			and ans <= maxAnswer
-			and not numsExcluir.has(ans)
-		):
-			var text := "%d%% de %d" % [p, v]
-			return Equation.new(text, ans, 3, dificuldade)
-
-	return null
+	var percentage: int = validOperandsByPercentage.keys().pick_random()
+	var value: int = validOperandsByPercentage[percentage].pick_random()
+	var answer: int = floori(float(percentage * value) / 100.0)
+	return Equation.new("%d%% de %d" % [percentage, value], answer, 3, dificuldade)
 
 # ==============================================================================
 # 4. POTENCIAÇÃO E RAIZ QUADRADA (CONTEÚDO 4)

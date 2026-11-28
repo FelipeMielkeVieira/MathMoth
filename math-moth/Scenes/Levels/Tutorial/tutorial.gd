@@ -154,7 +154,7 @@ func _input(event: InputEvent) -> void:
 			if mousePos.y > 76.0:
 				tutorialDrawingDemo.onUserInteracted()
 				feedbackLabel.modulate = Color(1, 0.95, 0.6, 1)
-				feedbackLabel.text = "Quando terminar o desenho, aperte [ESPAÇO] ou [ENTER] para enviar!"
+				feedbackLabel.text = "Quando terminar o desenho, aperte [Espaço] ou [ENTER] para enviar!"
 
 func _showIntroStep() -> void:
 	_practiceStarted = false
@@ -420,9 +420,9 @@ func _updateInstructionText(romanStr: String, targetValue: int) -> void:
 		feedbackLabel.modulate = Color(1, 0.95, 0.65, 1)
 		feedbackLabel.text = "Digite %d na caixa à direita e aperte [ENTER]." % targetValue
 	else:
-		instructionLabel.text = "Passo %d/3: A Aranha traz o algarismo romano '%s' (que vale %d).\nDesenhe o número %d na tela e aperte [ESPAÇO] ou [ENTER]!" % [stepNum, romanStr, targetValue, targetValue]
+		instructionLabel.text = "Passo %d/3: A Aranha traz o algarismo romano '%s' (que vale %d).\nDesenhe o número %d na tela e aperte [Espaço] ou [ENTER]!" % [stepNum, romanStr, targetValue, targetValue]
 		feedbackLabel.modulate = Color(1, 0.95, 0.65, 1)
-		feedbackLabel.text = "Desenhe o número %d no centro da tela e aperte [ESPAÇO] ou [ENTER]." % targetValue
+		feedbackLabel.text = "Desenhe o número %d no centro da tela e aperte [Espaço] ou [ENTER]." % targetValue
 
 func _spawnTutorialSpider(romanStr: String, targetValue: int) -> void:
 	if is_instance_valid(_spider):

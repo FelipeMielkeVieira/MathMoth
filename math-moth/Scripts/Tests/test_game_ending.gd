@@ -78,6 +78,24 @@ func _run_tests() -> void:
 		push_error("Level 25 did not start.")
 		quit(1)
 		return
+	var originalLevelInfo: Level = level.levelInfo
+	level.levelInfo = root.get_node("LevelService").returnLevel(10)
+	level._onWaveStarted(4)
+	if level.backgroundCanvas.windowSpawningEnabled:
+		push_error("Windows were not disabled on level 10's final wave.")
+		quit(1)
+		return
+	level.levelInfo = originalLevelInfo
+	level._onWaveStarted(10)
+	if not level.backgroundCanvas.windowSpawningEnabled:
+		push_error("Windows were disabled before the final wave.")
+		quit(1)
+		return
+	level._onWaveStarted(11)
+	if level.backgroundCanvas.windowSpawningEnabled:
+		push_error("Windows were not disabled in the final wave.")
+		quit(1)
+		return
 	level._levelCompleted()
 	if gameManager.getLevelInfo().currentLevelNumber != 26:
 		push_error("Completing level 25 did not save its completion.")
@@ -161,7 +179,27 @@ func _run_tests() -> void:
 		push_error("The final thank-you screen did not remain visible.")
 		quit(1)
 		return
-	await create_timer(4.0).timeout
+	await create_timer(5.0).timeout
+	if main._currentScene != ending or ending.creditsContent.modulate.a < 0.99:
+		push_error("The credits were not displayed after the thank-you screen.")
+		quit(1)
+		return
+	var credits: Label = ending.get_node("CreditsContent/Names")
+	var creditsFont: Font = credits.get_theme_font("font")
+	if creditsFont != load("res://Assets/Fonts/PixelPurl.ttf") or credits.text.count(" - Programação") != 2 or credits.text.contains("Programador"):
+		push_error("The credits must use the game font and the correct programming roles.")
+		quit(1)
+		return
+	for character in credits.text:
+		if character != "\n" and not creditsFont.has_char(character.unicode_at(0)):
+			push_error("The credits font is missing a character.")
+			quit(1)
+			return
+	if credits.get_combined_minimum_size().x > credits.size.x or credits.get_combined_minimum_size().y > credits.size.y:
+		push_error("The credits are clipped.")
+		quit(1)
+		return
+	await create_timer(11.0).timeout
 	if not main._currentScene.scene_file_path.ends_with(main._mainMenuPath):
 		push_error("The ending did not return to the main menu.")
 		quit(1)

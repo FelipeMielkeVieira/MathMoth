@@ -7,6 +7,7 @@
 [ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="4_5oatj"]
 [ext_resource type="Theme" uid="uid://duadbochgxhqk" path="res://Assets/Themes/ComboBoxTheme.tres" id="4_6loya"]
 [ext_resource type="Theme" uid="uid://bga3e4glya8hg" path="res://Assets/Themes/CheckboxTheme.tres" id="6_3f8ke"]
+[ext_resource type="Script" path="res://Scenes/UI/ConfigurationMenu/setting_info.gd" id="7_info"]
 
 [node name="ConfigurationMenu" type="Control" unique_id=528024759]
 layout_mode = 3
@@ -151,6 +152,24 @@ mouse_default_cursor_shape = 2
 theme = ExtResource("6_3f8ke")
 metadata/_edit_use_anchors_ = true
 
+[node name="VSyncInfo" type="Label" parent="MainPanel/WindowBlock"]
+layout_mode = 1
+anchor_top = 0.78861785
+anchor_bottom = 0.78861785
+offset_left = 140.0
+offset_top = -11.0
+offset_right = 160.0
+offset_bottom = 11.0
+tooltip_text = "Sincroniza a imagem com o monitor para reduzir cortes na tela. Pode aumentar um pouco o atraso dos comandos."
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 14
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_info")
+
 [node name="GameplayBlock" type="Panel" parent="MainPanel" unique_id=1675266494]
 layout_mode = 0
 offset_left = 244.0
@@ -202,6 +221,24 @@ offset_bottom = 11.0
 mouse_default_cursor_shape = 2
 theme = ExtResource("6_3f8ke")
 metadata/_edit_use_anchors_ = true
+
+[node name="TypingModeInfo" type="Label" parent="MainPanel/GameplayBlock"]
+layout_mode = 1
+anchor_top = 0.37448397
+anchor_bottom = 0.37448397
+offset_left = 228.0
+offset_top = -11.0
+offset_right = 248.0
+offset_bottom = 11.0
+tooltip_text = "Permite digitar as respostas no teclado em vez de desenhar os números."
+mouse_filter = 0
+mouse_default_cursor_shape = 2
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 14
+text = "?"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_info")
 
 [connection signal="pressed" from="MainPanel/MainMenuButton" to="." method="_on_button_pressed"]
 [connection signal="item_selected" from="MainPanel/WindowBlock/ResolutionComboBox" to="." method="_on_resolution_combo_box_item_selected"]

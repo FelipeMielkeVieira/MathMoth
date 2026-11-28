@@ -20,6 +20,7 @@ const LAYOUT_DIRECTIONS: Array[Vector2] = [
 @export var _contentPossibleDifficulties: Array = []
 var _equationState: Dictionary = {}
 var _excludedEquationTexts: Array[String] = []
+var _requiredOperator: String = ""
 
 @onready var equationLabel: Label = $EquationLabel
 
@@ -30,12 +31,14 @@ func setup(
 	contentLevel: int,
 	contentPossibleDifficulties,
 	equationState: Dictionary = {},
-	excludedEquationTexts: Array[String] = []
+	excludedEquationTexts: Array[String] = [],
+	requiredOperator: String = ""
 ) -> void:
 	_contentLevel = contentLevel
 	_contentPossibleDifficulties = contentPossibleDifficulties
 	_equationState = equationState
 	_excludedEquationTexts = excludedEquationTexts.duplicate()
+	_requiredOperator = requiredOperator
 
 func _ready() -> void:
 	add_to_group(LAYOUT_GROUP)
@@ -45,7 +48,9 @@ func _ready() -> void:
 		for _attempt in range(20):
 			var candidate: Equation = MathService.returnRandomQuestion(
 				_contentLevel,
-				_contentPossibleDifficulties
+				_contentPossibleDifficulties,
+				-1,
+				_requiredOperator
 			)
 			if candidate != null and not _excludedEquationTexts.has(candidate.text):
 				equation = candidate

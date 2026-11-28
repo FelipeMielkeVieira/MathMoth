@@ -98,6 +98,16 @@ func _run_tests() -> void:
 		push_error("Bat must roam inside the screen at its configured speed.")
 		quit(1)
 		return
+	if bounds.end.y > moth.global_position.y - bat.MOTH_ROAM_CLEARANCE:
+		push_error("Bat roaming bounds must leave space around the Moth.")
+		quit(1)
+		return
+	for attempt in range(100):
+		bat._choose_roam_target(bounds)
+		if bat._roamTarget.y > moth.global_position.y - bat.MOTH_ROAM_CLEARANCE:
+			push_error("Bat chose a roaming target too close to the Moth.")
+			quit(1)
+			return
 
 	paused = true
 	var timeBeforePause: float = bat.attackTimer.time_left
@@ -192,6 +202,7 @@ func _run_tests() -> void:
 		quit(1)
 		return
 	manager.enemies.process_mode = Node.PROCESS_MODE_INHERIT
+	bat.set_physics_process(false)
 	for frame in range(3):
 		await physics_frame
 	_seed_attack_roll(false)

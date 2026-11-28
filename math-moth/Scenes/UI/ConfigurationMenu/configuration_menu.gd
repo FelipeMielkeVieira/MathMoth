@@ -32,7 +32,8 @@ var _resolutionList: Dictionary[String, Vector2i] = {
 	"1360x768": Vector2i(1360,768),
 	"1280x720": Vector2i(1280,720),
 	"1024x600": Vector2i(1024,600),
-	"800x600": Vector2i(800,600)
+	"800x600": Vector2i(800,600),
+	"640x360": Vector2i(640,360)
 }
 
 ## Configures the dynamic items and buttons, and gets the current player's Configuration
@@ -84,7 +85,10 @@ func _getPlayerConfiguration() -> void:
 	# Resolution
 	_configureResolutionComboBox(playerConfig.windowMode)
 	if playerConfig.windowMode != Constants.WindowMode.FULLSCREEN:
-		_selectResolutionComboBox(playerConfig.resolution)
+		_selectResolutionComboBox(ConfigurationService.fitWindowResolution(
+			playerConfig.resolution,
+			ConfigurationService.getAvailableWindowSize()
+		))
 	
 	# VSync
 	if playerConfig.vsyncOn: vsyncCheckbox.button_pressed = true
@@ -114,41 +118,43 @@ func _configureScreenModeComboBox(windowMode: Constants.WindowMode) -> void:
 ## Sets the items in the resolutionComboBox based on the _resolutionList
 func _configureResolutionComboBox(windowMode: Constants.WindowMode) -> void:
 	_resolutionComboBox.clear()
-	var screenSize: Vector2i = DisplayServer.screen_get_size()
-		
 	if windowMode == Constants.WindowMode.FULLSCREEN:
 		_resolutionComboBox.disabled = true
-
-		var resolutionKey = "";
-		for resolution in _resolutionList: if _resolutionList[resolution] == screenSize: resolutionKey = resolution
-		_resolutionComboBox.add_item(resolutionKey)
+		var screenSize: Vector2i = ConfigurationService.getCurrentScreenSize()
+		_addResolutionOption(screenSize)
 	
 	if windowMode == Constants.WindowMode.WINDOWED:
 		_resolutionComboBox.disabled = false
-		
-		for resolution in _resolutionList:
-			if _resolutionList[resolution].x < screenSize.x and _resolutionList[resolution].y < screenSize.y:
-				_resolutionComboBox.add_item(resolution)
+		_populateWindowedResolutions(
+			ConfigurationService.getAvailableWindowSize(),
+			GameManager.getConfiguration().resolution
+		)
 
-func _selectResolutionComboBox(resolution: Vector2i = Vector2i.ZERO):
-	## Index of the current resolution in the list
-	var resolutionIndex: int = 0
-	## Used to store the current resolution's index in the _resolutionList when found
-	var selectedResolutionIndex: int = -1
-	var screenSize: Vector2i = DisplayServer.screen_get_size()
-	for currentResolution in _resolutionList:
-		
-		if _currentWindowMode == Constants.WindowMode.WINDOWED:
-			if _resolutionList[currentResolution].x < screenSize.x and _resolutionList[currentResolution].y < screenSize.y:
-				if _resolutionList[currentResolution] == resolution: selectedResolutionIndex = resolutionIndex
-				resolutionIndex += 1
-		else:
-			if _resolutionList[currentResolution] == resolution: selectedResolutionIndex = resolutionIndex
-			resolutionIndex += 1
-	
-	if selectedResolutionIndex > -1:
-		_resolutionComboBox.select(selectedResolutionIndex)
-	if resolution == Vector2i.ZERO:
+func _populateWindowedResolutions(available: Vector2i, configured: Vector2i) -> void:
+	for resolution in _resolutionList:
+		var presetSize: Vector2i = _resolutionList[resolution]
+		if presetSize.x <= available.x and presetSize.y <= available.y:
+			_addResolutionOption(presetSize)
+	var fitted: Vector2i = ConfigurationService.fitWindowResolution(configured, available)
+	if not _hasResolutionOption(fitted):
+		_addResolutionOption(fitted)
+
+func _addResolutionOption(resolution: Vector2i) -> void:
+	_resolutionComboBox.add_item("%dx%d" % [resolution.x, resolution.y])
+	_resolutionComboBox.set_item_metadata(_resolutionComboBox.item_count - 1, resolution)
+
+func _hasResolutionOption(resolution: Vector2i) -> bool:
+	for index in range(_resolutionComboBox.item_count):
+		if _resolutionComboBox.get_item_metadata(index) == resolution:
+			return true
+	return false
+
+func _selectResolutionComboBox(resolution: Vector2i = Vector2i.ZERO) -> void:
+	for index in range(_resolutionComboBox.item_count):
+		if _resolutionComboBox.get_item_metadata(index) == resolution:
+			_resolutionComboBox.select(index)
+			return
+	if _resolutionComboBox.item_count > 0:
 		_resolutionComboBox.select(0)
 
 func _on_button_pressed() -> void:
@@ -164,15 +170,20 @@ func _on_resolution_combo_box_item_selected(index: int) -> void:
 	_changeResolution(index)
 
 func _changeResolution(index: int) -> void:
-	## Resolution key as String
-	var key = _resolutionComboBox.get_item_text(index)
-	ConfigurationService.setResolution(_resolutionList[key])
+	if index < 0 or index >= _resolutionComboBox.item_count:
+		push_warning("Cannot select an unavailable window resolution.")
+		return
+	var resolution: Vector2i = _resolutionComboBox.get_item_metadata(index)
+	var fitted: Vector2i = ConfigurationService.setResolution(resolution)
 	
 	# Saving to GameManager
 	## Configuration object got from GameManager
 	var playerConfig: Configuration = GameManager.getConfiguration()
-	playerConfig.resolution = _resolutionList[key]
+	playerConfig.resolution = fitted
 	GameManager.setConfiguration(playerConfig)
+	if fitted != resolution:
+		_configureResolutionComboBox(Constants.WindowMode.WINDOWED)
+		_selectResolutionComboBox(fitted)
 
 func _on_screen_mode_combo_box_item_selected(index: int) -> void:
 	var screenModeLabel: String = _screenModeComboBox.get_item_text(index)
@@ -183,15 +194,14 @@ func _on_screen_mode_combo_box_item_selected(index: int) -> void:
 	var windowMode: Constants.WindowMode = Constants.WindowMode.get(key)
 	_currentWindowMode = windowMode
 	ConfigurationService.setWindowMode(windowMode)
-	
-	_configureResolutionComboBox(windowMode)
-	if windowMode != Constants.WindowMode.FULLSCREEN: _changeResolution(index)
-	
-	# Saving to GameManager
-	## Configuration object got from GameManager
 	var playerConfig: Configuration = GameManager.getConfiguration()
 	playerConfig.windowMode = windowMode
+	if windowMode == Constants.WindowMode.WINDOWED:
+		playerConfig.resolution = ConfigurationService.setResolution(playerConfig.resolution)
 	GameManager.setConfiguration(playerConfig)
+	_configureResolutionComboBox(windowMode)
+	if windowMode == Constants.WindowMode.WINDOWED:
+		_selectResolutionComboBox(playerConfig.resolution)
 
 func _on_v_sync_checkbox_toggled(toggled_on: bool) -> void:
 	ConfigurationService.setVSync(toggled_on)

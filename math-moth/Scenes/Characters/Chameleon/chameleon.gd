@@ -177,7 +177,7 @@ func _start_tongue_attack(moth: Node2D) -> void:
 	sprite.rotation = 0.0
 	sprite.scale.x = -1.0 if moth.global_position.x < global_position.x else 1.0
 
-	moth.takeDamageFunction()
+	moth.takeDamageFunction(self)
 	_show_tongue(moth)
 
 func _show_tongue(moth: Node2D) -> void:

@@ -5,6 +5,10 @@ var _status: Label
 var _speedButton: Button
 var _speedIndex: int = 0
 const SPEEDS: Array[float] = [1.0, 2.0, 4.0]
+const PANEL_THEME: Theme = preload("res://Assets/Themes/BackModalTheme.tres")
+const BUTTON_THEME: Theme = preload("res://Assets/Themes/MainMenuButtons.tres")
+const CHECKBOX_THEME: Theme = preload("res://Assets/Themes/CheckboxTheme.tres")
+const LABEL_THEME: Theme = preload("res://Assets/Themes/SingleText.tres")
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -12,15 +16,25 @@ func _ready() -> void:
 	_panel = PanelContainer.new()
 	_panel.position = Vector2(8, 8)
 	_panel.visible = false
+	_panel.add_theme_stylebox_override("panel", PANEL_THEME.get_stylebox("panel", "Panel"))
 	add_child(_panel)
 
+	var margin := MarginContainer.new()
+	for side in ["left", "top", "right", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 12)
+	_panel.add_child(margin)
 	var controls := VBoxContainer.new()
-	_panel.add_child(controls)
+	margin.add_child(controls)
 	var heading := Label.new()
+	heading.theme = LABEL_THEME
+	heading.add_theme_font_size_override("font_size", 16)
 	heading.text = "DEBUG (F1 para fechar)"
 	controls.add_child(heading)
 
-	var unlock := CheckButton.new()
+	var unlock := CheckBox.new()
+	unlock.theme = CHECKBOX_THEME
+	unlock.add_theme_font_override("font", LABEL_THEME.get_font("font", "Label"))
+	unlock.add_theme_font_size_override("font_size", 14)
 	unlock.text = "Desbloquear fases nesta sessão"
 	unlock.button_pressed = GameManager.debugUnlockLevels
 	unlock.toggled.connect(_setUnlock)
@@ -30,6 +44,8 @@ func _ready() -> void:
 	_addButton(controls, "Concluir fase", _finishCurrentLevel)
 
 	_status = Label.new()
+	_status.theme = LABEL_THEME
+	_status.add_theme_font_size_override("font_size", 12)
 	_status.text = "Concluir salva progresso, inclusive fases anteriores."
 	controls.add_child(_status)
 
@@ -44,6 +60,7 @@ func _input(event: InputEvent) -> void:
 
 func _addButton(container: VBoxContainer, text: String, action: Callable) -> Button:
 	var button := Button.new()
+	button.theme = BUTTON_THEME
 	button.text = text
 	button.pressed.connect(action)
 	container.add_child(button)

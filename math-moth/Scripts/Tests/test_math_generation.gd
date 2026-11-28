@@ -23,7 +23,7 @@ func _init() -> void:
 	# 1.1 Verify package 3 uses the configured percentage list
 	mathService.setCurrentLevel(11, 3)
 	var level11Config: Dictionary = mathService._findBestConfig(3, [1], 11)
-	if level11Config.get("percentages") != [10, 20, 50, 100]:
+	if level11Config.get("percentages") != [10, 20, 50, 100, 150]:
 		push_error("ERRO: Lista de porcentagens do nível 11 não foi carregada.")
 		quit(1)
 		return
@@ -31,7 +31,7 @@ func _init() -> void:
 		var percentageEquation: Equation = mathService.returnRandomQuestion(3, [1], 11)
 		var percentageText: String = percentageEquation.text.split("%")[0]
 		var percentageValue: int = percentageText.to_int()
-		if percentageValue not in [10, 20, 50, 100]:
+		if percentageValue not in [10, 20, 50, 100, 150]:
 			push_error(
 				"ERRO: Porcentagem fora da configuração no nível 11: %s"
 				% percentageEquation.text

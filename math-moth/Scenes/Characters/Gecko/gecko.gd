@@ -13,6 +13,7 @@ func destroy() -> void:
 	_isDying = true
 	_disable_hit_area()
 	_createChildren()
+	defeated.emit(self)
 	death_started.emit(self)
 	queue_free()
 
@@ -21,14 +22,14 @@ func _createChildren() -> void:
 	var minorGeckoDifficulties: Array = _getMinorGeckoDifficulties()
 
 	var gecko01: Node2D = minorGecko.instantiate()
-	gecko01.setup(_equationContent, minorGeckoDifficulties)
+	gecko01.setup(_equationContent, minorGeckoDifficulties, {}, {}, _equationOperator)
 	gecko01.movementSpeedMultiplier = movementSpeedMultiplier
 	get_parent().add_child(gecko01)
 	gecko01.global_position = spawnPosition
 	gecko01.animateSpawn(spawnPosition + Vector2.LEFT * 30 + Vector2.UP * MINOR_GECKO_SPAWN_HEIGHT_OFFSET)
 	
 	var gecko02: Node2D = minorGecko.instantiate()
-	gecko02.setup(_equationContent, minorGeckoDifficulties)
+	gecko02.setup(_equationContent, minorGeckoDifficulties, {}, {}, _equationOperator)
 	gecko02.movementSpeedMultiplier = movementSpeedMultiplier
 	get_parent().add_child(gecko02)
 	gecko02.global_position = spawnPosition

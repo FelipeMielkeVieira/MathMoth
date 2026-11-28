@@ -126,22 +126,29 @@ func _init() -> void:
 			"order": 2,
 			"interval": 7,
 			"enemies": ["Gecko"],
-			"enemyCount": 3,
-			"contentDifficultyList": [[2]]
+			"enemyCount": 1,
+			"contentDifficultyList": [[1]]
 		},
 		{
 			"order": 3,
-			"interval": 5,
-			"enemies": ["Spider", "Gecko"],
-			"enemyCount": 3,
-			"contentDifficultyList": [[1, 2, 3]]
+			"interval": 7,
+			"enemies": ["Gecko"],
+			"enemyCount": 2,
+			"contentDifficultyList": [[2]]
 		},
 		{
 			"order": 4,
-			"interval": 4,
+			"interval": 5,
 			"enemies": ["Spider", "Gecko"],
 			"enemyCount": 2,
-			"contentDifficultyList": [[3]]
+			"contentDifficultyList": [[1, 2, 3]]
+		},
+		{
+			"order": 5,
+			"interval": 5,
+			"enemies": ["Spider", "Gecko"],
+			"enemyCount": 3,
+			"contentDifficultyList": [[2]]
 		}
 	]
 	levels.append(thirdLevel)
@@ -221,7 +228,7 @@ func _init() -> void:
 	sixthLevel.waves = [
 		{
 			"order": 1,
-			"interval": 8,
+			"interval": 10,
 			"enemies": ["Gecko"],
 			"enemyCount": 10,
 			"contentDifficultyList": [[1]]
@@ -276,18 +283,28 @@ func _init() -> void:
 			"order": 1,
 			"interval": 5,
 			"enemies": ["Spider"],
-			"enemyCount": 4,
-			"contentDifficultyList": [[1, 1, 2]]
+			"enemyCount": 2,
+			"contentDifficultyList": [[1]],
+			"operator": "/"
 		},
 		{
 			"order": 2,
 			"interval": 5,
-			"enemies": ["Frog"],
+			"enemies": ["Spider"],
 			"enemyCount": 4,
-			"contentDifficultyList": [[1, 2, 2, 3]]
+			"contentDifficultyList": [[1, 1, 2]],
+			"operator": "/"
 		},
 		{
 			"order": 3,
+			"interval": 5,
+			"enemies": ["Frog"],
+			"enemyCount": 4,
+			"contentDifficultyList": [[1, 2, 2, 3]],
+			"operator": "/"
+		},
+		{
+			"order": 4,
 			"interval": 4,
 			"enemies": ["Spider", "Frog"],
 			"enemyCount": 4,
@@ -361,14 +378,14 @@ func _init() -> void:
 			"contentDifficultyList": [[3, 3, 4]]
 		},
 		{
-			"order": 3,
+			"order": 4,
 			"interval": 6,
 			"enemies": ["Frog"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[3, 3, 3, 4]]
 		},
 		{
-			"order": 4,
+			"order": 5,
 			"interval": 6,
 			"enemies": ["Frog", "Gecko", "Spider"],
 			"enemyCount": 6,
@@ -430,7 +447,7 @@ func _init() -> void:
 		{
 			"order": 2,
 			"interval": 6,
-			"enemies": ["Gecko"],
+			"enemies": ["Spider", "Beetle"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[2]]
 		},
@@ -459,14 +476,14 @@ func _init() -> void:
 	thirteenthLevel.waves = [
 		{
 			"order": 1,
-			"interval": 5,
+			"interval": 7,
 			"enemies": ["Frog"],
 			"enemyCount": 7,
 			"contentDifficultyList": [[3]]
 		},
 		{
 			"order": 2,
-			"interval": 6,
+			"interval": 7,
 			"enemies": ["Spider", "Gecko"],
 			"enemyCount": 8,
 			"contentDifficultyList": [[3]]
@@ -475,7 +492,7 @@ func _init() -> void:
 			"order": 3,
 			"interval": 9,
 			"enemies": ["Beetle"],
-			"enemyCount": 12,
+			"enemyCount": 7,
 			"contentDifficultyList": [[3]]
 		}
 	]
@@ -489,14 +506,14 @@ func _init() -> void:
 	fourteenthLevel.waves = [
 		{
 			"order": 1,
-			"interval": 8,
+			"interval": 9,
 			"enemies": ["Spider", "Gecko", "Frog"],
 			"enemyCount": 8,
 			"contentDifficultyList": [[4]]
 		},
 		{
 			"order": 2,
-			"interval": 6,
+			"interval": 7,
 			"enemies": ["Spider", "Beetle", "Frog"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[4]]
@@ -510,14 +527,14 @@ func _init() -> void:
 		},
 		{
 			"order": 4,
-			"interval": 3,
+			"interval": 4,
 			"enemies": ["Beetle"],
 			"enemyCount": 2,
 			"contentDifficultyList": [[4]]
 		},
 		{
 			"order": 5,
-			"interval": 4,
+			"interval": 5,
 			"enemies": ["Gecko", "Frog"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[4]]
@@ -540,21 +557,21 @@ func _init() -> void:
 		},
 		{
 			"order": 2,
-			"interval": 1,
+			"interval": 2,
 			"enemies": ["Spider"],
 			"enemyCount": 2,
 			"contentDifficultyList": [[4]]
 		},
 		{
 			"order": 3,
-			"interval": 2,
+			"interval": 5,
 			"enemies": ["Gecko"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[4]]
 		},
 		{
 			"order": 4,
-			"interval": 2,
+			"interval": 6,
 			"enemies": ["Frog"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[4]]
@@ -570,7 +587,7 @@ func _init() -> void:
 			"order": 6,
 			"interval": 9,
 			"enemies": ["Beetle"],
-			"enemyCount": 20,
+			"enemyCount": 10,
 			"contentDifficultyList": [[4]]
 		}
 	]
@@ -679,7 +696,7 @@ func _init() -> void:
 		},
 		{
 			"order": 4,
-			"interval": 3,
+			"interval": 4,
 			"enemies": ["Gecko", "Beetle"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[2]]
@@ -799,14 +816,14 @@ func _init() -> void:
 			"order": 1,
 			"interval": 8,
 			"enemies": ["Spider"],
-			"enemyCount": 4,
+			"enemyCount": 2,
 			"contentDifficultyList": [[1]]
 		},
 		{
 			"order": 2,
 			"interval": 7,
 			"enemies": ["Spider", "Gecko"],
-			"enemyCount": 6,
+			"enemyCount": 3,
 			"contentDifficultyList": [[1]]
 		},
 		{
@@ -820,7 +837,7 @@ func _init() -> void:
 			"order": 4,
 			"interval": 4,
 			"enemies": ["Chameleon"],
-			"enemyCount": 5,
+			"enemyCount": 3,
 			"contentDifficultyList": [[1]]
 		}
 	]
@@ -902,7 +919,7 @@ func _init() -> void:
 			"interval": 4,
 			"enemies": ["Bat", "Chameleon", "Gecko"],
 			"enemyCount": 6,
-			"contentDifficultyList": [[2, 3, 4]]
+			"contentDifficultyList": [[2, 3]]
 		}
 	]
 	levels.append(twentyThirdLevel)
@@ -968,70 +985,70 @@ func _init() -> void:
 			"order": 1,
 			"interval": 6,
 			"enemies": ["Spider"],
-			"enemyCount": 10,
+			"enemyCount": 6,
 			"contentDifficultyList": [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]
 		},
 		{
 			"order": 2,
 			"interval": 6,
 			"enemies": ["Gecko"],
-			"enemyCount": 8,
+			"enemyCount": 4,
 			"contentDifficultyList": [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]
 		},
 		{
 			"order": 3,
 			"interval": 6,
 			"enemies": ["Frog"],
-			"enemyCount": 8,
+			"enemyCount": 4,
 			"contentDifficultyList": [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]
 		},
 		{
 			"order": 4,
 			"interval": 6,
 			"enemies": ["Beetle"],
-			"enemyCount": 10,
+			"enemyCount": 5,
 			"contentDifficultyList": [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]
 		},
 		{
 			"order": 5,
 			"interval": 6,
 			"enemies": ["Chameleon"],
-			"enemyCount": 10,
+			"enemyCount": 5,
 			"contentDifficultyList": [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]
 		},
 		{
 			"order": 6,
 			"interval": 6,
 			"enemies": ["Bat"],
-			"enemyCount": 8,
+			"enemyCount": 4,
 			"contentDifficultyList": [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]
 		},
 		{
 			"order": 7,
 			"interval": 5,
 			"enemies": ["Spider", "Gecko", "Frog"],
-			"enemyCount": 8,
+			"enemyCount": 6,
 			"contentDifficultyList": [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]
 		},
 		{
 			"order": 8,
 			"interval": 5,
 			"enemies": ["Beetle", "Chameleon", "Bat"],
-			"enemyCount": 8,
+			"enemyCount": 6,
 			"contentDifficultyList": [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]
 		},
 		{
 			"order": 9,
 			"interval": 6,
 			"enemies": ["Spider"],
-			"enemyCount": 10,
+			"enemyCount": 5,
 			"contentDifficultyList": [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]
 		},
 		{
 			"order": 10,
 			"interval": 6,
 			"enemies": ["Spider", "Gecko", "Frog", "Beetle", "Chameleon", "Bat"],
-			"enemyCount": 10,
+			"enemyCount": 6,
 			"contentDifficultyList": [[1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5], [1, 2, 3, 4, 5]]
 		},
 		{

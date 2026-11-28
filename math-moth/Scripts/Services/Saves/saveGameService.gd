@@ -17,10 +17,95 @@ signal _saveConfigSignal
 var _saveLevelLoaded: bool = false
 signal _saveLevelSignal
 
+const STATISTICS_SAVE_INTERVAL: float = 30.0
+var _saveStatistics: SaveStatistics
+var _statisticsDirty: bool = false
+var _statisticsSaveElapsed: float = 0.0
+
 ## Only calls the _loadSave methods inside the class
 func _ready() -> void:
 	_loadConfigSave()
 	_loadLevelSave()
+	_loadStatisticsSave()
+
+func _process(delta: float) -> void:
+	if _saveStatistics == null:
+		return
+	_saveStatistics.statistics.playtimeSeconds += delta
+	_statisticsDirty = true
+	_statisticsSaveElapsed += delta
+	if _statisticsSaveElapsed >= STATISTICS_SAVE_INTERVAL:
+		saveStatistics()
+
+func _exit_tree() -> void:
+	saveStatistics()
+
+func _loadStatisticsSave() -> void:
+	if not SaveStatistics.saveExists():
+		_saveStatistics = SaveStatistics.new()
+		_saveStatistics.version = SaveStatistics.CURRENT_VERSION
+		_saveStatistics.statistics = StatisticsData.new()
+		_statisticsDirty = true
+		saveStatistics()
+		return
+
+	_saveStatistics = SaveStatistics.loadSave()
+	if (
+		_saveStatistics == null
+		or _saveStatistics.statistics == null
+		or _saveStatistics.version != SaveStatistics.CURRENT_VERSION
+	):
+		push_error("Statistics save is invalid or has an unsupported version; it will not be overwritten.")
+		_saveStatistics = null
+
+func getStatistics() -> StatisticsData:
+	if _saveStatistics == null:
+		return null
+	return _saveStatistics.statistics
+
+func saveStatistics() -> Error:
+	_statisticsSaveElapsed = 0.0
+	if _saveStatistics == null:
+		return ERR_UNAVAILABLE
+	if not _statisticsDirty:
+		return OK
+	var saveError: Error = _saveStatistics.save()
+	if saveError == OK:
+		_statisticsDirty = false
+	return saveError
+
+func recordLevelStarted() -> void:
+	if _saveStatistics == null:
+		return
+	_saveStatistics.statistics.levelsStarted += 1
+	_statisticsDirty = true
+
+func recordLevelCompleted(levelNumber: int) -> void:
+	if _saveStatistics == null:
+		return
+	_saveStatistics.statistics.levelsCompleted += 1
+	_incrementStatistic(_saveStatistics.statistics.completionsByLevel, str(levelNumber))
+
+func recordLevelLost(levelNumber: int) -> void:
+	if _saveStatistics == null:
+		return
+	_saveStatistics.statistics.levelsLost += 1
+	_incrementStatistic(_saveStatistics.statistics.lossesByLevel, str(levelNumber))
+
+func recordEnemyDefeated(enemyType: String) -> void:
+	if _saveStatistics == null:
+		return
+	_incrementStatistic(_saveStatistics.statistics.enemiesDefeated, enemyType)
+
+func recordLifeLost(enemyType: String, contentNumber: int) -> void:
+	if _saveStatistics == null:
+		return
+	_incrementStatistic(_saveStatistics.statistics.livesLostByEnemy, enemyType)
+	_incrementStatistic(_saveStatistics.statistics.livesLostByContent, str(contentNumber))
+
+func _incrementStatistic(counts: Dictionary, key: String) -> void:
+	counts[key] = int(counts.get(key, 0)) + 1
+	_statisticsDirty = true
 
 ## Loads the SaveConfig object, creating a new instance of it or getting a saved file
 func _loadConfigSave() -> void:

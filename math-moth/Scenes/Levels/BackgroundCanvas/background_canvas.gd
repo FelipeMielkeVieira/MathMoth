@@ -42,6 +42,7 @@ var backgroundSpeed: float = initialBackgroundSpeed
 
 var levelStarted: bool = false
 var finishingLevel: bool = false
+var windowSpawningEnabled: bool = true
 var _packageNumber: int = 1
 var _timeUntilNextWindow: float = 0.0
 var _activeWindows: Array[Sprite2D] = []
@@ -155,7 +156,7 @@ func _physics_process(delta: float) -> void:
 		backgroundFloor.position.y += movement
 		_moveWindows(movement)
 
-		if levelStarted:
+		if levelStarted and windowSpawningEnabled:
 			_timeUntilNextWindow -= delta
 			if _timeUntilNextWindow <= 0.0:
 				_spawnWindow()
@@ -207,6 +208,8 @@ func animateLevelCompletion() -> Tween:
 	
 	finishingLevel = true
 	levelStarted = false
+	var windowTween := create_tween()
+	windowTween.tween_property(windowLayer, "modulate:a", 0.0, 0.3)
 	var ceilingTween := create_tween()
 	
 	ceilingTween.set_trans(Tween.TRANS_CUBIC)
