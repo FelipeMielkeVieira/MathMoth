@@ -161,23 +161,23 @@ func _init() -> void:
 	fourthLevel.waves = [
 		{
 			"order": 1,
-			"interval": 6,
+			"interval": 8,
 			"enemies": ["Gecko"],
 			"enemyCount": 3,
 			"contentDifficultyList": [[2]]
 		},
 		{
 			"order": 2,
-			"interval": 5,
+			"interval": 8,
 			"enemies": ["Spider", "Gecko"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[2, 3]]
 		},
 		{
 			"order": 3,
-			"interval": 4,
+			"interval": 7,
 			"enemies": ["Spider", "Gecko"],
-			"enemyCount": 5,
+			"enemyCount": 3,
 			"contentDifficultyList": [[3]]
 		}
 	]
@@ -198,23 +198,23 @@ func _init() -> void:
 		},
 		{
 			"order": 2,
-			"interval": 6,
+			"interval": 7,
 			"enemies": ["Spider", "Gecko"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[3]]
 		},
 		{
 			"order": 3,
-			"interval": 5,
+			"interval": 7,
 			"enemies": ["Spider", "Gecko"],
 			"enemyCount": 4,
 			"contentDifficultyList": [[3, 4]]
 		},
 		{
 			"order": 4,
-			"interval": 5,
+			"interval": 6,
 			"enemies": ["Spider", "Gecko"],
-			"enemyCount": 4,
+			"enemyCount": 3,
 			"contentDifficultyList": [[4]]
 		}
 	]

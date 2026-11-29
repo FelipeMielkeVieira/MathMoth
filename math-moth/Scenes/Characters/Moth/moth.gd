@@ -24,6 +24,8 @@ func _process(delta: float) -> void:
 
 ## Moth has taken damage from an Enemy
 func takeDamageFunction(source: Enemy = null) -> void:
+	if is_instance_valid(source):
+		source._hasAttackedMoth = true
 	_play_hit_shake()
 	## TakeDamage is emitted externally to update the Health component in the Level
 	damageAttributed.emit(source)

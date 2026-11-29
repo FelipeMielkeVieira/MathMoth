@@ -1,6 +1,7 @@
 extends Node2D
 
 signal continueGame
+signal restartLevel
 signal goToMainMenu
 signal goToOptions
 
@@ -43,6 +44,9 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _on_continue_button_pressed() -> void:
 	continueGame.emit()
+
+func _on_restart_button_pressed() -> void:
+	restartLevel.emit()
 
 func _on_main_menu_button_pressed() -> void:
 	goToMainMenu.emit() 

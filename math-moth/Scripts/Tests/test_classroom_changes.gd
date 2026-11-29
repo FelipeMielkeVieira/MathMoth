@@ -95,5 +95,23 @@ func _run_tests() -> void:
 		quit(1)
 		return
 	animation.queue_free()
+	var tutorial = load("res://Scenes/Levels/Tutorial/Tutorial.tscn").instantiate()
+	root.add_child(tutorial)
+	tutorial._introStepIndex = 6
+	var equation: Control = tutorial._spider._equationComponent
+	for initiallyVisible in [true, false]:
+		equation.visible = initiallyVisible
+		tutorial._on_book_button_pressed()
+		if equation.visible:
+			push_error("The tutorial book must hide the enemy equation.")
+			quit(1)
+			return
+		tutorial._closeBookPopup()
+		if equation.visible != initiallyVisible:
+			push_error("The tutorial book must restore the equation's previous visibility.")
+			quit(1)
+			return
+	tutorial.queue_free()
+	await process_frame
 	print("Classroom change tests passed.")
 	quit(0)

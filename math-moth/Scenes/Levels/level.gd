@@ -332,7 +332,7 @@ func _resolveEquation(number: int) -> void:
 	var anyEnemyFound: bool = false
 
 	for enemy in enemies:
-		if enemy == null or not is_instance_valid(enemy) or enemy._isDying:
+		if enemy == null or not is_instance_valid(enemy) or not enemy.canReceiveEquationHit():
 			continue
 		if not enemy.isVisibleOnScreen():
 			continue
@@ -343,20 +343,20 @@ func _resolveEquation(number: int) -> void:
 			var projectile := projectileScene.instantiate() as Node2D
 			if projectile == null:
 				push_error("Could not instantiate the Moth Projectile scene.")
-				enemy.destroy()
+				enemy.receiveEquationHit()
 				anyEnemyFound = true
 				continue
 
 			add_child(projectile)
 			var connectionError: Error = projectile.connect(
 				"target_reached",
-				Callable(enemy, "destroy"),
+				Callable(enemy, "receiveEquationHit"),
 				CONNECT_ONE_SHOT
 			)
 			if connectionError != OK:
 				push_error("Could not connect the Moth Projectile impact to the enemy.")
 				projectile.queue_free()
-				enemy.destroy()
+				enemy.receiveEquationHit()
 				anyEnemyFound = true
 				continue
 
@@ -509,6 +509,7 @@ func _togglePopup(popupName: String):
 		popup = pausePopup.instantiate()
 		popup.call("setPackageNumber", levelInfo.packageNumber)
 		popup.continueGame.connect(_pauseMenuContinueGame)
+		popup.restartLevel.connect(_restartLevel)
 		popup.goToOptions.connect(_goToOptions)
 		popup.goToMainMenu.connect(_onPauseMenuGoToMainMenu)
 
@@ -744,6 +745,7 @@ func _openBookPopup(initialPageKey: String = "") -> void:
 	_bookPopup.exit.connect(_closeBookPopup)
 	popupCanvas.add_child(_bookPopup)
 	bookButtonCanvas.layer = popupCanvas.layer + 1
+	_setEnemyEquationsVisible(false)
 
 	get_tree().paused = true
 	var openTween: Tween = _bookPopup.create_tween()
@@ -761,6 +763,7 @@ func _closeBookPopup() -> void:
 		_bookPopup.queue_free()
 	_bookPopup = null
 	bookButtonCanvas.layer = 0
+	_setEnemyEquationsVisible(true)
 	_bookPopupClosed.emit()
 
 	_restoreEquationCanvasFocus()

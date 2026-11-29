@@ -82,6 +82,8 @@ const STEPS_DATA: Array[Dictionary] = [
 
 var _spider: Enemy
 var _bookPopup: Node2D
+var _bookHiddenEquation: Control
+var _bookEquationWasVisible: bool = false
 var _introAnimationTimer: Timer
 var _spiderPaused: bool = false
 var _introStepIndex: int = 0
@@ -630,8 +632,16 @@ func _on_book_button_pressed() -> void:
 		_bookPopup = null
 		return
 	popupCanvas.add_child(_bookPopup)
+	if is_instance_valid(_spider):
+		_bookHiddenEquation = _spider.get_node_or_null("EnemyEquationComponent") as Control
+		if is_instance_valid(_bookHiddenEquation):
+			_bookEquationWasVisible = _bookHiddenEquation.visible
+			_bookHiddenEquation.hide()
 
 func _closeBookPopup() -> void:
 	if is_instance_valid(_bookPopup):
 		_bookPopup.queue_free()
 	_bookPopup = null
+	if is_instance_valid(_bookHiddenEquation):
+		_bookHiddenEquation.visible = _bookEquationWasVisible
+	_bookHiddenEquation = null

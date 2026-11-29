@@ -189,6 +189,7 @@ func _restoreExistingEnemies() -> void:
 		enemy.global_position = enemyState["position"]
 		enemy.initializeMovementCurve()
 		enemy.state = enemyState["state"]
+		enemy._hasAttackedMoth = enemyState.get("hasAttackedMoth", false)
 		enemy.attackDirection = enemyState["attackDirection"]
 		enemy.velocity = enemyState["velocity"]
 		enemy.sprite.rotation = enemyState["spriteRotation"]
@@ -362,6 +363,7 @@ func returnEnemyStates() -> Array[Dictionary]:
 				"difficultyLevel": equation.difficultyLevel
 			},
 			"state": enemy.state,
+			"hasAttackedMoth": enemy._hasAttackedMoth,
 			"attackDirection": enemy.attackDirection,
 			"velocity": enemy.velocity,
 			"spriteRotation": enemy.sprite.rotation,

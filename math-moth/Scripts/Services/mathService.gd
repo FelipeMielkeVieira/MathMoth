@@ -187,7 +187,7 @@ func returnRandomQuestion(content: int, difficulty: Array = [], levelNumber: int
 	## Generate equation with duplicate prevention retry
 	var equation: Equation = null
 	for attempt in range(5):
-		equation = _generateEquationForContent(matchedConfig)
+		equation = _generateEquationForContent(matchedConfig, targetLevel)
 		if equation != null and equation.answer >= 0 and equation.answer <= maxLimit:
 			if not _recentQuestionTexts.has(equation.text):
 				break
@@ -255,11 +255,11 @@ func _createDefaultConfig(content: int, difficulty: Array) -> Dictionary:
 	}
 
 ## Dispatches generation to the specific content algorithm
-func _generateEquationForContent(config: Dictionary) -> Equation:
+func _generateEquationForContent(config: Dictionary, targetLevel: int) -> Equation:
 	var content: int = config.get("conteudo", 1)
 	match content:
 		1:
-			return _generateRomanQuestion(config)
+			return _generateRomanQuestion(config, targetLevel)
 		2:
 			return _generateMultDivQuestion(config)
 		3:
@@ -286,45 +286,29 @@ func _toRoman(n: int) -> String:
 			remaining -= item["val"]
 	return result
 
-func _generateRomanQuestion(config: Dictionary) -> Equation:
+func _generateRomanQuestion(config: Dictionary, targetLevel: int = -1) -> Equation:
 	var minOperand: int = maxi(1, config.get("numComeco", 1))
 	var maxOperand: int = config.get("numFim", 20)
 	if minOperand > maxOperand:
 		return null
 	var maxAnswer: int = maxi(1, config.get("maxAnswer", maxOperand))
 	var numsExcluir: Array = config.get("numsExcluir", [])
-	var operadores: Array = config.get("operadores", ["+", "-"])
-	var chanceUsarOperadores: int = config.get("chanceUsarOperadores", 0)
 	var dificuldade: int = config.get("dificuldade", 1)
 
-	var useOperator: bool = (not operadores.is_empty()) and (randi_range(1, 100) <= chanceUsarOperadores)
-
-	if not useOperator:
-		var standaloneMax: int = mini(maxOperand, maxAnswer)
-		if standaloneMax < minOperand:
+	var standaloneMax: int = mini(maxOperand, maxAnswer)
+	if standaloneMax < minOperand:
+		return null
+	if targetLevel >= 1 and targetLevel <= 4:
+		var candidates: Array[int] = []
+		for number in range(minOperand, standaloneMax + 1):
+			if not numsExcluir.has(number) and _toRoman(number).length() <= 7:
+				candidates.append(number)
+		if candidates.is_empty():
 			return null
-		var answer := _pickRandomNumber(minOperand, standaloneMax, numsExcluir)
+		var answer: int = candidates.pick_random()
 		return Equation.new(_toRoman(answer), answer, 1, dificuldade)
-
-	for _attempt in range(60):
-		var op: String = str(operadores.pick_random())
-		if op not in ["+", "-"]:
-			continue
-
-		var a: int = randi_range(minOperand, maxOperand)
-		var b: int = randi_range(minOperand, maxOperand)
-		var answer: int = a + b if op == "+" else a - b
-		if answer < 1 or answer > maxAnswer or numsExcluir.has(answer):
-			continue
-
-		var text: String = "%s %s %s" % [
-			_toRoman(a),
-			op,
-			_toRoman(b)
-		]
-		return Equation.new(text, answer, 1, dificuldade)
-
-	return null
+	var answer := _pickRandomNumber(minOperand, standaloneMax, numsExcluir)
+	return Equation.new(_toRoman(answer), answer, 1, dificuldade)
 
 # ==============================================================================
 # 2. MULTIPLICAÇÃO E DIVISÃO (CONTEÚDO 2)

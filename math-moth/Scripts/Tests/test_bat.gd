@@ -223,6 +223,10 @@ func _run_tests() -> void:
 		push_error("Bat did not damage the overlapping Moth on its next successful roll.")
 		quit(1)
 		return
+	if bat.canReceiveEquationHit():
+		push_error("A Bat that has hit the Moth must not be targetable.")
+		quit(1)
+		return
 	bat._on_hit_area_body_entered(moth)
 	if _damageCount != 1:
 		push_error("Bat damaged the Moth more than once.")
@@ -236,7 +240,7 @@ func _run_tests() -> void:
 	manager._existingEnemyStates = savedStates
 	manager._restoreExistingEnemies()
 	bat = manager.enemies.get_child(0)
-	if bat.state != bat.State.ATTACK or not bat._hasHitMoth or not bat.attackTimer.is_stopped():
+	if bat.state != bat.State.ATTACK or not bat._hasHitMoth or bat.canReceiveEquationHit() or not bat.attackTimer.is_stopped():
 		push_error("Restored Bat lost its post-hit attack state.")
 		quit(1)
 		return
@@ -260,7 +264,7 @@ func _run_tests() -> void:
 	_seed_attack_roll(true)
 	bat.attackTimer.start(0.1)
 	await create_timer(0.2).timeout
-	if bat.state != bat.State.ATTACK or bat._hasHitMoth or _damageCount != 1:
+	if bat.state != bat.State.ATTACK or bat._hasHitMoth or not bat.canReceiveEquationHit() or _damageCount != 1:
 		push_error("Bat must start charging before dealing damage.")
 		quit(1)
 		return

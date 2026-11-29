@@ -44,6 +44,7 @@ var _curveStartPosition: Vector2
 var _curveDirection: float = 1.0
 var _curveInitialized: bool = false
 var _isDying: bool = false
+var _hasAttackedMoth: bool = false
 var _moth: Node2D
 var _entrySpeedBoostActive: bool = false
 var _normalSpeed: float = 0.0
@@ -108,6 +109,13 @@ func returnEquationObject() -> Equation:
 	if _equationComponent:
 		return _equationComponent.equation
 	return null
+
+func canReceiveEquationHit() -> bool:
+	return not _isDying and not _hasAttackedMoth
+
+func receiveEquationHit() -> void:
+	if canReceiveEquationHit():
+		destroy()
 
 func replaceEquation(excludedEquationText: String = "") -> void:
 	if is_instance_valid(_equationComponent):

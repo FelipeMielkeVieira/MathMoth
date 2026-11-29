@@ -340,6 +340,9 @@ func _face_direction(direction: Vector2) -> void:
 func _start_attack(_targetMoth: Node2D) -> void:
 	pass
 
+func canReceiveEquationHit() -> bool:
+	return not _isDying
+
 func destroy() -> void:
 	if _isDying:
 		return

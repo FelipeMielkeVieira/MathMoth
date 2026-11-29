@@ -90,7 +90,7 @@
       "maxAnswer": 50,
       "excludedNumbers": [49],
       "operators": ["+", "-"],
-      "chanceUseOperators": 30
+      "chanceUseOperators": 0
     },
     {
       "stage": 4,
