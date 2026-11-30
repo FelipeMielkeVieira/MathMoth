@@ -29,8 +29,8 @@ func _process(delta: float) -> void:
 	desired += Vector2(sin(_mothTime * 6.0), cos(_mothTime * 4.7)) * 8.0
 	_mothVelocity = _mothVelocity.move_toward(desired, 55.0 * delta)
 	_menuMoth.position += _mothVelocity * delta
-	if absf(_mothVelocity.x) > 2.0:
-		_menuMoth.flip_h = _mothVelocity.x < 0.0
+	if not _mothVelocity.is_zero_approx():
+		_menuMoth.rotation = _mothVelocity.angle() + PI / 2.0
 
 func _createMenuMoth() -> void:
 	var moth := MOTH_SCENE.instantiate()
