@@ -25,7 +25,10 @@ func _runAPI() -> void:
 	if _backend_pid > 0 and OS.is_process_running(_backend_pid):
 		return
 
-	var exe_name = "mathmoth_backend.exe"
+	var exe_name := _backendExecutableName(OS.get_name())
+	if exe_name.is_empty():
+		push_warning("Backend de reconhecimento nao disponivel para " + OS.get_name())
+		return
 	var base_dir = ""
 
 	if OS.has_feature("editor"):
@@ -36,6 +39,7 @@ func _runAPI() -> void:
 	var exe_path = base_dir + exe_name
 
 	if not FileAccess.file_exists(exe_path):
+		push_warning("Backend de reconhecimento nao encontrado: " + exe_path)
 		return
 
 	_backend_pid = OS.create_process(exe_path, [])
@@ -43,6 +47,15 @@ func _runAPI() -> void:
 		print("Backend iniciado. PID recebido: ", _backend_pid)
 	else:
 		print("Erro rodando backend. Iniciando modo de digitação automático")
+
+func _backendExecutableName(platform: String) -> String:
+	match platform:
+		"Windows":
+			return "mathmoth_backend.exe"
+		"Linux", "macOS":
+			return "mathmoth_backend"
+		_:
+			return ""
 
 func stopAPI() -> void:
 	if _backend_pid <= 0:
