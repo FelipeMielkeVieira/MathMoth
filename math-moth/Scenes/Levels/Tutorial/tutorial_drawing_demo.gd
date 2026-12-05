@@ -89,7 +89,7 @@ func onUserInteracted(currentTypedText: String = "") -> void:
 		drawingLine2.clear_points()
 		handCursor.visible = false
 		demoStepLabel.text = ""
-		submitKeyLabel.text = "Aperte [ ESPAÇO ] ou [ ENTER ] para enviar!"
+		submitKeyLabel.text = "Aperte [ Espaço ] ou [ ENTER ] para enviar!"
 		_pulseLabelContinuously(submitKeyLabel)
 
 func stopAll() -> void:
@@ -115,7 +115,7 @@ func _startDrawingLoop() -> void:
 	drawingLine1.clear_points()
 	drawingLine2.clear_points()
 	demoStepLabel.text = "Desenhe o número " + str(_targetNumber) + " aqui no centro"
-	submitKeyLabel.text = "[ ESPAÇO ]  ou  [ ENTER ]"
+	submitKeyLabel.text = "[ Espaço ]  ou  [ ENTER ]"
 	submitKeyLabel.scale = Vector2.ONE
 	submitKeyLabel.modulate = Color(1, 1, 1, 1)
 
@@ -166,7 +166,7 @@ func _startDrawingLoop() -> void:
 	# Finish stroke and pulse Enter/Space text
 	_demoTween.tween_callback(func():
 		handCursor.scale = Vector2.ONE
-		demoStepLabel.text = "Depois aperte [ESPAÇO] ou [ENTER]!"
+		demoStepLabel.text = "Depois aperte [Espaço] ou [ENTER]!"
 	)
 	_demoTween.tween_property(submitKeyLabel, "scale", Vector2(1.08, 1.08), 0.18).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	_demoTween.tween_property(submitKeyLabel, "scale", Vector2(0.96, 0.96), 0.1)

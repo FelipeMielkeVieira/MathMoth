@@ -35,8 +35,10 @@ var _lastSpawnUsed: int = 0
 @onready var enemies: Node2D = $Enemies
 
 signal finishLevelSignal
+signal waveStarted(number: int)
 signal preparationCompleted
 signal preparationFailed(errorMessage: String)
+signal enemyDefeated(enemy: Enemy)
 
 var _enemyLoadFailureReported: bool = false
 
@@ -174,7 +176,7 @@ func _restoreExistingEnemies() -> void:
 			continue
 
 		var enemy: Enemy = enemyScene.instantiate() as Enemy
-		enemy.setup(enemyState["equationContent"], enemyState["equationContentDifficulties"], enemyState["equation"], enemyState.get("movementCurve", {}))
+		enemy.setup(enemyState["equationContent"], enemyState["equationContentDifficulties"], enemyState["equation"], enemyState.get("movementCurve", {}), enemyState.get("equationOperator", ""))
 		enemy.movementSpeedMultiplier = movementSpeedMultiplier
 		enemy.set_physics_process(false)
 		var spiderWeb: Node = enemy.get_node_or_null("SpiderWeb")
@@ -187,9 +189,12 @@ func _restoreExistingEnemies() -> void:
 		enemy.global_position = enemyState["position"]
 		enemy.initializeMovementCurve()
 		enemy.state = enemyState["state"]
+		enemy._hasAttackedMoth = enemyState.get("hasAttackedMoth", false)
 		enemy.attackDirection = enemyState["attackDirection"]
 		enemy.velocity = enemyState["velocity"]
 		enemy.sprite.rotation = enemyState["spriteRotation"]
+		if enemyState.has("batState") and enemy.has_method("restoreBatState"):
+			enemy.call("restoreBatState", enemyState["batState"])
 
 func _getWaveInterval(waveNumber: int) -> float:
 	for wave in levelInfo.waves:
@@ -202,6 +207,7 @@ func _startWave(number: int) -> void:
 		return
 	_startedWaveNumber = number
 	currentWave = number
+	waveStarted.emit(number)
 	_entryBoostUsedThisWave = false
 	_enemiesToSpawn.clear()
 	var waveFound: bool = false
@@ -254,10 +260,12 @@ func _spawnEnemy() -> void:
 	var contentIndex: int = randi_range(1, len(levelInfo.contentList))
 	var contentNumber: int = levelInfo.contentList[contentIndex - 1]
 	var contentDifficulties: Array = [1]
+	var requiredOperator: String = ""
 	for wave in levelInfo.waves:
 		if wave["order"] == currentWave:
 			contentDifficulties = wave.contentDifficultyList[contentIndex - 1]
-	enemy.setup(contentNumber, contentDifficulties)
+			requiredOperator = wave.get("operator", "")
+	enemy.setup(contentNumber, contentDifficulties, {}, {}, requiredOperator)
 	enemy.movementSpeedMultiplier = movementSpeedMultiplier
 	enemies.add_child(enemy)
 
@@ -295,8 +303,12 @@ func _on_enemy_child_entered_tree(child: Node) -> void:
 
 	var enemyInstanceId: int = enemy.get_instance_id()
 	_activeEnemies[enemyInstanceId] = enemy
+	enemy.defeated.connect(_on_enemy_defeated)
 	enemy.death_started.connect(_on_enemy_death_started)
 	enemy.tree_exited.connect(_on_enemy_tree_exited.bind(enemyInstanceId))
+
+func _on_enemy_defeated(enemy: Enemy) -> void:
+	enemyDefeated.emit(enemy)
 
 func _on_enemy_death_started(enemy: Enemy) -> void:
 	_activeEnemies.erase(enemy.get_instance_id())
@@ -343,6 +355,7 @@ func returnEnemyStates() -> Array[Dictionary]:
 			"position": enemy.global_position,
 			"equationContent": enemy._equationContent,
 			"equationContentDifficulties": enemy._equationContentDifficulties,
+			"equationOperator": enemy._equationOperator,
 			"equation": {
 				"text": equation.text,
 				"answer": equation.answer,
@@ -350,6 +363,7 @@ func returnEnemyStates() -> Array[Dictionary]:
 				"difficultyLevel": equation.difficultyLevel
 			},
 			"state": enemy.state,
+			"hasAttackedMoth": enemy._hasAttackedMoth,
 			"attackDirection": enemy.attackDirection,
 			"velocity": enemy.velocity,
 			"spriteRotation": enemy.sprite.rotation,
@@ -358,6 +372,8 @@ func returnEnemyStates() -> Array[Dictionary]:
 		var spiderWeb: Node = enemy.get_node_or_null("SpiderWeb")
 		if spiderWeb != null and spiderWeb.has_method("get_start_position"):
 			enemyState["spiderWebStartPosition"] = spiderWeb.call("get_start_position")
+		if enemy.has_method("getBatState"):
+			enemyState["batState"] = enemy.call("getBatState")
 		enemyStates.append(enemyState)
 	return enemyStates
 

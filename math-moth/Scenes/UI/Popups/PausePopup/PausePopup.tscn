@@ -21,9 +21,9 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.334375
-anchor_top = 0.24444444
+anchor_top = 0.18
 anchor_right = 0.675
-anchor_bottom = 0.675
+anchor_bottom = 0.82
 theme = ExtResource("2_g14nq")
 metadata/_edit_use_anchors_ = true
 
@@ -31,9 +31,9 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.28440368
-anchor_top = 0.06451613
+anchor_top = 0.06
 anchor_right = 0.70642203
-anchor_bottom = 0.21290323
+anchor_bottom = 0.18
 theme = ExtResource("3_2tvyr")
 theme_override_font_sizes/font_size = 18
 text = "Pausado"
@@ -45,23 +45,33 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.18348624
-anchor_top = 0.28387097
-anchor_right = 0.83027524
-anchor_bottom = 0.44404647
-offset_right = -1.0
-offset_bottom = 1.1727982
+anchor_top = 0.22
+anchor_right = 0.82568806
+anchor_bottom = 0.345
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_e4e6r")
 text = "Continuar"
+metadata/_edit_use_anchors_ = true
+
+[node name="RestartButton" type="Button" parent="BackgroundPanel/MainPanel"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.18348624
+anchor_top = 0.385
+anchor_right = 0.82568806
+anchor_bottom = 0.51
+mouse_default_cursor_shape = 2
+theme = ExtResource("1_e4e6r")
+text = "Reiniciar"
 metadata/_edit_use_anchors_ = true
 
 [node name="OptionsButton" type="Button" parent="BackgroundPanel/MainPanel" unique_id=1222064108]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.18348624
-anchor_top = 0.4967742
+anchor_top = 0.55
 anchor_right = 0.82568806
-anchor_bottom = 0.66451615
+anchor_bottom = 0.675
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_e4e6r")
 text = "Opções"
@@ -71,14 +81,15 @@ metadata/_edit_use_anchors_ = true
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.18348624
-anchor_top = 0.70967746
+anchor_top = 0.715
 anchor_right = 0.82568806
-anchor_bottom = 0.87741935
+anchor_bottom = 0.84
 mouse_default_cursor_shape = 2
 theme = ExtResource("1_e4e6r")
 text = "Menu Principal"
 metadata/_edit_use_anchors_ = true
 
 [connection signal="pressed" from="BackgroundPanel/MainPanel/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="BackgroundPanel/MainPanel/RestartButton" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="BackgroundPanel/MainPanel/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="BackgroundPanel/MainPanel/MainMenuButton" to="." method="_on_main_menu_button_pressed"]

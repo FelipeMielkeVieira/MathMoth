@@ -16,6 +16,7 @@ var _levelSelectionMenuPath: String = "res://Scenes/UI/LevelSelectionMenu/LevelS
 var _levelPath: String = "res://Scenes/Levels/Level.tscn"
 var _tutorialPath: String = "res://Scenes/Levels/Tutorial/Tutorial.tscn"
 var _storyIntroductionPath: String = "res://Scenes/UI/StoryIntroduction/StoryIntroduction.tscn"
+var _storyEndingPath: String = "res://Scenes/UI/StoryEnding/StoryEnding.tscn"
 
 var _currentLoadingScene: String = ""
 var _currentLoadingSceneParameters = {}
@@ -28,6 +29,8 @@ var _initialLoadingSkipped: bool = false
 
 const INITIAL_MAIN_MENU_FADE_DURATION: float = 4.0
 const MENU_TO_STORY_FADE_DURATION: float = 1.0
+const ENDING_TRANSITION_DURATION: float = 1.0
+const ENDING_BACKGROUND_COLOR: Color = Color(0, 0.105882354, 0.14117648, 1)
 const SCENE_LOAD_TIMEOUT_SECONDS: float = 60.0
 
 var _sceneLoadElapsed: float = 0.0
@@ -38,6 +41,14 @@ func _ready() -> void:
 	add_child(_musicPlayer)
 	set_process(false)
 	_initialLoadingScene.finished.connect(_onInitialLoadingFinished)
+
+	if OS.has_feature("editor"):
+		var debugScript: Script = load("res://Scripts/Debug/debug_tools.gd")
+		if debugScript == null:
+			push_error("Could not load the editor debug tools.")
+		else:
+			var debugTools: Node = debugScript.new()
+			add_child(debugTools)
 
 	GameManager.initializationFinished.connect(_onGameInitializationFinished)
 	GameManager.init()
@@ -187,6 +198,7 @@ func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 		newScene.restartLevelRequested.connect(_restartLevel)
 		newScene.nextLevelRequested.connect(_nextLevelScene)
 		newScene.goToOptions.connect(_optionsMenuScene)
+		newScene.gameCompleted.connect(_onGameCompleted)
 	if newScenePath == _tutorialPath:
 		if newScene.has_signal("goToMainMenu"):
 			newScene.goToMainMenu.connect(_mainMenuScene)
@@ -194,6 +206,8 @@ func _configureSceneSignals(newScene: Node, newScenePath: String) -> void:
 		newScene.tutorialCompletedSignal.connect(_onTutorialCompleted)
 	if newScenePath == _storyIntroductionPath:
 		newScene.storyCompleted.connect(_onStoryCompleted)
+	if newScenePath == _storyEndingPath:
+		newScene.storyCompleted.connect(_onStoryEndingCompleted)
 
 func _verifyBackingScene() -> bool:
 	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
@@ -224,7 +238,8 @@ func _onTutorialExitedToSelection() -> void:
 
 func _onPlayPressed() -> void:
 	var levelSave: LevelSave = GameManager.getLevelInfo()
-	if levelSave != null and not levelSave.storyIntroductionSeen:
+	var debugUnlocked: bool = OS.has_feature("editor") and GameManager.debugUnlockLevels
+	if levelSave != null and not levelSave.storyIntroductionSeen and not debugUnlocked:
 		levelSave.storyIntroductionSeen = true
 		GameManager.setLevelInfo(levelSave)
 		if _mainMenuFadeTween != null:
@@ -246,7 +261,7 @@ func _onPlayPressed() -> void:
 		changeMainScene(_storyIntroductionPath)
 		return
 
-	if levelSave != null and not levelSave.tutorialCompleted:
+	if levelSave != null and not levelSave.tutorialCompleted and not debugUnlocked:
 		changeMainScene(
 			_tutorialPath,
 			true,
@@ -263,6 +278,42 @@ func _onStoryCompleted() -> void:
 		{"launchLevelAfterCompletion": true}
 	)
 
+func _onGameCompleted() -> void:
+	var completedLevel: Node = _currentScene
+	if is_instance_valid(_initialLoadingScene):
+		_initialLoadingScene.hide()
+	var overlay := CanvasLayer.new()
+	overlay.layer = 100
+	var fade := ColorRect.new()
+	fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	fade.color = ENDING_BACKGROUND_COLOR
+	fade.color.a = 0.0
+	overlay.add_child(fade)
+	add_child(overlay)
+	var transition := create_tween()
+	transition.tween_property(fade, "color:a", 1.0, ENDING_TRANSITION_DURATION)
+	await transition.finished
+	if _currentScene == completedLevel:
+		changeMainScene(_storyEndingPath)
+	overlay.queue_free()
+
+func _onStoryEndingCompleted() -> void:
+	GameManager.setCurrentPlayingLevel(null)
+	changeMainScene(_mainMenuPath)
+	var mainMenu := _currentScene as Control
+	mainMenu.modulate.a = 0.0
+	mainMenu.process_mode = Node.PROCESS_MODE_DISABLED
+	_mainMenuFadeTween = create_tween()
+	_mainMenuFadeTween.tween_property(
+		mainMenu,
+		"modulate:a",
+		1.0,
+		ENDING_TRANSITION_DURATION
+	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	await _mainMenuFadeTween.finished
+	if is_instance_valid(mainMenu):
+		mainMenu.process_mode = Node.PROCESS_MODE_INHERIT
+
 func _mainMenuScene() -> void:
 	if _verifyBackingScene(): return
 	changeMainScene(_mainMenuPath)
@@ -275,6 +326,7 @@ func _selectLevel(parameters: Dictionary) -> void:
 		and levelSave != null
 		and not levelSave.tutorialCompleted
 		and levelSave.currentLevelNumber <= 1
+		and not (OS.has_feature("editor") and GameManager.debugUnlockLevels)
 	):
 		changeMainScene(
 			_tutorialPath,

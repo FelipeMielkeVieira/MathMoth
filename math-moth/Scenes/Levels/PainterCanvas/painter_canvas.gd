@@ -130,22 +130,8 @@ func _paint_segment(start: Vector2i, end: Vector2i) -> void:
 	_textureNeedsUpdate = true
 
 func _sendImageToRecognize() -> void:
-	var recognitionImage: Image = Image.create_empty(
-		imgSize.x,
-		imgSize.y,
-		false,
-		Image.FORMAT_RGB8
-	)
-	recognitionImage.fill(Color.WHITE)
-	var hasDrawing: bool = false
-
-	for y in range(imgSize.y):
-		for x in range(imgSize.x):
-			if img.get_pixel(x, y).a > 0.0:
-				recognitionImage.set_pixel(x, y, Color.BLACK)
-				hasDrawing = true
-
-	if not hasDrawing:
+	var recognitionImage: Image = _createRecognitionImage()
+	if recognitionImage == null:
 		push_warning("No drawing to recognize.")
 		return
 
@@ -153,3 +139,25 @@ func _sendImageToRecognize() -> void:
 		recognitionImage
 	)
 	_clearImage()
+
+func _createRecognitionImage() -> Image:
+	var usedRect: Rect2i = img.get_used_rect()
+	if not usedRect.has_area():
+		return null
+
+	var recognitionImage: Image = Image.create_empty(
+		imgSize.x,
+		imgSize.y,
+		false,
+		Image.FORMAT_RGB8
+	)
+	recognitionImage.fill(Color.WHITE)
+	var blackImage: Image = Image.create_empty(
+		imgSize.x,
+		imgSize.y,
+		false,
+		Image.FORMAT_RGB8
+	)
+	blackImage.fill(Color.BLACK)
+	recognitionImage.blit_rect_mask(blackImage, img, usedRect, usedRect.position)
+	return recognitionImage

@@ -17,7 +17,6 @@ Este diretório contém apenas o que é necessário para rodar a API e os recurs
 2. Crie e ative um ambiente virtual:
 
 ```powershell
-(Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned) ; (& d:\github\MathMoth\math-moth\.venv\Scripts\Activate.ps1)
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 ```
@@ -63,34 +62,99 @@ Depois de treinar, o script grava o `.onnx` e o `.pt` diretamente em `model/`.
 - Os scripts em `tests/` podem ser usados para validar o endpoint localmente.
 - Os utilitários em `debug/` ajudam a investigar problemas de exportação e OCR.
 
-## Como gerar e distribuir o Executável (.EXE)
+## Gerar a API para distribuição
 
-Para que os jogadores não precisem ter o Python instalado, o backend foi adaptado para ser compilado em um único arquivo `.exe` (via PyInstaller). 
+A API é um programa separado do jogo. O PyInstaller reúne o Python, as
+dependências e o modelo em um executável, para que o jogador não precise
+instalar Python. Ele **não faz compilação cruzada**: gere a versão Windows no
+Windows, a Linux no Linux e a macOS no macOS, usando Python e dependências da
+arquitetura de destino. Uma máquina virtual ou CI com o sistema de destino
+também pode ser usada. Gere novamente após mudar a API, as dependências ou o
+modelo.
 
-### 1. Gerando o Executável
+Os comandos abaixo são executados na pasta `math-moth/backend`, com o código do
+projeto e um Python compatível instalados. No Linux, pode ser necessário
+instalar o pacote de suporte a `venv` da distribuição.
 
-Sempre que você fizer alterações na API (`app.py`), você precisa regerar o executável:
+### Windows (PowerShell)
 
-1. Abra o terminal em `math-moth/backend` e ative sua virtualenv.
-2. Certifique-se de que a dependência obrigatória está instalada:
-   ```powershell
-   pip install python-multipart pyinstaller
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt python-multipart pyinstaller
+python -m PyInstaller --name mathmoth_backend --onefile --add-data "model;model" main.py
+```
+
+Resultado: `dist\mathmoth_backend.exe`.
+
+### Linux e macOS (Terminal)
+
+Execute estes comandos em **cada sistema**:
+
+```sh
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt python-multipart pyinstaller
+python -m PyInstaller --name mathmoth_backend --onefile --add-data "model:model" main.py
+```
+
+Resultado: `dist/mathmoth_backend`. Use um ambiente virtual novo em cada
+sistema e arquitetura; não copie a `.venv` entre eles. O preset Linux do jogo
+é x86_64. O preset macOS é universal, mas isso não torna o backend universal:
+gere e distribua um backend compatível com o Mac de destino (Intel x86_64 ou
+Apple Silicon arm64), ou prepare e teste separadamente um backend universal.
+
+### Testar a API
+
+Execute o arquivo gerado diretamente no terminal. Em outro terminal, execute
+`curl http://127.0.0.1:8000/health`; a resposta deve ser `{"status":"ok"}`.
+Depois encerre o processo com Ctrl+C antes de abrir o jogo. Se a porta 8000
+estiver em uso, libere-a antes do teste.
+
+O health check não testa o reconhecimento: teste também uma resposta desenhada
+no jogo exportado. O modelo ONNX é incluído com `--add-data`; o fallback
+Tesseract, se necessário, exige o executável Tesseract e seus dados instalados
+no sistema. `pytesseract` sozinho não os inclui. Teste em um computador limpo
+para descobrir dependências ausentes.
+
+## Exportar e distribuir o jogo
+
+Instale os templates no Godot em **Editor > Manage Export Templates** e use
+**Project > Export**. Os presets incluem os arquivos JSON das fases. No editor,
+o jogo procura a API em `backend/dist/`; no jogo exportado, procura no mesmo
+diretório do executável do jogo.
+
+### Windows e Linux
+
+Exporte o preset correspondente e copie o executável da API compatível para
+a mesma pasta do executável do jogo. No Linux, dê permissão de execução ao
+jogo e à API, por exemplo `chmod +x MathMoth.x86_64 mathmoth_backend`.
+Distribua os arquivos juntos em um arquivo compactado que preserve as
+permissões. Se houver um arquivo `.pck` separado, distribua-o também.
+
+### macOS
+
+1. Ao exportar no Windows, escolha `.zip`: exportar `.app` diretamente do
+   Windows pode perder permissões de execução. Extraia o ZIP em um Mac.
+2. No Mac, copie `dist/mathmoth_backend` para
+   `MathMoth.app/Contents/MacOS/`, ao lado do executável Godot. Garanta que o
+   backend seja compatível com a arquitetura do Mac.
+3. Adicionar a API altera o bundle e invalida sua assinatura. Para um teste
+   local com assinatura ad-hoc, execute no diretório que contém o aplicativo:
+
+   ```sh
+   chmod +x "MathMoth.app/Contents/MacOS/mathmoth_backend"
+   codesign --force --deep --sign - "MathMoth.app"
    ```
-3. Execute o comando de build:
-   ```powershell
-   pyinstaller --name mathmoth_backend --onefile --add-data "model;model" main.py
-   ```
-4. O arquivo gerado estará em `math-moth/backend/dist/mathmoth_backend.exe`.
 
-> **Nota:** Durante o desenvolvimento (no Godot Editor), o próprio jogo já procurará o arquivo neste caminho (`backend/dist/`) automaticamente.
+4. Teste no Mac. Um aplicativo não notarizado pode ser bloqueado pelo
+   Gatekeeper; para um teste de um aplicativo confiável, use **Ajustes do
+   Sistema > Privacidade e Segurança > Abrir Mesmo Assim**. Para distribuir,
+   assine todos os componentes e o aplicativo final com Developer ID e
+   notarize o bundle completo. Consulte a
+   [documentação de exportação macOS do Godot](https://docs.godotengine.org/en/stable/tutorials/export/exporting_for_macos.html).
 
-### 2. Exportando junto com o Jogo (Godot)
-
-Quando você for liberar a versão final (Build) do jogo para o cliente, o Godot não embute executáveis externos automaticamente dentro do seu `.pck`. Você deve fazer isso manualmente:
-
-1. Exporte o projeto pelo Godot (`Project -> Export...`) para uma pasta da sua escolha. Isso vai gerar os arquivos `MathMoth.exe` e `MathMoth.pck`.
-2. Vá até `math-moth/backend/dist/` e **copie** o `mathmoth_backend.exe`.
-3. **Cole** o arquivo `mathmoth_backend.exe` dentro da pasta onde você exportou o jogo (deixando-o na mesma pasta do `MathMoth.exe`).
-4. Compacte tudo em um `.zip` e envie para o jogador.
-
-Ao abrir o `MathMoth.exe`, o script `gameManager.gd` detectará o backend na mesma pasta, abrirá o servidor automaticamente, e encerrará a janela do servidor ao fechar o jogo.
+O jogo inicia a API automaticamente. Se o arquivo não for encontrado ou o
+processo não puder ser iniciado, o jogo usa digitação. Criar o processo não
+garante que o servidor já esteja pronto ou que continue funcionando; verifique
+o health check e o reconhecimento ao testar cada pacote.

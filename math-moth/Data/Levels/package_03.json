@@ -10,7 +10,7 @@
       "startNumber": 1,
       "endNumber": 25,
       "maxAnswer": 25,
-      "percentages": [10, 20, 50, 100],
+      "percentages": [10, 20, 50, 100, 150],
       "excludedNumbers": [16, 18, 22, 24],
       "operators": [],
       "chanceUseOperators": 0
@@ -40,7 +40,7 @@
       "startNumber": 1,
       "endNumber": 50,
       "maxAnswer": 50,
-      "percentages": [5, 15, 25, 50, 75, 80, 90],
+      "percentages": [5, 15, 25, 50, 75, 90],
       "excludedNumbers": [32, 33, 34, 35, 36, 38, 39, 42, 44, 45, 46, 49],
       "operators": [],
       "chanceUseOperators": 0

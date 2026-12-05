@@ -82,6 +82,8 @@ const STEPS_DATA: Array[Dictionary] = [
 
 var _spider: Enemy
 var _bookPopup: Node2D
+var _bookHiddenEquation: Control
+var _bookEquationWasVisible: bool = false
 var _introAnimationTimer: Timer
 var _spiderPaused: bool = false
 var _introStepIndex: int = 0
@@ -154,7 +156,7 @@ func _input(event: InputEvent) -> void:
 			if mousePos.y > 76.0:
 				tutorialDrawingDemo.onUserInteracted()
 				feedbackLabel.modulate = Color(1, 0.95, 0.6, 1)
-				feedbackLabel.text = "Quando terminar o desenho, aperte [ESPAÇO] ou [ENTER] para enviar!"
+				feedbackLabel.text = "Quando terminar o desenho, aperte [Espaço] ou [ENTER] para enviar!"
 
 func _showIntroStep() -> void:
 	_practiceStarted = false
@@ -420,9 +422,9 @@ func _updateInstructionText(romanStr: String, targetValue: int) -> void:
 		feedbackLabel.modulate = Color(1, 0.95, 0.65, 1)
 		feedbackLabel.text = "Digite %d na caixa à direita e aperte [ENTER]." % targetValue
 	else:
-		instructionLabel.text = "Passo %d/3: A Aranha traz o algarismo romano '%s' (que vale %d).\nDesenhe o número %d na tela e aperte [ESPAÇO] ou [ENTER]!" % [stepNum, romanStr, targetValue, targetValue]
+		instructionLabel.text = "Passo %d/3: A Aranha traz o algarismo romano '%s' (que vale %d).\nDesenhe o número %d na tela e aperte [Espaço] ou [ENTER]!" % [stepNum, romanStr, targetValue, targetValue]
 		feedbackLabel.modulate = Color(1, 0.95, 0.65, 1)
-		feedbackLabel.text = "Desenhe o número %d no centro da tela e aperte [ESPAÇO] ou [ENTER]." % targetValue
+		feedbackLabel.text = "Desenhe o número %d no centro da tela e aperte [Espaço] ou [ENTER]." % targetValue
 
 func _spawnTutorialSpider(romanStr: String, targetValue: int) -> void:
 	if is_instance_valid(_spider):
@@ -630,8 +632,16 @@ func _on_book_button_pressed() -> void:
 		_bookPopup = null
 		return
 	popupCanvas.add_child(_bookPopup)
+	if is_instance_valid(_spider):
+		_bookHiddenEquation = _spider.get_node_or_null("EnemyEquationComponent") as Control
+		if is_instance_valid(_bookHiddenEquation):
+			_bookEquationWasVisible = _bookHiddenEquation.visible
+			_bookHiddenEquation.hide()
 
 func _closeBookPopup() -> void:
 	if is_instance_valid(_bookPopup):
 		_bookPopup.queue_free()
 	_bookPopup = null
+	if is_instance_valid(_bookHiddenEquation):
+		_bookHiddenEquation.visible = _bookEquationWasVisible
+	_bookHiddenEquation = null

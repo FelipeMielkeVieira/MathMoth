@@ -2,6 +2,7 @@ class_name Enemy
 extends CharacterBody2D
 
 signal death_started(enemy: Enemy)
+signal defeated(enemy: Enemy)
 
 const enemyEquationComponent = preload("res://Scenes/Characters/Enemy/EnemyEquationComponent/EnemyEquationComponent.tscn")
 const DEATH_RISE_DISTANCE: float = 55.0
@@ -36,24 +37,27 @@ var _equationComponent = null
 @onready var visibleOnScreenNotifier: VisibleOnScreenNotifier2D = $VisibleOnScreenNotifier2D
 ## An already saved/instantiated Equation component
 var _equationState: Dictionary = {}
+var _equationOperator: String = ""
 ## An already saved/instantiated Movement curve
 var _savedMovementCurve: Dictionary = {}
 var _curveStartPosition: Vector2
 var _curveDirection: float = 1.0
 var _curveInitialized: bool = false
 var _isDying: bool = false
+var _hasAttackedMoth: bool = false
 var _moth: Node2D
 var _entrySpeedBoostActive: bool = false
 var _normalSpeed: float = 0.0
 var _excludedEquationTexts: Array[String] = []
 
 ## Assigning the global variables before the enemy is created
-func setup(equationContent: int, equationContentDifficulties: Array, equationState: Dictionary = {}, movementCurve: Dictionary = {}) -> void:
+func setup(equationContent: int, equationContentDifficulties: Array, equationState: Dictionary = {}, movementCurve: Dictionary = {}, equationOperator: String = "") -> void:
 	_equationContent = equationContent
 	_equationContentDifficulties = equationContentDifficulties
 	## Equation and Movement curve states are only used when returning to a saved Level instance
 	_equationState = equationState
 	_savedMovementCurve = movementCurve
+	_equationOperator = equationOperator
 
 func _ready() -> void:
 	add_to_group("Enemies")
@@ -96,7 +100,8 @@ func _createEquation() -> void:
 		_equationContent,
 		equationDifficulties,
 		_equationState,
-		_excludedEquationTexts
+		_excludedEquationTexts,
+		_equationOperator
 	)
 	add_child(_equationComponent)
 
@@ -104,6 +109,13 @@ func returnEquationObject() -> Equation:
 	if _equationComponent:
 		return _equationComponent.equation
 	return null
+
+func canReceiveEquationHit() -> bool:
+	return not _isDying and not _hasAttackedMoth
+
+func receiveEquationHit() -> void:
+	if canReceiveEquationHit():
+		destroy()
 
 func replaceEquation(excludedEquationText: String = "") -> void:
 	if is_instance_valid(_equationComponent):
@@ -235,7 +247,7 @@ func _start_attack(moth: Node2D) -> void:
 	).normalized()
 	sprite.rotation = attackDirection.angle() - PI / 2 + _getAttackSpriteRotationOffset()
 	
-	moth.takeDamageFunction()
+	moth.takeDamageFunction(self)
 
 func _disable_hit_area() -> void:
 	var hitArea := get_node_or_null("HitArea") as Area2D
@@ -253,6 +265,7 @@ func destroy() -> void:
 	if _isDying:
 		return
 	_isDying = true
+	defeated.emit(self)
 	death_started.emit(self)
 	velocity = Vector2.ZERO
 	_disable_hit_area()

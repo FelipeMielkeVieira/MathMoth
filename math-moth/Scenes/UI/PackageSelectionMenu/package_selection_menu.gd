@@ -26,7 +26,9 @@ func _load_packages() -> void:
 	for pkgData in packages:
 		var pkgNumber: int = pkgData.get("number", 1)
 		var hasLevels: bool = LevelService.returnLevel(pkgData.get("firstLevel", 1)) != null
-		var isUnlocked: bool = LevelService.isPackageUnlocked(pkgNumber, currentLevelNumber)
+		var isUnlocked: bool = LevelService.isPackageUnlocked(pkgNumber, currentLevelNumber) or (
+			OS.has_feature("editor") and GameManager.debugUnlockLevels and hasLevels
+		)
 		var completedCount: int = LevelService.getCompletedLevelsCountInPackage(pkgNumber, currentLevelNumber)
 		var totalCount: int = LevelService.getTotalLevelsCountInPackage(pkgNumber)
 		var isCompleted: bool = LevelService.isPackageCompleted(pkgNumber, currentLevelNumber)

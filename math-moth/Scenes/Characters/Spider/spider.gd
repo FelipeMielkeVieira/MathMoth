@@ -103,7 +103,7 @@ func _attack_move() -> void:
 			directionToTarget = _attackTarget.global_position - global_position
 		if directionToTarget.length() <= ATTACK_TARGET_DISTANCE:
 			if is_instance_valid(_attackTarget):
-				_attackTarget.takeDamageFunction()
+				_attackTarget.takeDamageFunction(self)
 			_attackPhase = AttackPhase.ESCAPE
 			animatedSprite.rotation = 0.0
 			velocity = Vector2.DOWN * attackSpeed
@@ -136,6 +136,7 @@ func destroy() -> void:
 	if _spiderIsDying:
 		return
 	_spiderIsDying = true
+	defeated.emit(self)
 	death_started.emit(self)
 	set_process(false)
 

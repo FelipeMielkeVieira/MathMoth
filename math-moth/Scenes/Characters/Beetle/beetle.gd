@@ -35,7 +35,8 @@ func _createEquation() -> void:
 		_equationContent,
 		[selectedDifficulty],
 		_equationState,
-		_excludedEquationTexts
+		_excludedEquationTexts,
+		_equationOperator
 	)
 	add_child(_equationComponent)
 

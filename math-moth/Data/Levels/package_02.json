@@ -167,7 +167,7 @@
       "excludedNumbers": [],
       "operators": ["*", "/"],
       "chanceUseOperators": 100,
-      "chainedOperationChance": 50
+      "chainedOperationChance": 40
     },
     {
       "stage": 5,
@@ -183,7 +183,7 @@
       "excludedNumbers": [],
       "operators": ["*", "/"],
       "chanceUseOperators": 100,
-      "chainedOperationChance": 30
+      "chainedOperationChance": 20
     }
   ]
 }

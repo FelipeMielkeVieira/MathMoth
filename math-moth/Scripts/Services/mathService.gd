@@ -165,7 +165,7 @@ func hasQuestionForCurrentLevel(content: int, difficulty: Array = []) -> bool:
 	return false
 
 ## Returns a random Math equation for the given content and difficulty levels
-func returnRandomQuestion(content: int, difficulty: Array = [], levelNumber: int = -1) -> Equation:
+func returnRandomQuestion(content: int, difficulty: Array = [], levelNumber: int = -1, requiredOperator: String = "") -> Equation:
 	var targetLevel := levelNumber if levelNumber > 0 else _currentLevelNumber
 	var matchedConfig: Dictionary = _findBestConfig(content, difficulty, targetLevel)
 
@@ -173,12 +173,21 @@ func returnRandomQuestion(content: int, difficulty: Array = [], levelNumber: int
 		push_warning("MathService: No config found for content %d, difficulties %s. Using default." % [content, str(difficulty)])
 		matchedConfig = _createDefaultConfig(content, difficulty)
 
+	if not requiredOperator.is_empty():
+		if content != 2 or requiredOperator != "/" or not matchedConfig.get("operadores", []).has(requiredOperator):
+			push_error("MathService: Operator '%s' is not configured for content %d, level %d." % [requiredOperator, content, targetLevel])
+			return null
+		matchedConfig = matchedConfig.duplicate()
+		matchedConfig["operadores"] = [requiredOperator]
+		matchedConfig["chainedOperationChance"] = 0
+		matchedConfig["_requiredDivision"] = true
+
 	var maxLimit: int = matchedConfig.get("maxAnswer", matchedConfig.get("numFim", 50))
 
 	## Generate equation with duplicate prevention retry
 	var equation: Equation = null
 	for attempt in range(5):
-		equation = _generateEquationForContent(matchedConfig)
+		equation = _generateEquationForContent(matchedConfig, targetLevel)
 		if equation != null and equation.answer >= 0 and equation.answer <= maxLimit:
 			if not _recentQuestionTexts.has(equation.text):
 				break
@@ -246,11 +255,11 @@ func _createDefaultConfig(content: int, difficulty: Array) -> Dictionary:
 	}
 
 ## Dispatches generation to the specific content algorithm
-func _generateEquationForContent(config: Dictionary) -> Equation:
+func _generateEquationForContent(config: Dictionary, targetLevel: int) -> Equation:
 	var content: int = config.get("conteudo", 1)
 	match content:
 		1:
-			return _generateRomanQuestion(config)
+			return _generateRomanQuestion(config, targetLevel)
 		2:
 			return _generateMultDivQuestion(config)
 		3:
@@ -277,45 +286,29 @@ func _toRoman(n: int) -> String:
 			remaining -= item["val"]
 	return result
 
-func _generateRomanQuestion(config: Dictionary) -> Equation:
+func _generateRomanQuestion(config: Dictionary, targetLevel: int = -1) -> Equation:
 	var minOperand: int = maxi(1, config.get("numComeco", 1))
 	var maxOperand: int = config.get("numFim", 20)
 	if minOperand > maxOperand:
 		return null
 	var maxAnswer: int = maxi(1, config.get("maxAnswer", maxOperand))
 	var numsExcluir: Array = config.get("numsExcluir", [])
-	var operadores: Array = config.get("operadores", ["+", "-"])
-	var chanceUsarOperadores: int = config.get("chanceUsarOperadores", 0)
 	var dificuldade: int = config.get("dificuldade", 1)
 
-	var useOperator: bool = (not operadores.is_empty()) and (randi_range(1, 100) <= chanceUsarOperadores)
-
-	if not useOperator:
-		var standaloneMax: int = mini(maxOperand, maxAnswer)
-		if standaloneMax < minOperand:
+	var standaloneMax: int = mini(maxOperand, maxAnswer)
+	if standaloneMax < minOperand:
+		return null
+	if targetLevel >= 1 and targetLevel <= 4:
+		var candidates: Array[int] = []
+		for number in range(minOperand, standaloneMax + 1):
+			if not numsExcluir.has(number) and _toRoman(number).length() <= 7:
+				candidates.append(number)
+		if candidates.is_empty():
 			return null
-		var answer := _pickRandomNumber(minOperand, standaloneMax, numsExcluir)
+		var answer: int = candidates.pick_random()
 		return Equation.new(_toRoman(answer), answer, 1, dificuldade)
-
-	for _attempt in range(60):
-		var op: String = str(operadores.pick_random())
-		if op not in ["+", "-"]:
-			continue
-
-		var a: int = randi_range(minOperand, maxOperand)
-		var b: int = randi_range(minOperand, maxOperand)
-		var answer: int = a + b if op == "+" else a - b
-		if answer < 1 or answer > maxAnswer or numsExcluir.has(answer):
-			continue
-
-		var text: String = "%s %s %s" % [
-			_toRoman(a),
-			op,
-			_toRoman(b)
-		]
-		return Equation.new(text, answer, 1, dificuldade)
-
-	return null
+	var answer := _pickRandomNumber(minOperand, standaloneMax, numsExcluir)
+	return Equation.new(_toRoman(answer), answer, 1, dificuldade)
 
 # ==============================================================================
 # 2. MULTIPLICAÇÃO E DIVISÃO (CONTEÚDO 2)
@@ -339,6 +332,23 @@ func _generateMultDivQuestion(config: Dictionary) -> Equation:
 
 	if operadores.is_empty():
 		operadores = ["*", "/"]
+
+	if config.get("_requiredDivision", false):
+		var validDivisions: Array[Vector2i] = []
+		for divisor in range(minOperand, divisionMaxDivisor + 1):
+			for quotient in range(1, mini(maxAnswer, floori(float(divisionMaxDividend) / divisor)) + 1):
+				var dividend: int = divisor * quotient
+				if dividend >= minOperand and not numsExcluir.has(quotient):
+					validDivisions.append(Vector2i(dividend, divisor))
+		if validDivisions.is_empty():
+			return null
+		var division: Vector2i = validDivisions.pick_random()
+		return Equation.new(
+			"%d ÷ %d" % [division.x, division.y],
+			floori(float(division.x) / division.y),
+			2,
+			dificuldade
+		)
 
 	var chainedOperationChance: int = config.get("chainedOperationChance", 0)
 	if chainedOperationChance > 0 and randi_range(1, 100) <= chainedOperationChance:
@@ -513,36 +523,24 @@ func _generatePercentageQuestion(config: Dictionary) -> Equation:
 			_:
 				percentPool = [5, 12, 15, 16, 25, 35, 45, 60, 70, 75, 80, 90]
 
-	var validPercentages: Array[int] = []
+	var validOperandsByPercentage: Dictionary = {}
 	for percentage in percentPool:
-		if percentage >= minOperand and percentage <= maxOperand:
-			validPercentages.append(percentage)
-	if validPercentages.is_empty():
+		var validOperands: Array[int] = []
+		for value in range(minOperand, maxOperand + 1):
+			if numsExcluir.has(value) or (percentage * value) % 100 != 0:
+				continue
+			var possibleAnswer: int = floori(float(percentage * value) / 100.0)
+			if possibleAnswer >= 1 and possibleAnswer <= maxAnswer and not numsExcluir.has(possibleAnswer):
+				validOperands.append(value)
+		if not validOperands.is_empty():
+			validOperandsByPercentage[percentage] = validOperands
+	if validOperandsByPercentage.is_empty():
 		return null
 
-	var validOperandValues: Array[int] = []
-	for value in range(minOperand, maxOperand + 1):
-		if not numsExcluir.has(value):
-			validOperandValues.append(value)
-	if validOperandValues.is_empty():
-		return null
-
-	for _i in range(100):
-		var p: int = validPercentages.pick_random()
-		var v: int = validOperandValues.pick_random()
-		if (p * v) % 100 != 0:
-			continue
-		var ans: int = floori(float(p * v) / 100.0)
-
-		if (
-			ans >= 1
-			and ans <= maxAnswer
-			and not numsExcluir.has(ans)
-		):
-			var text := "%d%% de %d" % [p, v]
-			return Equation.new(text, ans, 3, dificuldade)
-
-	return null
+	var percentage: int = validOperandsByPercentage.keys().pick_random()
+	var value: int = validOperandsByPercentage[percentage].pick_random()
+	var answer: int = floori(float(percentage * value) / 100.0)
+	return Equation.new("%d%% de %d" % [percentage, value], answer, 3, dificuldade)
 
 # ==============================================================================
 # 4. POTENCIAÇÃO E RAIZ QUADRADA (CONTEÚDO 4)
@@ -735,6 +733,8 @@ func _generateLinearFunctionQuestion(config: Dictionary) -> Equation:
 func _pickRandomNumber(numComeco: int, numFim: int, numsExcluir: Array) -> int:
 	var safeStart := maxi(1, numComeco)
 	var safeEnd := maxi(safeStart, numFim)
+	if numsExcluir.is_empty():
+		return randi_range(safeStart, safeEnd)
 	var pool: Array[int] = []
 	for n in range(safeStart, safeEnd + 1):
 		if not numsExcluir.has(n):

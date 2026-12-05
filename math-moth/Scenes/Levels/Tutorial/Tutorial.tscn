@@ -207,7 +207,7 @@ theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("6_font")
 theme_override_font_sizes/font_size = 13
 text = "Passo 1/3: A Aranha traz o algarismo romano 'I' (que vale 1).
-Desenhe o número 1 na tela e aperte [ESPAÇO] ou [ENTER]!"
+Desenhe o número 1 na tela e aperte [Espaço] ou [ENTER]!"
 autowrap_mode = 2
 
 [node name="FeedbackLabel" type="Label" parent="TutorialUI" unique_id=1805610750]
@@ -219,7 +219,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("6_font")
 theme_override_font_sizes/font_size = 13
-text = "Desenhe o número 1 no centro da tela e aperte [ESPAÇO] ou [ENTER]."
+text = "Desenhe o número 1 no centro da tela e aperte [Espaço] ou [ENTER]."
 horizontal_alignment = 1
 vertical_alignment = 1
 

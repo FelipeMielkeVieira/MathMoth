@@ -70,7 +70,9 @@ func _refresh_levels() -> void:
 			for conn in button.pressed.get_connections():
 				button.pressed.disconnect(conn["callable"])
 
-			if currentLevelNumber < levelNum:
+			if currentLevelNumber < levelNum and not (
+				OS.has_feature("editor") and GameManager.debugUnlockLevels
+			):
 				button.disabled = true
 				button.text = ""
 				button.icon = lockTexture

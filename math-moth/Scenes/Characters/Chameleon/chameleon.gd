@@ -1,7 +1,7 @@
 extends Enemy
 
 const VISIBLE_DURATION_MIN: float = 3.4
-const VISIBLE_DURATION_MAX: float = 4.0
+const VISIBLE_DURATION_MAX: float = 5.0
 const FADE_DURATION: float = 0.6
 const HIDDEN_MOVE_DURATION: float = 2.0
 const HORIZONTAL_MOVE_RANGE: float = 72.0
@@ -177,7 +177,7 @@ func _start_tongue_attack(moth: Node2D) -> void:
 	sprite.rotation = 0.0
 	sprite.scale.x = -1.0 if moth.global_position.x < global_position.x else 1.0
 
-	moth.takeDamageFunction()
+	moth.takeDamageFunction(self)
 	_show_tongue(moth)
 
 func _show_tongue(moth: Node2D) -> void:

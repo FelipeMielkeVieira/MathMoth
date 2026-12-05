@@ -8,6 +8,7 @@ extends Node2D
 
 
 const pausePopup: PackedScene = preload("res://Scenes/UI/Popups/PausePopup/PausePopup.tscn")
+const finalChallengePopup: PackedScene = preload("res://Scenes/UI/Popups/FinalChallengePopup/FinalChallengePopup.tscn")
 const completeLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/CompleteLevelPopup/CompleteLevelPopup.tscn")
 const defeatLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/DefeatLevelPopup/DefeatLevelPopup.tscn")
 const bookPopup = preload("res://Scenes/UI/Popups/BookPopup/BookPopup.tscn")
@@ -54,6 +55,7 @@ const projectileScene: PackedScene = preload("res://Scenes/Characters/Moth/Proje
 @export var levelEndAnimationDuration: float = 8.0
 
 const START_TIMER_DURATION: float = 3.0
+const FINAL_CHALLENGE_LEVEL: int = 25
 const PACKAGE_INTRO_DELAY: float = 0.4
 const DIVISION_BOOK_PAGE_KEY: String = "division"
 const SQUARE_ROOTS_BOOK_PAGE_KEY: String = "square_roots"
@@ -78,6 +80,7 @@ var _enemySpawnerPrepared: bool = false
 var _mothFloorSpawnPosition: Vector2
 var _endingAnimationStarted: bool = false
 var _warningLabelShown: bool = false
+var _attemptStarted: bool = false
 
 ## Signals used on popups to return to menus/restart level
 signal goToMainMenu
@@ -85,7 +88,9 @@ signal goToLevelSelection(packageNumber: int)
 signal goToOptions
 signal restartLevelRequested(levelNumber: int)
 signal nextLevelRequested(levelNumber: int)
+signal gameCompleted
 signal _bookPopupClosed
+signal _finalChallengeClosed
 
 ## Sets parameters before starting the Level
 func setup(parameters: Dictionary) -> void:
@@ -129,10 +134,9 @@ func _ready() -> void:
 	
 	var currentPlayingLevel: PlayingLevelInfo = GameManager.getCurrentPlayingLevel()
 	if currentPlayingLevel != null:
+		_attemptStarted = currentPlayingLevel.statisticsAttemptStarted
 		_warningLabelShown = currentPlayingLevel.warningLabelShown
 		GameManager.setCurrentPlayingLevel(null)
-	
-	_createEquationCanvas()
 	
 	if currentPlayingLevel != null:
 		levelInfo = currentPlayingLevel.levelInfo
@@ -140,6 +144,7 @@ func _ready() -> void:
 		## Gets the current Level info through the LevelService
 		levelInfo = LevelService.returnLevel(levelNumber)
 
+	_createEquationCanvas()
 	MathService.setCurrentLevel(levelInfo.number, levelInfo.packageNumber)
 
 	backgroundCanvas.setup(levelInfo.packageNumber)
@@ -151,14 +156,19 @@ func _ready() -> void:
 	
 	## Connects the signal emitted when the level is completed
 	enemySpawnManager.finishLevelSignal.connect(_levelCompleted)
+	enemySpawnManager.waveStarted.connect(_onWaveStarted)
 	enemySpawnManager.preparationCompleted.connect(_onEnemySpawnerPrepared)
 	enemySpawnManager.preparationFailed.connect(_onEnemySpawnerPreparationFailed)
+	enemySpawnManager.enemyDefeated.connect(_onEnemyDefeated)
 	
 	## Connects the Moth's damage signal to the Health component
+	moth.damageAttributed.connect(_onMothDamageAttributed)
 	moth.takeDamage.connect(health.takeDamage)
 	moth.takeDamage.connect(_onMothTakeDamage)
 	health.death.connect(_levelDefeat)
 	health.setLevel(levelInfo.number)
+	if levelInfo.packageNumber == 5:
+		health.levelNumberLabel.add_theme_color_override("font_color", Color.BLACK)
 	
 	_configureImageRecongition()
 	enemySpawnManager.startup()
@@ -167,9 +177,15 @@ func _ready() -> void:
 		await _showPackageIntro()
 	elif not bookPageIntroKey.is_empty():
 		await _showBookPageIntro(bookPageIntroKey)
+	if levelNumber == FINAL_CHALLENGE_LEVEL and currentPlayingLevel == null:
+		_togglePopup("FinalChallenge")
+		await _finalChallengeClosed
 	levelStartAnimation.play(START_TIMER_DURATION)
 	## Timer to start the level after the countdown
 	get_tree().create_timer(START_TIMER_DURATION, false).timeout.connect(_startLevelTimeout)
+
+func _exit_tree() -> void:
+	SaveGameService.saveStatistics()
 
 func _notification(what: int) -> void:
 	if (
@@ -191,6 +207,8 @@ func _pauseForWindowFocusLoss() -> void:
 	_togglePopup("Pause")
 
 func _input(event: InputEvent) -> void:
+	if levelNumber == FINAL_CHALLENGE_LEVEL and _endingAnimationStarted:
+		return
 	## Pressing Esc to toggle pause
 	if event.is_action_pressed("ui_cancel"):
 		if is_instance_valid(_confirmationPopup):
@@ -228,6 +246,8 @@ func _onEnemySpawnerPrepared() -> void:
 func _onEnemySpawnerPreparationFailed(errorMessage: String) -> void:
 	levelStarted = false
 	enemySpawnManager.stopLevelActivity()
+	if _currentOpenedPopupName == "FinalChallenge":
+		get_tree().paused = false
 	push_error("Could not prepare level %d: %s" % [levelNumber, errorMessage])
 	goToLevelSelection.emit(levelInfo.packageNumber)
 
@@ -235,9 +255,40 @@ func _tryStartLevel() -> void:
 	if not _startTimerFinished or not _enemySpawnerPrepared:
 		return
 
+	if not _attemptStarted:
+		_attemptStarted = true
+		SaveGameService.recordLevelStarted()
 	levelStarted = true
+	_onWaveStarted(enemySpawnManager.currentWave)
 	backgroundCanvas.startLevel()
 	enemySpawnManager.startSpawning()
+
+func _onEnemyDefeated(enemy: Enemy) -> void:
+	if levelStarted:
+		SaveGameService.recordEnemyDefeated(_getEnemyStatisticsType(enemy))
+
+func _onMothDamageAttributed(source: Enemy) -> void:
+	if not levelStarted or health.life <= 0:
+		return
+	var enemyType: String = "Unknown"
+	var contentNumber: int = 0
+	if is_instance_valid(source):
+		enemyType = _getEnemyStatisticsType(source)
+		contentNumber = source._equationContent
+	SaveGameService.recordLifeLost(enemyType, contentNumber)
+
+func _getEnemyStatisticsType(enemy: Enemy) -> String:
+	var enemyType: String = enemy.scene_file_path.get_base_dir().get_file()
+	if enemyType.is_empty():
+		push_warning("Cannot identify the enemy type for statistics.")
+		return "Unknown"
+	return enemyType
+
+func _onWaveStarted(number: int) -> void:
+	var lastWave: int = 0
+	for wave in levelInfo.waves:
+		lastWave = maxi(lastWave, int(wave["order"]))
+	backgroundCanvas.windowSpawningEnabled = number < lastWave
 
 ## Based on the configuration, enables painting or typing
 func _createEquationCanvas() -> void:
@@ -268,7 +319,8 @@ func _apiErrorWarning() -> void:
 	_warningLabelShown = true
 
 	var warning = warningLabel.instantiate()
-	warning.setup("Erro no reconhecimento de imagens desenhadas. Modo de digitação ativado", 5)
+	var textColor: Color = Color.BLACK if levelInfo.packageNumber == 5 else Color.WHITE
+	warning.setup("Erro no reconhecimento de imagens desenhadas. Modo de digitação ativado", 5, textColor)
 	warning.global_position = warningLabelPosition.global_position
 	add_child(warning)
 
@@ -311,6 +363,8 @@ func _numberAnimation(number: String, animationIndex: int) -> void:
 
 	var animation: Node2D = numberAnimation.instantiate()
 	animation.setup(number, animationIndex)
+	if levelInfo.packageNumber == 5 and animationIndex == 1:
+		animation.get_node("NumberLabel").add_theme_color_override("font_color", Color.BLACK)
 	animation.global_position = resolvedNumberPosition.global_position
 	add_child(animation)
 	_currentNumberAnimationLabel = animation.get_node("NumberLabel") as Label
@@ -321,7 +375,7 @@ func _resolveEquation(number: int) -> void:
 	var anyEnemyFound: bool = false
 
 	for enemy in enemies:
-		if enemy == null or not is_instance_valid(enemy) or enemy._isDying:
+		if enemy == null or not is_instance_valid(enemy) or not enemy.canReceiveEquationHit():
 			continue
 		if not enemy.isVisibleOnScreen():
 			continue
@@ -332,20 +386,20 @@ func _resolveEquation(number: int) -> void:
 			var projectile := projectileScene.instantiate() as Node2D
 			if projectile == null:
 				push_error("Could not instantiate the Moth Projectile scene.")
-				enemy.destroy()
+				enemy.receiveEquationHit()
 				anyEnemyFound = true
 				continue
 
 			add_child(projectile)
 			var connectionError: Error = projectile.connect(
 				"target_reached",
-				Callable(enemy, "destroy"),
+				Callable(enemy, "receiveEquationHit"),
 				CONNECT_ONE_SHOT
 			)
 			if connectionError != OK:
 				push_error("Could not connect the Moth Projectile impact to the enemy.")
 				projectile.queue_free()
-				enemy.destroy()
+				enemy.receiveEquationHit()
 				anyEnemyFound = true
 				continue
 
@@ -384,6 +438,7 @@ func _saveCurrentLevel() -> void:
 	currentPlayingLevel.mothPosition = moth.global_position
 	currentPlayingLevel.mothAboveFloor = backgroundCanvas.isMothAboveFloor(moth.global_position)
 	currentPlayingLevel.warningLabelShown = _warningLabelShown
+	currentPlayingLevel.statisticsAttemptStarted = _attemptStarted
 	GameManager.setCurrentPlayingLevel(currentPlayingLevel)
 
 ## Called by EnemySpawnManager when the level is completed
@@ -391,6 +446,8 @@ func _levelCompleted() -> void:
 	if _endingAnimationStarted:
 		return
 	_endingAnimationStarted = true
+	SaveGameService.recordLevelCompleted(levelNumber)
+	SaveGameService.saveStatistics()
 	## Stop normal gameplay
 	levelStarted = false
 	enemySpawnManager.stopLevelActivity()
@@ -421,19 +478,28 @@ func _animateLevelCompletion() -> void:
 		levelEndAnimationDuration
 	)
 	
-	ceilingTween.finished.connect(
-		_completeLevelAnimationFinished
-	)
+	if levelNumber == FINAL_CHALLENGE_LEVEL:
+		await mothTween.finished
+		if ceilingTween.is_running():
+			await ceilingTween.finished
+		_completeLevelAnimationFinished()
+	else:
+		ceilingTween.finished.connect(_completeLevelAnimationFinished)
 
 ## Called when the final animation has finished
 func _completeLevelAnimationFinished() -> void:
 	_victoryPlayer.play()
+	if levelNumber == FINAL_CHALLENGE_LEVEL:
+		gameCompleted.emit()
+		return
 	_togglePopup("Complete")
 
 func _levelDefeat() -> void:
 	if _endingAnimationStarted:
 		return
 	_endingAnimationStarted = true
+	SaveGameService.recordLevelLost(levelNumber)
+	SaveGameService.saveStatistics()
 	moth.z_index = MOTH_DEFEAT_Z_INDEX
 	levelStarted = false
 	enemySpawnManager.stopLevelActivity()
@@ -495,8 +561,14 @@ func _togglePopup(popupName: String):
 		popup = pausePopup.instantiate()
 		popup.call("setPackageNumber", levelInfo.packageNumber)
 		popup.continueGame.connect(_pauseMenuContinueGame)
+		popup.restartLevel.connect(_restartLevel)
 		popup.goToOptions.connect(_goToOptions)
 		popup.goToMainMenu.connect(_onPauseMenuGoToMainMenu)
+
+	if popupName == "FinalChallenge":
+		popup = finalChallengePopup.instantiate()
+		popup.call("setPackageNumber", levelInfo.packageNumber)
+		popup.continueGame.connect(_closeFinalChallenge)
 		
 	if popupName == "Complete": 
 		popup = completeLevelPopup.instantiate()
@@ -528,6 +600,11 @@ func _setEnemyEquationsVisible(shouldBeVisible: bool) -> void:
 func _pauseMenuContinueGame() -> void:
 	get_tree().paused = false
 	_togglePopup("Pause")
+
+func _closeFinalChallenge() -> void:
+	_togglePopup("FinalChallenge")
+	_finalChallengeClosed.emit()
+	_restoreEquationCanvasFocus()
 
 func _restartLevel() -> void:
 	get_tree().paused = false
@@ -641,6 +718,8 @@ func _goToOptions() -> void:
 	goToOptions.emit()
 
 func _on_pause_button_pressed() -> void:
+	if levelNumber == FINAL_CHALLENGE_LEVEL and _endingAnimationStarted:
+		return
 	if is_instance_valid(_confirmationPopup):
 		_onConfirmationPopupCancelled()
 		return
@@ -700,6 +779,8 @@ func _showBookPageIntro(pageKey: String) -> void:
 	await _bookPopupClosed
 
 func _on_book_button_pressed() -> void:
+	if levelNumber == FINAL_CHALLENGE_LEVEL and _endingAnimationStarted:
+		return
 	if is_instance_valid(_bookPopup):
 		_closeBookPopup()
 	else:
@@ -716,6 +797,7 @@ func _openBookPopup(initialPageKey: String = "") -> void:
 	_bookPopup.exit.connect(_closeBookPopup)
 	popupCanvas.add_child(_bookPopup)
 	bookButtonCanvas.layer = popupCanvas.layer + 1
+	_setEnemyEquationsVisible(false)
 
 	get_tree().paused = true
 	var openTween: Tween = _bookPopup.create_tween()
@@ -733,6 +815,7 @@ func _closeBookPopup() -> void:
 		_bookPopup.queue_free()
 	_bookPopup = null
 	bookButtonCanvas.layer = 0
+	_setEnemyEquationsVisible(true)
 	_bookPopupClosed.emit()
 
 	_restoreEquationCanvasFocus()

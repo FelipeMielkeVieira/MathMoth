@@ -61,6 +61,10 @@ func _playSuccessAnimation() -> void:
 		Vector2.ONE * finalScale,
 		0.15
 	).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+	if _number == "67":
+		for angle in [-0.12, 0.12, -0.08, 0.0]:
+			tween.tween_property(numberLabel, "rotation", angle, 0.1).set_trans(Tween.TRANS_SINE)
 	
 	# Mantém o número na tela
 	tween.tween_interval(displayDuration)

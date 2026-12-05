@@ -23,7 +23,8 @@ static func loadConfig(config: Configuration) -> void:
 	setWindowMode(config.windowMode)
 	
 	# Resolution
-	setResolution(config.resolution)
+	if config.windowMode == Constants.WindowMode.WINDOWED:
+		config.resolution = setResolution(config.resolution)
 	
 	# VSync
 	setVSync(config.vsyncOn)
@@ -39,22 +40,62 @@ static func setWindowMode(windowMode: Constants.WindowMode, resolution: Vector2i
 		DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, false)
 		if resolution != Vector2i.ZERO: setResolution(resolution)
 
-## Loads a resolution passed as a parameter [param resolution]
-static func setResolution(resolution: Vector2i) -> void:
-	DisplayServer.window_set_size(resolution)
+static func getCurrentScreenSize() -> Vector2i:
+	return DisplayServer.screen_get_size(DisplayServer.window_get_current_screen())
 
-	## Screen ID of the current window
+static func getUsableScreenRect() -> Rect2i:
 	var screen: int = DisplayServer.window_get_current_screen()
-	## Vector2i indicating the size of the current screen
-	var screen_size: Vector2i = DisplayServer.screen_get_size(screen)
-	
-	# Repositioning the window to be in the center of the screen
-	## Calculated central position
-	var centralPosition: Vector2i = (screen_size - resolution) / 2.0
-	centralPosition.x = max(centralPosition.x, 0)
-	centralPosition.y = max(centralPosition.y, 0)
-	
-	DisplayServer.window_set_position(centralPosition)
+	var usable: Rect2i = DisplayServer.screen_get_usable_rect(screen)
+	if usable.size.x > 0 and usable.size.y > 0:
+		return usable
+	var screenSize: Vector2i = DisplayServer.screen_get_size(screen)
+	if screenSize.x > 0 and screenSize.y > 0:
+		return Rect2i(DisplayServer.screen_get_position(screen), screenSize)
+	if DisplayServer.get_name() != "headless":
+		push_warning("Could not determine the screen size; using the game's design size.")
+	return Rect2i(Vector2i.ZERO, Vector2i(640, 360))
+
+static func getWindowDecorationSize() -> Vector2i:
+	var size: Vector2i = DisplayServer.window_get_size_with_decorations() - DisplayServer.window_get_size()
+	return Vector2i(maxi(size.x, 0), maxi(size.y, 0))
+
+static func getAvailableWindowSize() -> Vector2i:
+	var available: Vector2i = getUsableScreenRect().size - getWindowDecorationSize()
+	return Vector2i(maxi(available.x, 1), maxi(available.y, 1))
+
+static func fitWindowResolution(resolution: Vector2i, available: Vector2i) -> Vector2i:
+	if available.x <= 0 or available.y <= 0:
+		push_error("Cannot fit a window to an empty screen area.")
+		return Vector2i.ZERO
+	if resolution.x <= 0 or resolution.y <= 0:
+		resolution = Vector2i(640, 360)
+	var factor: float = minf(1.0, minf(
+		float(available.x) / resolution.x,
+		float(available.y) / resolution.y
+	))
+	return Vector2i(maxi(1, floori(resolution.x * factor)), maxi(1, floori(resolution.y * factor)))
+
+static func centeredWindowPosition(usable: Rect2i, outerSize: Vector2i, decorationOffset: Vector2i) -> Vector2i:
+	var halfRemaining: Vector2i = Vector2i(Vector2(usable.size - outerSize) / 2.0)
+	return usable.position + halfRemaining + decorationOffset
+
+## Resizes and centers a window within the usable area of its current screen.
+static func setResolution(resolution: Vector2i) -> Vector2i:
+	var usable: Rect2i = getUsableScreenRect()
+	var decorationSize: Vector2i = getWindowDecorationSize()
+	var available: Vector2i = Vector2i(
+		maxi(usable.size.x - decorationSize.x, 1),
+		maxi(usable.size.y - decorationSize.y, 1)
+	)
+	var fitted: Vector2i = fitWindowResolution(resolution, available)
+	DisplayServer.window_set_size(fitted)
+	var decorationOffset: Vector2i = (
+		DisplayServer.window_get_position() - DisplayServer.window_get_position_with_decorations()
+	)
+	var outerSize: Vector2i = fitted + decorationSize
+	var position: Vector2i = centeredWindowPosition(usable, outerSize, decorationOffset)
+	DisplayServer.window_set_position(position)
+	return fitted
 
 ## Enables or disables the VSync
 static func setVSync(vsyncOn: bool) -> void:

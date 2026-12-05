@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://dhqlf6kbdjdss"]
+
+[ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_enemy"]
+[ext_resource type="Script" uid="uid://br0d1w2djuv7v" path="res://Scenes/Characters/Bat/bat.gd" id="2_bat"]
+[ext_resource type="Texture2D" uid="uid://b8fek7r5d8wj" path="res://Assets/Sprites/Personagens/Bat/Animation01.png" id="3_frame01"]
+[ext_resource type="Texture2D" uid="uid://dg8u6ohej1jyi" path="res://Assets/Sprites/Personagens/Bat/Animation02.png" id="3_frame02"]
+[ext_resource type="Texture2D" uid="uid://bv4rgqp6qil2" path="res://Assets/Sprites/Personagens/Bat/Animation03.png" id="3_frame03"]
+[ext_resource type="Texture2D" uid="uid://ckbnk27yjb1tg" path="res://Assets/Sprites/Personagens/Bat/Animation04.png" id="3_frame04"]
+[ext_resource type="Texture2D" uid="uid://du4rd0u8nklk0" path="res://Assets/Sprites/Personagens/Bat/Animation05.png" id="3_frame05"]
+[ext_resource type="Texture2D" uid="uid://3cet4nu5q3d6" path="res://Assets/Sprites/Personagens/Bat/Animation06.png" id="3_frame06"]
+[ext_resource type="Texture2D" uid="uid://cyncsw7xs1tby" path="res://Assets/Sprites/Personagens/Bat/Animation07.png" id="3_frame07"]
+[ext_resource type="Texture2D" uid="uid://bn7tmfmi31562" path="res://Assets/Sprites/Personagens/Bat/Animation08.png" id="3_frame08"]
+[ext_resource type="Texture2D" uid="uid://hqbt8m5vl6m" path="res://Assets/Sprites/Personagens/Bat/Animation09.png" id="3_frame09"]
+[ext_resource type="Texture2D" uid="uid://bjj55siuxtpj1" path="res://Assets/Sprites/Personagens/Bat/Animation10.png" id="3_frame10"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_bat"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_frame01")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame03")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame04")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame06")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame07")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame08")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame09")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_frame10")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 20.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bat"]
+radius = 18.0
+
+[node name="Bat" unique_id=28651644 instance=ExtResource("1_enemy")]
+script = ExtResource("2_bat")
+
+[node name="Sprite2D" parent="." index="0" unique_id=925524656]
+sprite_frames = SubResource("SpriteFrames_bat")
+autoplay = "default"
+frame_progress = 0.47622225
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HitArea" parent_id_path=PackedInt32Array(1905882984) index="0" unique_id=1798550708]
+shape = SubResource("CircleShape2D_bat")
+
+[node name="AttackTimer" type="Timer" parent="." index="3" unique_id=368221649]
+process_callback = 0
+one_shot = true
+
+[connection signal="timeout" from="AttackTimer" to="." method="_on_attack_timer_timeout"]

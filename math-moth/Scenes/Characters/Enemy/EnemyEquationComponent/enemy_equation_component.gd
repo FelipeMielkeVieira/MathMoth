@@ -20,6 +20,7 @@ const LAYOUT_DIRECTIONS: Array[Vector2] = [
 @export var _contentPossibleDifficulties: Array = []
 var _equationState: Dictionary = {}
 var _excludedEquationTexts: Array[String] = []
+var _requiredOperator: String = ""
 
 @onready var equationLabel: Label = $EquationLabel
 
@@ -30,12 +31,14 @@ func setup(
 	contentLevel: int,
 	contentPossibleDifficulties,
 	equationState: Dictionary = {},
-	excludedEquationTexts: Array[String] = []
+	excludedEquationTexts: Array[String] = [],
+	requiredOperator: String = ""
 ) -> void:
 	_contentLevel = contentLevel
 	_contentPossibleDifficulties = contentPossibleDifficulties
 	_equationState = equationState
 	_excludedEquationTexts = excludedEquationTexts.duplicate()
+	_requiredOperator = requiredOperator
 
 func _ready() -> void:
 	add_to_group(LAYOUT_GROUP)
@@ -45,7 +48,9 @@ func _ready() -> void:
 		for _attempt in range(20):
 			var candidate: Equation = MathService.returnRandomQuestion(
 				_contentLevel,
-				_contentPossibleDifficulties
+				_contentPossibleDifficulties,
+				-1,
+				_requiredOperator
 			)
 			if candidate != null and not _excludedEquationTexts.has(candidate.text):
 				equation = candidate
@@ -89,18 +94,25 @@ func _process(delta: float) -> void:
 
 func _position_label_without_overlap() -> void:
 	var labelSize: Vector2 = equationLabel.size
-	var sprite := get_parent().get_node("Sprite2D") as AnimatedSprite2D
+	var otherRects: Array[Rect2] = []
+	for component in get_tree().get_nodes_in_group(LAYOUT_GROUP):
+		if component != self and is_instance_valid(component):
+			var otherLabel := component.get_node("EquationLabel") as Control
+			otherRects.append(otherLabel.get_global_rect().grow(LABEL_GAP / 2.0))
+
+	var parent := get_parent() as Node2D
+	var globalLabelSize: Vector2 = labelSize * parent.global_scale.abs()
+	var centeredPosition: Vector2 = -labelSize / 2.0
+	if _position_is_available(parent, centeredPosition, globalLabelSize, otherRects):
+		equationLabel.position = centeredPosition
+		return
+
+	var sprite := parent.get_node("Sprite2D") as AnimatedSprite2D
 	var spriteSize: Vector2 = sprite.sprite_frames.get_frame_texture(
 		sprite.animation,
 		sprite.frame
 	).get_size() * sprite.scale.abs()
 	var halfSize: Vector2 = spriteSize / 2.0
-	var otherLabels: Array[Control] = []
-	for component in get_tree().get_nodes_in_group(LAYOUT_GROUP):
-		if component != self and is_instance_valid(component):
-			otherLabels.append(component.get_node("EquationLabel") as Control)
-
-	var candidatePositions: Array[Vector2] = [-labelSize / 2.0]
 	for distanceMultiplier in LAYOUT_DISTANCES:
 		for direction in LAYOUT_DIRECTIONS:
 			var spriteSupport: float = absf(direction.x) * halfSize.x + absf(direction.y) * halfSize.y
@@ -111,21 +123,18 @@ func _position_label_without_overlap() -> void:
 			var candidateCenter: Vector2 = direction * (
 				spriteSupport + labelSupport + LABEL_GAP
 			) * distanceMultiplier
-			candidatePositions.append(candidateCenter - labelSize / 2.0)
+			var candidatePosition: Vector2 = candidateCenter - labelSize / 2.0
+			if _position_is_available(parent, candidatePosition, globalLabelSize, otherRects):
+				equationLabel.position = candidatePosition
+				return
 
-	for candidatePosition in candidatePositions:
-		var candidateRect := Rect2(
-			get_parent().to_global(candidatePosition),
-			labelSize * get_parent().global_scale.abs()
-		)
-		var overlapsAnotherLabel: bool = false
-		for otherLabel in otherLabels:
-			var otherRect: Rect2 = otherLabel.get_global_rect().grow(LABEL_GAP / 2.0)
-			if candidateRect.intersects(otherRect):
-				overlapsAnotherLabel = true
-				break
-		if not overlapsAnotherLabel:
-			equationLabel.position = candidatePosition
-			return
+	equationLabel.position = centeredPosition
 
-	equationLabel.position = candidatePositions[0]
+func _position_is_available(
+	parent: Node2D, candidatePosition: Vector2, globalSize: Vector2, otherRects: Array[Rect2]
+) -> bool:
+	var candidateRect := Rect2(parent.to_global(candidatePosition), globalSize)
+	for otherRect in otherRects:
+		if candidateRect.intersects(otherRect):
+			return false
+	return true
