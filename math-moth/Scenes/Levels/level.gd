@@ -6,6 +6,7 @@ extends Node2D
 @onready var bookButton: Button = $BookButtonCanvas/BookButton
 @onready var pauseButton: Button = $PauseButtonCanvas/PauseButton
 
+
 const pausePopup: PackedScene = preload("res://Scenes/UI/Popups/PausePopup/PausePopup.tscn")
 const finalChallengePopup: PackedScene = preload("res://Scenes/UI/Popups/FinalChallengePopup/FinalChallengePopup.tscn")
 const completeLevelPopup: PackedScene = preload("res://Scenes/UI/Popups/CompleteLevelPopup/CompleteLevelPopup.tscn")
@@ -17,6 +18,18 @@ var _currentOpenedPopupName: String = ""
 var _confirmationPopup: Node2D
 var _bookPopup: Node2D
 var _currentNumberAnimationLabel: Label
+
+const correctAnswerSound: AudioStream = preload("res://Assets/Sons/Sons do Jogo/Som de acerto.wav")
+const wrongAnswerSound: AudioStream = preload("res://Assets/Sons/Sons do Jogo/Som de erro.wav")
+const victorySound: AudioStream = preload("res://Assets/Sons/Sons do Jogo/Som de vitoria.wav")
+const defeatSound: AudioStream = preload("res://Assets/Sons/Sons do Jogo/Som de derrota.wav")
+const damageSound: AudioStream = preload("res://Assets/Sons/Sons do Jogo/Som de dano.wav")
+
+var _correctAnswerPlayer: AudioStreamPlayer
+var _wrongAnswerPlayer: AudioStreamPlayer
+var _victoryPlayer: AudioStreamPlayer
+var _defeatPlayer: AudioStreamPlayer
+var _damagePlayer: AudioStreamPlayer
 
 @onready var equationResolve: Node2D = $EquationResolve
 const painterCanvas = preload("res://Scenes/Levels/PainterCanvas/painterCanvas.tscn")
@@ -84,8 +97,37 @@ func setup(parameters: Dictionary) -> void:
 	if parameters.has("levelNumber"):
 		levelNumber = parameters["levelNumber"]
 
+## Plays the damage sound whenever the Moth is hit by an enemy
+func _onMothTakeDamage() -> void:
+	_damagePlayer.play()
+
 ## Called on Scene's instantiation
 func _ready() -> void:
+	_correctAnswerPlayer = AudioStreamPlayer.new()
+	_correctAnswerPlayer.stream = correctAnswerSound
+	_correctAnswerPlayer.max_polyphony = 4
+	add_child(_correctAnswerPlayer)
+
+	_wrongAnswerPlayer = AudioStreamPlayer.new()
+	_wrongAnswerPlayer.stream = wrongAnswerSound
+	_wrongAnswerPlayer.max_polyphony = 4
+	add_child(_wrongAnswerPlayer)
+	
+	_victoryPlayer = AudioStreamPlayer.new()
+	_victoryPlayer.stream = victorySound
+	_victoryPlayer.process_mode = Node.PROCESS_MODE_ALWAYS   # toca mesmo com o jogo pausado
+	add_child(_victoryPlayer)
+
+	_defeatPlayer = AudioStreamPlayer.new()
+	_defeatPlayer.stream = defeatSound
+	_defeatPlayer.process_mode = Node.PROCESS_MODE_ALWAYS    # toca mesmo com o jogo pausado
+	add_child(_defeatPlayer)
+
+	_damagePlayer = AudioStreamPlayer.new()
+	_damagePlayer.stream = damageSound
+	_damagePlayer.max_polyphony = 3
+	add_child(_damagePlayer)
+	
 	_mothFloorSpawnPosition = moth.global_position
 	bookButton.add_to_group(PAINTER_INPUT_BLOCKER_GROUP)
 	pauseButton.add_to_group(PAINTER_INPUT_BLOCKER_GROUP)
@@ -122,6 +164,7 @@ func _ready() -> void:
 	## Connects the Moth's damage signal to the Health component
 	moth.damageAttributed.connect(_onMothDamageAttributed)
 	moth.takeDamage.connect(health.takeDamage)
+	moth.takeDamage.connect(_onMothTakeDamage)
 	health.death.connect(_levelDefeat)
 	health.setLevel(levelInfo.number)
 	if levelInfo.packageNumber == 5:
@@ -365,6 +408,13 @@ func _resolveEquation(number: int) -> void:
 	
 	if anyEnemyFound: _numberAnimation(str(number), 1)
 	else: _numberAnimation(str(number), 2)
+	
+	if anyEnemyFound:
+		_numberAnimation(str(number), 1)
+		_correctAnswerPlayer.play()
+	else:
+		_numberAnimation(str(number), 2)
+		_wrongAnswerPlayer.play()
 
 #endregion
 
@@ -438,6 +488,7 @@ func _animateLevelCompletion() -> void:
 
 ## Called when the final animation has finished
 func _completeLevelAnimationFinished() -> void:
+	_victoryPlayer.play()
 	if levelNumber == FINAL_CHALLENGE_LEVEL:
 		gameCompleted.emit()
 		return
@@ -480,6 +531,7 @@ func _levelDefeat() -> void:
 
 func _levelDefeatAnimationFinished() -> void:
 	await get_tree().create_timer(0.5).timeout
+	_defeatPlayer.play()
 	_togglePopup("Defeat")
 
 #endregion

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://ctlfi6p0uliht"
+path="res://.godot/imported/Som de erro.wav-26e36f8fbfc910c090d6a7f5fc7555be.sample"
+
+[deps]
+
+source_file="res://Assets/Sons/Sons do Jogo/Som de erro.wav"
+dest_files=["res://.godot/imported/Som de erro.wav-26e36f8fbfc910c090d6a7f5fc7555be.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
