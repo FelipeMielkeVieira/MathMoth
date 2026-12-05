@@ -8,5 +8,10 @@ class_name Configuration
 ## Boolean value defining if the VSync config is checked
 @export var vsyncOn: bool = true
 
+## Linear volume levels from 0.0 (silent) to 1.0 (full).
+@export_range(0.0, 1.0) var masterVolume: float = 0.25
+@export_range(0.0, 1.0) var musicVolume: float = 1.0
+@export_range(0.0, 1.0) var soundEffectsVolume: float = 0.65
+
 ## Boolean value defining if the current player is using the Type function instead of painting (on Level)
 @export var enableEquationTyping: bool = false

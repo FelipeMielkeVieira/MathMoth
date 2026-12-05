@@ -33,6 +33,9 @@ func _run_tests() -> void:
 	config.enableEquationTyping = true
 	gameManager.setConfiguration(config, false)
 	var main = load("res://Scenes/Main/main.gd").new()
+	main._setupMusic()
+	main.remove_child(main._musicPlayer)
+	root.add_child(main._musicPlayer)
 	main._sceneContainer = root
 	var levelScene: PackedScene = load("res://Scenes/Levels/Level.tscn")
 	var visibilityLevel = levelScene.instantiate()
@@ -202,6 +205,8 @@ func _run_tests() -> void:
 		return
 	finalLevel.queue_free()
 	await process_frame
+	main._musicPlayer.stop()
+	main._musicPlayer.queue_free()
 	main.free()
 	print("Pause background and level selection tests passed.")
 	quit(0)

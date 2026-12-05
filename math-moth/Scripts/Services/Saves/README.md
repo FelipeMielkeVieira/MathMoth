@@ -31,3 +31,15 @@ events since the last save. Save errors are logged; an invalid or unsupported
 statistics file is not overwritten, and statistics recording is disabled until
 the file is repaired or moved. Existing settings and progress saves are not
 modified by statistics.
+
+## Audio configuration
+
+`user://config.tres` also stores `masterVolume`, `musicVolume`, and
+`soundEffectsVolume` as linear values from 0.0 to 1.0. Existing saves without
+these fields use the defaults (0.25, 1.0, and 0.65). The master level multiplies
+both categories; the operating system's volume is applied separately and is
+never changed by the game. To apply and save future UI changes, update the
+configuration returned by `GameManager.getConfiguration()` and pass it to
+`GameManager.setConfiguration()`. Music and sound effect players must use the
+`Music` and `SoundEffects` buses respectively. Losing application focus mutes
+the master bus without changing the saved levels.

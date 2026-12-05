@@ -22,12 +22,15 @@ var _currentLoadingScene: String = ""
 var _currentLoadingSceneParameters = {}
 var _currentScene: Node
 var _mainMenuFadeTween: Tween
+var _initialMusicFadeTween: Tween
+var _optionsFromLevel: bool = false
 
 var _gameInitialized: bool = false
 var _initialLoadingFinished: bool = false
 var _initialLoadingSkipped: bool = false
 
 const INITIAL_MAIN_MENU_FADE_DURATION: float = 4.0
+const INITIAL_MUSIC_FADE_DURATION: float = 8.0
 const MENU_TO_STORY_FADE_DURATION: float = 1.0
 const ENDING_TRANSITION_DURATION: float = 1.0
 const ENDING_BACKGROUND_COLOR: Color = Color(0, 0.105882354, 0.14117648, 1)
@@ -36,9 +39,7 @@ const SCENE_LOAD_TIMEOUT_SECONDS: float = 60.0
 var _sceneLoadElapsed: float = 0.0
 
 func _ready() -> void:
-	_musicPlayer = AudioStreamPlayer.new()
-	_musicPlayer.name = "MusicPlayer"
-	add_child(_musicPlayer)
+	_setupMusic()
 	set_process(false)
 	_initialLoadingScene.finished.connect(_onInitialLoadingFinished)
 
@@ -53,9 +54,29 @@ func _ready() -> void:
 	GameManager.initializationFinished.connect(_onGameInitializationFinished)
 	GameManager.init()
 
+func _setupMusic() -> void:
+	_musicPlayer = AudioStreamPlayer.new()
+	_musicPlayer.name = "MusicPlayer"
+	_musicPlayer.bus = &"Music"
+	_musicPlayer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_musicPlayer)
+
 func _onGameInitializationFinished() -> void:
 	_gameInitialized = true
+	_startInitialMusic()
 	_tryStartMainMenu()
+
+func _startInitialMusic() -> void:
+	_musicPlayer.volume_linear = 0.0
+	_musicPlayer.stream = MENU_MUSIC
+	_musicPlayer.play()
+	_initialMusicFadeTween = _musicPlayer.create_tween()
+	_initialMusicFadeTween.tween_property(
+		_musicPlayer,
+		"volume_linear",
+		1.0,
+		INITIAL_MUSIC_FADE_DURATION
+	)
 
 func _onInitialLoadingFinished(skipped: bool) -> void:
 	_initialLoadingFinished = true
@@ -219,6 +240,7 @@ func _verifyBackingScene() -> bool:
 	return false
 
 func _optionsMenuScene() -> void:
+	_optionsFromLevel = is_instance_valid(_currentScene) and _currentScene.scene_file_path == _levelPath
 	changeMainScene(_optionsMenuPath)
 
 func _packageSelectionMenuScene() -> void:
@@ -364,7 +386,7 @@ func _nextLevelScene(levelNumber: int) -> void:
 
 ## Returns the music that should be playing for each scene (null = silence)
 func _getMusicForScene(scenePath: String) -> AudioStream:
-	if scenePath == _levelPath:
+	if scenePath == _levelPath or (scenePath == _optionsMenuPath and _optionsFromLevel):
 		return LEVEL_MUSIC
 	if scenePath in [
 		_mainMenuPath,
@@ -379,10 +401,13 @@ func _getMusicForScene(scenePath: String) -> AudioStream:
 ## so moving between menus doesn't restart it
 func _updateMusic(scenePath: String) -> void:
 	var targetMusic: AudioStream = _getMusicForScene(scenePath)
+	if targetMusic == _musicPlayer.stream and _musicPlayer.playing:
+		return
+	if _initialMusicFadeTween != null and _initialMusicFadeTween.is_valid():
+		_initialMusicFadeTween.kill()
+	_musicPlayer.volume_linear = 1.0
 	if targetMusic == null:
 		_musicPlayer.stop()
-		return
-	if _musicPlayer.stream == targetMusic and _musicPlayer.playing:
 		return
 	_musicPlayer.stream = targetMusic
 	_musicPlayer.play()

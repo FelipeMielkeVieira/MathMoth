@@ -73,6 +73,10 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
 		stopAPI()
 		get_tree().quit()
+	elif what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		AudioServer.set_bus_mute(0, true)
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		AudioServer.set_bus_mute(0, false)
 
 func _exit_tree() -> void:
 	stopAPI()
@@ -107,6 +111,7 @@ func getBackendPID() -> int:
 ## Saves a [param config] parameter
 func setConfiguration(config: Configuration, saveToUser: bool = true) -> void:
 	_config = config
+	ConfigurationService.setAudioVolumes(config)
 	if saveToUser:
 		SaveGameService.saveConfig(_config)
 

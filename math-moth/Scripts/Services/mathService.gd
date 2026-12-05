@@ -305,8 +305,8 @@ func _generateRomanQuestion(config: Dictionary, targetLevel: int = -1) -> Equati
 				candidates.append(number)
 		if candidates.is_empty():
 			return null
-		var answer: int = candidates.pick_random()
-		return Equation.new(_toRoman(answer), answer, 1, dificuldade)
+		var candidateAnswer: int = candidates.pick_random()
+		return Equation.new(_toRoman(candidateAnswer), candidateAnswer, 1, dificuldade)
 	var answer := _pickRandomNumber(minOperand, standaloneMax, numsExcluir)
 	return Equation.new(_toRoman(answer), answer, 1, dificuldade)
 

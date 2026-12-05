@@ -28,6 +28,23 @@ static func loadConfig(config: Configuration) -> void:
 	
 	# VSync
 	setVSync(config.vsyncOn)
+	setAudioVolumes(config)
+
+## Applies independent linear volume levels without changing the operating system volume.
+static func setAudioVolumes(config: Configuration) -> void:
+	_setBusVolume("Master", config.masterVolume)
+	_setBusVolume("Music", config.musicVolume)
+	_setBusVolume("SoundEffects", config.soundEffectsVolume)
+
+static func _setBusVolume(busName: String, volume: float) -> void:
+	var busIndex: int = AudioServer.get_bus_index(busName)
+	if busIndex < 0:
+		push_error("Audio bus '%s' is missing." % busName)
+		return
+	if not is_finite(volume):
+		push_error("Audio volume for '%s' must be finite." % busName)
+		return
+	AudioServer.set_bus_volume_linear(busIndex, clampf(volume, 0.0, 1.0))
 
 ## Sets the WindowMode of the current game, using the Enum WindowMode
 ## 1. Fullscreen

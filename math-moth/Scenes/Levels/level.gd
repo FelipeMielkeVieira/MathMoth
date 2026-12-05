@@ -105,26 +105,31 @@ func _onMothTakeDamage() -> void:
 func _ready() -> void:
 	_correctAnswerPlayer = AudioStreamPlayer.new()
 	_correctAnswerPlayer.stream = correctAnswerSound
+	_correctAnswerPlayer.bus = &"SoundEffects"
 	_correctAnswerPlayer.max_polyphony = 4
 	add_child(_correctAnswerPlayer)
 
 	_wrongAnswerPlayer = AudioStreamPlayer.new()
 	_wrongAnswerPlayer.stream = wrongAnswerSound
+	_wrongAnswerPlayer.bus = &"SoundEffects"
 	_wrongAnswerPlayer.max_polyphony = 4
 	add_child(_wrongAnswerPlayer)
 	
 	_victoryPlayer = AudioStreamPlayer.new()
 	_victoryPlayer.stream = victorySound
+	_victoryPlayer.bus = &"SoundEffects"
 	_victoryPlayer.process_mode = Node.PROCESS_MODE_ALWAYS   # toca mesmo com o jogo pausado
 	add_child(_victoryPlayer)
 
 	_defeatPlayer = AudioStreamPlayer.new()
 	_defeatPlayer.stream = defeatSound
+	_defeatPlayer.bus = &"SoundEffects"
 	_defeatPlayer.process_mode = Node.PROCESS_MODE_ALWAYS    # toca mesmo com o jogo pausado
 	add_child(_defeatPlayer)
 
 	_damagePlayer = AudioStreamPlayer.new()
 	_damagePlayer.stream = damageSound
+	_damagePlayer.bus = &"SoundEffects"
 	_damagePlayer.max_polyphony = 3
 	add_child(_damagePlayer)
 	
