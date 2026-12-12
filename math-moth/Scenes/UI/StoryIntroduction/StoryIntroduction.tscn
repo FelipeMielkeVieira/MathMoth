@@ -1,9 +1,9 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c7rrl5uj4sgp2"]
 
-[ext_resource type="Script" path="res://Scenes/UI/StoryIntroduction/story_introduction.gd" id="1_story"]
-[ext_resource type="FontFile" path="res://Assets/Fonts/PixelPurl.ttf" id="2_font"]
+[ext_resource type="Script" uid="uid://bk7xr5wwolj5f" path="res://Scenes/UI/StoryIntroduction/story_introduction.gd" id="1_story"]
+[ext_resource type="FontFile" uid="uid://c6e6d1k88nsx2" path="res://Assets/Fonts/PixelPurl.ttf" id="2_font"]
 
-[node name="StoryIntroduction" type="Control"]
+[node name="StoryIntroduction" type="Control" unique_id=1010147186]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_story")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=106220572]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,7 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0.105882354, 0.14117648, 1)
 
-[node name="StoryContent" type="Control" parent="."]
+[node name="StoryContent" type="Control" parent="." unique_id=1966456899]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,7 +29,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TitleLabel" type="Label" parent="StoryContent"]
+[node name="TitleLabel" type="Label" parent="StoryContent" unique_id=605522933]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1
@@ -43,7 +43,7 @@ text = "MATH MOTH"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="ParagraphLabel" type="Label" parent="StoryContent"]
+[node name="ParagraphLabel" type="Label" parent="StoryContent" unique_id=1169512335]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1
@@ -55,12 +55,11 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_font")
 theme_override_font_sizes/font_size = 20
-autowrap_mode = 3
-text = ""
 horizontal_alignment = 1
 vertical_alignment = 1
+autowrap_mode = 3
 
-[node name="SkipLabel" type="Label" parent="StoryContent"]
+[node name="SkipLabel" type="Label" parent="StoryContent" unique_id=1061845779]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.1

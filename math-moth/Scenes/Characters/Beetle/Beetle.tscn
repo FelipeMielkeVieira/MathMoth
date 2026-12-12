@@ -2,14 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://ba87jrmnnfp5a" path="res://Scenes/Characters/Enemy/Enemy.tscn" id="1_03qe0"]
 [ext_resource type="Script" uid="uid://b137rcmekrbui" path="res://Scenes/Characters/Beetle/beetle.gd" id="2_fi0rh"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Broken01.png" id="3_broken01"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Broken02.png" id="3_broken02"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Broken03.png" id="3_broken03"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Broken04.png" id="3_broken04"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Normal01.png" id="3_normal01"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Normal02.png" id="3_normal02"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Normal03.png" id="3_normal03"]
-[ext_resource type="Texture2D" path="res://Assets/Sprites/Personagens/Beetle/Normal04.png" id="3_normal04"]
+[ext_resource type="Texture2D" uid="uid://bc4bfwd0lse33" path="res://Assets/Sprites/Personagens/Beetle/Broken01.png" id="3_broken01"]
+[ext_resource type="Texture2D" uid="uid://c4ceapxlae7v1" path="res://Assets/Sprites/Personagens/Beetle/Broken02.png" id="3_broken02"]
+[ext_resource type="Texture2D" uid="uid://c7exdhn0x0tmg" path="res://Assets/Sprites/Personagens/Beetle/Broken03.png" id="3_broken03"]
+[ext_resource type="Texture2D" uid="uid://c7628akwtc1mx" path="res://Assets/Sprites/Personagens/Beetle/Broken04.png" id="3_broken04"]
+[ext_resource type="Texture2D" uid="uid://bcip8lkhahofx" path="res://Assets/Sprites/Personagens/Beetle/Normal01.png" id="3_normal01"]
+[ext_resource type="Texture2D" uid="uid://cg5ie3syqutb1" path="res://Assets/Sprites/Personagens/Beetle/Normal02.png" id="3_normal02"]
+[ext_resource type="Texture2D" uid="uid://bnkbqv3i5hrij" path="res://Assets/Sprites/Personagens/Beetle/Normal03.png" id="3_normal03"]
+[ext_resource type="Texture2D" uid="uid://bgwps31psoyfh" path="res://Assets/Sprites/Personagens/Beetle/Normal04.png" id="3_normal04"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_fi0rh"]
 animations = [{

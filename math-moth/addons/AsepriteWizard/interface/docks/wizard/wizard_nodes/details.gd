@@ -13,6 +13,12 @@ extends VBoxContainer
 var _entry
 
 func _ready():
+	# The editor can open this scene without a history entry.
+	if _entry == null:
+		if not Engine.is_editor_hint():
+			push_error("Aseprite Wizard details require an import history entry.")
+		return
+
 	_adjust_icon(false)
 	_details_container.hide()
 	_load_fields()

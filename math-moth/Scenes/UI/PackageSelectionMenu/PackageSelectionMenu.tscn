@@ -1,11 +1,11 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://b15kmqv1n716o"]
 
-[ext_resource type="Script" path="res://Scenes/UI/PackageSelectionMenu/package_selection_menu.gd" id="1_menu"]
+[ext_resource type="Script" uid="uid://cdca4tcnhkhv6" path="res://Scenes/UI/PackageSelectionMenu/package_selection_menu.gd" id="1_menu"]
 [ext_resource type="Texture2D" uid="uid://d0lpxva4pw1ax" path="res://Assets/Sprites/UI/MainMenu.png" id="2_bg"]
 [ext_resource type="Theme" uid="uid://cwuix6k8mu3c2" path="res://Assets/Themes/MainMenuButtons.tres" id="3_btn"]
 [ext_resource type="FontFile" uid="uid://c6e6d1k88nsx2" path="res://Assets/Fonts/PixelPurl.ttf" id="4_font"]
 
-[node name="PackageSelectionMenu" type="Control"]
+[node name="PackageSelectionMenu" type="Control" unique_id=1022633255]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,7 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_menu")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=354411087]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,11 +22,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="Sprite2D" parent="Panel"]
+[node name="Background" type="Sprite2D" parent="Panel" unique_id=986318614]
 position = Vector2(320, 180)
 texture = ExtResource("2_bg")
 
-[node name="MainMenuButton" type="Button" parent="Panel"]
+[node name="MainMenuButton" type="Button" parent="Panel" unique_id=680537134]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0390625
@@ -38,7 +38,7 @@ theme = ExtResource("3_btn")
 text = "Voltar"
 metadata/_edit_use_anchors_ = true
 
-[node name="TitleLabel" type="Label" parent="Panel"]
+[node name="TitleLabel" type="Label" parent="Panel" unique_id=530637907]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.22
@@ -56,7 +56,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="SubtitleLabel" type="Label" parent="Panel"]
+[node name="SubtitleLabel" type="Label" parent="Panel" unique_id=305675646]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.22
@@ -74,7 +74,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="ScrollContainer" type="ScrollContainer" parent="Panel"]
+[node name="ScrollContainer" type="ScrollContainer" parent="Panel" unique_id=1611451430]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.025
@@ -87,7 +87,7 @@ follow_focus = true
 horizontal_scroll_mode = 3
 vertical_scroll_mode = 0
 
-[node name="PackageContainer" type="HBoxContainer" parent="Panel/ScrollContainer"]
+[node name="PackageContainer" type="HBoxContainer" parent="Panel/ScrollContainer" unique_id=905231185]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4

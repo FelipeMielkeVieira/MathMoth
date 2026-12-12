@@ -1,11 +1,11 @@
 [gd_scene format=3 uid="uid://bd33aiqt4lcf0"]
 
-[ext_resource type="Texture2D" path="res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-1-luz-apagada.png" id="1_i6n8f"]
+[ext_resource type="Texture2D" uid="uid://cse2jnwxpcfjv" path="res://Assets/Sprites/UI/FundoSelecaoNiveis/fundo-niveis-1-luz-apagada.png" id="1_i6n8f"]
 [ext_resource type="Script" uid="uid://d1jnulnaa7xgj" path="res://Scenes/UI/LevelSelectionMenu/level_selection_menu.gd" id="1_ueftk"]
 [ext_resource type="Theme" uid="uid://cwuix6k8mu3c2" path="res://Assets/Themes/MainMenuButtons.tres" id="2_t880l"]
 [ext_resource type="FontFile" uid="uid://c6e6d1k88nsx2" path="res://Assets/Fonts/PixelPurl.ttf" id="3_font"]
 
-[node name="LevelSelectionMenu" type="Control"]
+[node name="LevelSelectionMenu" type="Control" unique_id=1188605781]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,7 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ueftk")
 
-[node name="Panel" type="Panel" parent="."]
+[node name="Panel" type="Panel" parent="." unique_id=794364935]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,11 +22,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Background" type="Sprite2D" parent="Panel"]
+[node name="Background" type="Sprite2D" parent="Panel" unique_id=1579356180]
 position = Vector2(320, 180)
 texture = ExtResource("1_i6n8f")
 
-[node name="MainMenuButton" type="Button" parent="Panel"]
+[node name="MainMenuButton" type="Button" parent="Panel" unique_id=247298912]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.0390625
@@ -38,7 +38,7 @@ theme = ExtResource("2_t880l")
 text = "Voltar"
 metadata/_edit_use_anchors_ = true
 
-[node name="TutorialButton" type="Button" parent="Panel"]
+[node name="TutorialButton" type="Button" parent="Panel" unique_id=2130145864]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.20625
@@ -52,7 +52,7 @@ theme_override_font_sizes/font_size = 16
 text = "?"
 metadata/_edit_use_anchors_ = true
 
-[node name="PackageTitleLabel" type="Label" parent="Panel"]
+[node name="PackageTitleLabel" type="Label" parent="Panel" unique_id=1864365838]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.28
@@ -70,7 +70,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="PackageProgressLabel" type="Label" parent="Panel"]
+[node name="PackageProgressLabel" type="Label" parent="Panel" unique_id=863961739]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.28
@@ -88,12 +88,12 @@ horizontal_alignment = 1
 vertical_alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="ButtonsContainer" type="HBoxContainer" parent="Panel"]
+[node name="ButtonsContainer" type="HBoxContainer" parent="Panel" unique_id=1086583554]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.26
 anchor_top = 0.26
-anchor_right = 0.90
+anchor_right = 0.9
 anchor_bottom = 0.36
 grow_horizontal = 2
 grow_vertical = 2
@@ -101,7 +101,7 @@ theme_override_constants/separation = 24
 alignment = 1
 metadata/_edit_use_anchors_ = true
 
-[node name="Level01Button" type="Button" parent="Panel/ButtonsContainer" groups=["LevelButton"]]
+[node name="Level01Button" type="Button" parent="Panel/ButtonsContainer" unique_id=1204337441 groups=["LevelButton"]]
 custom_minimum_size = Vector2(46, 30)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -110,7 +110,7 @@ theme_override_font_sizes/font_size = 14
 text = "01"
 icon_alignment = 1
 
-[node name="Level02Button" type="Button" parent="Panel/ButtonsContainer" groups=["LevelButton"]]
+[node name="Level02Button" type="Button" parent="Panel/ButtonsContainer" unique_id=316945436 groups=["LevelButton"]]
 custom_minimum_size = Vector2(46, 30)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -119,7 +119,7 @@ theme_override_font_sizes/font_size = 14
 text = "02"
 icon_alignment = 1
 
-[node name="Level03Button" type="Button" parent="Panel/ButtonsContainer" groups=["LevelButton"]]
+[node name="Level03Button" type="Button" parent="Panel/ButtonsContainer" unique_id=483379465 groups=["LevelButton"]]
 custom_minimum_size = Vector2(46, 30)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -128,7 +128,7 @@ theme_override_font_sizes/font_size = 14
 text = "03"
 icon_alignment = 1
 
-[node name="Level04Button" type="Button" parent="Panel/ButtonsContainer" groups=["LevelButton"]]
+[node name="Level04Button" type="Button" parent="Panel/ButtonsContainer" unique_id=939572620 groups=["LevelButton"]]
 custom_minimum_size = Vector2(46, 30)
 layout_mode = 2
 mouse_default_cursor_shape = 2
@@ -137,7 +137,7 @@ theme_override_font_sizes/font_size = 14
 text = "04"
 icon_alignment = 1
 
-[node name="Level05Button" type="Button" parent="Panel/ButtonsContainer" groups=["LevelButton"]]
+[node name="Level05Button" type="Button" parent="Panel/ButtonsContainer" unique_id=632182157 groups=["LevelButton"]]
 custom_minimum_size = Vector2(46, 30)
 layout_mode = 2
 mouse_default_cursor_shape = 2

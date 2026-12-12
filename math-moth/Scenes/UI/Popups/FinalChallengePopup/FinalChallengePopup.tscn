@@ -1,44 +1,43 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://m7q6c8t1gc4u"]
 
-[ext_resource type="PackedScene" path="res://Scenes/UI/Popups/PausePopup/PausePopup.tscn" id="1_pause"]
-[ext_resource type="Script" path="res://Scenes/UI/Popups/FinalChallengePopup/final_challenge_popup.gd" id="2_script"]
-[ext_resource type="Theme" path="res://Assets/Themes/SingleText.tres" id="3_text"]
+[ext_resource type="PackedScene" uid="uid://es7sjyaxdnf" path="res://Scenes/UI/Popups/PausePopup/PausePopup.tscn" id="1_pause"]
+[ext_resource type="Script" uid="uid://cv0l7h0hycfwn" path="res://Scenes/UI/Popups/FinalChallengePopup/final_challenge_popup.gd" id="2_script"]
+[ext_resource type="Theme" uid="uid://blx7744xx1ns4" path="res://Assets/Themes/SingleText.tres" id="3_text"]
 
-[node name="FinalChallengePopup" instance=ExtResource("1_pause")]
+[node name="FinalChallengePopup" unique_id=1189172172 instance=ExtResource("1_pause")]
 script = ExtResource("2_script")
 
-[node name="MainPanel" parent="BackgroundPanel" index="0"]
+[node name="MainPanel" parent="BackgroundPanel" parent_id_path=PackedInt32Array(598307725) index="0" unique_id=132601414]
 anchor_left = 0.25
-anchor_top = 0.20
+anchor_top = 0.2
 anchor_right = 0.75
-anchor_bottom = 0.80
+anchor_bottom = 0.8
 
-[node name="Label" parent="BackgroundPanel/MainPanel" index="0"]
+[node name="Label" parent="BackgroundPanel/MainPanel" index="0" unique_id=759513604]
 anchor_left = 0.08
 anchor_top = 0.08
 anchor_right = 0.92
 anchor_bottom = 0.23
 text = "Desafio final!"
 
-[node name="ContinueButton" parent="BackgroundPanel/MainPanel" index="1"]
+[node name="ContinueButton" parent="BackgroundPanel/MainPanel" index="1" unique_id=868377150]
 anchor_left = 0.28
 anchor_top = 0.73
 anchor_right = 0.72
 anchor_bottom = 0.88
-offset_right = 0.0
-offset_bottom = 0.0
 
 [node name="RestartButton" parent="BackgroundPanel/MainPanel" index="2"]
 visible = false
 
-[node name="OptionsButton" parent="BackgroundPanel/MainPanel" index="3"]
+[node name="OptionsButton" parent="BackgroundPanel/MainPanel" index="3" unique_id=1222064108]
 visible = false
 
-[node name="MainMenuButton" parent="BackgroundPanel/MainPanel" index="4"]
+[node name="MainMenuButton" parent="BackgroundPanel/MainPanel" index="4" unique_id=617274852]
 visible = false
 
-[node name="Message" type="Label" parent="BackgroundPanel/MainPanel" index="5"]
+[node name="Message" type="Label" parent="BackgroundPanel/MainPanel" index="5" unique_id=1741471087]
 layout_mode = 1
+anchors_preset = -1
 anchor_left = 0.08
 anchor_top = 0.27
 anchor_right = 0.92

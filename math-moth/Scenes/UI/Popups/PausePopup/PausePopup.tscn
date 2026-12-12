@@ -53,7 +53,7 @@ theme = ExtResource("1_e4e6r")
 text = "Continuar"
 metadata/_edit_use_anchors_ = true
 
-[node name="RestartButton" type="Button" parent="BackgroundPanel/MainPanel"]
+[node name="RestartButton" type="Button" parent="BackgroundPanel/MainPanel" unique_id=1624227791]
 layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.18348624

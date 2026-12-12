@@ -11,6 +11,6 @@ metadata/_edit_use_anchors_ = true
 
 [node name="EquationLabel" type="Label" parent="." unique_id=1335599653]
 layout_mode = 0
+theme = ExtResource("2_single_text")
 horizontal_alignment = 1
 vertical_alignment = 1
-theme = ExtResource("2_single_text")

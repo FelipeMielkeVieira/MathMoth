@@ -73,6 +73,10 @@ const PENDING_CHANGES_KEY := "pending_changes"
 var _do_not_update_pending := false
 
 func _ready():
+	# The editor can open this scene without an inspected node.
+	if target_node == null and Engine.is_editor_hint():
+		return
+
 	_pre_setup()
 	_setup_interface()
 	_setup_config()
