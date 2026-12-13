@@ -8,6 +8,8 @@
 [ext_resource type="Theme" uid="uid://duadbochgxhqk" path="res://Assets/Themes/ComboBoxTheme.tres" id="4_6loya"]
 [ext_resource type="Theme" uid="uid://bga3e4glya8hg" path="res://Assets/Themes/CheckboxTheme.tres" id="6_3f8ke"]
 [ext_resource type="Script" uid="uid://ji0wp1617chm" path="res://Scenes/UI/ConfigurationMenu/setting_info.gd" id="7_info"]
+[ext_resource type="Theme" uid="uid://bbladbt35nbky" path="res://Assets/Themes/Slider.tres" id="9_s358j"]
+[ext_resource type="Script" path="res://Scenes/UI/ConfigurationMenu/volume_slider.gd" id="10_slider"]
 
 [node name="ConfigurationMenu" type="Control" unique_id=528024759]
 layout_mode = 3
@@ -241,6 +243,113 @@ text = "?"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("7_info")
+
+[node name="SoundBlock" type="Panel" parent="MainPanel" unique_id=984440533]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.0484375
+anchor_top = 0.15
+anchor_right = 0.3578125
+anchor_bottom = 0.42777777
+offset_top = 139.0
+offset_right = 35.0
+offset_bottom = 169.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("3_6loya")
+
+[node name="SoundTitle" type="Label" parent="MainPanel/SoundBlock" unique_id=1286810655]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.07987221
+anchor_top = 0.08325008
+anchor_right = 0.9185304
+anchor_bottom = 0.29970044
+offset_bottom = -1.5258789e-05
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 24
+text = "Som"
+metadata/_edit_use_anchors_ = true
+
+[node name="MusicVolumeLabel" type="Label" parent="MainPanel/SoundBlock" unique_id=2018966245]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08585858
+anchor_top = 0.5123009
+anchor_right = 0.54172665
+anchor_bottom = 0.6097561
+offset_top = -0.013008118
+offset_right = 0.038726807
+grow_horizontal = 0
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 14
+text = "Música:"
+autowrap_trim_flags = 128
+metadata/_edit_use_anchors_ = true
+
+[node name="MasterVolumeLabel" type="Label" parent="MainPanel/SoundBlock" unique_id=961051130]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.09372661
+anchor_top = 0.29017264
+anchor_right = 0.45548508
+anchor_bottom = 0.39837396
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 14
+text = "Geral:"
+metadata/_edit_use_anchors_ = true
+
+[node name="SFXVolumeLabel" type="Label" parent="MainPanel/SoundBlock" unique_id=1436729170]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.08585858
+anchor_top = 0.7318131
+anchor_right = 0.54172665
+anchor_bottom = 0.8292683
+offset_top = -0.013008118
+offset_right = 0.038726807
+grow_horizontal = 0
+theme = ExtResource("4_5oatj")
+theme_override_font_sizes/font_size = 14
+text = "Efeitos Sonoros:"
+autowrap_trim_flags = 128
+metadata/_edit_use_anchors_ = true
+
+[node name="MasterVolumeSlider" type="HSlider" parent="MainPanel/SoundBlock" unique_id=2052288851]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 37.0
+offset_right = 224.0
+offset_bottom = 53.0
+theme = ExtResource("9_s358j")
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("10_slider")
+
+[node name="MusicVolumeSlider" type="HSlider" parent="MainPanel/SoundBlock" unique_id=1873450211]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 65.0
+offset_right = 224.0
+offset_bottom = 81.0
+theme = ExtResource("9_s358j")
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("10_slider")
+
+[node name="SFXVolumeSlider" type="HSlider" parent="MainPanel/SoundBlock" unique_id=1560934872]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 93.0
+offset_right = 224.0
+offset_bottom = 109.0
+theme = ExtResource("9_s358j")
+max_value = 1.0
+step = 0.01
+value = 0.5
+script = ExtResource("10_slider")
 
 [connection signal="pressed" from="MainPanel/MainMenuButton" to="." method="_on_button_pressed"]
 [connection signal="item_selected" from="MainPanel/WindowBlock/ResolutionComboBox" to="." method="_on_resolution_combo_box_item_selected"]

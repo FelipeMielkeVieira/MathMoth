@@ -21,7 +21,7 @@ func _run_tests() -> void:
 	var manager = root.get_node("GameManager")
 	var saves = root.get_node("SaveGameService")
 	var config := Configuration.new()
-	_check(is_equal_approx(config.masterVolume, 0.25) and is_equal_approx(config.soundEffectsVolume, 0.65), "Default master and effects volumes must be reduced.")
+	_check(is_equal_approx(config.masterVolume, 0.5) and is_equal_approx(config.musicVolume, 0.5) and is_equal_approx(config.soundEffectsVolume, 0.5), "Default volumes must be centered.")
 	config.masterVolume = 0.4
 	config.musicVolume = 0.5
 	config.soundEffectsVolume = 0.7
@@ -36,7 +36,7 @@ func _run_tests() -> void:
 	legacyFile.store_string("[gd_resource type=\"Resource\" script_class=\"Configuration\" load_steps=2 format=3]\n\n[ext_resource type=\"Script\" path=\"res://Scripts/Resources/configResource.gd\" id=\"1\"]\n\n[resource]\nscript = ExtResource(\"1\")\nvsyncOn = false\n")
 	legacyFile.close()
 	var legacy: Configuration = load("user://legacy_audio_config.tres")
-	_check(legacy != null and is_equal_approx(legacy.masterVolume, 0.25) and is_equal_approx(legacy.musicVolume, 1.0) and is_equal_approx(legacy.soundEffectsVolume, 0.65), "Old settings must receive the audio defaults.")
+	_check(legacy != null and is_equal_approx(legacy.masterVolume, 0.5) and is_equal_approx(legacy.musicVolume, 0.5) and is_equal_approx(legacy.soundEffectsVolume, 0.5), "Old settings must receive the audio defaults.")
 	ConfigurationService.loadConfig(saved.config)
 	_check(is_equal_approx(AudioServer.get_bus_volume_linear(AudioServer.get_bus_index("Music")), 0.5), "Loading settings must apply audio levels.")
 	manager._levelInfo = await saves.returnLevelInfoAsync()
@@ -107,7 +107,37 @@ func _run_tests() -> void:
 	main.changeMainScene(main._mainMenuPath)
 	main._optionsMenuScene()
 	_check(player.stream == main.MENU_MUSIC and player.playing, "Options opened from the main menu must keep menu music.")
-
+	var optionsMenu: Node = main._currentScene
+	var slider: HSlider = optionsMenu.get_node("MainPanel/SoundBlock/MasterVolumeSlider")
+	var sliderBall: Texture2D = load("res://Assets/Sprites/UI/Botoes/Slider/SliderBall.png")
+	for iconName in ["grabber", "grabber_highlight", "grabber_disabled"]:
+		_check(slider.get_theme_icon(iconName) == sliderBall, "The slider must use its ball sprite for %s." % iconName)
+	var sliderTrack: StyleBox = slider.get_theme_stylebox("slider")
+	_check(sliderTrack is StyleBoxTexture and sliderTrack.get_minimum_size().y > 0.0, "The slider track must use a visible texture.")
+	for styleName in ["grabber_area", "grabber_area_highlight"]:
+		_check(slider.get_theme_stylebox(styleName) is StyleBoxEmpty, "The slider track must not be obscured by %s." % styleName)
+	var sliderBuses: Dictionary = {"MasterVolumeSlider": "Master", "MusicVolumeSlider": "Music", "SFXVolumeSlider": "SoundEffects"}
+	for sliderName in sliderBuses:
+		var volumeSlider: HSlider = optionsMenu.get_node("MainPanel/SoundBlock/" + sliderName)
+		var busIndex: int = AudioServer.get_bus_index(sliderBuses[sliderName])
+		_check(is_equal_approx(volumeSlider.value, AudioServer.get_bus_volume_linear(busIndex)), "%s must show the saved volume." % sliderName)
+		volumeSlider.value = 0.3
+		_check(is_equal_approx(AudioServer.get_bus_volume_linear(busIndex), 0.3), "%s must change its bus volume." % sliderName)
+	var changedConfig: Configuration = manager.getConfiguration()
+	_check(is_equal_approx(changedConfig.masterVolume, 0.3) and is_equal_approx(changedConfig.musicVolume, 0.3) and is_equal_approx(changedConfig.soundEffectsVolume, 0.3), "Sliders must update each configuration volume.")
+	optionsMenu._saveConfiguration()
+	var persisted: SaveConfig = SaveConfig.loadSave()
+	_check(is_equal_approx(persisted.config.musicVolume, 0.3), "Closing the options must save slider volumes.")
+	slider.value = 0.5
+	var ball: Vector2 = slider._getBallRect().get_center()
+	slider._updateCursor(ball)
+	_check(slider.mouse_default_cursor_shape == Control.CURSOR_POINTING_HAND, "Hovering the ball must show the pointer.")
+	slider._updateCursor(Vector2(0, 0))
+	_check(slider.mouse_default_cursor_shape == Control.CURSOR_ARROW, "Leaving the ball must restore the arrow.")
+	config.masterVolume = 0.4
+	config.musicVolume = 0.5
+	config.soundEffectsVolume = 0.7
+	manager.setConfiguration(config, false)
 	manager.notification(Node.NOTIFICATION_APPLICATION_FOCUS_OUT)
 	_check(AudioServer.is_bus_mute(0), "Losing focus must mute all audio.")
 	manager.setConfiguration(config, false)

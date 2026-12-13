@@ -12,6 +12,10 @@ const COMBO_BOX_ARROW_OPEN: Texture2D = preload("res://Assets/Sprites/UI/Botoes/
 @onready var vsyncCheckbox: CheckBox = $MainPanel/WindowBlock/VSyncCheckbox
 @onready var typingModeCheckbox: CheckBox = $MainPanel/GameplayBlock/TypingModeCheckbox
 
+@onready var masterVolumeSlider: HSlider = $MainPanel/SoundBlock/MasterVolumeSlider
+@onready var musicVolumeSlider: HSlider = $MainPanel/SoundBlock/MusicVolumeSlider
+@onready var soundEffectsVolumeSlider: HSlider = $MainPanel/SoundBlock/SFXVolumeSlider
+
 signal changeToMainMenu
 
 var _currentWindowMode: Constants.WindowMode = Constants.WindowMode.FULLSCREEN
@@ -97,6 +101,28 @@ func _getPlayerConfiguration() -> void:
 	# Typing Mode
 	if playerConfig.enableEquationTyping: typingModeCheckbox.button_pressed = true
 	else: typingModeCheckbox.button_pressed = false
+	
+	# Volumes
+	masterVolumeSlider.set_value_no_signal(playerConfig.masterVolume)
+	musicVolumeSlider.set_value_no_signal(playerConfig.musicVolume)
+	soundEffectsVolumeSlider.set_value_no_signal(playerConfig.soundEffectsVolume)
+	masterVolumeSlider.value_changed.connect(_on_volume_changed.bind("masterVolume"))
+	musicVolumeSlider.value_changed.connect(_on_volume_changed.bind("musicVolume"))
+	soundEffectsVolumeSlider.value_changed.connect(_on_volume_changed.bind("soundEffectsVolume"))
+	for slider in [masterVolumeSlider, musicVolumeSlider, soundEffectsVolumeSlider]:
+		slider.drag_ended.connect(_on_volume_drag_ended)
+
+## Applies the volume immediately while the slider moves; saving happens when the drag ends or the menu closes
+func _on_volume_changed(value: float, property: String) -> void:
+	var playerConfig: Configuration = GameManager.getConfiguration()
+	playerConfig.set(property, value)
+	GameManager.setConfiguration(playerConfig, false)
+
+func _on_volume_drag_ended(_valueChanged: bool) -> void:
+	_saveConfiguration()
+
+func _saveConfiguration() -> void:
+	GameManager.setConfiguration(GameManager.getConfiguration())
 
 func _configureScreenModeComboBox(windowMode: Constants.WindowMode) -> void:
 	for screenMode in _screenModeList:
@@ -158,11 +184,13 @@ func _selectResolutionComboBox(resolution: Vector2i = Vector2i.ZERO) -> void:
 		_resolutionComboBox.select(0)
 
 func _on_button_pressed() -> void:
+	_saveConfiguration()
 	changeToMainMenu.emit()
 
 func _input(event: InputEvent) -> void:
 	## Pressing Esc to toggle pause
 	if event.is_action_pressed("ui_cancel"):
+		_saveConfiguration()
 		changeToMainMenu.emit()
 
 ## Changes the game resolution when the ComboBox changes its selection
